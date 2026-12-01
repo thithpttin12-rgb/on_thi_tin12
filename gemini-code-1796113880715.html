@@ -99,22 +99,6 @@
         font-weight: 700;
         border: 1px solid #bfdbfe;
     }
-
-    .ai-diag-box {
-        margin-top: 12px;
-        padding: 14px;
-        border-radius: 14px;
-        background: #f8fafc;
-        border: 1.5px solid #cbd5e1;
-    }
-    .ai-diag-card {
-        border-radius: 10px;
-        padding: 10px 12px;
-        margin-top: 8px;
-        font-size: 15px;
-        line-height: 1.55;
-        white-space: pre-line;
-    }
   </style>
  </head>
   <body>
@@ -253,7 +237,7 @@
 
   <script>
     const AI_DIAGNOSE_ENDPOINT = "https://ictspark-ia.thithpttin12.workers.dev";
-    const aiDiagCache = {};
+    const aiSummaryCache = {};
 
     let database = null;
     let scoresRef = null;
@@ -485,78 +469,140 @@
     ]}
 ];
 
-    function stripHtmlToPlainText(htmlStr) {
-        const tmp = document.createElement('div');
-        tmp.innerHTML = htmlStr || '';
-        return (tmp.textContent || tmp.innerText || '').trim();
-    }
+   function stripHtml(htmlStr) {
+       const div = document.createElement('div');
+       div.innerHTML = htmlStr || '';
+       return (div.textContent || div.innerText || '').replace(/\s+/g, ' ').trim();
+   }
 
-    function escapeAttr(str) {
-        return String(str || '')
-            .replace(/&/g, '&amp;')
-            .replace(/"/g, '&quot;')
-            .replace(/'/g, '&#39;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;');
-    }
+   function collectWrongItems() {
+       const wrongs = [];
+       currentQuestions.forEach((q) => {
+           if (q.type === 'single') {
+               const uAns = userAnswers[q.id];
+               if (uAns !== q.correct) {
+                   wrongs.push({
+                       question: stripHtml(q.question).slice(0, 120),
+                       studentAnswer: uAns === undefined ? 'Chưa làm' : stripHtml(q.options[uAns]).slice(0, 80),
+                       correctAnswer: stripHtml(q.options[q.correct]).slice(0, 80)
+                   });
+               }
+           } else if (q.type === 'tf_cluster') {
+               const baseCtx = stripHtml(q.context).split('Cho đoạn mã')[0].split('Một học sinh')[0].split('Trang web')[0].split('Quản trị viên')[0].trim().slice(0, 70);
+               q.items.forEach((item) => {
+                   const uAns = userAnswers[q.id + '_' + item.id];
+                   if (uAns !== item.correct) {
+                       wrongs.push({
+                           question: `${baseCtx} - ${stripHtml(item.text).slice(0, 90)}`,
+                           studentAnswer: uAns === undefined ? 'Chưa làm' : (uAns ? 'Đúng' : 'Sai'),
+                           correctAnswer: item.correct ? 'Đúng' : 'Sai'
+                       });
+                   }
+               });
+           }
+       });
+       return wrongs;
+   }
 
-    window.diagnoseErrorWithAI = async function(boxId, questionPlain, studentPlain, correctPlain) {
-        const boxEl = document.getElementById(boxId);
-        if (!boxEl) return;
+   function getLocalSummaryCache(key) {
+       if (aiSummaryCache[key]) return aiSummaryCache[key];
+       try {
+           const raw = localStorage.getItem('ictspark_sum_' + key);
+           if (!raw) return null;
+           const parsed = JSON.parse(raw);
+           if (Date.now() - parsed.ts < 7 * 24 * 60 * 60 * 1000) {
+               aiSummaryCache[key] = parsed.data;
+               return parsed.data;
+           }
+       } catch {}
+       return null;
+   }
 
-        boxEl.classList.remove('hidden');
+   function setLocalSummaryCache(key, data) {
+       aiSummaryCache[key] = data;
+       try {
+           localStorage.setItem('ictspark_sum_' + key, JSON.stringify({ ts: Date.now(), data }));
+       } catch {}
+   }
 
-        if (aiDiagCache[boxId]) {
-            renderAiDiagResult(boxEl, aiDiagCache[boxId]);
-            return;
-        }
+   function renderAiSummaryBox(data) {
+       const box = document.getElementById('ai-post-submit-box');
+       if (!box) return;
+       box.innerHTML = `
+           <div class="rounded-2xl border-2 border-indigo-200 bg-gradient-to-br from-indigo-50/90 via-white to-sky-50/90 p-5 shadow-md text-left">
+               <div class="flex items-center justify-between gap-2 mb-4 pb-2 border-b border-indigo-100">
+                   <h4 class="text-lg sm:text-xl font-black text-indigo-800 flex items-center gap-2">
+                       <span>🤖</span> PHÂN TÍCH LỖI SAI &amp; GỢI Ý ÔN TẬP
+                   </h4>
+               </div>
+               <div class="space-y-3 text-base">
+                   <div class="p-3.5 rounded-xl bg-rose-50/80 border border-rose-200">
+                       <div class="font-extrabold text-rose-700 mb-1">1. Tổng quan lỗi sai</div>
+                       <p class="text-gray-800 leading-relaxed">${data.tong_quan_loi}</p>
+                   </div>
+                   <div class="p-3.5 rounded-xl bg-sky-50/90 border border-sky-200">
+                       <div class="font-extrabold text-sky-800 mb-1">2. Phần kiến thức nên ôn lại</div>
+                       <p class="text-gray-800 leading-relaxed whitespace-pre-line">${data.phan_can_on}</p>
+                   </div>
+                   <div class="p-3.5 rounded-xl bg-emerald-50/90 border border-emerald-200">
+                       <div class="font-extrabold text-emerald-800 mb-1">3. Lời khuyên cách học</div>
+                       <p class="text-gray-800 leading-relaxed">${data.loi_khuyen_hoc}</p>
+                   </div>
+               </div>
+           </div>
+       `;
+   }
 
-        boxEl.innerHTML = `<div class="text-sm font-bold text-indigo-700">⏳ AI đang phân tích lỗi sai...</div>`;
+   async function runPostSubmitAiAnalysis(scoreText, wrongItems) {
+       const box = document.getElementById('ai-post-submit-box');
+       if (!box) return;
 
-        try {
-            const res = await fetch(AI_DIAGNOSE_ENDPOINT, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    question: questionPlain,
-                    studentAnswer: studentPlain,
-                    correctAnswer: correctPlain
-                })
-            });
+       if (!wrongItems || wrongItems.length === 0) {
+           renderAiSummaryBox({
+               tong_quan_loi: "Tuyệt vời! Bạn đã trả lời chính xác toàn bộ các câu hỏi trong bài kiểm tra.",
+               phan_can_on: "Bạn đã nắm vững kiến thức về siêu văn bản, thẻ <a>, thuộc tính href, đường dẫn tương đối/tuyệt đối, liên kết nội trang (#id) và gắn liên kết cho hình ảnh.",
+               loi_khuyen_hoc: "Hãy thử tự viết lại các ví dụ thẻ <a> trên trình soạn thảo HTML và chuyển sang ôn luyện bài tiếp theo."
+           });
+           return;
+       }
 
-            const data = await res.json();
-            if (!res.ok) {
-                throw new Error(data.error || "Không thể chẩn đoán lỗi lúc này.");
-            }
+       const cacheKey = wrongItems.map(w => `${w.question}|${w.studentAnswer}`).join('||').slice(0, 240);
+       const cached = getLocalSummaryCache(cacheKey);
+       if (cached) {
+           renderAiSummaryBox(cached);
+           return;
+       }
 
-            aiDiagCache[boxId] = data;
-            renderAiDiagResult(boxEl, data);
-        } catch (err) {
-            boxEl.innerHTML = `<div class="text-sm font-bold text-red-600">⚠️ ${escapeAttr(err.message)}</div>`;
-        }
-    };
+       box.innerHTML = `
+           <div class="rounded-2xl border-2 border-indigo-100 bg-indigo-50/60 p-5 text-center">
+               <div class="text-indigo-700 font-bold text-base animate-pulse">🤖 Trợ lý AI đang tổng hợp các lỗi sai và gợi ý phần kiến thức cần ôn...</div>
+           </div>
+       `;
 
-    function renderAiDiagResult(boxEl, data) {
-        const reason = escapeAttr(data.nguyen_nhan_loi || "Chưa xác định rõ nguyên nhân.");
-        const knowledge = escapeAttr(data.kien_thuc_can_nho || "Cần xem lại kiến thức trọng tâm của bài.");
-        const practice = escapeAttr(data.cau_hoi_goi_mo || "Hãy thử tự kiểm tra lại quy tắc liên quan.");
+       try {
+           const res = await fetch(AI_DIAGNOSE_ENDPOINT, {
+               method: "POST",
+               headers: { "Content-Type": "application/json" },
+               body: JSON.stringify({
+                   mode: "summary",
+                   scoreText: scoreText,
+                   wrongItems: wrongItems
+               })
+           });
+           if (!res.ok) throw new Error("HTTP " + res.status);
+           const result = await res.json();
+           if (result.error) throw new Error(result.error);
 
-        boxEl.innerHTML = `
-            <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-700">🤖 Chẩn đoán từ Trợ lý AI</div>
-            <div class="ai-diag-card bg-red-50 border-l-4 border-red-500 text-red-950">
-                <div class="font-bold text-sm mb-1">1. Nguyên nhân lỗi</div>
-                <div>${reason}</div>
-            </div>
-            <div class="ai-diag-card bg-sky-50 border-l-4 border-sky-500 text-sky-950">
-                <div class="font-bold text-sm mb-1">2. Kiến thức cần nhớ</div>
-                <div>${knowledge}</div>
-            </div>
-            <div class="ai-diag-card bg-emerald-50 border-l-4 border-emerald-500 text-emerald-950">
-                <div class="font-bold text-sm mb-1">3. Thử sức 1 bước</div>
-                <div>${practice}</div>
-            </div>
-        `;
-    }
+           setLocalSummaryCache(cacheKey, result);
+           renderAiSummaryBox(result);
+       } catch {
+           box.innerHTML = `
+               <div class="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800 font-medium text-center">
+                   Chưa tải được nhận xét tổng hợp từ AI lúc này. Bạn có thể bấm <b>Xem lại bài</b> bên trên để xem giải thích chi tiết từng câu nhé.
+               </div>
+           `;
+       }
+   }
 
    window.startQuizAction = function() {
         try {
@@ -782,6 +828,7 @@
         });
 
         score = score.toFixed(2); 
+        const wrongItems = collectWrongItems();
 
         const record = {
             hoTen: currentStudent.hoTen, lop: currentStudent.lop, tenDe: currentStudent.tenDe, maDe: currentStudent.maDe,
@@ -794,13 +841,13 @@
         };
         
         if(database) {
-            scoresRef.push(record, () => { window.showModalResult(score, record.duration); });
+            scoresRef.push(record, () => { window.showModalResult(score, record.duration, wrongItems); });
         } else {
-            window.showModalResult(score, record.duration);
+            window.showModalResult(score, record.duration, wrongItems);
         }
     };
 
-    window.showModalResult = function(score, dur) {
+    window.showModalResult = function(score, dur, wrongItems = []) {
         ['login', 'quiz', 'scores', 'review'].forEach(s => {
             const el = document.getElementById(s+'-section');
             if(el) el.classList.add('hidden');
@@ -808,24 +855,29 @@
         const resEl = document.getElementById('result-section');
         if(resEl) resEl.classList.remove('hidden');
         const contentEl = document.getElementById('result-content');
-        if(contentEl) contentEl.innerHTML = `
-        <div class="flex justify-start mb-4">
-            <button onclick="window.goHome()" class="px-5 py-3 bg-gray-100 text-gray-700 rounded-xl font-bold hover:bg-gray-200 transition-colors shadow-sm border border-gray-200 text-lg">🏠 Trang chủ</button>
-        </div>
-        <div class="text-center">
-            <div class="text-7xl mb-4 animate-bounce">🎉</div>
-            <h3 class="text-3xl font-black text-emerald-600 mb-2">Hoàn thành bài thi!</h3>
-            <p class="text-gray-600 mb-6 mt-2"><span class="font-extrabold text-blue-700 text-xl uppercase tracking-wider">${currentStudent.hoTen} - Lớp ${currentStudent.lop}</span></p>
-        </div>
-        <div class="bg-blue-50 border-2 border-blue-100 rounded-3xl p-8 mb-6 shadow-inner relative text-center">
-            <div class="text-base text-blue-500 font-extrabold mb-2 uppercase tracking-widest">ĐIỂM SỐ CỦA BẠN</div>
-            <div class="text-7xl font-black text-blue-600 drop-shadow-sm">${score} <span class="text-3xl text-gray-400">/ 10</span></div>
-            <div class="text-lg font-extrabold text-indigo-600 mt-5 bg-white inline-block px-6 py-3 rounded-full shadow-sm border border-blue-100">Thời gian làm bài: ${dur}</div>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-            <button onclick="window.reviewQuiz()" class="w-full py-4 bg-gradient-to-r from-indigo-500 to-purple-500 text-white rounded-xl font-extrabold shadow-sm hover:shadow-md transition-colors text-xl">📝 Xem lại bài</button>
-            <button onclick="window.viewScoresAction()" class="w-full py-4 bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-xl font-extrabold shadow-sm hover:shadow-md transition-colors text-xl">🏆 Bảng điểm</button>
-        </div>`;
+        if(contentEl) {
+            contentEl.innerHTML = `
+            <div class="flex justify-start mb-4">
+                <button onclick="window.goHome()" class="px-5 py-3 bg-gray-100 text-gray-700 rounded-xl font-bold hover:bg-gray-200 transition-colors shadow-sm border border-gray-200 text-lg">🏠 Trang chủ</button>
+            </div>
+            <div class="text-center">
+                <div class="text-7xl mb-4 animate-bounce">🎉</div>
+                <h3 class="text-3xl font-black text-emerald-600 mb-2">Hoàn thành bài thi!</h3>
+                <p class="text-gray-600 mb-6 mt-2"><span class="font-extrabold text-blue-700 text-xl uppercase tracking-wider">${currentStudent.hoTen} - Lớp ${currentStudent.lop}</span></p>
+            </div>
+            <div class="bg-blue-50 border-2 border-blue-100 rounded-3xl p-8 mb-6 shadow-inner relative text-center">
+                <div class="text-base text-blue-500 font-extrabold mb-2 uppercase tracking-widest">ĐIỂM SỐ CỦA BẠN</div>
+                <div class="text-7xl font-black text-blue-600 drop-shadow-sm">${score} <span class="text-3xl text-gray-400">/ 10</span></div>
+                <div class="text-lg font-extrabold text-indigo-600 mt-5 bg-white inline-block px-6 py-3 rounded-full shadow-sm border border-blue-100">Thời gian làm bài: ${dur}</div>
+            </div>
+            <div id="ai-post-submit-box" class="mb-6"></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                <button onclick="window.reviewQuiz()" class="w-full py-4 bg-gradient-to-r from-indigo-500 to-purple-500 text-white rounded-xl font-extrabold shadow-sm hover:shadow-md transition-colors text-xl">📝 Xem lại bài</button>
+                <button onclick="window.viewScoresAction()" class="w-full py-4 bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-xl font-extrabold shadow-sm hover:shadow-md transition-colors text-xl">🏆 Bảng điểm</button>
+            </div>`;
+        }
+
+        runPostSubmitAiAnalysis(`${score}/10`, wrongItems);
     };
 
     function getStatusBadge(isCorrect, isUnanswered) {
@@ -878,19 +930,7 @@
                 });
                 html += `</div>`;
                 
-                html += `<div class="flex flex-wrap items-center gap-3 mt-2">`;
-                html += getStatusBadge(isCorrect, isUnanswered);
-                if (!isCorrect) {
-                    const qPlain = stripHtmlToPlainText(q.question);
-                    const stuPlain = isUnanswered ? "Chưa trả lời" : `${String.fromCharCode(65 + uAns)}. ${stripHtmlToPlainText(q.options[uAns])}`;
-                    const corPlain = `${String.fromCharCode(65 + q.correct)}. ${stripHtmlToPlainText(q.options[q.correct])}`;
-                    const diagBoxId = `ai_diag_${q.id}`;
-                    html += `<button type="button" onclick="window.diagnoseErrorWithAI('${diagBoxId}', '${escapeAttr(qPlain)}', '${escapeAttr(stuPlain)}', '${escapeAttr(corPlain)}')" class="mt-4 mb-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm sm:text-base font-bold rounded-lg shadow-sm cursor-pointer">🤖 AI Chẩn đoán lỗi sai</button>`;
-                }
-                html += `</div>`;
-                if (!isCorrect) {
-                    html += `<div id="ai_diag_${q.id}" class="ai-diag-box hidden"></div>`;
-                }
+                html += getStatusBadge(isCorrect, isUnanswered); 
                 
                 if (q.explanation) {
                     html += `<div class="review-explanation mt-3 pt-3 border-t-2 border-gray-200"><p class="text-base font-black uppercase tracking-widest text-blue-600 mb-2">💡 Giải chi tiết:</p><p class="text-black font-medium text-lg leading-loose math-scroll">${q.explanation}</p></div>`;
@@ -907,8 +947,6 @@
                     let isCorrect = (uAns === item.correct);
                     let iconHtml = isCorrect ? '✅' : '❌';
                     let ansText = item.correct ? 'ĐÚNG' : 'SAI';
-                    const combinedId = q.id + '_' + item.id;
-                    const diagBoxId = `ai_diag_${combinedId}`;
 
                     html += `<div class="p-5 bg-white border border-indigo-100 rounded-xl shadow-sm">
                         <div class="font-bold text-gray-800 text-lg math-scroll">${item.text}</div>
@@ -917,19 +955,7 @@
                             <span class="font-black text-xl ${isCorrect ? 'text-emerald-500' : 'text-red-500'}">Đáp án: ${ansText} ${iconHtml}</span>
                         </div>`;
                         
-                    html += `<div class="flex flex-wrap items-center gap-3 mt-1">`;
                     html += getStatusBadge(isCorrect, isUnanswered);
-                    if (!isCorrect) {
-                        const itemPlain = `${stripHtmlToPlainText(q.context)} | Mệnh đề: ${stripHtmlToPlainText(item.text)}`;
-                        const stuPlain = isUnanswered ? "Chưa trả lời" : (uAns ? "ĐÚNG" : "SAI");
-                        const corPlain = item.correct ? "ĐÚNG" : "SAI";
-                        html += `<button type="button" onclick="window.diagnoseErrorWithAI('${diagBoxId}', '${escapeAttr(itemPlain)}', '${escapeAttr(stuPlain)}', '${escapeAttr(corPlain)}')" class="mt-4 mb-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm sm:text-base font-bold rounded-lg shadow-sm cursor-pointer">🤖 AI Chẩn đoán lỗi sai</button>`;
-                    }
-                    html += `</div>`;
-                    if (!isCorrect) {
-                        html += `<div id="${diagBoxId}" class="ai-diag-box hidden"></div>`;
-                    }
-
                     if(item.expl) {
                         html += `<div class="review-explanation mt-3 pt-3 text-lg text-gray-700 font-medium leading-relaxed math-scroll"><span class="text-indigo-500 font-bold uppercase">Giải chi tiết:</span><br> ${item.expl}</div>`;
                     }
