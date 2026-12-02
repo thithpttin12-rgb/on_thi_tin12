@@ -1,1 +1,2028 @@
+<!doctype html>
+<html lang="vi" class="w-full h-full m-0 p-0">
+ <head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+  <title>Kiểm Tra Tin Học 12 - Bài 12: Định Dạng CSS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CXMQ1SFHQS"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-CXMQ1SFHQS');
+  </script>
+
+  <!-- Firebase App & Analytics (Giữ nguyên mã cấu hình dự án ictspark-f5c65) -->
+  <script type="module">
+    // Import các thư viện Firebase trực tiếp qua CDN
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDn-_Cl2AbYSVk-5ry5zzhLQJp2LEtv8bY",
+      authDomain: "ictspark-f5c65.firebaseapp.com",
+      projectId: "ictspark-f5c65",
+      storageBucket: "ictspark-f5c65.firebasestorage.app",
+      messagingSenderId: "786837056051",
+      appId: "1:786837056051:web:416cbaed847f5814dc9146",
+      measurementId: "G-CXMQ1SFHQS"
+    };
+
+    // Khởi tạo Firebase
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+  </script>
+
+  <style>
+    * { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none !important; }
+    
+    html, body { width: 100%; min-height: 100vh; margin: 0; padding: 0; overflow-x: hidden; }
+    
+    body { 
+      font-family: 'Be Vietnam Pro', sans-serif; 
+      background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+    }
+    
+    @keyframes gradientBG {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    #app { width: 100%; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
+    
+    .glass-card {
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+        position: relative; 
+    }
+
+    .option-label { transition: all 0.2s ease-in-out; cursor: pointer; border-color: #e2e8f0; }
+    .option-label:not(.disabled-option):hover { transform: translateX(6px); background-color: #f0fdfa; border-color: #38bdf8; box-shadow: 0 4px 6px -1px rgba(56, 189, 248, 0.1); }
+    
+    input[type="radio"].de-radio:checked + .de-label {
+        background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        border-color: #0ea5e9;
+        box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.3);
+    }
+    input[type="radio"].de-radio:checked + .de-label .de-icon { background: linear-gradient(135deg, #0ea5e9, #3b82f6); color: white; }
+
+    input[type="radio"].single-radio:checked + .option-label {
+      background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
+      color: white; border-color: transparent;
+      box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+    }
+    input[type="radio"].single-radio:checked + .option-label div:first-child { background-color: rgba(255,255,255,0.25); border-color: transparent; color: white; }
+    input[type="radio"].single-radio:checked + .option-label div:last-child { color: white; }
+    input[type="radio"].single-radio:checked + .option-label .code-inline { background-color: rgba(255,255,255,0.22); color: #ffffff; border-color: rgba(255,255,255,0.5); }
+    
+    .fade-in { animation: fadeIn 0.35s ease forwards; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    
+    .my-score-row {
+      background: linear-gradient(to right, #fdf4ff, #ffffff) !important;
+      border-left: 4px solid #db2777 !important; font-weight: 700 !important;
+      color: #9d174d !important; box-shadow: 0 2px 8px rgba(0,0,0,0.05); position: relative; z-index: 10;
+    }
+    .my-score-row td { padding-top: 14px; padding-bottom: 14px; }
+    button:active { transform: scale(0.97); }
+    
+    .disabled-option { opacity: 0.85; pointer-events: none !important; }
+
+    #feedback-modal, #confirm-submit-modal { z-index: 9999; }
+    #feedback-modal-content { transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
+    
+    .btn-tf { transition: all 0.2s ease; border-width: 2px; }
+    .btn-tf.selected { background-color: #2563eb; color: white; border-color: #1d4ed8; box-shadow: inset 0 2px 4px rgba(0,0,0,0.1); }
+    .btn-tf:not(.selected) { background-color: white; color: #4b5563; border-color: #e5e7eb; }
+    .btn-tf:not(:disabled):hover { background-color: #f3f4f6; }
+    .btn-tf:disabled { opacity: 0.85; cursor: not-allowed; }
+    
+    .math-scroll { overflow-x: auto; min-width: 0; padding-bottom: 2px; scrollbar-width: none; -ms-overflow-style: none; }
+    .math-scroll::-webkit-scrollbar { display: none; }
+
+    /* TẤT CẢ MÃ CSS / HTML: NỀN XANH NHẠT & CHỮ BLUE */
+    .code-inline {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background-color: #e0f2fe;
+      color: #1d4ed8;
+      border: 1.5px solid #93c5fd;
+      border-radius: 7px;
+      padding: 1px 7px;
+      font-size: 0.94em;
+      font-weight: 700;
+      display: inline-block;
+    }
+    .code-block {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background-color: #e0f2fe;
+      color: #1d4ed8;
+      border: 2px solid #93c5fd;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-top: 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.65;
+      overflow-x: auto;
+      white-space: pre;
+      box-shadow: inset 0 1px 3px rgba(29, 78, 216, 0.08);
+    }
+
+    .q-pill {
+      transition: all 0.15s ease;
+    }
+    .q-pill-current {
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.45);
+      transform: scale(1.06);
+    }
+  </style>
+ </head>
+ <body>
+ <div id="app" class="p-0 sm:p-4 md:p-8 transition-all">
+   
+   <!-- TRANG ĐĂNG NHẬP -->
+   <div id="login-section" class="w-full max-w-md mx-auto fade-in flex flex-col justify-center flex-grow">
+    <div class="glass-card rounded-none sm:rounded-3xl p-6 sm:p-8 flex flex-col justify-start shadow-2xl border-t-8 border-blue-600 bg-white relative">
+     <div class="text-center mb-6 pt-4 sm:pt-0">
+      <div class="flex items-center justify-center w-24 h-24 mx-auto mb-4 rounded-full border-4 border-yellow-400 bg-red-600 shadow-lg transform transition-transform hover:scale-105">
+          <span class="text-white font-black text-4xl tracking-tighter">HS</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-black text-red-600 mb-2 leading-tight">KIỂM TRA TIN HỌC 12<br><span class="text-lg sm:text-xl text-blue-700 font-extrabold">BÀI 12: ĐỊNH DẠNG CSS</span></h1>
+     </div>
+
+     <div id="login-form" class="space-y-4">
+      <div class="flex flex-col sm:flex-row gap-4">
+          <div class="w-full sm:flex-1">
+               <label class="block text-sm font-bold text-gray-700 mb-1">Họ và tên học sinh</label> 
+               <input type="text" id="hoTen" maxlength="50" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all font-semibold" placeholder="VD: Nguyễn Văn An">
+          </div>
+          <div class="w-full sm:w-1/3">
+               <label class="block text-sm font-bold text-gray-700 mb-1">Lớp</label> 
+               <input type="text" id="lop" maxlength="10" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all font-semibold uppercase" placeholder="12A6">
+          </div>
+      </div>
+      
+      <div class="pt-2 pb-1">
+        <label class="block text-sm font-bold text-red-600 mb-2">📚 Đề kiểm tra áp dụng:</label>
+        <div class="grid grid-cols-1 gap-3">
+            <label class="cursor-pointer">
+                <input type="radio" name="chonDe" value="bai12" class="hidden de-radio" checked>
+                <div class="de-label flex items-center p-4 border-2 border-gray-200 rounded-2xl transition-all w-full bg-white shadow-sm">
+                    <div class="de-icon w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 text-white flex items-center justify-center font-black text-lg mr-4 shadow">12</div>
+                    <div class="de-text text-gray-800 font-extrabold text-lg sm:text-xl tracking-wide">BÀI 12: ĐỊNH DẠNG CSS<br><span class="text-xs font-semibold text-gray-500">Cấu trúc mới: Phần I (24 câu) &amp; Phần II (4 câu Đ/S)</span></div>
+                </div>
+            </label>
+        </div>
+      </div>
+
+      <div id="login-error" class="hidden bg-red-100 border-2 border-red-300 text-red-700 font-bold text-sm p-3 rounded-xl text-center shadow-sm"></div>
+
+      <button type="button" onclick="window.startQuizAction()" id="start-btn" class="w-full py-4 mt-4 bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-extrabold rounded-2xl shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all text-xl tracking-wide"> 🚀 BẮT ĐẦU LÀM BÀI </button>
+     </div>
+     
+     <div class="mt-4 text-center pb-8 sm:pb-0">
+         <button onclick="window.viewScoresAction()" id="view-scores-btn" type="button" class="text-red-600 font-extrabold hover:text-red-800 hover:underline transition-colors text-lg mt-2">🏆 Xem bảng xếp hạng</button>
+     </div>
+    </div>
+   </div>
+
+   <!-- PHẦN LÀM BÀI THI -->
+   <div id="quiz-section" class="w-full max-w-4xl mx-auto hidden flex-grow flex flex-col">
+    <div class="glass-card rounded-none sm:rounded-3xl p-4 sm:p-8 flex flex-col flex-grow relative border-t-8 border-blue-600 bg-white">
+     <div class="flex flex-wrap items-center justify-between mb-4 pb-4 border-b-2 border-gray-100 gap-3">
+      <div class="flex items-center gap-3">
+       <div class="flex items-center justify-center w-12 h-12 rounded-full border-2 border-yellow-400 bg-red-600 shadow-sm flex-shrink-0">
+           <span class="text-white font-black text-xl tracking-tighter">HS</span>
+       </div>
+       <div>
+        <h2 id="quiz-title" class="text-lg sm:text-2xl font-extrabold text-blue-700">Bài 12: Định dạng CSS</h2>
+        <p id="student-info" class="text-xs sm:text-sm font-bold text-gray-500 mt-0.5 uppercase tracking-wide"></p>
+       </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+       <div class="text-right bg-blue-50 px-3 py-1.5 rounded-xl border border-blue-200 flex-shrink-0" id="progress-container">
+        <div class="text-[10px] sm:text-xs text-blue-600 font-bold uppercase tracking-wider">Tiến độ</div>
+        <div id="progress-text" class="text-base sm:text-lg font-black text-blue-700">0/40</div>
+       </div>
+       <button type="button" onclick="window.requestSubmitQuiz()" class="px-3.5 sm:px-5 py-2.5 bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white font-black text-xs sm:text-sm rounded-xl shadow-md hover:shadow-lg transition-all flex-shrink-0">✅ NỘP BÀI</button>
+      </div>
+     </div>
+     
+     <div id="timer-banner" class="mb-4 p-3 sm:p-4 bg-gradient-to-r from-orange-50 to-red-50 border-2 border-red-200 rounded-2xl flex items-center justify-between shadow-sm">
+        <span class="text-red-800 font-extrabold text-sm sm:text-base flex items-center gap-2"><span class="text-xl sm:text-2xl animate-pulse">⏰</span> THỜI GIAN CÒN LẠI:</span> 
+        <span id="timer" class="text-2xl sm:text-3xl font-black text-red-600 font-mono tracking-wider drop-shadow-sm">45:00</span>
+     </div>
+
+     <!-- BẢNG CHUYỂN CÂU NHANH -->
+     <div class="mb-5 bg-slate-50 border border-slate-200 rounded-2xl p-3">
+        <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-extrabold text-slate-600 uppercase tracking-wider">📌 Danh sách câu hỏi (bấm để chuyển nhanh):</span>
+            <button type="button" onclick="window.toggleQuestionMap()" id="toggle-map-btn" class="text-xs font-bold text-blue-600 hover:underline">Thu gọn</button>
+        </div>
+        <div id="question-map" class="flex flex-wrap gap-1.5"></div>
+     </div>
+
+     <div id="question-container" class="mb-6 flex-grow w-full max-w-full"></div>
+     
+     <div id="network-error" class="hidden bg-red-100 text-red-700 p-4 rounded-xl mt-4 text-center font-bold text-sm border-2 border-red-300 mb-4 shadow-sm"></div>
+
+     <div id="nav-buttons" class="flex gap-3 sm:gap-4 pt-4 sm:pt-6 border-t-2 border-gray-100 mt-auto pb-4 sm:pb-0">
+        <button type="button" id="prev-btn" onclick="window.prevQuestion()" class="flex-1 py-3.5 sm:py-4 bg-gray-500 hover:bg-gray-600 text-white font-bold text-base sm:text-xl rounded-2xl shadow-lg transition-all hidden">⬅ Câu trước</button> 
+        <button type="button" id="next-btn" onclick="window.nextQuestion()" class="flex-1 py-3.5 sm:py-4 bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-bold text-base sm:text-xl rounded-2xl shadow-lg hover:shadow-xl transition-all">Tiếp theo ➔</button> 
+        <button type="button" id="submit-btn" onclick="window.requestSubmitQuiz()" class="flex-1 py-3.5 sm:py-4 bg-gradient-to-r from-green-500 to-emerald-600 text-white font-bold text-base sm:text-xl rounded-2xl shadow-lg hover:shadow-xl hidden transition-all">✅ NỘP BÀI NGAY</button>
+     </div>
+    </div>
+   </div>
+
+   <!-- POPUP XÁC NHẬN NỘP BÀI -->
+   <div id="confirm-submit-modal" class="fixed inset-0 hidden flex items-center justify-center bg-black/65 backdrop-blur-sm p-4">
+       <div class="bg-white border-4 border-emerald-400 rounded-3xl w-full max-w-md shadow-2xl p-6 text-center fade-in">
+           <div class="text-5xl mb-3">📝</div>
+           <h3 class="text-xl sm:text-2xl font-black text-slate-800 mb-2">Xác nhận nộp bài</h3>
+           <p id="confirm-submit-text" class="text-slate-600 font-semibold text-base sm:text-lg mb-6 leading-relaxed"></p>
+           <div class="flex gap-3">
+               <button type="button" onclick="window.closeConfirmSubmitModal()" class="flex-1 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 font-extrabold rounded-xl border border-gray-300 transition-all">Quay lại làm tiếp</button>
+               <button type="button" onclick="window.confirmAndSubmitQuiz()" class="flex-1 py-3 bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white font-extrabold rounded-xl shadow-md transition-all">✅ Nộp bài ngay</button>
+           </div>
+       </div>
+   </div>
+
+   <!-- POPUP GIẢI THÍCH TỨC THÌ -->
+   <div id="feedback-modal" class="fixed inset-0 hidden flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 z-50">
+       <div class="bg-blue-50 border-4 border-blue-300 rounded-3xl w-full max-w-3xl shadow-2xl transform scale-95 opacity-0 flex flex-col" id="feedback-modal-content">
+           <div class="p-5 sm:p-8 flex-grow overflow-y-auto max-h-[80vh]">
+               <div id="feedback-header" class="text-center mb-4"></div>
+               <div id="feedback-body" class="text-black font-extrabold text-base sm:text-lg leading-relaxed text-left"></div>
+           </div>
+           <div class="p-4 bg-white border-t-2 border-blue-100 rounded-b-2xl">
+               <button type="button" onclick="window.closeFeedbackModal()" class="w-full py-3.5 sm:py-4 bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-black text-lg sm:text-xl rounded-xl shadow hover:shadow-lg transition-all uppercase tracking-wider">Đã hiểu &amp; Tiếp tục ➔</button>
+           </div>
+       </div>
+   </div>
+
+   <!-- TRANG KẾT QUẢ + AI PHÂN TÍCH -->
+   <div id="result-section" class="w-full max-w-4xl mx-auto hidden fade-in flex flex-col justify-center flex-grow pb-8 relative">
+    <div class="glass-card rounded-none sm:rounded-3xl p-5 sm:p-8 flex flex-col justify-start border-t-8 border-green-500 bg-white shadow-2xl relative" id="result-content"></div>
+   </div>
+
+   <!-- TRANG XEM LẠI BÀI LÀM -->
+   <div id="review-section" class="w-full max-w-4xl mx-auto hidden flex-grow flex flex-col relative">
+    <div class="glass-card rounded-none sm:rounded-3xl p-4 sm:p-8 flex flex-col flex-grow border-t-8 border-indigo-600 bg-white overflow-hidden relative">
+     <div class="flex flex-wrap items-center justify-between mb-6 pb-4 border-b-2 border-gray-100 gap-3">
+      <div class="flex gap-2">
+          <button type="button" onclick="window.goHome()" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-xl font-bold hover:bg-gray-200 transition-colors shadow-sm border border-gray-200 flex items-center gap-1.5 text-sm sm:text-base">🏠 Trang chủ</button>
+          <button type="button" onclick="window.backFromReview()" id="review-back-btn" class="px-4 py-2 bg-indigo-50 text-indigo-700 rounded-xl font-bold hover:bg-indigo-100 transition-colors shadow-sm border border-indigo-200 text-sm sm:text-base">🔙 Quay lại</button>
+      </div>
+      <h2 class="text-xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">👀 Xem Lại Bài Làm</h2>
+     </div>
+
+     <!-- Tóm tắt học sinh đang xem lại -->
+     <div id="review-summary-banner" class="mb-6"></div>
+
+     <!-- Nội dung câu hỏi tách rõ Phần 1 và Phần 2 -->
+     <div id="review-content" class="space-y-6 w-full max-w-full"></div>
+    </div>
+   </div>
+
+   <!-- TRANG BẢNG XẾP HẠNG (GỌN GÀNG, TẢI SIÊU NHANH) -->
+   <div id="scores-section" class="w-full max-w-5xl mx-auto hidden flex-grow flex flex-col relative">
+    <div class="glass-card rounded-none sm:rounded-3xl p-4 sm:p-8 flex flex-col flex-grow border-t-8 border-orange-500 bg-white w-full max-w-full relative">
+     
+     <div class="mb-5 flex flex-wrap items-center justify-between gap-4 border-b-2 border-gray-100 pb-4">
+      <div class="flex items-center gap-2">
+          <button type="button" onclick="window.goHome()" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-xl font-bold hover:bg-gray-200 transition-colors shadow-sm border border-gray-200 flex items-center gap-2 text-sm sm:text-base">🏠 Trang chủ</button>
+          <span id="scores-sync-indicator" class="hidden text-xs font-bold text-blue-600 bg-blue-50 px-3 py-1.5 rounded-full border border-blue-200">🔄 Đang đồng bộ...</span>
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-red-600">🏆 BẢNG XẾP HẠNG</h2>
+     </div>
+
+     <!-- THẺ THÔNG TIN HỌC SINH THI: TÊN, ĐIỂM, HẠNG MẤY / TỔNG & NÚT XEM LẠI -->
+     <div id="leaderboard-student-card" class="mb-5"></div>
+
+     <div class="mb-3 text-center sm:hidden">
+         <span class="text-xs text-blue-600 font-bold px-3 py-1 bg-blue-50 rounded-full border border-blue-200 inline-block">👉 Vuốt sang ngang để xem hết bảng điểm 👈</span>
+     </div>
+
+     <div class="overflow-x-auto rounded-xl border border-slate-200 flex-grow shadow-inner bg-white/60 w-full">
+      <table class="w-full text-sm sm:text-base whitespace-nowrap min-w-max">
+       <thead class="bg-gradient-to-r from-orange-500 to-red-500 text-white">
+        <tr>
+         <th class="px-3 sm:px-4 py-4 text-center font-extrabold">STT</th>
+         <th class="px-3 sm:px-4 py-4 text-center font-extrabold">Lớp</th>
+         <th class="px-3 sm:px-4 py-4 text-left font-extrabold">Họ và tên</th>
+         <th class="px-3 sm:px-4 py-4 text-center font-extrabold">Điểm</th>
+         <th class="px-3 sm:px-4 py-4 text-center font-extrabold">Ngày thi</th>
+         <th class="px-3 sm:px-4 py-4 text-center font-extrabold">Xem lại bài</th>
+        </tr>
+       </thead>
+       <tbody id="scores-tbody" class="bg-white/90 divide-y divide-gray-100"></tbody>
+      </table>
+      <div id="no-scores" class="text-center py-12 hidden text-gray-500 font-bold text-lg">Chưa có dữ liệu nộp bài 🥲</div>
+     </div>
+    </div>
+   </div>
+
+ </div>
+
+  <script>
+    // CẤU HÌNH KẾT NỐI FIREBASE REST API SIÊU NHANH (DỰ ÁN ictspark-f5c65)
+    const DB_NODE_URL = "https://ictspark-f5c65-default-rtdb.asia-southeast1.firebasedatabase.app/bxh_tin12_bai12_css";
+    const LOCAL_STORAGE_KEY = "local_bxh_tin12_bai12";
+    const CACHE_STORAGE_KEY = "cached_bxh_tin12_bai12";
+
+    let currentIdx = 0;
+    let reviewReturnTarget = 'result';
+    let isMapCollapsed = false;
+    let isQuizStarted = false;
+
+    /*================================================================================================
+      DANH MỤC 4 CHUYÊN ĐỀ KIẾN THỨC BÀI 12 (PHỤC VỤ AI PHÂN TÍCH & GỢI Ý ÔN TẬP)
+    =================================================================================================*/
+    const TOPIC_META = {
+        concept: {
+            name: "Khái niệm, vai trò & lợi ích của CSS",
+            studyGuide: "Ôn kỹ khái niệm <b>Cascading Style Sheets</b>, mối quan hệ độc lập về cú pháp giữa HTML (cấu trúc nội dung) và CSS (hình thức trình bày), lợi ích tách biệt nội dung – giao diện, cơ chế bộ nhớ đệm trình duyệt (browser cache) của tệp CSS ngoài và điểm khác nhau giữa Style Sheet trong MS Word với CSS trên web."
+        },
+        syntax: {
+            name: "Cấu trúc & cú pháp quy tắc CSS (Bộ chọn, Vùng mô tả)",
+            studyGuide: "Ghi nhớ chắc cấu trúc chuẩn <code class=\"code-inline\">Bộ_chọn { thuộc_tính: giá_trị; }</code>: Bộ chọn đứng trước ngoặc nhọn, vùng mô tả nằm trong cặp dấu <code class=\"code-inline\">{ }</code>, dấu hai chấm (<code class=\"code-inline\">:</code>) ngăn cách thuộc tính – giá trị, dấu chấm phẩy (<code class=\"code-inline\">;</code>) ngăn cách các khai báo. Đặc biệt phân biệt rõ <b>danh sách bộ chọn</b> có dấu phẩy (<code class=\"code-inline\">p, div</code>) với <b>bộ chọn hậu duệ</b> có dấu cách (<code class=\"code-inline\">p div</code>)."
+        },
+        methods: {
+            name: "3 phương pháp thiết lập CSS (Ngoài, Trong, Nội tuyến)",
+            studyGuide: "Lập bảng so sánh 3 cách nhúng CSS: (1) <b>External CSS</b> dùng tệp <code class=\"code-inline\">.css</code> và thẻ <code class=\"code-inline\">&lt;link rel=\"stylesheet\" href=\"...\"&gt;</code> trong <code class=\"code-inline\">&lt;head&gt;</code> — tối ưu nhất cho website nhiều trang nhờ tính đồng bộ và cơ chế cache; (2) <b>Internal CSS</b> đặt trong cặp thẻ <code class=\"code-inline\">&lt;style&gt;</code> ở phần <code class=\"code-inline\">&lt;head&gt;</code> — chỉ áp dụng cho 1 trang; (3) <b>Inline CSS</b> dùng thuộc tính <code class=\"code-inline\">style=\"...\"</code> ngay tại thẻ mở HTML — khó bảo trì và không tái sử dụng được."
+        },
+        properties: {
+            name: "Vận dụng thuộc tính CSS cơ bản (color, border, text-indent)",
+            studyGuide: "Thực hành gõ trực tiếp các khai báo thuộc tính thông dụng trong trình soạn thảo mã: <code class=\"code-inline\">color</code> (màu chữ), <code class=\"code-inline\">text-indent</code> (thụt lề dòng đầu tiên của đoạn văn), và thuộc tính viết gọn <code class=\"code-inline\">border: độ_dày kiểu_viền màu_viền;</code> (ví dụ <code class=\"code-inline\">solid</code> là nét liền, <code class=\"code-inline\">dashed</code> là nét gạch đứt, <code class=\"code-inline\">dotted</code> là nét chấm)."
+        }
+    };
+
+    /*================================================================================================
+      NGÂN HÀNG CÂU HỎI: TIN HỌC 12 - BÀI 12: ĐỊNH DẠNG CSS (GIẢI THÍCH CHUẨN KHOA HỌC W3C & SGK KNTT)
+    =================================================================================================*/
+    const bai12_data = [
+        // --- PHẦN I: TRẮC NGHIỆM MỘT LỰA CHỌN (24 CÂU - 0.25 ĐIỂM/CÂU) ---
+        {
+            id: "12_1", num: 1, type: "single", topic: "concept",
+            question: "Câu 1. CSS là chữ viết tắt của cụm từ nào?",
+            options: [
+                "Cascading Style Sheets.",
+                "Computer Style Sheets.",
+                "Creative Style System.",
+                "Colorful Style Sheets."
+            ],
+            correct: 0,
+            explanation: "Theo tiêu chuẩn của tổ chức W3C (World Wide Web Consortium) và SGK Tin học 12, <b>CSS</b> là viết tắt của cụm từ tiếng Anh <b>Cascading Style Sheets</b> (bảng định kiểu theo tầng / ngôn ngữ định kiểu theo tầng), dùng để mô tả cách hiển thị của tài liệu HTML trên các thiết bị."
+        },
+        {
+            id: "12_2", num: 2, type: "single", topic: "concept",
+            question: "Câu 2. CSS được sử dụng trong lập trình web với mục đích chính là gì?",
+            options: [
+                "Viết mã logic xử lý tính toán cho trang web.",
+                "Tìm và định dạng các phần tử hiển thị trên trang web (màu sắc, phông chữ, bố cục...).",
+                "Tạo cấu trúc cơ bản và nội dung thô cho trang web.",
+                "Quản lý cơ sở dữ liệu trên máy chủ."
+            ],
+            correct: 1,
+            explanation: "Trong kiến trúc web chuẩn: <b>HTML</b> tạo cấu trúc và nội dung, <b>JavaScript</b> xử lý logic tương tác, <b>SQL/Backend</b> quản lý cơ sở dữ liệu, còn <b>CSS</b> đảm nhiệm việc tìm chọn (qua bộ chọn) và định dạng hình thức hiển thị của các phần tử như màu sắc, phông chữ, đường viền và bố cục."
+        },
+        {
+            id: "12_3", num: 3, type: "single", topic: "concept",
+            question: "Câu 3. Đặc điểm nổi bật nhất khi sử dụng CSS kết hợp với HTML là gì?",
+            options: [
+                "Giúp tách biệt phần nội dung (HTML) và phần trình bày giao diện (CSS).",
+                "Tự động dịch mã HTML sang tiếng Việt.",
+                "Làm cho trang web chạy được mà không cần kết nối mạng.",
+                "Thay thế hoàn toàn thẻ HTML bằng thẻ CSS."
+            ],
+            correct: 0,
+            explanation: "Nguyên tắc nền tảng của thiết kế web hiện đại khi kết hợp HTML và CSS là <b>tách biệt hoàn toàn giữa nội dung/cấu trúc (HTML) và hình thức trình bày (CSS)</b>. CSS không thay thế HTML mà hoạt động song hành để định kiểu cho các phần tử HTML."
+        },
+        {
+            id: "12_4", num: 4, type: "single", topic: "syntax",
+            question: "Câu 4. Cấu trúc tổng quát của một mẫu định dạng CSS bao gồm hai phần chính nào?",
+            options: [
+                "Thẻ mở và thẻ đóng.",
+                "Tên phần tử và giá trị thuộc tính.",
+                "Bộ chọn (Selector) và Vùng mô tả (Declaration block).",
+                "Tiêu đề và thân bài."
+            ],
+            correct: 2,
+            explanation: "Theo cú pháp chuẩn W3C, một quy tắc (mẫu định dạng) CSS có dạng <code class=\"code-inline\">Bộ_chọn { vùng_mô_tả }</code>, luôn gồm 2 thành phần chính: <b>Bộ chọn (Selector)</b> đứng trước và <b>Vùng mô tả (Declaration block)</b> chứa các cặp khai báo thuộc tính – giá trị đặt trong cặp ngoặc nhọn <code class=\"code-inline\">{ }</code>."
+        },
+        {
+            id: "12_5", num: 5, type: "single", topic: "syntax",
+            question: "Câu 5. Trong cấu trúc CSS, \"Bộ chọn\" (Selector) có vai trò gì?",
+            options: [
+                "Khai báo màu sắc cho văn bản.",
+                "Xác định phần tử HTML nào sẽ chịu tác động của định dạng.",
+                "Lưu trữ dữ liệu hình ảnh.",
+                "Kết nối trang web với Internet."
+            ],
+            correct: 1,
+            explanation: "<b>Bộ chọn (Selector)</b> là mẫu đối khớp (pattern) giúp trình duyệt xác định chính xác phần tử hoặc tập hợp phần tử HTML nào trong cây tài liệu DOM sẽ chịu tác động của các quy tắc định dạng khai báo bên trong vùng mô tả."
+        },
+        {
+            id: "12_6", num: 6, type: "single", topic: "syntax",
+            question: "Câu 6. Vùng mô tả trong CSS được bao bọc bởi cặp dấu nào?",
+            options: [
+                "Ngoặc tròn ( )",
+                "Ngoặc vuông [ ]",
+                "Ngoặc nhọn { }",
+                "Ngoặc kép \" \""
+            ],
+            correct: 2,
+            explanation: "Theo cú pháp chuẩn của ngôn ngữ CSS, toàn bộ vùng mô tả (Declaration block) chứa danh sách các khai báo thuộc tính phải được bao bọc bởi cặp dấu <b>ngoặc nhọn <code class=\"code-inline\">{ }</code></b>."
+        },
+        {
+            id: "12_7", num: 7, type: "single", topic: "syntax",
+            question: "Câu 7. Cú pháp cơ bản bên trong vùng mô tả của CSS là gì?",
+            options: [
+                "<code class=\"code-inline\">thuộc tính = giá trị;</code>",
+                "<code class=\"code-inline\">thuộc tính : giá trị;</code>",
+                "<code class=\"code-inline\">thuộc tính - giá trị;</code>",
+                "<code class=\"code-inline\">thuộc tính \"giá trị\";</code>"
+            ],
+            correct: 1,
+            explanation: "Mỗi khai báo (declaration) bên trong vùng mô tả CSS gồm tên thuộc tính và giá trị được ngăn cách bằng <b>dấu hai chấm (<code class=\"code-inline\">:</code>)</b> và kết thúc bằng <b>dấu chấm phẩy (<code class=\"code-inline\">;</code>)</b> theo dạng <code class=\"code-inline\">thuộc_tính: giá_trị;</code>."
+        },
+        {
+            id: "12_8", num: 8, type: "single", topic: "syntax",
+            question: "Câu 8. Cho đoạn mã CSS: <code class=\"code-inline\">h1 { color: red; }</code>. Yếu tố <code class=\"code-inline\">h1</code> đóng vai trò gì?",
+            options: [
+                "Thuộc tính.",
+                "Giá trị.",
+                "Vùng mô tả.",
+                "Bộ chọn."
+            ],
+            correct: 3,
+            explanation: "Phân tích đúng chuẩn cú pháp quy tắc <code class=\"code-inline\">h1 { color: red; }</code>: <code class=\"code-inline\">h1</code> là <b>Bộ chọn phần tử (Type Selector)</b> chọn tất cả các thẻ <code class=\"code-inline\">&lt;h1&gt;</code>; <code class=\"code-inline\">{ color: red; }</code> là vùng mô tả; <code class=\"code-inline\">color</code> là thuộc tính; <code class=\"code-inline\">red</code> là giá trị."
+        },
+        {
+            id: "12_9", num: 9, type: "single", topic: "syntax",
+            question: "Câu 9. Để áp dụng cùng một định dạng cho nhiều thẻ khác nhau (ví dụ thẻ h1, h2, h3), ta viết bộ chọn như thế nào?",
+            options: [
+                "<code class=\"code-inline\">h1 h2 h3 { ... }</code>",
+                "<code class=\"code-inline\">h1; h2; h3 { ... }</code>",
+                "<code class=\"code-inline\">h1, h2, h3 { ... }</code>",
+                "<code class=\"code-inline\">h1+h2+h3 { ... }</code>"
+            ],
+            correct: 2,
+            explanation: "Để gộp nhiều bộ chọn dùng chung một vùng mô tả, ta sử dụng <b>danh sách bộ chọn (Selector list)</b> bằng cách phân tách các bộ chọn bởi <b>dấu phẩy (<code class=\"code-inline\">,</code>)</b>: <code class=\"code-inline\">h1, h2, h3 { ... }</code>. Ngược lại, dấu cách (<code class=\"code-inline\">h1 h2 h3</code>) là bộ chọn hậu duệ, còn dấu <code class=\"code-inline\">+</code> là bộ chọn anh em liền kề — hoàn toàn khác nghĩa."
+        },
+        {
+            id: "12_10", num: 10, type: "single", topic: "methods",
+            question: "Câu 10. Có bao nhiêu phương pháp chính để chèn CSS vào trang web?",
+            options: [
+                "1",
+                "2",
+                "3",
+                "4"
+            ],
+            correct: 2,
+            explanation: "Có <b>3 phương pháp chuẩn</b> để thiết lập CSS cho tài liệu HTML: (1) <b>CSS ngoài (External CSS)</b> qua thẻ <code class=\"code-inline\">&lt;link&gt;</code>, (2) <b>CSS trong (Internal CSS)</b> qua thẻ <code class=\"code-inline\">&lt;style&gt;</code>, và (3) <b>CSS nội tuyến (Inline CSS)</b> qua thuộc tính <code class=\"code-inline\">style</code> trực tiếp trong thẻ mở."
+        },
+        {
+            id: "12_11", num: 11, type: "single", topic: "methods",
+            question: "Câu 11. Khi thiết lập CSS trong (Internal CSS), toàn bộ mã CSS được đặt bên trong thẻ nào?",
+            options: [
+                "<code class=\"code-inline\">&lt;css&gt;</code>",
+                "<code class=\"code-inline\">&lt;style&gt;</code>",
+                "<code class=\"code-inline\">&lt;script&gt;</code>",
+                "<code class=\"code-inline\">&lt;format&gt;</code>"
+            ],
+            correct: 1,
+            explanation: "Với phương pháp <b>CSS trong (Internal CSS)</b>, toàn bộ các quy tắc định dạng được viết trong cặp thẻ <code class=\"code-inline\">&lt;style&gt;...&lt;/style&gt;</code> của tệp HTML. Thẻ <code class=\"code-inline\">&lt;script&gt;</code> dùng cho JavaScript, còn <code class=\"code-inline\">&lt;css&gt;</code> và <code class=\"code-inline\">&lt;format&gt;</code> không phải là thẻ chuẩn HTML5."
+        },
+        {
+            id: "12_12", num: 12, type: "single", topic: "methods",
+            question: "Câu 12. Thẻ <code class=\"code-inline\">&lt;style&gt;</code> thường được đặt ở phần nào của cấu trúc tài liệu HTML?",
+            options: [
+                "Bên trong thẻ <code class=\"code-inline\">&lt;body&gt;</code>.",
+                "Ở cuối cùng của tệp HTML.",
+                "Bên trong phần <code class=\"code-inline\">&lt;head&gt;</code>.",
+                "Bên ngoài thẻ <code class=\"code-inline\">&lt;html&gt;</code>."
+            ],
+            correct: 2,
+            explanation: "Theo chuẩn HTML5, thẻ <code class=\"code-inline\">&lt;style&gt;</code> thuộc nhóm nội dung siêu dữ liệu (metadata content) nên được đặt bên trong phần <code class=\"code-inline\">&lt;head&gt;...&lt;/head&gt;</code> để trình duyệt phân tích và áp dụng kiểu dáng ngay trước khi hiển thị nội dung trong <code class=\"code-inline\">&lt;body&gt;</code>."
+        },
+        {
+            id: "12_13", num: 13, type: "single", topic: "methods",
+            question: "Câu 13. Phương pháp thiết lập CSS ngoài (External CSS) sử dụng tệp tin có phần mở rộng (đuôi) là gì?",
+            options: [
+                "<code class=\"code-inline\">.html</code>",
+                "<code class=\"code-inline\">.css</code>",
+                "<code class=\"code-inline\">.txt</code>",
+                "<code class=\"code-inline\">.js</code>"
+            ],
+            correct: 1,
+            explanation: "Phương pháp CSS ngoài lưu toàn bộ quy tắc định kiểu trong một tệp văn bản thuần riêng biệt có phần mở rộng chuẩn là <b><code class=\"code-inline\">.css</code></b> (kiểu MIME: <code class=\"code-inline\">text/css</code>), không chứa thẻ <code class=\"code-inline\">&lt;style&gt;</code> bên trong."
+        },
+        {
+            id: "12_14", num: 14, type: "single", topic: "methods",
+            question: "Câu 14. Để liên kết tệp HTML với tệp CSS ngoài (ví dụ: <code class=\"code-inline\">styles.css</code>), ta sử dụng thẻ nào trong phần <code class=\"code-inline\">&lt;head&gt;</code>?",
+            options: [
+                "<code class=\"code-inline\">&lt;link href=\"styles.css\" rel=\"stylesheet\"&gt;</code>",
+                "<code class=\"code-inline\">&lt;style src=\"styles.css\"&gt;</code>",
+                "<code class=\"code-inline\">&lt;a href=\"styles.css\"&gt;CSS&lt;/a&gt;</code>",
+                "<code class=\"code-inline\">&lt;css&gt;styles.css&lt;/css&gt;</code>"
+            ],
+            correct: 0,
+            explanation: "Thẻ rỗng <code class=\"code-inline\">&lt;link&gt;</code> đặt trong <code class=\"code-inline\">&lt;head&gt;</code> dùng để liên kết tài liệu HTML với tài nguyên ngoài: thuộc tính <code class=\"code-inline\">rel=\"stylesheet\"</code> xác định đây là bảng định kiểu, còn <code class=\"code-inline\">href=\"styles.css\"</code> khai báo đường dẫn tới tệp CSS."
+        },
+        {
+            id: "12_15", num: 15, type: "single", topic: "methods",
+            question: "Câu 15. Định dạng nội tuyến (Inline CSS) được thực hiện như thế nào?",
+            options: [
+                "Viết mã CSS vào một tệp riêng biệt.",
+                "Viết mã CSS vào phần <code class=\"code-inline\">&lt;head&gt;</code> của trang.",
+                "Định dạng trực tiếp bên trong thẻ HTML thông qua thuộc tính <code class=\"code-inline\">style</code>.",
+                "Dùng phần mềm Word để định dạng."
+            ],
+            correct: 2,
+            explanation: "<b>CSS nội tuyến (Inline CSS)</b> được khai báo trực tiếp tại thẻ mở của một phần tử HTML cụ thể bằng thuộc tính toàn cục <code class=\"code-inline\">style=\"thuộc_tính: giá_trị;\"</code>. Định dạng này chỉ tác động lên duy nhất phần tử chứa nó và có mức ưu tiên rất cao."
+        },
+        {
+            id: "12_16", num: 16, type: "single", topic: "methods",
+            question: "Câu 16. Phương pháp chèn CSS nào được khuyên dùng nhất khi muốn áp dụng một mẫu giao diện đồng bộ cho toàn bộ nhiều trang web trong một website?",
+            options: [
+                "CSS nội tuyến (Inline CSS).",
+                "CSS trong (Internal CSS).",
+                "CSS ngoài (External CSS).",
+                "Định dạng bằng thuộc tính HTML cũ."
+            ],
+            correct: 2,
+            explanation: "<b>CSS ngoài (External CSS)</b> là giải pháp tối ưu cho website nhiều trang: tất cả các trang HTML cùng liên kết tới một tệp <code class=\"code-inline\">.css</code> chung. Khi cần thay đổi giao diện đồng bộ toàn website, lập trình viên chỉ cần cập nhật một lần duy nhất trong tệp <code class=\"code-inline\">.css</code>."
+        },
+        {
+            id: "12_17", num: 17, type: "single", topic: "methods",
+            question: "Câu 17. Nhược điểm lớn nhất của cách thiết lập CSS nội tuyến (Inline CSS) là gì?",
+            options: [
+                "Tốc độ tải trang web quá nhanh.",
+                "Khó quản lý, mã nguồn rối và không tận dụng được khả năng tái sử dụng định dạng.",
+                "Không hỗ trợ định dạng màu sắc.",
+                "Bắt buộc phải tạo tệp riêng."
+            ],
+            correct: 1,
+            explanation: "CSS nội tuyến làm trộn lẫn mã trình bày vào từng thẻ nội dung HTML, phá vỡ nguyên tắc tách biệt nội dung – giao diện, khiến mã nguồn dài và khó bảo trì, đồng thời không thể tái sử dụng lại mẫu định dạng cho các phần tử hay trang khác."
+        },
+        {
+            id: "12_18", num: 18, type: "single", topic: "concept",
+            question: "Câu 18. Lợi ích của việc tách biệt nội dung (HTML) và hình thức (CSS) là gì?",
+            options: [
+                "Giúp mã nguồn HTML trong sáng, dễ đọc và dễ bảo trì hơn.",
+                "Tăng dung lượng của tệp HTML.",
+                "Trình duyệt không thể đọc được mã HTML nữa.",
+                "Mã hóa dữ liệu tự động."
+            ],
+            correct: 0,
+            explanation: "Khi phần trình bày được đưa ra CSS, tệp HTML chỉ còn tập trung vào cấu trúc ngữ nghĩa của nội dung. Nhờ đó mã nguồn HTML gọn nhẹ, trong sáng, dễ đọc hiểu, giảm trùng lặp và rất thuận tiện khi bảo trì hoặc nâng cấp giao diện."
+        },
+        {
+            id: "12_19", num: 19, type: "single", topic: "concept",
+            question: "Câu 19. Một trong những lý do khiến CSS giúp tăng tốc độ tải trang web là gì?",
+            options: [
+                "CSS nén hình ảnh lại.",
+                "Trình duyệt có thể lưu bộ nhớ đệm (cache) tệp CSS ngoài, giúp các trang sau tải nhanh hơn.",
+                "CSS xóa bớt các đoạn văn bản dài.",
+                "CSS tự động chặn quảng cáo."
+            ],
+            correct: 1,
+            explanation: "Khi sử dụng tệp CSS ngoài, trình duyệt chỉ tải tệp <code class=\"code-inline\">.css</code> một lần từ máy chủ rồi lưu vào <b>bộ nhớ đệm (HTTP Browser Cache)</b>. Khi người dùng điều hướng sang các trang khác cùng sử dụng tệp CSS đó, trình duyệt nạp ngay từ bộ nhớ đệm nên tiết kiệm băng thông và rút ngắn thời gian tải."
+        },
+        {
+            id: "12_20", num: 20, type: "single", topic: "concept",
+            question: "Câu 20. Ngôn ngữ CSS và ngôn ngữ HTML có mối quan hệ như thế nào?",
+            options: [
+                "CSS chính là phiên bản nâng cấp của HTML.",
+                "HTML và CSS là một, cú pháp hoàn toàn giống nhau.",
+                "CSS là ngôn ngữ mô tả kiểu dáng, hoàn toàn độc lập và có cú pháp riêng biệt so với HTML.",
+                "Cần phải dịch HTML sang CSS mới chạy được trang web."
+            ],
+            correct: 2,
+            explanation: "HTML (ngôn ngữ đánh dấu dùng hệ thống thẻ <code class=\"code-inline\">&lt;tag&gt;</code>) và CSS (ngôn ngữ định kiểu dùng bộ chọn và cặp <code class=\"code-inline\">thuộc_tính: giá_trị;</code>) là hai ngôn ngữ chuẩn hóa <b>độc lập với cú pháp riêng biệt</b>, phối hợp với nhau trong trình duyệt để dựng nên trang web hoàn chỉnh."
+        },
+        {
+            id: "12_21", num: 21, type: "single", topic: "properties",
+            question: "Câu 21. Thuộc tính <code class=\"code-inline\">border</code> trong CSS dùng để làm gì?",
+            options: [
+                "Thay đổi màu chữ.",
+                "Tạo khung viền cho phần tử.",
+                "Đổi phông chữ.",
+                "Canh lề văn bản."
+            ],
+            correct: 1,
+            explanation: "Trong mô hình hộp CSS (CSS Box Model), <code class=\"code-inline\">border</code> là thuộc tính viết gọn (shorthand property) dùng để tạo khung viền cho phần tử bằng cách thiết lập đồng thời độ dày (<code class=\"code-inline\">border-width</code>), kiểu đường (<code class=\"code-inline\">border-style</code>) và màu sắc (<code class=\"code-inline\">border-color</code>)."
+        },
+        {
+            id: "12_22", num: 22, type: "single", topic: "properties",
+            question: "Câu 22. Mẫu định dạng <code class=\"code-inline\">p { color: blue; }</code> mang ý nghĩa gì?",
+            options: [
+                "Tất cả các thẻ p đều có khung viền màu xanh.",
+                "Xóa tất cả các đoạn văn bản màu xanh.",
+                "Đổi nền của trang web thành màu xanh.",
+                "Tất cả các đoạn văn bản (thẻ p) sẽ có chữ màu xanh (blue)."
+            ],
+            correct: 3,
+            explanation: "Bộ chọn phần tử <code class=\"code-inline\">p</code> áp dụng cho toàn bộ thẻ đoạn văn <code class=\"code-inline\">&lt;p&gt;</code> trên trang; thuộc tính <code class=\"code-inline\">color</code> thiết lập <b>màu chữ (màu tiền cảnh của văn bản)</b> là <code class=\"code-inline\">blue</code> (xanh dương). Để đổi màu nền phải dùng <code class=\"code-inline\">background-color</code>."
+        },
+        {
+            id: "12_23", num: 23, type: "single", topic: "properties",
+            question: "Câu 23. Ý nghĩa của thuộc tính <code class=\"code-inline\">solid</code> trong khai báo <code class=\"code-inline\">border: 2px solid red;</code> là gì?",
+            options: [
+                "Đường viền có màu đỏ.",
+                "Đường viền dày 2 pixel.",
+                "Đường viền là nét liền.",
+                "Đường viền là nét đứt."
+            ],
+            correct: 2,
+            explanation: "Trong khai báo viết gọn <code class=\"code-inline\">border: 2px solid red;</code>: <code class=\"code-inline\">2px</code> là giá trị độ dày (<code class=\"code-inline\">border-width</code>), <code class=\"code-inline\">solid</code> là giá trị của <code class=\"code-inline\">border-style</code> biểu thị <b>đường viền nét liền</b>, còn <code class=\"code-inline\">red</code> là giá trị màu sắc (<code class=\"code-inline\">border-color</code>). (Nét đứt là <code class=\"code-inline\">dashed</code>, nét chấm là <code class=\"code-inline\">dotted</code>)."
+        },
+        {
+            id: "12_24", num: 24, type: "single", topic: "concept",
+            question: "Câu 24. Khi so sánh Style Sheet trong MS Word và CSS của trang web, điểm khác biệt là gì?",
+            options: [
+                "Word áp dụng cho từng đối tượng đoạn văn có tên riêng, CSS áp dụng tự động cho phần tử ghi trong bộ chọn.",
+                "Cả hai đều không thể đổi màu chữ.",
+                "CSS chỉ dùng cho văn bản in ra giấy.",
+                "Word sử dụng mã nguồn mở còn CSS thì không."
+            ],
+            correct: 0,
+            explanation: "Theo SGK Tin học 12 (Kết nối tri thức với cuộc sống), Style Sheet trong phần mềm soạn thảo văn bản (như MS Word) gắn theo tên kiểu vào từng đoạn/đối tượng cụ thể do người dùng chọn, còn trong CSS, mẫu định dạng được trình duyệt <b>tự động đối khớp và áp dụng đồng loạt</b> cho mọi phần tử HTML thỏa mãn bộ chọn (Selector)."
+        },
+
+        // --- PHẦN II: TRẮC NGHIỆM ĐÚNG/SAI (4 CÂU - 1 Ý: 0.1 | 2 Ý: 0.25 | 3 Ý: 0.5 | 4 Ý: 1.0) ---
+        {
+            id: "12_II_1", num: 1, type: "tf_cluster",
+            context: "Câu 1. Quản trị viên của trang web trường học muốn định dạng lại màu sắc cho trang chủ. Bạn ấy muốn tất cả các thẻ tiêu đề chính <code class=\"code-inline\">&lt;h1&gt;</code> đều có màu đỏ và có đường viền nét đứt.",
+            items: [
+                {
+                    id: "a", topic: "properties",
+                    text: "a) Quản trị viên có thể sử dụng khai báo CSS: <code class=\"code-inline\">h1 { color: red; border: 1px dashed black; }</code>.",
+                    correct: true,
+                    expl: "<b>ĐÚNG.</b> Bộ chọn <code class=\"code-inline\">h1</code> chọn tất cả các thẻ <code class=\"code-inline\">&lt;h1&gt;</code>; <code class=\"code-inline\">color: red;</code> đặt màu chữ đỏ; <code class=\"code-inline\">border: 1px dashed black;</code> tạo đường viền dày 1px, kiểu <b>nét gạch đứt (<code class=\"code-inline\">dashed</code>)</b> màu đen — hoàn toàn đúng yêu cầu và chuẩn cú pháp CSS."
+                },
+                {
+                    id: "b", topic: "syntax",
+                    text: "b) Trong khai báo trên, <code class=\"code-inline\">h1</code> được gọi là Vùng mô tả, còn phần nằm trong dấu ngoặc nhọn <code class=\"code-inline\">{}</code> là Bộ chọn.",
+                    correct: false,
+                    expl: "<b>SAI.</b> Mệnh đề bị đảo ngược hai khái niệm cơ bản: <code class=\"code-inline\">h1</code> đứng trước dấu ngoặc nhọn là <b>Bộ chọn (Selector)</b>, còn phần nằm bên trong cặp ngoặc nhọn <code class=\"code-inline\">{ ... }</code> mới là <b>Vùng mô tả (Declaration block)</b>."
+                },
+                {
+                    id: "c", topic: "syntax",
+                    text: "c) Dấu chấm phẩy (<code class=\"code-inline\">;</code>) được sử dụng bắt buộc để ngăn cách giữa thuộc tính <code class=\"code-inline\">color</code> và thuộc tính <code class=\"code-inline\">border</code>.",
+                    correct: true,
+                    expl: "<b>ĐÚNG.</b> Theo đặc tả cú pháp CSS của W3C, khi có từ hai khai báo trở lên trong cùng một vùng mô tả, bắt buộc phải có dấu chấm phẩy (<code class=\"code-inline\">;</code>) để phân tách giữa khai báo <code class=\"code-inline\">color: red</code> và khai báo <code class=\"code-inline\">border: 1px dashed black</code>; nếu thiếu dấu này trình duyệt sẽ xem đó là lỗi cú pháp và bỏ qua khai báo."
+                },
+                {
+                    id: "d", topic: "methods",
+                    text: "d) Nếu viết CSS nội tuyến, quản trị viên sẽ nhúng thẳng mã vào thẻ dạng: <code class=\"code-inline\">&lt;h1 style=\"color: red; border: 1px dashed black;\"&gt;...&lt;/h1&gt;</code>.",
+                    correct: true,
+                    expl: "<b>ĐÚNG.</b> Cú pháp chuẩn của CSS nội tuyến (Inline CSS) là đưa trực tiếp các cặp khai báo <code class=\"code-inline\">thuộc_tính: giá_trị;</code> vào giá trị của thuộc tính <code class=\"code-inline\">style=\"...\"</code> ngay trong thẻ mở <code class=\"code-inline\">&lt;h1&gt;</code>."
+                }
+            ]
+        },
+        {
+            id: "12_II_2", num: 2, type: "tf_cluster",
+            context: "Câu 2. Bạn Lan đang thiết kế một website bán hàng gồm 5 trang HTML khác nhau (Trang chủ, Sản phẩm, Liên hệ...). Lan muốn khi đổi màu nền tổng thể, cả 5 trang này đều tự động thay đổi theo mà không cần phải mở từng file HTML ra sửa.",
+            items: [
+                {
+                    id: "a", topic: "methods",
+                    text: "a) Cách thiết lập CSS phù hợp nhất cho yêu cầu của Lan là sử dụng CSS trong (Internal CSS) đặt tại thẻ <code class=\"code-inline\">&lt;style&gt;</code> của Trang chủ.",
+                    correct: false,
+                    expl: "<b>SAI.</b> CSS trong (<code class=\"code-inline\">&lt;style&gt;</code>) chỉ có phạm vi hiệu lực duy nhất trên chính trang HTML chứa nó (Trang chủ), không ảnh hưởng tới 4 trang còn lại. Giải pháp phù hợp nhất để đồng bộ nhiều trang là <b>CSS ngoài (External CSS)</b>."
+                },
+                {
+                    id: "b", topic: "methods",
+                    text: "b) Lan cần tạo một tệp văn bản riêng có đuôi <code class=\"code-inline\">.css</code> (ví dụ: <code class=\"code-inline\">style.css</code>) để chứa toàn bộ mã định dạng.",
+                    correct: true,
+                    expl: "<b>ĐÚNG.</b> Với phương pháp CSS ngoài, toàn bộ các mẫu định dạng dùng chung cho 5 trang cần được lưu tập trung trong một tệp văn bản riêng có phần mở rộng <code class=\"code-inline\">.css</code> (như <code class=\"code-inline\">style.css</code>)."
+                },
+                {
+                    id: "c", topic: "methods",
+                    text: "c) Trong mỗi trang HTML, Lan cần dùng thẻ <code class=\"code-inline\">&lt;link&gt;</code> đặt ở phần <code class=\"code-inline\">&lt;head&gt;</code> để liên kết tới tệp <code class=\"code-inline\">style.css</code>.",
+                    correct: true,
+                    expl: "<b>ĐÚNG.</b> Trong phần <code class=\"code-inline\">&lt;head&gt;</code> của cả 5 tệp HTML, chỉ cần chèn thẻ <code class=\"code-inline\">&lt;link rel=\"stylesheet\" href=\"style.css\"&gt;</code> để liên kết tới tệp định kiểu chung."
+                },
+                {
+                    id: "d", topic: "methods",
+                    text: "d) Việc sử dụng CSS ngoài như cách Lan định làm sẽ làm chậm đáng kể tốc độ duyệt web do trình duyệt không thể lưu bộ nhớ đệm (cache) cho tệp <code class=\"code-inline\">.css</code>.",
+                    correct: false,
+                    expl: "<b>SAI.</b> Trái ngược hoàn toàn với cơ chế hoạt động thực tế của trình duyệt: tệp <code class=\"code-inline\">.css</code> ngoài <b>được trình duyệt lưu vào bộ nhớ đệm (browser cache)</b> ngay sau lần tải đầu tiên, giúp 4 trang còn lại tải nhanh hơn và giảm lượng dữ liệu truyền tải qua mạng."
+                }
+            ]
+        },
+        {
+            id: "12_II_3", num: 3, type: "tf_cluster",
+            context: "Câu 3. Trong đoạn mã nguồn của một trang web có chứa thẻ <code class=\"code-inline\">&lt;style&gt;</code> như sau:<pre class=\"code-block\">&lt;style&gt;\n  p, div { text-indent: 20px; color: green; }\n&lt;/style&gt;</pre>",
+            items: [
+                {
+                    id: "a", topic: "syntax",
+                    text: "a) Cú pháp <code class=\"code-inline\">p, div</code> trong bộ chọn có nghĩa là định dạng này sẽ được áp dụng cho cả thẻ <code class=\"code-inline\">&lt;p&gt;</code> và thẻ <code class=\"code-inline\">&lt;div&gt;</code>.",
+                    correct: true,
+                    expl: "<b>ĐÚNG.</b> Dấu phẩy (<code class=\"code-inline\">,</code>) tạo thành danh sách bộ chọn (Selector list), cho phép áp dụng đồng thời toàn bộ quy tắc trong vùng mô tả cho cả các phần tử <code class=\"code-inline\">&lt;p&gt;</code> lẫn các phần tử <code class=\"code-inline\">&lt;div&gt;</code>."
+                },
+                {
+                    id: "b", topic: "properties",
+                    text: "b) Định dạng này sẽ làm cho văn bản bên trong thẻ <code class=\"code-inline\">p</code> và <code class=\"code-inline\">div</code> có chữ màu xanh lá cây (<code class=\"code-inline\">green</code>) và thụt đầu dòng <code class=\"code-inline\">20px</code>.",
+                    correct: true,
+                    expl: "<b>ĐÚNG.</b> Thuộc tính <code class=\"code-inline\">color: green;</code> đặt màu chữ là xanh lá cây, còn <code class=\"code-inline\">text-indent: 20px;</code> thiết lập khoảng thụt lề cho dòng văn bản đầu tiên của khối là 20 pixel."
+                },
+                {
+                    id: "c", topic: "methods",
+                    text: "c) Đây là ví dụ của phương pháp thiết lập CSS nội tuyến (Inline CSS).",
+                    correct: false,
+                    expl: "<b>SAI.</b> Mã CSS được đặt bên trong cặp thẻ <code class=\"code-inline\">&lt;style&gt;...&lt;/style&gt;</code> là phương pháp <b>CSS trong (Internal CSS)</b>. CSS nội tuyến phải viết trực tiếp bằng thuộc tính <code class=\"code-inline\">style=\"...\"</code> ngay trên từng thẻ HTML."
+                },
+                {
+                    id: "d", topic: "syntax",
+                    text: "d) Nếu bỏ dấu phẩy đi thành <code class=\"code-inline\">p div { ... }</code> thì ý nghĩa của bộ chọn vẫn hoàn toàn không thay đổi.",
+                    correct: false,
+                    expl: "<b>SAI.</b> Khi bỏ dấu phẩy, <code class=\"code-inline\">p div</code> trở thành <b>bộ chọn hậu duệ (Descendant combinator)</b> — chỉ chọn thẻ <code class=\"code-inline\">&lt;div&gt;</code> nằm bên trong thẻ <code class=\"code-inline\">&lt;p&gt;</code> (và theo chuẩn HTML5, thẻ khối <code class=\"code-inline\">&lt;div&gt;</code> còn không hợp lệ bên trong <code class=\"code-inline\">&lt;p&gt;</code> nên trình duyệt sẽ tự đóng <code class=\"code-inline\">&lt;p&gt;</code> trước <code class=\"code-inline\">&lt;div&gt;</code>). Vì vậy ý nghĩa thay đổi hoàn toàn so với <code class=\"code-inline\">p, div</code>."
+                }
+            ]
+        },
+        {
+            id: "12_II_4", num: 4, type: "tf_cluster",
+            context: "Câu 4. So sánh việc định dạng bằng HTML thuần túy (không dùng CSS) và việc sử dụng CSS trong thiết kế web hiện đại.",
+            items: [
+                {
+                    id: "a", topic: "concept",
+                    text: "a) Ngôn ngữ CSS thực chất chỉ là một phiên bản viết tắt của ngôn ngữ HTML.",
+                    correct: false,
+                    expl: "<b>SAI.</b> CSS và HTML là hai ngôn ngữ chuẩn hóa độc lập của W3C với mục đích và cú pháp hoàn toàn khác nhau: HTML dùng thẻ để xây dựng cấu trúc nội dung, còn CSS dùng bộ chọn và thuộc tính để mô tả kiểu dáng trình bày."
+                },
+                {
+                    id: "b", topic: "concept",
+                    text: "b) Sử dụng CSS giúp mã nguồn HTML trở nên ngắn gọn, trong sáng hơn do phần nội dung và phần hình thức trình bày được tách biệt.",
+                    correct: true,
+                    expl: "<b>ĐÚNG.</b> Nhờ tách riêng quy tắc trình bày sang CSS, mã nguồn HTML loại bỏ được các thẻ/thuộc tính định dạng lặp lại, trở nên ngắn gọn, trong sáng, đúng ngữ nghĩa và dễ bảo trì."
+                },
+                {
+                    id: "c", topic: "concept",
+                    text: "c) Nếu không dùng CSS, lập trình viên buộc phải thiết lập thuộc tính định dạng (<code class=\"code-inline\">font</code>, <code class=\"code-inline\">color</code>, <code class=\"code-inline\">width</code>...) rải rác bên trong từng thẻ HTML một, gây tốn thời gian.",
+                    correct: true,
+                    expl: "<b>ĐÚNG.</b> Định dạng bằng HTML thuần (như các thẻ/thuộc tính trình bày cũ đã bị loại bỏ trong HTML5) buộc phải lặp lại mã định dạng trên từng phần tử riêng lẻ, rất tốn công sức viết và cực kỳ khó sửa đồng loạt."
+                },
+                {
+                    id: "d", topic: "concept",
+                    text: "d) Việc viết các mẫu định dạng CSS một lần và tái sử dụng nhiều lần chính là tính năng \"Cascading\" mang lại ưu điểm vượt trội cho quy trình phát triển website.",
+                    correct: true,
+                    expl: "<b>ĐÚNG.</b> Nhờ cơ chế định kiểu theo tầng (Cascading) và khả năng kế thừa/áp dụng tập trung từ bảng định kiểu, một quy tắc CSS chỉ cần viết một lần có thể áp dụng xuyên suốt cho nhiều phần tử và nhiều trang web, giúp chuẩn hóa và tăng hiệu suất phát triển website."
+                }
+            ]
+        }
+    ];
+
+    const testBanks = { bai12: bai12_data };
+    let currentQuestions = [];
+    let deviceId = '';
+    let allScores = [];
+    let currentStudent = {};
+    let userAnswers = {};
+    let timerInterval;
+    let quizStartTime, quizEndTime;
+    let lastSubmittedId = null;
+
+    /*================================================================================================
+      KIỂM SOÁT TÊN HỌC SINH (CHẶN TÊN BẬY, TÊN GIẢ, KÝ TỰ RÁC)
+    =================================================================================================*/
+    function removeVietnameseTones(str) {
+        return str
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/đ/g, "d")
+            .replace(/Đ/g, "D")
+            .toLowerCase();
+    }
+
+    function validateStudentInput(rawName, rawClass) {
+        const name = rawName.trim().replace(/\s+/g, ' ');
+        const lop = rawClass.trim().replace(/\s+/g, '').toUpperCase();
+
+        if (!name || !lop) {
+            return { ok: false, msg: "⚠️ Vui lòng nhập đầy đủ Họ và tên và Lớp trước khi bắt đầu!" };
+        }
+
+        const validVietnameseNameRegex = /^[a-zA-ZÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠàáâãèéêìíòóôõùúăđĩũơƯĂẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼỀỀỂưăạảấầẩẫậắằẳẵặẹẻẽềềểỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪễệỉịọỏốồổỗộớờởỡợụủứừỬỮỰỲỴÝỶỸửữựỳỵỷỹ\s]+$/;
+        if (!validVietnameseNameRegex.test(name)) {
+            return { ok: false, msg: "⚠️ Họ và tên chỉ được chứa chữ cái tiếng Việt, không nhập số hoặc ký tự đặc biệt!" };
+        }
+
+        const words = name.split(' ');
+        if (words.length < 2 || name.length < 5) {
+            return { ok: false, msg: "⚠️ Vui lòng nhập đầy đủ cả Họ và Tên thật (ít nhất 2 từ)!" };
+        }
+
+        if (/(.)\1{2,}/i.test(name)) {
+            return { ok: false, msg: "⚠️ Họ và tên không hợp lệ! Vui lòng nhập tên thật của em." };
+        }
+
+        const exactBadWordsWithTones = [
+            "địt", "đụ", "đéo", "đệch", "lồn", "cặc", "buồi", "dái", "đĩ", "điếm", "phò",
+            "chó", "ngu", "đần", "khùng", "điên", "rác", "cứt", "ỉa", "đái", "mẹ", "má", "cha", "bố"
+        ];
+        const safeSingleBadNoTones = [
+            "dm", "dkm", "dcm", "dit", "ditme", "duma", "dume", "vcl", "vl", "cl", "cc", "ccc",
+            "lon", "cac", "buoi", "dai", "deo", "dech", "loz", "l0n", "c4c", "dmm", "vkl", "ml",
+            "fuck", "shit", "bitch", "dick", "pussy", "asshole", "wtf", "ngu", "cho", "cut",
+            "admin", "test", "testing", "abc", "xyz", "asdf", "qwerty", "haha", "hihi", "hehe",
+            "huhu", "kkk", "kkkk", "lol", "lmao", "noob", "hacker", "bot", "guest", "user"
+        ];
+        const badPhrasesNoTones = [
+            "khong ten", "an danh", "hoc sinh", "nguoi la", "vo danh", "con cho", "do ngu",
+            "suc vat", "mat day", "bo lao", "tao lao", "du ma", "dit me", "con di", "thang ngu",
+            "con ngu", "cu cai", "cai lon", "con cac", "thang cho", "do khung", "do dien",
+            "khong biet", "chua biet", "test thu", "lam thu", "ten gi", "ai biet", "bo may", "me may", "cha may"
+        ];
+
+        const lowerOriginal = name.toLowerCase();
+        const lowerNoTone = removeVietnameseTones(name);
+        const origTokens = lowerOriginal.split(' ');
+        const noToneTokens = lowerNoTone.split(' ');
+
+        for (const phrase of badPhrasesNoTones) {
+            if (lowerNoTone.includes(phrase)) {
+                return { ok: false, msg: "🚫 Hệ thống phát hiện tên không phù hợp! Vui lòng nhập đúng Họ và Tên thật của em." };
+            }
+        }
+        for (const tok of origTokens) {
+            if (exactBadWordsWithTones.includes(tok)) {
+                return { ok: false, msg: "🚫 Nghiêm cấm nhập từ ngữ thiếu văn hóa! Vui lòng nhập đúng Họ và Tên thật." };
+            }
+        }
+        for (const tok of noToneTokens) {
+            if (safeSingleBadNoTones.includes(tok)) {
+                return { ok: false, msg: "🚫 Tên không hợp lệ hoặc chứa từ ngữ bị cấm! Vui lòng nhập đúng Họ và Tên thật." };
+            }
+        }
+
+        if (lop.length < 2 || lop.length > 10 || !/^[0-9A-Z]+$/.test(lop)) {
+            return { ok: false, msg: "⚠️ Tên lớp không hợp lệ! Ví dụ hợp lệ: 12A1, 12A6, 12A8." };
+        }
+        if (safeSingleBadNoTones.includes(lop.toLowerCase())) {
+            return { ok: false, msg: "🚫 Tên lớp không phù hợp! Vui lòng nhập đúng lớp của em." };
+        }
+
+        const formattedName = words
+            .map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+            .join(' ');
+
+        return { ok: true, hoTen: formattedName, lop: lop };
+    }
+
+    /*================================================================================================
+      ĐỒNG BỘ DỮ LIỆU SIÊU TỐC (REST API + CACHE HIỂN THỊ TỨC THÌ 0ms + TẢI TRƯỚC NỀN)
+    =================================================================================================*/
+    function getLocalScores() {
+        try {
+            return JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) || '[]');
+        } catch(e) { return []; }
+    }
+    function saveLocalScore(rec) {
+        try {
+            const list = getLocalScores();
+            const existsIdx = list.findIndex(x => x.id === rec.id);
+            if (existsIdx >= 0) list[existsIdx] = rec;
+            else list.push(rec);
+            localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(list));
+        } catch(e) {}
+    }
+    function getCachedRemoteScores() {
+        try {
+            return JSON.parse(localStorage.getItem(CACHE_STORAGE_KEY) || '[]');
+        } catch(e) { return []; }
+    }
+    function saveCachedRemoteScores(list) {
+        try {
+            localStorage.setItem(CACHE_STORAGE_KEY, JSON.stringify(list));
+        } catch(e) {}
+    }
+
+    function mergeScoreLists(remoteList, localList) {
+        const map = new Map();
+        (remoteList || []).forEach(item => {
+            if (item && item.id) map.set(item.id, item);
+        });
+        (localList || []).forEach(item => {
+            if (item && item.id && !map.has(item.id)) map.set(item.id, item);
+        });
+        return Array.from(map.values());
+    }
+
+    async function fetchRemoteScoresFast(timeoutMs = 3000) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+            const res = await fetch(`${DB_NODE_URL}.json`, {
+                method: 'GET',
+                cache: 'no-store',
+                signal: controller.signal
+            });
+            clearTimeout(timer);
+            if (!res.ok) throw new Error('HTTP_' + res.status);
+            const data = await res.json();
+            const remoteList = data
+                ? Object.keys(data).map(key => ({ ...data[key], id: key }))
+                : [];
+            saveCachedRemoteScores(remoteList);
+            return remoteList;
+        } catch (err) {
+            clearTimeout(timer);
+            throw err;
+        }
+    }
+
+    async function pushRemoteScoreFast(recordId, payload, timeoutMs = 4000) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+            const res = await fetch(`${DB_NODE_URL}/${encodeURIComponent(recordId)}.json`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload),
+                signal: controller.signal
+            });
+            clearTimeout(timer);
+            if (!res.ok) throw new Error('HTTP_' + res.status);
+            return true;
+        } catch (err) {
+            clearTimeout(timer);
+            throw err;
+        }
+    }
+
+    // Tải trước bảng xếp hạng ngay khi vừa mở trang để bấm xem là hiện tức thì
+    function prefetchScoresInBackground() {
+        allScores = mergeScoreLists(getCachedRemoteScores(), getLocalScores());
+        fetchRemoteScoresFast(3500)
+            .then(remoteList => {
+                allScores = mergeScoreLists(remoteList, getLocalScores());
+                const scoresSection = document.getElementById('scores-section');
+                if (scoresSection && !scoresSection.classList.contains('hidden')) {
+                    window.renderScores();
+                }
+            })
+            .catch(() => {});
+    }
+
+    // BẮT ĐẦU BÀI THI
+    window.startQuizAction = function() {
+        try {
+            const errDiv = document.getElementById('login-error');
+            if(errDiv) errDiv.classList.add('hidden');
+            
+            const nameEl = document.getElementById('hoTen');
+            const lopEl = document.getElementById('lop');
+            
+            const check = validateStudentInput(nameEl.value, lopEl.value);
+            if (!check.ok) {
+                if(errDiv) {
+                    errDiv.innerText = check.msg;
+                    errDiv.classList.remove('hidden');
+                }
+                return;
+            }
+
+            const checkedRadio = document.querySelector('input[name="chonDe"]:checked');
+            if (checkedRadio) {
+                const maDe = checkedRadio.value;
+                const tenDe = "Bài 12: Định dạng CSS";
+                currentStudent = { hoTen: check.hoTen, lop: check.lop, maDe: maDe, tenDe: tenDe };
+                currentQuestions = JSON.parse(JSON.stringify(testBanks[maDe]));
+                quizStartTime = new Date();
+                isQuizStarted = true;
+                
+                showSection('quiz');
+                
+                const titleEl = document.getElementById('quiz-title');
+                const infoEl = document.getElementById('student-info');
+                if (titleEl) titleEl.innerText = currentStudent.tenDe;
+                if (infoEl) infoEl.innerText = `${currentStudent.hoTen} - Lớp ${currentStudent.lop}`;
+                
+                currentIdx = 0;
+                userAnswers = {};
+                window.renderQuestion();
+                startTimer(45 * 60);
+            }
+        } catch (error) {
+            console.error(error);
+        }
+    };
+
+    window.prevQuestion = function() {
+        if (currentIdx > 0) { currentIdx--; window.renderQuestion(); }
+    };
+
+    window.nextQuestion = function() {
+        if (currentIdx < currentQuestions.length - 1) { currentIdx++; window.renderQuestion(); }
+    };
+
+    window.jumpToQuestion = function(idx) {
+        if (idx >= 0 && idx < currentQuestions.length) {
+            currentIdx = idx;
+            window.renderQuestion();
+        }
+    };
+
+    window.toggleQuestionMap = function() {
+        isMapCollapsed = !isMapCollapsed;
+        const mapEl = document.getElementById('question-map');
+        const btn = document.getElementById('toggle-map-btn');
+        if (mapEl) mapEl.classList.toggle('hidden', isMapCollapsed);
+        if (btn) btn.innerText = isMapCollapsed ? "Mở rộng" : "Thu gọn";
+    };
+
+    function renderQuestionMap() {
+        const mapEl = document.getElementById('question-map');
+        if (!mapEl) return;
+        let html = '';
+        currentQuestions.forEach((q, idx) => {
+            let isDone = false;
+            let isPartial = false;
+            let label = '';
+            if (q.type === 'single') {
+                isDone = userAnswers[q.id] !== undefined;
+                label = `${q.num}`;
+            } else {
+                const answeredSub = q.items.filter(it => userAnswers[q.id + '_' + it.id] !== undefined).length;
+                isDone = (answeredSub === q.items.length);
+                isPartial = (answeredSub > 0 && answeredSub < q.items.length);
+                label = `II.${q.num}`;
+            }
+            let colorClass = 'bg-white text-slate-600 border-slate-300 hover:bg-blue-50';
+            if (isDone) colorClass = 'bg-emerald-500 text-white border-emerald-600';
+            else if (isPartial) colorClass = 'bg-amber-400 text-slate-900 border-amber-500';
+            const currentClass = (idx === currentIdx) ? 'q-pill-current font-black border-blue-600' : '';
+            html += `<button type="button" onclick="window.jumpToQuestion(${idx})" class="q-pill min-w-[34px] h-8 px-1.5 rounded-lg border text-xs font-bold ${colorClass} ${currentClass}">${label}</button>`;
+        });
+        mapEl.innerHTML = html;
+    }
+
+    // MỞ BẢNG XẾP HẠNG TỨC THÌ (0ms) + TỰ ĐỘNG CẬP NHẬT DỮ LIỆU MỚI NHẤT TRONG NỀN
+    window.viewScoresAction = function() {
+        // 1. Hiện bảng xếp hạng ngay lập tức từ bộ nhớ đệm (không bị đứng chờ)
+        allScores = mergeScoreLists(allScores.length ? allScores : getCachedRemoteScores(), getLocalScores());
+        window.renderScores();
+        showSection('scores');
+
+        // 2. Đồng bộ ngầm dữ liệu mới nhất qua REST API siêu nhanh (~200ms)
+        const syncIndicator = document.getElementById('scores-sync-indicator');
+        if (syncIndicator) syncIndicator.classList.remove('hidden');
+
+        fetchRemoteScoresFast(3500)
+            .then(remoteList => {
+                allScores = mergeScoreLists(remoteList, getLocalScores());
+                window.renderScores();
+            })
+            .catch(err => {
+                console.warn("Dùng dữ liệu đã lưu cục bộ:", err);
+            })
+            .finally(() => {
+                if (syncIndicator) syncIndicator.classList.add('hidden');
+            });
+    };
+
+    window.goHome = function() {
+        if(document.getElementById('hoTen')) document.getElementById('hoTen').value = ''; 
+        if(document.getElementById('lop')) document.getElementById('lop').value = ''; 
+        const errDiv = document.getElementById('login-error');
+        if(errDiv) errDiv.classList.add('hidden');
+        clearInterval(timerInterval);
+        isQuizStarted = false;
+        showSection('login');
+    };
+
+    function getTotalScoreItems() {
+        let count = 0;
+        currentQuestions.forEach(q => {
+            if (q.type === 'tf_cluster') count += q.items.length;
+            else count += 1;
+        });
+        return count; 
+    }
+
+    function getAnsweredCount() {
+        return Object.keys(userAnswers).length;
+    }
+
+    // CHỌN ĐÁP ÁN PHẦN I VÀ PHẦN II
+    window.selectAnswer = function(qId, val, type) {
+        if (type === 'tf') {
+            if (userAnswers[qId] !== undefined) return;
+            userAnswers[qId] = val;
+            window.updateProgress();
+            window.renderQuestion();
+            
+            const parts = qId.split('_'); 
+            const mainQId = parts.slice(0, 3).join('_'); 
+            const itemId = parts[3]; 
+            const q = currentQuestions.find(i => i.id === mainQId);
+            const item = q.items.find(i => i.id === itemId);
+            
+            window.showFeedbackModal(item, val, 'tf');
+        } else if (type === 'single') {
+            if (userAnswers[qId] !== undefined) return;
+            userAnswers[qId] = val;
+            window.updateProgress();
+            window.renderQuestion();
+            const q = currentQuestions[currentIdx];
+            window.showFeedbackModal(q, val, 'single');
+        }
+    };
+
+    // POPUP PHẢN HỒI LỜI GIẢI CHI TIẾT (CHỮ GIẢI THÍCH TĂNG LÊN 2 ĐƠN VỊ)
+    window.showFeedbackModal = function(qOrItem, uAns, type = 'single') {
+        const modal = document.getElementById('feedback-modal');
+        const content = document.getElementById('feedback-modal-content');
+        const header = document.getElementById('feedback-header');
+        const body = document.getElementById('feedback-body');
+        
+        if(!modal || !content) return; 
+
+        window.autoAdvance = (type === 'single');
+
+        let isCorrect = false;
+        let explanation = qOrItem.explanation || qOrItem.expl || "Chưa có lời giải chi tiết.";
+        let optionsHtml = '';
+        let questionText = (type === 'single') ? (qOrItem.question || "") : (qOrItem.text || "");
+
+        let questionHtml = `<div class="bg-slate-50 border-l-4 border-blue-500 p-4 rounded-r-xl shadow-sm mb-5 text-left">
+            <div class="text-sm font-bold text-blue-600 uppercase tracking-wider mb-1">Nội dung câu hỏi:</div>
+            <div class="text-slate-800 font-bold text-lg sm:text-xl math-scroll">${questionText}</div>
+        </div>`;
+
+        if (type === 'single') {
+            isCorrect = (uAns === qOrItem.correct);
+            optionsHtml += `<div class="space-y-2.5 mb-5 mt-3">`;
+            qOrItem.options.forEach((opt, i) => {
+                let optBg = ''; let iconHtml = ''; let textStyle = 'font-medium';
+                if (qOrItem.correct === i) {
+                    optBg = 'bg-emerald-100 text-emerald-900 border-emerald-400 border-2 shadow-sm'; 
+                    iconHtml = '<div class="text-xl ml-auto pl-2 flex-shrink-0">✅</div>';
+                    textStyle = 'font-bold';
+                } else if (uAns === i && !isCorrect) {
+                    optBg = 'bg-red-50 text-red-900 border-red-300 border-2 opacity-80'; 
+                    iconHtml = '<div class="text-xl ml-auto pl-2 flex-shrink-0">❌</div>';
+                    textStyle = 'font-bold line-through decoration-red-500 decoration-2';
+                } else { 
+                    optBg = 'bg-white text-slate-700 border border-slate-200'; 
+                }
+
+                let letterBg = (qOrItem.correct === i) ? 'bg-emerald-200 text-emerald-800' : 
+                               ((uAns === i && !isCorrect) ? 'bg-red-200 text-red-800' : 'bg-slate-100');
+
+                optionsHtml += `<div class="p-3 rounded-xl ${optBg} flex items-center gap-3">
+                                    <div class="w-8 h-8 flex items-center justify-center rounded-lg ${letterBg} text-sm font-black shadow-sm flex-shrink-0">${String.fromCharCode(65 + i)}</div>
+                                    <div class="${textStyle} flex-1 math-scroll text-left text-base sm:text-lg">${opt}</div>
+                                    ${iconHtml}
+                                </div>`;
+            });
+            optionsHtml += `</div>`;
+        } else if (type === 'tf') {
+            isCorrect = (uAns === qOrItem.correct);
+            let ansText = qOrItem.correct ? 'ĐÚNG' : 'SAI';
+            let uAnsText = uAns ? 'ĐÚNG' : 'SAI';
+            optionsHtml += `
+                <div class="p-4 bg-white border-2 border-indigo-100 rounded-xl shadow-sm mb-5 mt-3 text-left">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <span class="text-base font-bold text-gray-500">Em chọn: <span class="font-black uppercase ${isCorrect ? 'text-emerald-600' : 'text-red-500 line-through decoration-red-500 decoration-2'}">${uAnsText}</span></span>
+                        <span class="font-black text-base sm:text-lg text-emerald-600 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-200">ĐÁP ÁN CHUẨN: ${ansText}</span>
+                    </div>
+                </div>
+            `;
+        }
+        
+        let emoji = isCorrect ? '🎉' : '💡';
+        let statusTitle = isCorrect ? 'Chính xác!' : 'Chưa chính xác!';
+        let headerColor = isCorrect ? 'text-emerald-600' : 'text-red-600';
+        
+        header.innerHTML = `<div class="text-5xl mb-3 animate-bounce">${emoji}</div><h3 class="text-2xl sm:text-3xl font-black ${headerColor} uppercase tracking-wider drop-shadow-sm">${statusTitle}</h3>`;
+        
+        body.innerHTML = questionHtml + optionsHtml;
+        body.innerHTML += `<div class="mt-2"><div class="inline-block bg-blue-100 text-blue-800 px-4 py-1.5 rounded-t-xl font-black uppercase text-base sm:text-lg border-b-4 border-blue-500">📖 Giải thích chuẩn khoa học:</div><div class="p-4 sm:p-5 bg-white border-2 border-blue-200 rounded-b-2xl rounded-tr-2xl shadow-sm text-black font-medium text-lg sm:text-xl leading-relaxed math-scroll text-left">${explanation}</div></div>`;
+
+        modal.classList.remove('hidden');
+        void modal.offsetWidth;
+        content.classList.remove('scale-95', 'opacity-0');
+        content.classList.add('scale-100', 'opacity-100');
+    };
+
+    window.closeFeedbackModal = function() {
+        const modal = document.getElementById('feedback-modal');
+        const content = document.getElementById('feedback-modal-content');
+        if(!modal) return;
+        content.classList.remove('scale-100', 'opacity-100');
+        content.classList.add('scale-95', 'opacity-0');
+        setTimeout(() => { 
+            modal.classList.add('hidden'); 
+            if (window.autoAdvance && currentIdx < currentQuestions.length - 1) {
+                window.nextQuestion();
+            }
+        }, 200);
+    };
+
+    // HIỂN THỊ CÂU HỎI
+    window.renderQuestion = function() {
+        if (!currentQuestions || currentQuestions.length === 0) return;
+        const q = currentQuestions[currentIdx];
+        const container = document.getElementById('question-container');
+        if(!container) return;
+
+        let html = `<div class="fade-in w-full">`;
+        
+        if (q.type === 'single') {
+            const hasAnswered = userAnswers[q.id] !== undefined;
+            const uAns = userAnswers[q.id];
+            
+            html += `<div class="flex items-center gap-3 mb-5 border-b-2 border-blue-100 pb-3"><span class="bg-gradient-to-br from-blue-500 to-cyan-500 text-white w-10 h-10 flex items-center justify-center rounded-xl font-black text-lg shadow-md flex-shrink-0">I</span><h3 class="text-base sm:text-xl font-black text-blue-700 tracking-wide uppercase">PHẦN I. TRẮC NGHIỆM MỘT LỰA CHỌN</h3></div>`;
+            html += `<div class="flex gap-4 mb-5"><div class="w-full math-scroll"><p class="text-lg sm:text-xl font-bold text-red-600 mt-1 leading-relaxed">${q.question}</p></div></div>`;
+            html += `<div class="space-y-3.5 md:pl-4 mt-4">`;
+            q.options.forEach((opt, i) => {
+                const isChecked = (uAns === i) ? 'checked' : '';
+                const disabledClass = hasAnswered ? 'disabled-option' : '';
+                html += `<div class="flex items-center">
+                    <input type="radio" id="opt_${i}" name="q_${q.id}" value="${i}" class="hidden single-radio" ${isChecked} ${hasAnswered ? 'disabled' : ''} onchange="window.selectAnswer('${q.id}', ${i}, 'single')">
+                    <label for="opt_${i}" class="option-label ${disabledClass} w-full p-4 border-2 border-gray-200 rounded-2xl flex items-center gap-4 bg-white shadow-sm font-bold text-base sm:text-lg cursor-pointer">
+                        <div class="w-10 h-10 rounded-xl border-2 border-gray-300 flex items-center justify-center text-base font-black text-gray-500 flex-shrink-0 bg-gray-50">${String.fromCharCode(65 + i)}</div>
+                        <div class="text-gray-800 leading-relaxed math-scroll flex-1">${opt}</div>
+                    </label>
+                </div>`;
+            });
+            html += `</div>`;
+        } 
+        else if (q.type === 'tf_cluster') {
+            html += `<div class="flex items-center gap-3 mb-5 border-b-2 border-purple-100 pb-3"><span class="bg-gradient-to-br from-indigo-500 to-purple-600 text-white w-10 h-10 flex items-center justify-center rounded-xl font-black text-lg shadow-md flex-shrink-0">II</span><h3 class="text-base sm:text-xl font-black text-indigo-700 tracking-wide uppercase">PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI</h3></div>`;
+            html += `<div class="bg-red-50 text-red-800 p-4 sm:p-5 rounded-2xl font-bold mb-5 border-2 border-red-200 text-base sm:text-lg leading-relaxed math-scroll">${q.context}</div>`;
+            html += `<div class="space-y-3 mt-4">`;
+            q.items.forEach((item) => {
+                const combinedId = q.id + '_' + item.id;
+                let ans = userAnswers[combinedId];
+                let hasAns = ans !== undefined;
+                let btnT = ans === true ? 'selected' : ''; 
+                let btnF = ans === false ? 'selected' : ''; 
+
+                html += `<div class="p-4 sm:p-5 border-2 border-gray-200 rounded-2xl bg-white shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all hover:border-blue-300">
+                    <div class="font-bold text-gray-800 flex-1 text-base sm:text-lg leading-relaxed math-scroll">${item.text}</div>
+                    <div class="flex gap-2 shrink-0">
+                        <button type="button" ${hasAns ? 'disabled' : ''} onclick="window.selectAnswer('${combinedId}', true, 'tf')" class="btn-tf w-24 py-2.5 rounded-xl font-extrabold ${btnT}">ĐÚNG</button>
+                        <button type="button" ${hasAns ? 'disabled' : ''} onclick="window.selectAnswer('${combinedId}', false, 'tf')" class="btn-tf w-24 py-2.5 rounded-xl font-extrabold ${btnF}">SAI</button>
+                    </div>
+                </div>`;
+            });
+            html += `</div>`;
+        } 
+
+        html += `</div>`;
+        container.innerHTML = html;
+        window.updateNav();
+        window.updateProgress();
+        renderQuestionMap();
+    };
+
+    window.updateNav = function() {
+        const pBtn = document.getElementById('prev-btn');
+        const nBtn = document.getElementById('next-btn');
+        const sBtn = document.getElementById('submit-btn');
+        if(pBtn) pBtn.style.display = (currentIdx === 0) ? 'none' : 'block';
+        if(nBtn) nBtn.style.display = (currentIdx === currentQuestions.length - 1) ? 'none' : 'block';
+        if(sBtn) sBtn.style.display = (currentIdx === currentQuestions.length - 1) ? 'block' : 'none';
+    };
+
+    window.updateProgress = function() {
+        const pgText = document.getElementById('progress-text');
+        if(pgText) pgText.innerText = `${getAnsweredCount()}/${getTotalScoreItems()}`;
+    };
+
+    /*================================================================================================
+      CHẤM ĐIỂM & AI PHÂN TÍCH CHẨN ĐOÁN CHI TIẾT BÀI LÀM (CHỮ TĂNG LÊN 2 ĐƠN VỊ)
+    =================================================================================================*/
+    function calculateScoreBreakdown(questionsList, answersMap) {
+        let part1Score = 0;
+        let part1CorrectCount = 0;
+        let part1WrongCount = 0;
+        let part1BlankCount = 0;
+
+        let part2Score = 0;
+        let part2CorrectItems = 0;
+        let part2WrongItems = 0;
+        let part2BlankItems = 0;
+        let part2ClusterDetails = [];
+
+        const topicStats = {};
+        Object.keys(TOPIC_META).forEach(k => {
+            topicStats[k] = { key: k, name: TOPIC_META[k].name, total: 0, correct: 0, wrongLabels: [] };
+        });
+
+        questionsList.forEach(q => {
+            if (q.type === 'single') {
+                const tKey = q.topic || 'concept';
+                topicStats[tKey].total++;
+                const uAns = answersMap ? answersMap[q.id] : undefined;
+                if (uAns === undefined) {
+                    part1BlankCount++;
+                    topicStats[tKey].wrongLabels.push(`Câu ${q.num} (bỏ trống)`);
+                } else if (uAns === q.correct) {
+                    part1Score += 0.25;
+                    part1CorrectCount++;
+                    topicStats[tKey].correct++;
+                } else {
+                    part1WrongCount++;
+                    topicStats[tKey].wrongLabels.push(`Câu ${q.num}`);
+                }
+            } else if (q.type === 'tf_cluster') {
+                let c = 0;
+                q.items.forEach(item => {
+                    const tKey = item.topic || 'concept';
+                    topicStats[tKey].total++;
+                    const uAns = answersMap ? answersMap[q.id + '_' + item.id] : undefined;
+                    if (uAns === undefined) {
+                        part2BlankItems++;
+                        topicStats[tKey].wrongLabels.push(`Phần II - Câu ${q.num}${item.id} (bỏ trống)`);
+                    } else if (uAns === item.correct) {
+                        c++;
+                        part2CorrectItems++;
+                        topicStats[tKey].correct++;
+                    } else {
+                        part2WrongItems++;
+                        topicStats[tKey].wrongLabels.push(`Phần II - Câu ${q.num}${item.id}`);
+                    }
+                });
+                let pts = 0;
+                if (c === 1) pts = 0.1;
+                else if (c === 2) pts = 0.25;
+                else if (c === 3) pts = 0.5;
+                else if (c === 4) pts = 1.0;
+                part2Score += pts;
+                part2ClusterDetails.push({ num: q.num, correct: c, total: q.items.length, pts: pts });
+            }
+        });
+
+        const total = +(part1Score + part2Score).toFixed(2);
+        return {
+            total,
+            part1Score: +part1Score.toFixed(2),
+            part1CorrectCount,
+            part1WrongCount,
+            part1BlankCount,
+            part2Score: +part2Score.toFixed(2),
+            part2CorrectItems,
+            part2WrongItems,
+            part2BlankItems,
+            part2ClusterDetails,
+            totalItems: 40,
+            totalCorrectItems: part1CorrectCount + part2CorrectItems,
+            totalWrongItems: part1WrongCount + part2WrongItems,
+            totalBlankItems: part1BlankCount + part2BlankItems,
+            topicStats: Object.values(topicStats)
+        };
+    }
+
+    function buildAIAnalysisHTML(studentName, breakdown) {
+        const score = breakdown.total;
+        let levelTitle = "", levelBadgeClass = "", adviceText = "";
+
+        if (score >= 9.0) {
+            levelTitle = "XUẤT SẮC 🌟";
+            levelBadgeClass = "bg-emerald-100 text-emerald-800 border-emerald-300";
+            adviceText = `Chúc mừng <b>${studentName}</b>! Em đã nắm rất vững kiến thức nền tảng về Định dạng CSS (Bài 12) với <b>${breakdown.part1CorrectCount}/24 câu Phần I</b> và <b>${breakdown.part2CorrectItems}/16 ý Phần II</b> chính xác. Em hãy tiếp tục giữ phong độ này, thực hành tạo một tệp <code class="code-inline">style.css</code> thật trên máy tính và chuẩn bị học tiếp sang <b>Bài 13 (Bộ chọn lớp, định danh và độ ưu tiên CSS)</b> nhé!`;
+        } else if (score >= 8.0) {
+            levelTitle = "GIỎI 🎯";
+            levelBadgeClass = "bg-blue-100 text-blue-800 border-blue-300";
+            adviceText = `Rất tốt, <b>${studentName}</b>! Em đã hiểu chắc phần lớn trọng tâm của Bài 12. Tuy nhiên em vẫn còn sơ suất nhẹ ở một vài chi tiết nhỏ (${breakdown.totalWrongItems + breakdown.totalBlankItems} câu/ý chưa đạt điểm tối đa). Chỉ cần rà soát lại phần giải thích của những câu sai dưới đây là em hoàn toàn có thể chạm mốc 9.5 – 10 điểm!`;
+        } else if (score >= 6.5) {
+            levelTitle = "KHÁ 👍";
+            levelBadgeClass = "bg-cyan-100 text-cyan-800 border-cyan-300";
+            adviceText = `<b>${studentName}</b> đã có nền tảng khá ổn về CSS, đạt <b>${score.toFixed(2)} điểm</b>. Để bứt phá lên mức Giỏi – Xuất sắc, em cần đọc kỹ lại các câu Đúng/Sai ở Phần II (nơi chỉ cần sai 1 ý sẽ mất ngay 0.5 điểm) và tập trung củng cố các chuyên đề dưới 80% trong bảng phân tích bên dưới.`;
+        } else if (score >= 5.0) {
+            levelTitle = "ĐẠT YÊU CẦU 📘";
+            levelBadgeClass = "bg-amber-100 text-amber-800 border-amber-300";
+            adviceText = `<b>${studentName}</b> đã vượt qua mức trung bình, nhưng một số khái niệm cốt lõi về cú pháp và 3 cách chèn CSS vẫn còn nhầm lẫn. Em nên bấm nút <b>"Xem lại bài làm"</b>, ghi chép lại những câu sai vào vở rồi thử làm lại bài một lần nữa để nhớ sâu hơn nhé!`;
+        } else {
+            levelTitle = "CẦN CỐ GẮNG NHIỀU HƠN 💪";
+            levelBadgeClass = "bg-red-100 text-red-800 border-red-300";
+            adviceText = `Đừng nản lòng nhé <b>${studentName}</b>! Kết quả hiện tại cho thấy em chưa nắm chắc lý thuyết Bài 12 (Định dạng CSS). Hãy dành 15–20 phút đọc lại SGK Tin học 12 theo đúng lộ trình mà AI gợi ý bên dưới, xem kỹ phần giải thích khoa học cho từng câu sai, chắc chắn lần làm sau điểm số của em sẽ tăng vọt!`;
+        }
+
+        if (breakdown.totalBlankItems >= 4) {
+            adviceText += `<br><br>⏰ <b>Lưu ý thêm về kỹ năng làm bài:</b> Em đang bỏ trống <b>${breakdown.totalBlankItems} câu/ý</b>. Trong bài thi trắc nghiệm, em tuyệt đối không nên bỏ trống bất kỳ câu hỏi nào — hãy phân bổ thời gian hợp lý (khoảng 20–25 phút cho 24 câu Phần I và 20 phút cho 4 câu Đúng/Sai Phần II).`;
+        }
+
+        const topicBarsHtml = breakdown.topicStats.map(t => {
+            const pct = t.total > 0 ? Math.round((t.correct / t.total) * 100) : 0;
+            let barColor = 'bg-emerald-500';
+            let statusText = 'Vững';
+            let textColor = 'text-emerald-700';
+            if (pct < 50) {
+                barColor = 'bg-red-500';
+                statusText = 'Cần ôn gấp';
+                textColor = 'text-red-600';
+            } else if (pct < 80) {
+                barColor = 'bg-amber-500';
+                statusText = 'Cần củng cố';
+                textColor = 'text-amber-700';
+            }
+            const wrongHtml = t.wrongLabels.length > 0
+                ? `<div class="text-sm sm:text-base text-slate-600 mt-1.5">Cần xem lại: <span class="font-bold text-red-600">${t.wrongLabels.join(', ')}</span></div>`
+                : `<div class="text-sm sm:text-base text-emerald-600 font-bold mt-1.5">✨ Hoàn thành xuất sắc 100% chuyên đề này!</div>`;
+
+            return `
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="font-extrabold text-slate-800 text-base sm:text-lg">${t.name}</span>
+                        <span class="text-sm sm:text-base font-black ${textColor}">${t.correct}/${t.total} đúng (${pct}%) • ${statusText}</span>
+                    </div>
+                    <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                        <div class="${barColor} h-full rounded-full transition-all" style="width: ${pct}%"></div>
+                    </div>
+                    ${wrongHtml}
+                </div>
+            `;
+        }).join('');
+
+        const weakTopics = [...breakdown.topicStats]
+            .filter(t => t.total > 0 && (t.correct / t.total) < 0.8)
+            .sort((a, b) => (a.correct / a.total) - (b.correct / b.total));
+
+        let studyStepsHtml = '';
+        if (weakTopics.length === 0) {
+            studyStepsHtml = `
+                <li class="flex items-start gap-3">
+                    <span class="w-7 h-7 rounded-full bg-emerald-600 text-white text-sm font-black flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
+                    <span><b>Thực hành viết mã thật:</b> Tạo một trang HTML nhỏ liên kết với tệp <code class="code-inline">style.css</code> bằng thẻ <code class="code-inline">&lt;link&gt;</code> và thử định dạng <code class="code-inline">h1</code>, <code class="code-inline">p</code>, <code class="code-inline">border</code>, <code class="code-inline">text-indent</code> trên trình duyệt.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="w-7 h-7 rounded-full bg-emerald-600 text-white text-sm font-black flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
+                    <span><b>Mở rộng nâng cao:</b> Tìm hiểu trước các bộ chọn nâng cao ở Bài 13 như bộ chọn lớp (<code class="code-inline">.class</code>), bộ chọn định danh (<code class="code-inline">#id</code>) và quy tắc tính độ ưu tiên (Specificity) trong CSS.</span>
+                </li>
+            `;
+        } else {
+            studyStepsHtml = weakTopics.map((t, idx) => `
+                <li class="flex items-start gap-3">
+                    <span class="w-7 h-7 rounded-full bg-indigo-600 text-white text-sm font-black flex items-center justify-center flex-shrink-0 mt-0.5">${idx + 1}</span>
+                    <span><b>Ưu tiên ôn chuyên đề "${t.name}":</b> ${TOPIC_META[t.key].studyGuide}</span>
+                </li>
+            `).join('');
+        }
+
+        const p2MiniBadges = breakdown.part2ClusterDetails.map(d => {
+            const cls = d.correct === 4 ? 'bg-emerald-50 border-emerald-300 text-emerald-700'
+                      : (d.correct >= 2 ? 'bg-blue-50 border-blue-200 text-blue-700' : 'bg-red-50 border-red-200 text-red-700');
+            return `<span class="px-3 py-1.5 rounded-lg border text-sm sm:text-base font-extrabold ${cls}">Câu ${d.num}: ${d.correct}/4 ý (+${d.pts}đ)</span>`;
+        }).join('');
+
+        return `
+            <div class="mt-6 rounded-3xl border-2 border-indigo-200 bg-gradient-to-br from-indigo-50/90 via-white to-blue-50/90 p-5 sm:p-6 shadow-md text-left">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b-2 border-indigo-100 mb-5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white flex items-center justify-center text-2xl shadow">🤖</div>
+                        <div>
+                            <h4 class="text-lg sm:text-2xl font-black text-indigo-800 uppercase tracking-wide">AI Phân Tích Bài Làm &amp; Tư Vấn Ôn Tập</h4>
+                            <p class="text-sm sm:text-base font-semibold text-slate-500">Chẩn đoán tự động theo 4 mảng kiến thức Bài 12: Định dạng CSS</p>
+                        </div>
+                    </div>
+                    <span class="px-3.5 py-1.5 rounded-full border-2 font-black text-sm sm:text-base ${levelBadgeClass}">${levelTitle}</span>
+                </div>
+
+                <!-- 1. Tóm tắt số câu đúng -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+                    <div class="bg-white rounded-2xl p-4 border border-emerald-200 shadow-sm">
+                        <div class="text-sm font-extrabold text-emerald-600 uppercase">Phần I (1 lựa chọn)</div>
+                        <div class="text-2xl font-black text-slate-800 mt-1">${breakdown.part1CorrectCount} / 24 <span class="text-sm font-bold text-slate-500">câu đúng</span></div>
+                        <div class="text-sm font-semibold text-slate-500 mt-1">Sai: ${breakdown.part1WrongCount} • Bỏ trống: ${breakdown.part1BlankCount}</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border border-indigo-200 shadow-sm">
+                        <div class="text-sm font-extrabold text-indigo-600 uppercase">Phần II (Đúng / Sai)</div>
+                        <div class="text-2xl font-black text-slate-800 mt-1">${breakdown.part2CorrectItems} / 16 <span class="text-sm font-bold text-slate-500">ý đúng</span></div>
+                        <div class="text-sm font-semibold text-slate-500 mt-1">Sai: ${breakdown.part2WrongItems} • Bỏ trống: ${breakdown.part2BlankItems}</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border border-blue-200 shadow-sm">
+                        <div class="text-sm font-extrabold text-blue-600 uppercase">Tổng số ý chính xác</div>
+                        <div class="text-2xl font-black text-blue-700 mt-1">${breakdown.totalCorrectItems} / ${breakdown.totalItems} <span class="text-sm font-bold text-slate-500">(${Math.round((breakdown.totalCorrectItems / breakdown.totalItems) * 100)}%)</span></div>
+                        <div class="text-sm font-semibold text-slate-500 mt-1">Điểm tổng: ${breakdown.total.toFixed(2)} / 10</div>
+                    </div>
+                </div>
+
+                <!-- Chi tiết Phần II -->
+                <div class="mb-5 bg-white/80 p-4 rounded-2xl border border-indigo-100">
+                    <div class="text-base sm:text-lg font-extrabold text-indigo-700 uppercase mb-2.5">📌 Chi tiết từng câu Phần II (Trắc nghiệm Đúng / Sai):</div>
+                    <div class="flex flex-wrap gap-2">${p2MiniBadges}</div>
+                </div>
+
+                <!-- 2. Phân tích từng mảng kiến thức -->
+                <div class="mb-5">
+                    <div class="text-base sm:text-lg font-black text-slate-700 uppercase tracking-wide mb-3">📊 Mức độ nắm vững theo từng chuyên đề kiến thức:</div>
+                    <div class="space-y-3">${topicBarsHtml}</div>
+                </div>
+
+                <!-- 3. Hướng dẫn cách ôn tập (tăng lên 2 đơn vị) -->
+                <div class="mb-5 bg-white p-5 rounded-2xl border-2 border-indigo-100 shadow-sm">
+                    <div class="text-base sm:text-lg font-black text-indigo-700 uppercase tracking-wide mb-3">📚 Hướng dẫn cách ôn tập dành riêng cho em:</div>
+                    <ul class="space-y-3.5 text-base sm:text-lg text-slate-800 font-medium leading-relaxed">
+                        ${studyStepsHtml}
+                    </ul>
+                </div>
+
+                <!-- 4. Lời khuyên của AI (tăng lên 2 đơn vị) -->
+                <div class="bg-gradient-to-r from-amber-50 to-orange-50 border-2 border-amber-200 rounded-2xl p-5">
+                    <div class="text-base sm:text-lg font-black text-amber-800 uppercase tracking-wide mb-2">💬 Lời khuyên dành cho ${studentName}:</div>
+                    <p class="text-base sm:text-lg text-slate-800 font-medium leading-relaxed">${adviceText}</p>
+                </div>
+            </div>
+        `;
+    }
+
+    // XÁC NHẬN TRƯỚC KHI NỘP BÀI
+    window.requestSubmitQuiz = function() {
+        if (!isQuizStarted) return;
+        const answered = getAnsweredCount();
+        const total = getTotalScoreItems();
+        if (answered < total) {
+            const modal = document.getElementById('confirm-submit-modal');
+            const txt = document.getElementById('confirm-submit-text');
+            if (txt) {
+                txt.innerHTML = `Em mới trả lời <b>${answered}/${total} ý</b> (còn <span class="text-red-600 font-black">${total - answered} ý</span> chưa chọn). Em có chắc chắn muốn nộp bài ngay bây giờ không?`;
+            }
+            if (modal) modal.classList.remove('hidden');
+        } else {
+            window.submitQuiz();
+        }
+    };
+
+    window.closeConfirmSubmitModal = function() {
+        const modal = document.getElementById('confirm-submit-modal');
+        if (modal) modal.classList.add('hidden');
+    };
+
+    window.confirmAndSubmitQuiz = function() {
+        window.closeConfirmSubmitModal();
+        window.submitQuiz();
+    };
+
+    // NỘP BÀI SIÊU NHANH (MỞ KẾT QUẢ 0ms + ĐỒNG BỘ REST API TRONG ~200ms)
+    window.submitQuiz = function() {
+        if (!isQuizStarted) return; 
+        isQuizStarted = false; 
+        quizEndTime = new Date();
+        clearInterval(timerInterval);
+        window.closeConfirmSubmitModal();
+
+        const result = calculateScoreBreakdown(currentQuestions, userAnswers);
+        const scoreStr = result.total.toFixed(2);
+
+        const recordId = 'sub_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
+        const recordPayload = {
+            hoTen: currentStudent.hoTen,
+            lop: currentStudent.lop,
+            maDe: currentStudent.maDe,
+            tenDe: currentStudent.tenDe,
+            diem: result.total,
+            diemP1: result.part1Score,
+            diemP2: result.part2Score,
+            soCauDungP1: result.part1CorrectCount,
+            soYDungP2: result.part2CorrectItems,
+            thoiGian: new Date().toISOString(),
+            deviceId: deviceId,
+            answers: JSON.parse(JSON.stringify(userAnswers))
+        };
+        const recordWithId = { ...recordPayload, id: recordId };
+
+        // 1. Lưu ngay vào bộ nhớ & localStorage
+        lastSubmittedId = recordId;
+        saveLocalScore(recordWithId);
+        allScores = mergeScoreLists(allScores, [recordWithId]);
+
+        // 2. Mở trang kết quả + AI phân tích ngay lập tức
+        window.showModalResult(scoreStr, result);
+
+        // 3. Đẩy dữ liệu trực tiếp qua Firebase REST API (nhanh gấp ~10 lần WebSocket khởi động nguội)
+        const syncEl = document.getElementById('sync-status-badge');
+        if (syncEl) {
+            syncEl.className = "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-blue-100 text-blue-700 border border-blue-200 mt-3";
+            syncEl.innerText = "⏳ Đang lưu điểm lên Bảng xếp hạng...";
+        }
+
+        pushRemoteScoreFast(recordId, recordPayload, 4500)
+            .then(() => {
+                if (syncEl) {
+                    syncEl.className = "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-emerald-100 text-emerald-700 border border-emerald-300 mt-3";
+                    syncEl.innerText = "☁️ Đã lưu điểm lên Bảng xếp hạng trực tuyến!";
+                }
+                // Cập nhật lại cache nền ngay sau khi lưu thành công
+                fetchRemoteScoresFast(3000)
+                    .then(remoteList => { allScores = mergeScoreLists(remoteList, getLocalScores()); })
+                    .catch(() => {});
+            })
+            .catch((err) => {
+                console.warn("Đồng bộ Firebase chưa thành công:", err);
+                if (syncEl) {
+                    syncEl.className = "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-amber-100 text-amber-800 border border-amber-300 mt-3";
+                    syncEl.innerText = "💾 Đã lưu kết quả trên máy (kiểm tra mạng hoặc Rules Firebase)";
+                }
+            });
+    };
+
+    window.showModalResult = function(score, breakdown) {
+        showSection('result');
+        const aiHtml = buildAIAnalysisHTML(currentStudent.hoTen, breakdown);
+        const contentEl = document.getElementById('result-content');
+        if(contentEl) contentEl.innerHTML = `
+        <div class="flex items-center justify-between mb-4">
+            <button type="button" onclick="window.goHome()" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-xl font-bold hover:bg-gray-200 transition-colors shadow-sm border border-gray-200 text-sm flex items-center gap-2">🏠 Trang chủ</button>
+            <span class="text-xs font-extrabold text-slate-400 uppercase">${currentStudent.tenDe}</span>
+        </div>
+        <div class="text-center">
+            <div class="text-5xl sm:text-6xl mb-2 animate-bounce">🎉</div>
+            <h3 class="text-2xl sm:text-3xl font-black text-emerald-600 mb-1">Hoàn thành bài kiểm tra!</h3>
+            <p class="text-gray-600 mb-4 mt-1">
+                <span class="font-extrabold text-blue-700 text-lg sm:text-xl uppercase tracking-wider">${currentStudent.hoTen} - Lớp ${currentStudent.lop}</span>
+            </p>
+        </div>
+        <div class="bg-blue-50 border-2 border-blue-200 rounded-3xl p-5 sm:p-6 mb-5 shadow-inner text-center">
+            <div class="text-xs sm:text-sm text-blue-600 font-extrabold mb-1 uppercase tracking-widest">TỔNG ĐIỂM CỦA EM</div>
+            <div class="text-5xl sm:text-6xl font-black text-blue-700 drop-shadow-sm">${score} <span class="text-2xl text-gray-400">/ 10</span></div>
+            <div class="grid grid-cols-2 gap-3 mt-4 max-w-md mx-auto">
+                <div class="bg-white rounded-2xl p-3 border border-blue-100 shadow-sm">
+                    <div class="text-xs font-bold text-gray-500 uppercase">Phần I (24 câu)</div>
+                    <div class="text-lg font-black text-blue-600">${breakdown.part1Score} điểm</div>
+                    <div class="text-xs sm:text-sm text-gray-500 font-semibold">Đúng ${breakdown.part1CorrectCount}/24 câu</div>
+                </div>
+                <div class="bg-white rounded-2xl p-3 border border-purple-100 shadow-sm">
+                    <div class="text-xs font-bold text-gray-500 uppercase">Phần II (Đúng/Sai)</div>
+                    <div class="text-lg font-black text-indigo-600">${breakdown.part2Score} điểm</div>
+                    <div class="text-xs sm:text-sm text-gray-500 font-semibold">Đúng ${breakdown.part2CorrectItems}/16 ý</div>
+                </div>
+            </div>
+            <div><span id="sync-status-badge" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-emerald-100 text-emerald-700 border border-emerald-300 mt-3">💾 Đã lưu kết quả</span></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button type="button" onclick="window.reviewCurrentQuiz()" class="w-full py-3.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl font-extrabold shadow-md hover:shadow-lg transition-all text-base sm:text-lg">👀 Xem lại bài &amp; Giải thích</button>
+            <button type="button" onclick="window.viewScoresAction()" class="w-full py-3.5 bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-xl font-extrabold shadow-md hover:shadow-lg transition-all text-base sm:text-lg">🏆 Xem Bảng xếp hạng</button>
+        </div>
+        ${aiHtml}`;
+    };
+
+    // XEM LẠI BÀI VỪA LÀM
+    window.reviewCurrentQuiz = function() {
+        reviewReturnTarget = 'result';
+        const breakdown = calculateScoreBreakdown(currentQuestions, userAnswers);
+        renderReviewPage({
+            hoTen: currentStudent.hoTen,
+            lop: currentStudent.lop,
+            diem: breakdown.total,
+            diemP1: breakdown.part1Score,
+            diemP2: breakdown.part2Score,
+            thoiGian: new Date().toISOString()
+        }, currentQuestions, userAnswers);
+    };
+
+    // XEM LẠI BÀI TỪ BẢNG XẾP HẠNG
+    window.reviewFromLeaderboard = function(recordId) {
+        const rec = allScores.find(item => item.id === recordId);
+        if (!rec) return;
+        reviewReturnTarget = 'scores';
+        const qBank = testBanks[rec.maDe] || testBanks.bai12;
+        const ansMap = rec.answers || {};
+        const breakdown = calculateScoreBreakdown(qBank, ansMap);
+        renderReviewPage({
+            hoTen: rec.hoTen,
+            lop: rec.lop,
+            diem: rec.diem,
+            diemP1: rec.diemP1 !== undefined ? rec.diemP1 : breakdown.part1Score,
+            diemP2: rec.diemP2 !== undefined ? rec.diemP2 : breakdown.part2Score,
+            thoiGian: rec.thoiGian
+        }, qBank, ansMap);
+    };
+
+    window.backFromReview = function() {
+        if (reviewReturnTarget === 'scores') showSection('scores');
+        else showSection('result');
+    };
+
+    // RENDER TRANG XEM LẠI (TÁCH RÕ PHẦN 1 VÀ PHẦN 2, CHỮ GIẢI THÍCH TĂNG LÊN 2 ĐƠN VỊ)
+    function renderReviewPage(studentMeta, questionsList, answersMap) {
+        showSection('review');
+        const backBtn = document.getElementById('review-back-btn');
+        if (backBtn) {
+            backBtn.innerText = (reviewReturnTarget === 'scores') ? "🔙 Quay lại BXH" : "🔙 Quay lại kết quả";
+        }
+
+        const banner = document.getElementById('review-summary-banner');
+        if (banner) {
+            const dateStr = studentMeta.thoiGian ? new Date(studentMeta.thoiGian).toLocaleDateString('vi-VN') : '--/--/----';
+            banner.innerHTML = `
+                <div class="bg-gradient-to-r from-indigo-50 via-blue-50 to-purple-50 border-2 border-indigo-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+                    <div>
+                        <div class="text-xs font-extrabold text-indigo-500 uppercase tracking-wider">Bài làm của học sinh</div>
+                        <div class="text-lg sm:text-xl font-black text-slate-800 mt-0.5">${studentMeta.hoTen} <span class="text-blue-600">- Lớp ${studentMeta.lop}</span></div>
+                        <div class="text-xs sm:text-sm font-bold text-slate-500 mt-1">Ngày thi: ${dateStr}</div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="bg-white px-4 py-2 rounded-xl border border-indigo-200 text-center shadow-sm">
+                            <div class="text-[11px] font-bold text-gray-500 uppercase">Tổng điểm</div>
+                            <div class="text-2xl font-black text-red-600">${Number(studentMeta.diem).toFixed(2)}</div>
+                        </div>
+                        <div class="bg-white px-3 py-2 rounded-xl border border-blue-200 text-center shadow-sm">
+                            <div class="text-[11px] font-bold text-gray-500 uppercase">Phần 1 / Phần 2</div>
+                            <div class="text-sm font-black text-blue-700">${studentMeta.diemP1}đ / ${studentMeta.diemP2}đ</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        const container = document.getElementById('review-content');
+        if (!container) return;
+
+        const part1Questions = questionsList.filter(q => q.type === 'single');
+        const part2Questions = questionsList.filter(q => q.type === 'tf_cluster');
+
+        let html = '';
+
+        // ===== HEADER PHẦN 1 =====
+        html += `
+            <div class="flex items-center gap-3 p-4 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-md">
+                <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center font-black text-xl flex-shrink-0">I</div>
+                <div>
+                    <h3 class="text-lg sm:text-xl font-black uppercase tracking-wide">PHẦN 1. TRẮC NGHIỆM MỘT LỰA CHỌN</h3>
+                    <p class="text-sm text-blue-100 font-semibold">Gồm 24 câu hỏi — Mỗi câu trả lời đúng được 0.25 điểm</p>
+                </div>
+            </div>
+        `;
+
+        part1Questions.forEach((q) => {
+            let uAns = answersMap[q.id];
+            let isCorrect = uAns === q.correct;
+            let borderColor = isCorrect ? 'border-emerald-300 bg-emerald-50/70' : 'border-red-300 bg-red-50/70';
+            let statusText = '';
+            let statusClass = '';
+
+            if (uAns === undefined) {
+                statusText = '⚠️ Chưa làm';
+                statusClass = 'text-orange-600 bg-orange-50 border-orange-300';
+                borderColor = 'border-orange-300 bg-orange-50/70';
+            } else if (isCorrect) {
+                statusText = '✅ Chính xác (+0.25đ)';
+                statusClass = 'text-emerald-700 bg-emerald-100 border-emerald-300';
+            } else {
+                statusText = '❌ Làm sai';
+                statusClass = 'text-red-700 bg-red-100 border-red-300';
+            }
+
+            html += `<div class="p-4 sm:p-6 border-2 rounded-2xl shadow-sm ${borderColor} relative mt-5 text-left">`;
+            html += `<div class="inline-block sm:absolute sm:-top-4 sm:right-4 mb-2 sm:mb-0 px-3.5 py-1 rounded-full border-2 ${statusClass} font-bold text-xs sm:text-sm shadow-sm">${statusText}</div>`;
+            html += `<div class="font-bold text-base sm:text-xl text-slate-800 mb-4 leading-relaxed math-scroll">${q.question}</div>`;
+            html += `<div class="space-y-2">`;
+
+            q.options.forEach((opt, i) => {
+                let optBg = ''; let iconHtml = ''; let textStyle = 'font-medium';
+                if (q.correct === i) {
+                    optBg = 'bg-emerald-100 text-emerald-900 border-emerald-400 border-2 shadow-sm'; 
+                    iconHtml = '<div class="text-xl ml-auto pl-2 flex-shrink-0">✅</div>';
+                    textStyle = 'font-bold';
+                } else if (uAns === i && !isCorrect) {
+                    optBg = 'bg-red-50 text-red-900 border-red-300 border-2 opacity-80'; 
+                    iconHtml = '<div class="text-xl ml-auto pl-2 flex-shrink-0">❌</div>';
+                    textStyle = 'font-bold line-through decoration-red-500 decoration-2';
+                } else { 
+                    optBg = 'bg-white text-slate-700 border border-slate-200'; 
+                }
+
+                let letterBg = (q.correct === i) ? 'bg-emerald-200 text-emerald-800' : 
+                               ((uAns === i && !isCorrect) ? 'bg-red-200 text-red-800' : 'bg-slate-100');
+
+                html += `<div class="p-3 rounded-xl ${optBg} flex items-center gap-3">
+                            <div class="w-8 h-8 flex items-center justify-center rounded-lg ${letterBg} text-sm font-black shadow-sm flex-shrink-0">${String.fromCharCode(65 + i)}</div>
+                            <div class="${textStyle} flex-1 math-scroll text-left text-base sm:text-lg">${opt}</div>
+                            ${iconHtml}
+                        </div>`;
+            });
+            html += `</div>`;
+            if (q.explanation) {
+                html += `<div class="mt-4 pt-3.5 border-t-2 border-gray-200/80"><p class="text-base sm:text-lg font-black uppercase tracking-wider text-blue-700 mb-1.5">💡 Giải thích chuẩn khoa học:</p><p class="text-slate-800 font-medium text-lg sm:text-xl leading-relaxed math-scroll">${q.explanation}</p></div>`;
+            }
+            html += `</div>`;
+        });
+
+        // ===== PHÂN TÁCH RÕ RÀNG & HEADER PHẦN 2: PHẦN TRẢ LỜI ĐÚNG SAI =====
+        html += `
+            <div class="my-10 border-t-4 border-dashed border-purple-300 pt-8">
+                <div class="flex items-center gap-3 p-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md">
+                    <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center font-black text-xl flex-shrink-0">II</div>
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-black uppercase tracking-wide">PHẦN 2. PHẦN TRẢ LỜI ĐÚNG SAI</h3>
+                        <p class="text-sm text-indigo-100 font-semibold">Gồm 4 câu hỏi — Đúng 1 ý: 0.1đ | 2 ý: 0.25đ | 3 ý: 0.5đ | 4 ý: 1.0đ</p>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        part2Questions.forEach((q) => {
+            let correctSubCount = 0;
+            q.items.forEach(it => {
+                if (answersMap[q.id + '_' + it.id] === it.correct) correctSubCount++;
+            });
+            let subPts = 0;
+            if (correctSubCount === 1) subPts = 0.1;
+            else if (correctSubCount === 2) subPts = 0.25;
+            else if (correctSubCount === 3) subPts = 0.5;
+            else if (correctSubCount === 4) subPts = 1.0;
+
+            html += `<div class="p-4 sm:p-6 border-2 border-indigo-300 bg-indigo-50/70 rounded-2xl shadow-sm mb-6 text-left">`;
+            html += `<div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-600 text-white">Câu hỏi Đúng / Sai</span>
+                        <span class="text-xs sm:text-sm font-black px-3 py-1 rounded-full bg-white border-2 border-indigo-200 text-indigo-700">Đúng ${correctSubCount}/4 ý (+${subPts}đ)</span>
+                     </div>`;
+            html += `<div class="font-bold text-base sm:text-xl text-indigo-950 mb-4 leading-relaxed math-scroll">${q.context}</div>`;
+            html += `<div class="space-y-3.5">`;
+
+            q.items.forEach(item => {
+                let uAns = answersMap[q.id + '_' + item.id];
+                let isCorrect = uAns === item.correct;
+                let ansText = item.correct ? 'ĐÚNG' : 'SAI';
+                let statusText = '';
+                let statusColor = '';
+
+                if (uAns === undefined) {
+                    statusText = '⚠️ Chưa làm';
+                    statusColor = 'text-orange-600 border-orange-200 bg-orange-50';
+                } else if (isCorrect) {
+                    statusText = '✅ Chính xác';
+                    statusColor = 'text-emerald-700 border-emerald-200 bg-emerald-50';
+                } else {
+                    statusText = '❌ Làm sai';
+                    statusColor = 'text-red-700 border-red-200 bg-red-50';
+                }
+
+                html += `<div class="p-4 sm:p-5 bg-white border-2 border-indigo-100 rounded-xl shadow-sm">
+                    <div class="font-bold text-gray-800 math-scroll mb-3 text-base sm:text-lg">${item.text}</div>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-gray-100 pb-3 gap-2">
+                        <span class="text-sm sm:text-base font-bold text-gray-500">Đã chọn: <span class="${uAns === undefined ? 'text-gray-400' : (isCorrect ? 'text-emerald-600' : 'text-red-500 line-through decoration-2')} font-black uppercase">${uAns === undefined ? 'Chưa trả lời' : (uAns ? 'ĐÚNG' : 'SAI')}</span></span>
+                        <span class="font-black text-sm sm:text-base text-emerald-700 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-200">ĐÁP ÁN: ${ansText}</span>
+                        <span class="font-bold text-sm sm:text-base ${statusColor} px-3 py-1 rounded-lg border text-center">${statusText}</span>
+                    </div>
+                    <div class="mt-3 text-base sm:text-lg text-slate-800 font-medium leading-relaxed math-scroll"><span class="text-indigo-700 font-extrabold uppercase">Giải thích:</span> ${item.expl}</div>
+                </div>`;
+            });
+            html += `</div></div>`;
+        });
+
+        container.innerHTML = html;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /*================================================================================================
+      BẢNG XẾP HẠNG GỌN GÀNG:
+      - Phía trên: CHỈ hiển thị Tên học sinh, Điểm, Hạng mấy / Tổng và nút Xem lại
+      - Bảng dưới: STT (1,2,3...), Lớp, Họ và tên, Điểm, Ngày thi, Xem lại bài (không có cột Xếp thứ)
+      - Sắp xếp: Điểm cao -> thấp (cùng điểm xếp theo Lớp -> Tên học sinh A-Z)
+    =================================================================================================*/
+    function getVietnameseGivenName(fullName) {
+        if (!fullName) return '';
+        const parts = fullName.trim().split(/\s+/);
+        return parts[parts.length - 1] || '';
+    }
+
+    function compareByClassAndName(a, b) {
+        const classCmp = (a.lop || '').localeCompare(b.lop || '', 'vi', { numeric: true, sensitivity: 'base' });
+        if (classCmp !== 0) return classCmp;
+        const givenA = getVietnameseGivenName(a.hoTen);
+        const givenB = getVietnameseGivenName(b.hoTen);
+        const givenCmp = givenA.localeCompare(givenB, 'vi', { sensitivity: 'base' });
+        if (givenCmp !== 0) return givenCmp;
+        return (a.hoTen || '').localeCompare(b.hoTen || '', 'vi', { sensitivity: 'base' });
+    }
+
+    window.renderScores = function() {
+        const tbody = document.getElementById('scores-tbody');
+        const noScore = document.getElementById('no-scores');
+        const studentCard = document.getElementById('leaderboard-student-card');
+
+        if (!tbody) return;
+
+        // Sắp xếp toàn bảng: Điểm cao -> thấp, cùng điểm xếp theo Lớp -> Tên học sinh
+        const sortedList = [...allScores].sort((a, b) => {
+            if (b.diem !== a.diem) return b.diem - a.diem;
+            return compareByClassAndName(a, b);
+        });
+
+        // Tính hạng (cùng điểm thì cùng hạng)
+        const rankMap = {};
+        let currentRank = 0;
+        let prevScore = null;
+        sortedList.forEach((item, index) => {
+            if (prevScore === null || item.diem < prevScore) {
+                currentRank = index + 1;
+                prevScore = item.diem;
+            }
+            rankMap[item.id] = currentRank;
+        });
+
+        // Thẻ học sinh phía trên bảng xếp hạng: chỉ tên học sinh, điểm, hạng mấy/mấy và nút xem lại
+        if (studentCard) {
+            let myRecord = null;
+            if (lastSubmittedId) {
+                myRecord = sortedList.find(s => s.id === lastSubmittedId);
+            }
+            if (!myRecord) {
+                const myRecords = sortedList.filter(s => s.deviceId === deviceId);
+                if (myRecords.length > 0) myRecord = myRecords[0];
+            }
+
+            const totalStudents = sortedList.length;
+            if (myRecord) {
+                studentCard.innerHTML = `
+                    <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-pink-50 via-rose-50 to-orange-50 border-2 border-pink-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <div class="text-xs font-extrabold text-pink-600 uppercase tracking-wider">👤 Học sinh thi</div>
+                            <div class="text-lg sm:text-2xl font-black text-slate-800 mt-0.5">${myRecord.hoTen} <span class="text-blue-600">(${myRecord.lop})</span></div>
+                            <div class="text-sm sm:text-base font-bold text-slate-600 mt-1.5">
+                                Điểm: <span class="text-emerald-600 font-black text-base sm:text-lg">${Number(myRecord.diem).toFixed(2)}</span>
+                                <span class="mx-2 text-slate-300">|</span>
+                                Hạng: <span class="text-red-600 font-black text-base sm:text-lg">${rankMap[myRecord.id]} / ${totalStudents}</span>
+                            </div>
+                        </div>
+                        <button type="button" onclick="window.reviewFromLeaderboard('${myRecord.id}')" class="px-5 py-3 bg-indigo-600 hover:bg-indigo-700 text-white text-sm sm:text-base font-extrabold rounded-xl shadow-md transition-all flex-shrink-0">👀 Xem lại</button>
+                    </div>
+                `;
+            } else {
+                studentCard.innerHTML = '';
+            }
+        }
+
+        if (sortedList.length === 0) {
+            tbody.innerHTML = '';
+            if (noScore) noScore.classList.remove('hidden');
+            return;
+        }
+        if (noScore) noScore.classList.add('hidden');
+
+        // Bảng dữ liệu: STT (1,2,3...), Lớp, Họ và tên, Điểm, Ngày thi, Xem lại bài (đã bỏ cột Xếp thứ)
+        tbody.innerHTML = sortedList.map((s, idx) => {
+            const isMine = (s.id === lastSubmittedId) || (s.deviceId === deviceId);
+            const dateDisplay = s.thoiGian ? new Date(s.thoiGian).toLocaleDateString('vi-VN') : '--/--/----';
+
+            return `
+            <tr class="${isMine ? 'my-score-row' : 'hover:bg-slate-50'} transition-colors border-b border-slate-100">
+                <td class="px-3 sm:px-4 py-3.5 text-center font-black text-slate-600">${idx + 1}</td>
+                <td class="px-3 sm:px-4 py-3.5 text-center font-black text-blue-600">${s.lop}</td>
+                <td class="px-3 sm:px-4 py-3.5 font-extrabold text-slate-800">${s.hoTen} ${isMine ? '<span class="ml-1.5 bg-pink-500 text-white text-[11px] px-2 py-0.5 rounded-md">Em</span>' : ''}</td>
+                <td class="px-3 sm:px-4 py-3.5 text-center"><span class="font-black text-base sm:text-lg ${s.diem >= 5 ? 'text-emerald-600' : 'text-red-600'}">${Number(s.diem).toFixed(2)}</span></td>
+                <td class="px-3 sm:px-4 py-3.5 text-center text-xs sm:text-sm text-slate-500 font-bold">${dateDisplay}</td>
+                <td class="px-3 sm:px-4 py-3.5 text-center">
+                    <button type="button" onclick="window.reviewFromLeaderboard('${s.id}')" class="px-3.5 py-1.5 bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200 rounded-lg font-extrabold text-xs sm:text-sm transition-all shadow-sm">👀 Xem lại</button>
+                </td>
+            </tr>`;
+        }).join('');
+    };
+
+    function showSection(id) {
+        ['login', 'quiz', 'scores', 'result', 'review'].forEach(s => {
+            const el = document.getElementById(s + '-section');
+            if(el) el.classList.add('hidden');
+        });
+        const tgt = document.getElementById(id + '-section');
+        if(tgt) tgt.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startTimer(seconds) {
+        clearInterval(timerInterval);
+        const display = document.getElementById('timer');
+        if(!display) return;
+        let remaining = seconds;
+        const m0 = Math.floor(remaining / 60).toString().padStart(2, '0');
+        const s0 = (remaining % 60).toString().padStart(2, '0');
+        display.innerText = `${m0}:${s0}`;
+        timerInterval = setInterval(() => {
+            remaining--;
+            const m = Math.floor(remaining / 60).toString().padStart(2, '0');
+            const s = (remaining % 60).toString().padStart(2, '0');
+            display.innerText = `${m}:${s}`;
+            if (remaining <= 0) window.submitQuiz();
+        }, 1000);
+    }
+
+    try {
+        if (!localStorage.getItem('deviceId')) localStorage.setItem('deviceId', 'dev_' + Math.random().toString(36).substr(2) + Date.now());
+        deviceId = localStorage.getItem('deviceId');
+    } catch (e) { deviceId = 'dev_temp_' + Math.random().toString(36).substr(2); }
+
+    // Tải trước bảng xếp hạng ở nền ngay khi mở trang
+    prefetchScoresInBackground();
+  </script>
+ </body>
+</html>
