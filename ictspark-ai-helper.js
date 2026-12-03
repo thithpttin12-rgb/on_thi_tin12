@@ -6,26 +6,21 @@
   // =========================================================================
   const CONFIG = {
     WORKER_URL: "https://ictspark-ia.thithpttin12.workers.dev/",
-    LAB_URL: "/lab.html", // Đổi lại nếu trang Phòng Lab của bạn có tên file khác
+    LAB_URL: "/lab.html",
+    SHOW_LAB_BUTTON: true, // Đổi thành false nếu bạn chưa tải file lab.html lên GitHub
     MAX_WRONG_ITEMS: 5,
     REQUEST_TIMEOUT_MS: 25000,
-    CACHE_PREFIX: "ictspark_ai_tutor_v2_",
-    CACHE_TTL_MS: 7 * 24 * 60 * 60 * 1000, // Lưu đệm 7 ngày
-    LAB_SNIPPET_KEY: "ictspark_lab_snippet",
-
-    RESULT_KEYWORDS: [
-      "AI Phân Tích Khoa Học",
-      "AI Phân Tích & Gợi Ý Ôn Tập",
-      "Lộ Trình Học",
-      "Hoàn thành bài kiểm tra"
-    ]
+    CACHE_PREFIX: "ictspark_ai_helper_v3_",
+    CACHE_TTL_MS: 7 * 24 * 60 * 60 * 1000, // Lưu đệm 7 ngày (0 token khi bấm lại)
+    LAB_SNIPPET_KEY: "ictspark_lab_snippet"
   };
 
   const PANEL_ID = "ictspark-ai-helper-panel";
   const STYLE_ID = "ictspark-ai-helper-style";
+  let lastBreakdown = null;
 
   // =========================================================================
-  // 2. CSS ĐỒNG BỘ TÔNG XANH DƯƠNG & FONT BE VIETNAM PRO CỦA ICTSPARK
+  // 2. CSS ĐỒNG BỘ TÔNG XANH DƯƠNG & FONT BE VIETNAM PRO
   // =========================================================================
   function injectStyles() {
     if (document.getElementById(STYLE_ID)) return;
@@ -34,47 +29,57 @@
     style.textContent = `
       #${PANEL_ID} {
         margin-top: 20px;
+        padding-top: 18px;
+        border-top: 2px dashed #bfdbfe;
         font-family: 'Be Vietnam Pro', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
         text-align: left;
       }
       #${PANEL_ID} *, #${PANEL_ID} *::before, #${PANEL_ID} *::after {
         box-sizing: border-box;
       }
-      .isp-toolbar {
+      .isp-wrap {
         background: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 100%);
         border: 2px solid #93c5fd;
-        border-radius: 20px;
+        border-radius: 18px;
         padding: 16px;
         box-shadow: 0 6px 18px rgba(37, 99, 235, 0.08);
       }
-      .isp-toolbar-head {
+      .isp-top-row {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        flex-wrap: wrap;
         gap: 8px;
         margin-bottom: 12px;
       }
-      .isp-toolbar-title {
-        font-size: 14px;
+      .isp-top-title {
+        font-size: 13.5px;
         font-weight: 800;
         color: #1e40af;
         text-transform: uppercase;
         letter-spacing: 0.03em;
       }
-      .isp-toolbar-note {
-        font-size: 12px;
-        font-weight: 600;
-        color: #2563eb;
-        background: #ffffff;
-        border: 1px solid #bfdbfe;
-        padding: 3px 10px;
+      .isp-weak-badge {
+        font-size: 12.5px;
+        font-weight: 700;
+        padding: 4px 10px;
         border-radius: 999px;
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #b91c1c;
+      }
+      .isp-weak-badge.is-perfect {
+        background: #ecfdf5;
+        border-color: #a7f3d0;
+        color: #047857;
       }
       .isp-actions {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
+      }
+      .isp-actions.is-single {
+        grid-template-columns: 1fr;
       }
       .isp-btn {
         display: inline-flex;
@@ -82,95 +87,84 @@
         justify-content: center;
         gap: 8px;
         width: 100%;
-        min-height: 52px;
+        min-height: 54px;
         padding: 12px 16px;
         border-radius: 14px;
         font-size: 15px;
         font-weight: 800;
         line-height: 1.35;
-        text-decoration: none;
         text-align: center;
+        text-decoration: none;
         cursor: pointer;
         border: none;
-        transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+        transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
       }
-      .isp-btn:active {
-        transform: scale(0.985);
-      }
-      .isp-btn:disabled {
-        opacity: 0.72;
-        cursor: wait;
-      }
-      .isp-btn-primary {
-        background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      .isp-btn:active { transform: scale(0.985); }
+      .isp-btn:disabled { opacity: 0.72; cursor: wait; }
+      .isp-btn-ai {
+        background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
         color: #ffffff;
         box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
       }
-      .isp-btn-primary:hover:not(:disabled) {
-        box-shadow: 0 8px 20px rgba(37, 99, 235, 0.42);
+      .isp-btn-ai:hover:not(:disabled) {
         transform: translateY(-1px);
+        box-shadow: 0 8px 20px rgba(37, 99, 235, 0.42);
       }
-      .isp-btn-secondary {
+      .isp-btn-lab {
         background: #ffffff;
         color: #1d4ed8;
         border: 2px solid #3b82f6;
-        box-shadow: 0 4px 10px rgba(37, 99, 235, 0.08);
       }
-      .isp-btn-secondary:hover {
+      .isp-btn-lab:hover {
         background: #dbeafe;
         transform: translateY(-1px);
       }
       .isp-card {
         display: none;
-        margin-top: 16px;
+        margin-top: 14px;
         background: #ffffff;
-        border: 2px solid #93c5fd;
-        border-radius: 20px;
+        border: 2px solid #60a5fa;
+        border-radius: 18px;
         overflow: hidden;
-        box-shadow: 0 10px 26px rgba(30, 64, 175, 0.1);
+        box-shadow: 0 10px 24px rgba(30, 64, 175, 0.1);
         animation: ispFadeIn 0.22s ease-out;
       }
-      .isp-card.is-visible {
-        display: block;
-      }
-      .isp-card-header {
+      .isp-card.is-open { display: block; }
+      .isp-card-head {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 10px;
-        padding: 14px 18px;
-        background: linear-gradient(135deg, #1e40af 0%, #2563eb 60%, #0284c7 100%);
+        gap: 8px;
+        padding: 13px 18px;
+        background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 60%, #0284c7 100%);
         color: #ffffff;
       }
-      .isp-card-title {
+      .isp-card-head h5 {
         margin: 0;
         font-size: 16px;
         font-weight: 800;
-        line-height: 1.35;
       }
-      .isp-badge {
+      .isp-tag {
         font-size: 12px;
         font-weight: 700;
-        padding: 4px 10px;
+        padding: 3px 10px;
         border-radius: 999px;
-        background: rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.22);
         color: #ffffff;
-        white-space: nowrap;
       }
       .isp-card-body {
-        padding: 18px;
+        padding: 16px 18px;
         color: #0f172a;
         font-size: 16px;
         line-height: 1.7;
       }
-      .isp-loading {
+      .isp-loading-row {
         display: flex;
         align-items: center;
         gap: 12px;
         color: #1d4ed8;
         font-weight: 700;
-        font-size: 15px;
       }
       .isp-spinner {
         width: 22px;
@@ -181,28 +175,25 @@
         animation: ispSpin 0.8s linear infinite;
         flex-shrink: 0;
       }
-      .isp-section-label {
-        font-size: 14px;
+      .isp-subhead {
+        font-size: 14.5px;
         font-weight: 800;
         text-transform: uppercase;
-        letter-spacing: 0.03em;
         color: #1d4ed8;
         margin: 0 0 10px;
       }
-      .isp-list {
-        margin: 0 0 16px;
+      .isp-bullets {
+        margin: 0 0 14px;
         padding-left: 22px;
         list-style-type: disc;
       }
-      .isp-list li {
-        margin-bottom: 10px;
-        color: #1e293b;
+      .isp-bullets li {
+        margin-bottom: 8px;
         font-weight: 500;
+        color: #1e293b;
       }
-      .isp-list li::marker {
-        color: #2563eb;
-      }
-      .isp-code {
+      .isp-bullets li::marker { color: #2563eb; }
+      .isp-code-chip {
         display: inline;
         padding: 1px 6px;
         border-radius: 6px;
@@ -214,56 +205,41 @@
         font-weight: 700;
         word-break: break-word;
       }
-      .isp-advice {
-        background: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 100%);
+      .isp-advice-box {
+        background: #eff6ff;
         border: 1.5px solid #bfdbfe;
         border-left: 5px solid #2563eb;
         border-radius: 12px;
-        padding: 14px 16px;
+        padding: 13px 15px;
         color: #1e3a8a;
-        font-size: 15.5px;
         font-weight: 500;
-        line-height: 1.65;
       }
-      .isp-advice strong {
-        color: #1d4ed8;
-        font-weight: 800;
-      }
-      .isp-error {
+      .isp-error-box {
         background: #fef2f2;
         border: 1.5px solid #fecaca;
         border-radius: 12px;
-        padding: 14px 16px;
+        padding: 12px 14px;
         color: #991b1b;
-        font-size: 14.5px;
         font-weight: 600;
+        font-size: 14.5px;
+        line-height: 1.6;
       }
-      @keyframes ispSpin {
-        to { transform: rotate(360deg); }
-      }
+      @keyframes ispSpin { to { transform: rotate(360deg); } }
       @keyframes ispFadeIn {
         from { opacity: 0; transform: translateY(6px); }
         to { opacity: 1; transform: translateY(0); }
       }
       @media (max-width: 640px) {
-        .isp-actions {
-          grid-template-columns: 1fr;
-        }
-        .isp-btn {
-          font-size: 14.5px;
-          padding: 12px 14px;
-        }
-        .isp-card-body {
-          padding: 14px;
-          font-size: 15px;
-        }
+        .isp-actions { grid-template-columns: 1fr; }
+        .isp-btn { font-size: 14.5px; padding: 12px; }
+        .isp-card-body { padding: 14px; font-size: 15px; }
       }
     `;
     document.head.appendChild(style);
   }
 
   // =========================================================================
-  // 3. TIỆN ÍCH XỬ LÝ CHUỖI, BẢO MẬT HTML & BỘ NHỚ ĐỆM LOCALSTORAGE
+  // 3. TIỆN ÍCH XỬ LÝ CHUỖI, CHỐNG XSS & BỘ NHỚ ĐỆM LOCALSTORAGE
   // =========================================================================
   function cleanText(str) {
     return String(str || "").replace(/\s+/g, " ").trim();
@@ -292,42 +268,33 @@
 
   function formatRichText(raw) {
     let safe = escapeHtml(raw);
-    safe = safe.replace(/`([^`]+)`/g, '<code class="isp-code">$1</code>');
+    safe = safe.replace(/`([^`]+)`/g, '<code class="isp-code-chip">$1</code>');
     safe = safe.replace(
       /(&lt;\/?[a-zA-Z!][a-zA-Z0-9-]*(?:\s+[^&]*?)?\/?&gt;)/g,
-      '<code class="isp-code">$1</code>'
+      '<code class="isp-code-chip">$1</code>'
     );
     return safe;
   }
 
-  function hashString(str) {
-    let hash = 5381;
+  function hashKey(str) {
+    let h = 5381;
     for (let i = 0; i < str.length; i++) {
-      hash = ((hash << 5) + hash + str.charCodeAt(i)) >>> 0;
+      h = ((h << 5) + h + str.charCodeAt(i)) >>> 0;
     }
-    return hash.toString(36);
-  }
-
-  function buildCacheKey(lessonTitle, scoreText, wrongItems) {
-    const pageKey = (window.location.pathname || "index").toLowerCase();
-    const signature = wrongItems
-      .map((w) => `${w.label}|${w.question.slice(0, 50)}`)
-      .sort()
-      .join("||");
-    return CONFIG.CACHE_PREFIX + hashString(`${pageKey}::${lessonTitle}::${scoreText}::${signature}`);
+    return h.toString(36);
   }
 
   function readCache(key) {
     try {
-      const raw = window.localStorage.getItem(key);
+      const raw = localStorage.getItem(key);
       if (!raw) return null;
-      const parsed = JSON.parse(raw);
-      if (!parsed || !parsed.data) return null;
-      if (Date.now() - (parsed.savedAt || 0) > CONFIG.CACHE_TTL_MS) {
-        window.localStorage.removeItem(key);
+      const obj = JSON.parse(raw);
+      if (!obj || !obj.data) return null;
+      if (Date.now() - (obj.savedAt || 0) > CONFIG.CACHE_TTL_MS) {
+        localStorage.removeItem(key);
         return null;
       }
-      return parsed.data;
+      return obj.data;
     } catch (_) {
       return null;
     }
@@ -335,327 +302,269 @@
 
   function writeCache(key, data) {
     try {
-      window.localStorage.setItem(key, JSON.stringify({ savedAt: Date.now(), data }));
-    } catch (_) {
-      // Bỏ qua nếu trình duyệt chặn hoặc đầy localStorage
-    }
+      localStorage.setItem(key, JSON.stringify({ savedAt: Date.now(), data }));
+    } catch (_) {}
   }
 
   // =========================================================================
-  // 4. ĐỌC DỮ LIỆU BÀI LÀM TỪ TRANG HIỆN TẠI (KHÔNG PHỤ THUỘC TÊN BIẾN RIÊNG)
+  // 4. ĐỌC DỮ LIỆU BÀI LÀM & LỌC TỐI ĐA 5 CÂU SAI CỦA CHUYÊN ĐỀ YẾU NHẤT
   // =========================================================================
-  function readPageQuizState() {
-    let questions = null;
-    let answers = null;
-    let student = null;
+  function getPageState() {
+    let questions = [];
+    let answers = {};
+    let topicMeta = {};
+    let student = {};
 
-    // Các file bai1.html..bai28.html dùng biến chung ở phạm vi script toàn cục
-    try {
-      if (typeof currentQuestions !== "undefined" && Array.isArray(currentQuestions) && currentQuestions.length > 0) {
-        questions = currentQuestions;
-      }
-    } catch (_) {}
+    try { if (typeof currentQuestions !== "undefined" && Array.isArray(currentQuestions)) questions = currentQuestions; } catch (_) {}
+    try { if (typeof userAnswers !== "undefined" && userAnswers) answers = userAnswers; } catch (_) {}
+    try { if (typeof TOPIC_META !== "undefined" && TOPIC_META) topicMeta = TOPIC_META; } catch (_) {}
+    try { if (typeof currentStudent !== "undefined" && currentStudent) student = currentStudent; } catch (_) {}
 
-    try {
-      if (typeof userAnswers !== "undefined" && userAnswers && typeof userAnswers === "object") {
-        answers = userAnswers;
-      }
-    } catch (_) {}
-
-    try {
-      if (typeof currentStudent !== "undefined" && currentStudent && typeof currentStudent === "object") {
-        student = currentStudent;
-      }
-    } catch (_) {}
-
-    return { questions, answers, student };
+    return { questions, answers, topicMeta, student };
   }
 
-  function detectLessonTitle() {
-    const { student } = readPageQuizState();
-    if (student && cleanText(student.tenDe)) {
-      return cleanText(student.tenDe);
-    }
-
+  function detectLessonTitle(student) {
+    if (student && cleanText(student.tenDe)) return cleanText(student.tenDe);
     const quizTitle = document.getElementById("quiz-title");
-    if (quizTitle && cleanText(quizTitle.textContent)) {
-      return cleanText(quizTitle.textContent);
-    }
-
+    if (quizTitle && cleanText(quizTitle.textContent)) return cleanText(quizTitle.textContent);
     const h1 = document.querySelector("h1");
-    if (h1 && cleanText(h1.textContent)) {
-      return cleanText(h1.textContent);
-    }
-
+    if (h1 && cleanText(h1.textContent)) return cleanText(h1.textContent);
     return cleanText(document.title.split("|")[0].replace(/\s*-\s*Tin học 12\s*$/i, "")) || "Tin học 12";
   }
 
-  function detectScoreText(resultEl) {
-    const scopeText = cleanText(resultEl ? resultEl.textContent : "");
-    const m1 = scopeText.match(/(\d+(?:[.,]\d+)?)\s*\/\s*10/);
-    if (m1 && m1[1]) {
-      return `${m1[1].replace(",", ".")}/10`;
+  function pickEvenly(arr, count) {
+    if (count <= 0 || arr.length === 0) return [];
+    if (arr.length <= count) return arr.slice();
+    if (count === 1) return [arr[0]];
+    const out = [];
+    const step = (arr.length - 1) / (count - 1);
+    for (let i = 0; i < count; i++) {
+      out.push(arr[Math.round(i * step)]);
     }
-
-    const m2 = scopeText.match(/(?:tổng\s*điểm|điểm(?:\s*của\s*em)?)\s*[:\-]?\s*(\d+(?:[.,]\d+)?)/i);
-    if (m2 && m2[1]) {
-      return `${m2[1].replace(",", ".")}/10`;
-    }
-
-    return "Chưa xác định";
+    return out;
   }
 
-  // Chọn tối đa maxCount câu sai tiêu biểu: ưu tiên đa dạng chuyên đề & cân đối Phần I / Phần II
-  function pickRepresentativeWrongItems(rawItems, maxCount) {
-    if (rawItems.length <= maxCount) return rawItems;
-
-    const selected = [];
-    const usedIndices = new Set();
-
-    // Bước 1: Lấy mỗi chuyên đề (topic) 1 câu đại diện trước (ưu tiên có cả Phần I và Phần II)
-    const seenTopics = new Set();
-    rawItems.forEach((item, idx) => {
-      if (selected.length >= maxCount) return;
-      const t = item._topic || "";
-      if (t && !seenTopics.has(t)) {
-        seenTopics.add(t);
-        usedIndices.add(idx);
-        selected.push(item);
-      }
-    });
-
-    // Bước 2: Đảm bảo có ít nhất 1 câu Phần II (nếu học sinh có sai Phần II)
-    const hasPart2Selected = selected.some((x) => /Phần\s*II/i.test(x.label));
-    if (!hasPart2Selected) {
-      const p2Idx = rawItems.findIndex((x, idx) => !usedIndices.has(idx) && /Phần\s*II/i.test(x.label));
-      if (p2Idx !== -1) {
-        if (selected.length >= maxCount) selected.pop();
-        usedIndices.add(p2Idx);
-        selected.push(rawItems[p2Idx]);
-      }
-    }
-
-    // Bước 3: Bổ sung rải đều các câu còn lại cho đủ maxCount
-    const remaining = rawItems.filter((_, idx) => !usedIndices.has(idx));
-    const need = maxCount - selected.length;
-    if (need > 0 && remaining.length > 0) {
-      if (remaining.length <= need) {
-        selected.push(...remaining);
-      } else if (need === 1) {
-        selected.push(remaining[0]);
-      } else {
-        const step = (remaining.length - 1) / (need - 1);
-        for (let i = 0; i < need; i++) {
-          selected.push(remaining[Math.round(i * step)]);
-        }
-      }
-    }
-
-    return selected.slice(0, maxCount);
-  }
-
-  // Lưu mã HTML/CSS câu Phần II sai đầu tiên để Phòng Lab có thể nạp sẵn nếu hỗ trợ
-  function saveFirstWrongCodeForLab(questions, answers) {
-    try {
-      for (const q of questions) {
-        if (q.type !== "tf_cluster" || !q.context || !Array.isArray(q.items)) continue;
-        const hasWrong = q.items.some((it) => answers[q.id + "_" + it.id] !== it.correct);
-        if (!hasWrong) continue;
-
-        const tmp = document.createElement("div");
-        tmp.innerHTML = q.context;
-        const pre = tmp.querySelector("pre, code.code-block");
-        if (pre && pre.textContent && pre.textContent.trim().length > 15) {
-          window.localStorage.setItem(
-            CONFIG.LAB_SNIPPET_KEY,
-            JSON.stringify({
-              lessonTitle: detectLessonTitle(),
-              code: pre.textContent.trim(),
-              savedAt: Date.now()
-            })
-          );
-          return;
-        }
-      }
-    } catch (_) {}
-  }
-
-  // TẦNG 1: Lấy chính xác từ dữ liệu câu hỏi & bài làm trên trang (chuẩn mẫu bai14.html)
-  function collectWrongFromQuizState() {
-    const { questions, answers } = readPageQuizState();
-    if (!questions || !answers) return null;
-
-    saveFirstWrongCodeForLab(questions, answers);
-
-    const rawWrong = [];
+  function analyzeLessonResult(resultEl) {
+    const { questions, answers, topicMeta, student } = getPageState();
+    const lessonTitle = detectLessonTitle(student);
     const letters = ["A", "B", "C", "D", "E", "F"];
+
+    const byTopic = {};
+    const part1AllWrong = [];
+    const part2AllWrongMap = new Map();
+
+    const ensureTopic = (key) => {
+      const k = key || "general";
+      if (!byTopic[k]) {
+        const metaName =
+          (topicMeta[k] && topicMeta[k].name) ||
+          (lastBreakdown && Array.isArray(lastBreakdown.topicStats) &&
+            (lastBreakdown.topicStats.find((t) => t.key === k) || {}).name) ||
+          "Kiến thức trọng tâm bài học";
+        byTopic[k] = {
+          key: k,
+          name: metaName,
+          total: 0,
+          correct: 0,
+          wrongItems: [],
+          codeSnippet: ""
+        };
+      }
+      return byTopic[k];
+    };
+
+    let totalItems = 0;
+    let totalWrong = 0;
+    let fallbackCodeSnippet = "";
 
     questions.forEach((q, qIdx) => {
       if (q.type === "single" || (Array.isArray(q.options) && typeof q.correct === "number")) {
+        totalItems++;
+        const bucket = ensureTopic(q.topic);
+        bucket.total++;
         const uAns = answers[q.id];
-        if (uAns !== q.correct) {
+        if (uAns === q.correct) {
+          bucket.correct++;
+        } else {
+          totalWrong++;
           const num = q.num || qIdx + 1;
-          const questionText = truncate(
-            stripHtml(q.question).replace(/^Câu\s*\d+\s*[.:]\s*/i, ""),
-            220
-          );
-          const optText = Array.isArray(q.options) && q.options[q.correct] !== undefined
-            ? stripHtml(q.options[q.correct])
-            : "";
-          const letter = letters[q.correct] ? `${letters[q.correct]}. ` : "";
-
-          rawWrong.push({
+          part1AllWrong.push(num);
+          const qText = truncate(stripHtml(q.question).replace(/^Câu\s*\d+\s*[.:]\s*/i, ""), 210);
+          const optText = q.options && q.options[q.correct] !== undefined ? stripHtml(q.options[q.correct]) : "";
+          const prefix = letters[q.correct] ? `${letters[q.correct]}. ` : "";
+          bucket.wrongItems.push({
             label: `Phần I - Câu ${num}`,
-            question: questionText,
-            correctAnswer: truncate(`${letter}${optText}`, 140),
-            _topic: q.topic || ""
+            question: qText,
+            correctAnswer: truncate(prefix + optText, 140)
           });
         }
       } else if (q.type === "tf_cluster" && Array.isArray(q.items)) {
         const num = q.num || qIdx + 1;
-        q.items.forEach((item, sIdx) => {
-          const itemKey = item.id || String.fromCharCode(97 + sIdx);
-          const uAns = answers[`${q.id}_${itemKey}`];
-          if (uAns !== item.correct) {
-            const stmtText = truncate(
-              stripHtml(item.text).replace(/^[a-dA-D]\s*[.)]\s*/, ""),
-              220
-            );
-            const ansWord = item.correct ? "Đúng" : "Sai";
-            const explShort = item.expl
-              ? stripHtml(item.expl).replace(/^(ĐÚNG|SAI)\s*[.:]\s*/i, "")
-              : "";
-            const correctAnswer = explShort
-              ? truncate(`${ansWord} — ${explShort}`, 150)
-              : ansWord;
+        let clusterCode = "";
+        if (q.context) {
+          const tmp = document.createElement("div");
+          tmp.innerHTML = q.context;
+          const pre = tmp.querySelector("pre.code-block, pre");
+          if (pre && pre.textContent.trim().length > 15) {
+            clusterCode = pre.textContent.trim();
+          }
+        }
 
-            rawWrong.push({
-              label: `Phần II - Câu ${num} ý ${itemKey}`,
-              question: stmtText,
-              correctAnswer,
-              _topic: item.topic || q.topic || ""
+        q.items.forEach((item, sIdx) => {
+          totalItems++;
+          const bucket = ensureTopic(item.topic || q.topic);
+          bucket.total++;
+          const itemId = item.id || String.fromCharCode(97 + sIdx);
+          const uAns = answers[`${q.id}_${itemId}`];
+          if (uAns === item.correct) {
+            bucket.correct++;
+          } else {
+            totalWrong++;
+            if (!part2AllWrongMap.has(num)) part2AllWrongMap.set(num, []);
+            part2AllWrongMap.get(num).push(itemId);
+
+            if (clusterCode && !bucket.codeSnippet) bucket.codeSnippet = clusterCode;
+            if (clusterCode && !fallbackCodeSnippet) fallbackCodeSnippet = clusterCode;
+
+            const stmt = truncate(stripHtml(item.text).replace(/^[a-dA-D]\s*[.)]\s*/, ""), 210);
+            const ansWord = item.correct ? "Đúng" : "Sai";
+            const expl = item.expl ? stripHtml(item.expl).replace(/^(ĐÚNG|SAI)\s*[.:]\s*/i, "") : "";
+            bucket.wrongItems.push({
+              label: `Phần II - Câu ${num} ý ${itemId}`,
+              question: stmt,
+              correctAnswer: expl ? truncate(`${ansWord} — ${expl}`, 140) : ansWord
             });
           }
         });
       }
     });
 
-    return pickRepresentativeWrongItems(rawWrong, CONFIG.MAX_WRONG_ITEMS).map(
-      ({ label, question, correctAnswer }) => ({ label, question, correctAnswer })
-    );
-  }
+    // Chuyên đề yếu nhất (% thấp nhất; nếu bằng % thì ưu tiên chuyên đề sai nhiều câu hơn)
+    const topicsWithErrors = Object.values(byTopic)
+      .filter((t) => t.total > 0 && t.wrongItems.length > 0)
+      .map((t) => ({ ...t, pct: Math.round((t.correct / t.total) * 100) }))
+      .sort((a, b) => (a.pct !== b.pct ? a.pct - b.pct : b.wrongItems.length - a.wrongItems.length));
 
-  // TẦNG 2 (Dự phòng): Đọc tóm tắt lỗi sai trực tiếp từ giao diện #result-content nếu trang dùng cấu trúc biến khác
-  function collectWrongFromResultDOM(resultEl) {
-    if (!resultEl) return [];
-    const rawWrong = [];
-    const cards = resultEl.querySelectorAll(".bg-white.p-4.rounded-2xl, [class*='rounded-2xl']");
+    const weakest = topicsWithErrors[0] || null;
 
-    cards.forEach((card) => {
-      const txt = cleanText(card.textContent);
-      if (!/Câu sai\s*\/\s*chưa làm/i.test(txt)) return;
-
-      const titleEl = card.querySelector("span.font-extrabold, h5, h4, strong");
-      const topicName = titleEl ? cleanText(titleEl.textContent) : "Nội dung bài học";
-
-      const p1Match = txt.match(/Phần\s*1\s*:\s*Câu\s*([0-9,\s]+)/i);
-      if (p1Match && p1Match[1]) {
-        p1Match[1]
-          .split(",")
-          .map((s) => s.trim())
-          .filter(Boolean)
-          .forEach((num) => {
-            rawWrong.push({
-              label: `Phần I - Câu ${num}`,
-              question: `Câu ${num} thuộc chuyên đề: ${topicName}`,
-              correctAnswer: `Kiến thức cốt lõi về ${topicName}`,
-              _topic: topicName
-            });
-          });
+    // Chỉ lấy tối đa 5 câu sai thuộc chuyên đề yếu nhất (cân đối Phần I & Phần II)
+    let selectedWrongItems = [];
+    if (weakest) {
+      const list = weakest.wrongItems;
+      if (list.length <= CONFIG.MAX_WRONG_ITEMS) {
+        selectedWrongItems = list;
+      } else {
+        const p1 = list.filter((x) => !/Phần\s*II/i.test(x.label));
+        const p2 = list.filter((x) => /Phần\s*II/i.test(x.label));
+        let p1Take = Math.min(p1.length, Math.ceil(CONFIG.MAX_WRONG_ITEMS / 2));
+        const p2Take = Math.min(p2.length, CONFIG.MAX_WRONG_ITEMS - p1Take);
+        p1Take = Math.min(p1.length, CONFIG.MAX_WRONG_ITEMS - p2Take);
+        selectedWrongItems = [...pickEvenly(p1, p1Take), ...pickEvenly(p2, p2Take)];
       }
-
-      const p2Match = txt.match(/Phần\s*2\s*:\s*([^•]+)/i);
-      if (p2Match && p2Match[1]) {
-        const regex = /Câu\s*(\d+)\s*\(([^)]+)\)/gi;
-        let m;
-        while ((m = regex.exec(p2Match[1])) !== null) {
-          const qNum = m[1];
-          const subs = m[2].split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
-          subs.forEach((sub) => {
-            rawWrong.push({
-              label: `Phần II - Câu ${qNum} ý ${sub}`,
-              question: `Ý ${sub} câu ${qNum} (Đúng/Sai) thuộc chuyên đề: ${topicName}`,
-              correctAnswer: `Kiến thức cốt lõi về ${topicName}`,
-              _topic: topicName
-            });
-          });
-        }
-      }
-    });
-
-    return pickRepresentativeWrongItems(rawWrong, CONFIG.MAX_WRONG_ITEMS).map(
-      ({ label, question, correctAnswer }) => ({ label, question, correctAnswer })
-    );
-  }
-
-  function getWrongItems(resultEl) {
-    const fromState = collectWrongFromQuizState();
-    if (Array.isArray(fromState)) {
-      return fromState;
     }
-    return collectWrongFromResultDOM(resultEl);
+
+    // Lưu sẵn đoạn mã HTML/CSS câu sai sang localStorage cho Phòng Lab
+    const snippetToSave = (weakest && weakest.codeSnippet) || fallbackCodeSnippet;
+    if (snippetToSave) {
+      try {
+        localStorage.setItem(
+          CONFIG.LAB_SNIPPET_KEY,
+          JSON.stringify({
+            lessonTitle,
+            topicKey: weakest ? weakest.key : "",
+            topicName: weakest ? weakest.name : "",
+            code: snippetToSave,
+            savedAt: Date.now()
+          })
+        );
+      } catch (_) {}
+    }
+
+    let scoreVal = "";
+    if (lastBreakdown && typeof lastBreakdown.total === "number") {
+      scoreVal = `${lastBreakdown.total.toFixed(2)}/10`;
+    } else if (resultEl) {
+      const m = cleanText(resultEl.textContent).match(/(\d+(?:[.,]\d+)?)\s*\/\s*10/);
+      scoreVal = m ? `${m[1].replace(",", ".")}/10` : "Chưa xác định";
+    }
+
+    const scoreText =
+      totalItems > 0
+        ? `${scoreVal} (sai/chưa làm ${totalWrong}/${totalItems} ý)`
+        : scoreVal;
+
+    const groupedSummary = {
+      part1: part1AllWrong,
+      part2: Array.from(part2AllWrongMap.entries()).map(([q, items]) => ({ q, items }))
+    };
+
+    return {
+      lessonTitle,
+      scoreText,
+      groupedSummary,
+      totalWrong,
+      weakest,
+      wrongItems: selectedWrongItems
+    };
   }
 
   // =========================================================================
-  // 5. GỌI CLOUDFLARE WORKER & HIỂN THỊ KẾT QUẢ CHUYÊN SÂU
+  // 5. GỌI CLOUDFLARE WORKER ictspark-ia & HIỂN THỊ KẾT QUẢ
   // =========================================================================
-  function parseBullets(phanCanOn) {
-    if (Array.isArray(phanCanOn)) {
-      return phanCanOn.map((s) => cleanText(s).replace(/^[-*•]\s*/, "")).filter(Boolean);
+  function parseBullets(text) {
+    if (Array.isArray(text)) {
+      return text.map((s) => cleanText(s).replace(/^[-*•]\s*/, "")).filter(Boolean);
     }
-    return String(phanCanOn || "")
+    return String(text || "")
       .split(/\r?\n/)
       .map((line) => line.trim())
       .filter(Boolean)
       .map((line) => line.replace(/^[-*•]\s*/, ""));
   }
 
-  function renderLoading(cardEl) {
-    cardEl.classList.add("is-visible");
+  function renderLoading(cardEl, weakest) {
+    cardEl.classList.add("is-open");
+    const targetText = weakest
+      ? `chuyên đề "${escapeHtml(weakest.name)}" (${weakest.pct}%)`
+      : "bài làm của em";
     cardEl.innerHTML = `
-      <div class="isp-card-header">
-        <h4 class="isp-card-title">🤖 Gia sư AI chuyên sâu — ICT Spark</h4>
-        <span class="isp-badge">Đang phân tích</span>
+      <div class="isp-card-head">
+        <h5>🤖 Gia sư AI Chuyên Sâu — ICT Spark</h5>
+        <span class="isp-tag">Đang phân tích</span>
       </div>
       <div class="isp-card-body">
-        <div class="isp-loading">
+        <div class="isp-loading-row">
           <div class="isp-spinner"></div>
-          <span>Gia sư AI đang phân tích các câu em làm sai để rút ra phần kiến thức cốt lõi cần ôn...</span>
+          <span>⏳ Gia sư AI đang phân tích chuyên sâu ${targetText}...</span>
         </div>
       </div>
     `;
   }
 
-  function renderResult(cardEl, data, fromCache) {
+  function renderAIResult(cardEl, data, weakest, fromCache) {
     const bullets = parseBullets(data.phan_can_on);
-    const bulletHtml = bullets.length
+    const listHtml = bullets.length
       ? bullets.map((item) => `<li>${formatRichText(item)}</li>`).join("")
-      : `<li>Em hãy xem lại các khái niệm, cú pháp và quy tắc trọng tâm trong bài học này nhé.</li>`;
+      : `<li>Em hãy ôn kỹ các khái niệm, cú pháp và quy tắc trọng tâm trong bài học này nhé.</li>`;
 
     const advice =
       cleanText(data.loi_khuyen_hoc) ||
-      "Em hãy ôn kỹ các kiến thức cốt lõi phía trên, đối chiếu phần Giải thích rồi sang Phòng Lab thực hành lại nhé.";
+      "Em hãy ôn kỹ kiến thức cốt lõi phía trên, xem lại mục Giải thích rồi thực hành lại nhé.";
 
-    cardEl.classList.add("is-visible");
+    const subHeading = weakest
+      ? `🎯 Kiến thức cốt lõi cần ôn — ${escapeHtml(weakest.name)}`
+      : "🎯 Kiến thức cốt lõi cần ôn";
+
+    cardEl.classList.add("is-open");
     cardEl.innerHTML = `
-      <div class="isp-card-header">
-        <h4 class="isp-card-title">🤖 Gia sư AI chuyên sâu — Kiến thức cốt lõi cần ôn</h4>
-        <span class="isp-badge">${fromCache ? "⚡ Tải tức thì (0 token)" : "✨ Gia sư AI"}</span>
+      <div class="isp-card-head">
+        <h5>🤖 Gia sư AI Chuyên Sâu — Phần Cốt Lõi Cần Ôn</h5>
+        <span class="isp-tag">${fromCache ? "⚡ Tải tức thì (0 token)" : "✨ Gia sư AI"}</span>
       </div>
       <div class="isp-card-body">
-        <div class="isp-section-label">📌 Phần cốt lõi em cần củng cố ngay</div>
-        <ul class="isp-list">${bulletHtml}</ul>
-        <div class="isp-advice">
+        <div class="isp-subhead">${subHeading}</div>
+        <ul class="isp-bullets">${listHtml}</ul>
+        <div class="isp-advice-box">
           <strong>💡 Lời khuyên học tập:</strong> ${formatRichText(advice)}
         </div>
       </div>
@@ -663,50 +572,61 @@
   }
 
   function renderError(cardEl, message) {
-    cardEl.classList.add("is-visible");
+    cardEl.classList.add("is-open");
     cardEl.innerHTML = `
-      <div class="isp-card-header">
-        <h4 class="isp-card-title">🤖 Gia sư AI chuyên sâu — ICT Spark</h4>
-        <span class="isp-badge">Thông báo</span>
+      <div class="isp-card-head">
+        <h5>🤖 Gia sư AI Chuyên Sâu — ICT Spark</h5>
+        <span class="isp-tag">Thông báo</span>
       </div>
       <div class="isp-card-body">
-        <div class="isp-error">
-          Không thể kết nối Gia sư AI lúc này: ${escapeHtml(message)}. Em hãy chờ vài giây rồi bấm thử lại nhé!
-        </div>
+        <div class="isp-error-box">⚠️ ${message}</div>
       </div>
     `;
   }
 
-  async function handleAskAI(btnEl, cardEl, resultContainer) {
-    const lessonTitle = detectLessonTitle();
-    const scoreText = detectScoreText(resultContainer);
-    const wrongItems = getWrongItems(resultContainer);
-
-    // Điểm tuyệt đối (không sai câu nào) -> phản hồi tức thì, tốn 0 token
-    if (wrongItems.length === 0) {
-      renderResult(
+  async function handleAskAI(btnEl, cardEl, analysis) {
+    // Nếu đúng 100% -> hiện kết quả ngay (0 token)
+    if (!analysis.wrongItems.length) {
+      renderAIResult(
         cardEl,
         {
-          phan_can_on: `- Em đã làm chính xác toàn bộ các câu hỏi của ${lessonTitle} và nắm vững kiến thức cốt lõi của bài!`,
-          loi_khuyen_hoc: "Em hãy sang Phòng Lab để tự tay gõ và thử nghiệm mở rộng thêm các đoạn mã của bài học này nhé."
+          phan_can_on: `- Em đã hoàn thành chính xác 100% các câu hỏi của ${analysis.lessonTitle}! Không phát hiện lỗ hổng kiến thức nào.`,
+          loi_khuyen_hoc: "Em có thể sang Phòng Lab thực hành mở rộng mã nguồn hoặc chuyển sang bài học tiếp theo nhé."
         },
+        null,
         true
       );
       cardEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
       return;
     }
 
-    // Kiểm tra bộ nhớ đệm localStorage -> nếu đã phân tích tổ hợp lỗi này thì hiện ngay trong 0,1 giây
-    const cacheKey = buildCacheKey(lessonTitle, scoreText, wrongItems);
+    // Kiểm tra bộ nhớ đệm localStorage theo bài học + chuyên đề + tổ hợp câu sai
+    const pageKey = (window.location.pathname || "lesson").toLowerCase();
+    const sig = analysis.wrongItems.map((w) => w.label).sort().join("|");
+    const cacheKey =
+      CONFIG.CACHE_PREFIX +
+      hashKey(`${pageKey}::${analysis.lessonTitle}::${analysis.weakest ? analysis.weakest.key : ""}::${sig}`);
+
     const cached = readCache(cacheKey);
     if (cached) {
-      renderResult(cardEl, cached, true);
+      renderAIResult(cardEl, cached, analysis.weakest, true);
+      cardEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      return;
+    }
+
+    // Cảnh báo rõ nếu đang mở file trực tiếp trên máy tính (Worker chỉ cho phép miền ictspark.io.vn)
+    const host = (window.location.hostname || "").toLowerCase();
+    if (window.location.protocol === "file:" || (host && host !== "ictspark.io.vn" && host !== "www.ictspark.io.vn")) {
+      renderError(
+        cardEl,
+        `Cloudflare Worker chỉ cho phép kết nối từ tên miền chính <strong>https://ictspark.io.vn</strong>. Bạn hãy đẩy file lên GitHub và mở trang qua <strong>https://ictspark.io.vn</strong> để dùng Gia sư AI nhé!`
+      );
       cardEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
       return;
     }
 
     btnEl.disabled = true;
-    renderLoading(cardEl);
+    renderLoading(cardEl, analysis.weakest);
     cardEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
 
     const controller = new AbortController();
@@ -714,9 +634,10 @@
 
     try {
       const payload = {
-        lessonTitle,
-        scoreText,
-        wrongItems
+        lessonTitle: analysis.lessonTitle,
+        scoreText: analysis.scoreText,
+        groupedSummary: analysis.groupedSummary,
+        wrongItems: analysis.wrongItems
       };
 
       const res = await fetch(CONFIG.WORKER_URL, {
@@ -728,7 +649,7 @@
 
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        throw new Error(data.error || `Máy chủ phản hồi mã lỗi ${res.status}`);
+        throw new Error(data.error || `Máy chủ phản hồi lỗi (${res.status})`);
       }
 
       const normalized = {
@@ -737,12 +658,12 @@
       };
 
       writeCache(cacheKey, normalized);
-      renderResult(cardEl, normalized, false);
+      renderAIResult(cardEl, normalized, analysis.weakest, false);
     } catch (err) {
       const msg =
         err && err.name === "AbortError"
-          ? "Kết nối quá thời gian chờ do mạng chậm"
-          : (err && err.message) || "Đã có lỗi xảy ra";
+          ? "Kết nối quá thời gian chờ do mạng chậm. Em hãy chờ vài giây rồi bấm thử lại nhé!"
+          : `${escapeHtml((err && err.message) || "Không thể kết nối Gia sư AI")}. Em hãy kiểm tra mạng rồi bấm thử lại sau vài giây nhé!`;
       renderError(cardEl, msg);
     } finally {
       window.clearTimeout(timer);
@@ -751,92 +672,90 @@
   }
 
   // =========================================================================
-  // 6. TỰ ĐỘNG PHÁT HIỆN BẢNG KẾT QUẢ & CHÈN KHU VỰC NÚT BẤM
+  // 6. TỰ ĐỘNG CHÈN VÀO NGAY DƯỚI KHUNG LỜI NHẮN / 3 BƯỚC LẤY LẠI GỐC
   // =========================================================================
-  function isVisible(el) {
-    if (!el || el.nodeType !== 1) return false;
-    if (el.classList && el.classList.contains("hidden")) return false;
-    const style = window.getComputedStyle(el);
-    if (style.display === "none" || style.visibility === "hidden") return false;
-    return true;
-  }
-
-  function findResultContainer() {
-    // Ưu tiên 1: Cấu trúc chuẩn của bai1.html..bai28.html (#result-section > #result-content)
-    const resultSection = document.getElementById("result-section");
-    const resultContent = document.getElementById("result-content");
-    if (resultSection && resultContent && isVisible(resultSection) && cleanText(resultContent.textContent).length > 30) {
-      return resultContent;
-    }
-
-    // Ưu tiên 2: Dự phòng tìm theo từ khóa tiêu đề báo cáo AI trên giao diện
-    const headings = document.querySelectorAll("h2, h3, h4, h5");
-    for (const h of headings) {
-      if (h.closest(`#${PANEL_ID}`)) continue;
-      if (!isVisible(h)) continue;
-      const txt = cleanText(h.textContent).toLowerCase();
-      if (CONFIG.RESULT_KEYWORDS.some((kw) => txt.includes(kw.toLowerCase()))) {
-        const container = h.closest("#result-content, .glass-card, section, article") || h.parentElement;
-        if (container && container !== document.body && isVisible(container)) {
-          return container;
-        }
-      }
-    }
-
-    return null;
-  }
-
-  function buildLabUrl() {
+  function buildLabLink(weakest) {
+    const params = new URLSearchParams();
     const match = (window.location.pathname || "").match(/(bai\d+)/i);
-    if (!match) return CONFIG.LAB_URL;
-    const sep = CONFIG.LAB_URL.includes("?") ? "&" : "?";
-    return `${CONFIG.LAB_URL}${sep}from=${encodeURIComponent(match[1].toLowerCase())}`;
+    if (match) params.set("from", match[1].toLowerCase());
+    if (weakest) {
+      params.set("topic", weakest.key);
+      params.set("topicName", weakest.name);
+    }
+    const qs = params.toString();
+    return qs ? `${CONFIG.LAB_URL}?${qs}` : CONFIG.LAB_URL;
+  }
+
+  function findInsertContainer(resultContent) {
+    // Khối lớn "AI Phân Tích Khoa Học & Lộ Trình Học" trong bai1.html..bai28.html
+    const aiSectionBox = resultContent.querySelector(".border-indigo-200");
+    if (aiSectionBox && !aiSectionBox.closest(`#${PANEL_ID}`)) {
+      return aiSectionBox;
+    }
+    return resultContent;
   }
 
   function ensurePanelInjected() {
-    const resultContainer = findResultContainer();
-    if (!resultContainer) return;
-
-    // Nếu panel đã nằm trong chính resultContainer hiện tại thì không chèn trùng
-    if (resultContainer.querySelector(`#${PANEL_ID}`)) return;
-
-    // Xóa panel cũ nếu còn sót ở vị trí khác
-    const stray = document.getElementById(PANEL_ID);
-    if (stray) stray.remove();
+    const resultSection = document.getElementById("result-section");
+    const resultContent = document.getElementById("result-content");
+    if (!resultSection || !resultContent || resultSection.classList.contains("hidden")) return;
+    if (cleanText(resultContent.textContent).length < 30) return;
+    if (resultContent.querySelector(`#${PANEL_ID}`)) return;
 
     injectStyles();
+
+    const analysis = analyzeLessonResult(resultContent);
+    const labUrl = buildLabLink(analysis.weakest);
+
+    const badgeHtml = analysis.weakest
+      ? `<span class="isp-weak-badge">🎯 Yếu nhất: ${escapeHtml(analysis.weakest.name)} (${analysis.weakest.pct}%)</span>`
+      : `<span class="isp-weak-badge is-perfect">🌟 Đạt 100% các chuyên đề</span>`;
+
+    const labBtnHtml = CONFIG.SHOW_LAB_BUTTON
+      ? `<a href="${escapeHtml(labUrl)}" class="isp-btn isp-btn-lab" id="isp-open-lab-btn">💻 Sang Phòng Lab thực hành sửa lỗi ngay</a>`
+      : "";
 
     const panel = document.createElement("div");
     panel.id = PANEL_ID;
     panel.innerHTML = `
-      <div class="isp-toolbar">
-        <div class="isp-toolbar-head">
-          <span class="isp-toolbar-title">🚀 Trợ lý AI &amp; Thực hành chuyên sâu</span>
-          <span class="isp-toolbar-note">ICT Spark 12</span>
+      <div class="isp-wrap">
+        <div class="isp-top-row">
+          <span class="isp-top-title">🚀 Gia sư AI chuyên sâu &amp; Thực hành</span>
+          ${badgeHtml}
         </div>
-        <div class="isp-actions">
-          <button type="button" class="isp-btn isp-btn-primary" id="isp-ask-ai-btn">
-            🤖 Nhờ Gia sư AI chuyên sâu chỉ ra phần cốt lõi cần ôn
+        <div class="isp-actions ${CONFIG.SHOW_LAB_BUTTON ? "" : "is-single"}">
+          <button type="button" class="isp-btn isp-btn-ai" id="isp-ask-ai-btn">
+            🤖 Nhờ Gia sư AI phân tích chuyên sâu &amp; gợi ý ôn phần yếu nhất
           </button>
-          <a href="${escapeHtml(buildLabUrl())}" class="isp-btn isp-btn-secondary" id="isp-open-lab-btn">
-            💻 Sang Phòng Lab thực hành sửa lỗi ngay
-          </a>
+          ${labBtnHtml}
         </div>
+        <div class="isp-card" id="isp-ai-result-card" aria-live="polite"></div>
       </div>
-      <div class="isp-card" id="isp-ai-result-card" aria-live="polite"></div>
     `;
 
-    // Gắn ngay cuối #result-content (dưới khối AI Phân Tích & Gợi Ý Ôn Tập)
-    resultContainer.appendChild(panel);
+    // Đặt ngay cuối khung "AI Phân Tích Khoa Học & Lộ Trình Học" (dưới mục Lời nhắn / 3 bước nhỏ)
+    const targetBox = findInsertContainer(resultContent);
+    targetBox.appendChild(panel);
 
     const askBtn = panel.querySelector("#isp-ask-ai-btn");
-    const resultCard = panel.querySelector("#isp-ai-result-card");
-    askBtn.addEventListener("click", () => handleAskAI(askBtn, resultCard, resultContainer));
+    const cardEl = panel.querySelector("#isp-ai-result-card");
+    askBtn.addEventListener("click", () => handleAskAI(askBtn, cardEl, analysis));
   }
 
-  function startObserver() {
-    ensurePanelInjected();
+  // Bắt trực tiếp dữ liệu breakdown khi showModalResult chạy
+  if (typeof window.showModalResult === "function") {
+    const origShowModalResult = window.showModalResult;
+    window.showModalResult = function (score, breakdown) {
+      lastBreakdown = breakdown || null;
+      const out = origShowModalResult.apply(this, arguments);
+      window.requestAnimationFrame(ensurePanelInjected);
+      return out;
+    };
+  }
 
+  // Dự phòng MutationObserver cho mọi bài học
+  function startWatcher() {
+    ensurePanelInjected();
     let queued = false;
     const observer = new MutationObserver(() => {
       if (queued) return;
@@ -846,18 +765,17 @@
         ensurePanelInjected();
       });
     });
-
     observer.observe(document.body, {
       childList: true,
       subtree: true,
       attributes: true,
-      attributeFilter: ["class", "style"]
+      attributeFilter: ["class"]
     });
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", startObserver);
+    document.addEventListener("DOMContentLoaded", startWatcher);
   } else {
-    startObserver();
+    startWatcher();
   }
 })();
