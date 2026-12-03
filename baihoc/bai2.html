@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi" class="w-full m-0 p-0">
+<html lang="vi">
  <head>
   <meta charset="UTF-8">
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
@@ -67,22 +67,16 @@
 
     html {
       width: 100%;
-      height: auto;
       margin: 0;
       padding: 0;
-      overflow-x: hidden;
-      overflow-y: auto;
       -webkit-text-size-adjust: 100%;
     }
 
     body {
       width: 100%;
-      height: auto;
       min-height: 100vh;
       margin: 0;
       padding: 0;
-      overflow-x: hidden;
-      overflow-y: visible;
       -webkit-overflow-scrolling: touch;
       font-family: 'Be Vietnam Pro', sans-serif;
       background: #eef2ff;
@@ -102,6 +96,8 @@
 
     #app {
       width: 100%;
+      max-width: 100vw;
+      overflow-x: clip;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -227,6 +223,7 @@
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.45);
     }
 
+    /* Thanh trên ghim gọn, không chiếm chỗ nội dung */
     .sticky-quiz-header {
       position: sticky;
       top: 0;
@@ -235,28 +232,22 @@
       border-bottom: 2px solid #e2e8f0;
     }
 
-    .mobile-sticky-footer {
-      padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    .modal-bottom-safe {
+      padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
     }
-    .mobile-quiz-spacer {
-      padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px));
-    }
-    @media (min-width: 640px) {
-      .mobile-quiz-spacer {
-        padding-bottom: 0;
-      }
-      .mobile-sticky-footer {
-        padding-bottom: 0;
-      }
+
+    .table-scroll-touch {
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y;
     }
   </style>
  </head>
  <body>
- <div id="app" class="p-0 sm:p-4 md:p-8">
+ <div id="app" class="p-0 sm:p-4 md:p-8 pb-12 sm:pb-10">
 
    <!-- TRANG ĐĂNG NHẬP -->
    <div id="login-section" class="w-full max-w-md mx-auto flex flex-col justify-center flex-grow">
-    <div class="glass-card rounded-none sm:rounded-3xl p-5 sm:p-8 flex flex-col justify-center min-h-[100dvh] sm:min-h-0 border-t-8 border-blue-600 bg-white relative">
+    <div class="glass-card rounded-none sm:rounded-3xl p-5 sm:p-8 flex flex-col justify-center min-h-screen sm:min-h-0 border-t-8 border-blue-600 bg-white relative">
      <div class="text-center mb-6">
       <div class="flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-3.5 rounded-full border-4 border-yellow-400 bg-red-600 shadow-lg">
           <span class="text-white font-black text-3xl sm:text-4xl tracking-tighter">HS</span>
@@ -264,15 +255,17 @@
       <h1 class="text-2xl sm:text-3xl font-black text-red-600 mb-1.5 leading-tight">BÀI 2: TRÍ TUỆ NHÂN TẠO TRONG KHOA HỌC VÀ ĐỜI SỐNG</h1>
      </div>
 
-     <div id="login-form" class="space-y-4">
+     <form id="login-form" autocomplete="off" onsubmit="event.preventDefault(); window.startQuizAction();" class="space-y-4">
+      <input type="text" name="fake_user_trap" tabindex="-1" aria-hidden="true" autocomplete="username" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;">
+
       <div class="flex flex-col sm:flex-row gap-3.5">
           <div class="w-full sm:flex-1">
                <label for="hoTen" class="block text-sm font-bold text-gray-700 mb-1.5">Họ và tên học sinh</label>
-               <input type="text" id="hoTen" maxlength="50" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all font-semibold" placeholder="VD: Nguyễn Văn An">
+               <input type="text" id="hoTen" name="hs_hoten_nocache" maxlength="50" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all font-semibold" placeholder="VD: Nguyễn Văn An">
           </div>
           <div class="w-full sm:w-1/3">
                <label for="lop" class="block text-sm font-bold text-gray-700 mb-1.5">Lớp</label>
-               <input type="text" id="lop" maxlength="10" class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all font-semibold uppercase" placeholder="12A6">
+               <input type="text" id="lop" name="hs_lop_nocache" maxlength="10" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all font-semibold uppercase" placeholder="12A6">
           </div>
       </div>
 
@@ -291,8 +284,8 @@
 
       <div id="login-error" class="hidden bg-red-100 border-2 border-red-300 text-red-700 font-bold text-sm p-3.5 rounded-xl text-center shadow-sm leading-snug"></div>
 
-      <button type="button" onclick="window.startQuizAction()" id="start-btn" class="w-full py-4 mt-2 bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-extrabold rounded-2xl shadow-xl text-lg sm:text-xl tracking-wide"> 🚀 BẮT ĐẦU LÀM BÀI </button>
-     </div>
+      <button type="submit" id="start-btn" class="w-full py-4 mt-2 bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-extrabold rounded-2xl shadow-xl text-lg sm:text-xl tracking-wide"> 🚀 BẮT ĐẦU LÀM BÀI </button>
+     </form>
 
      <div class="mt-5 text-center pb-4 sm:pb-0">
          <button onclick="window.viewScoresAction()" id="view-scores-btn" type="button" class="text-red-600 font-extrabold hover:text-red-800 py-2 px-4 rounded-xl text-base sm:text-lg">🏆 Xem bảng xếp hạng</button>
@@ -300,11 +293,11 @@
     </div>
    </div>
 
-   <!-- PHẦN LÀM BÀI THI -->
-   <div id="quiz-section" class="w-full max-w-4xl mx-auto hidden flex-grow flex flex-col">
-    <div class="glass-card rounded-none sm:rounded-3xl flex flex-col flex-grow relative border-t-4 sm:border-t-8 border-blue-600 bg-white min-h-[100dvh] sm:min-h-0">
+   <!-- PHẦN LÀM BÀI THI (CÂU HỎI VÀ NÚT ĐIỀU HƯỚNG GẮN LIỀN THÀNH MỘT KHỐI, CUỘN TỰ NHIÊN 100%) -->
+   <div id="quiz-section" class="w-full max-w-4xl mx-auto hidden">
+    <div class="glass-card rounded-none sm:rounded-3xl border-t-4 sm:border-t-8 border-blue-600 bg-white">
 
-     <!-- THANH TRÊN GHIM VỮNG CHẮC -->
+     <!-- THANH TRÊN -->
      <div class="sticky-quiz-header px-3.5 py-2.5 sm:px-8 sm:pt-6 sm:pb-4 sm:rounded-t-3xl">
       <div class="flex items-center justify-between gap-2">
        <div class="flex items-center gap-2.5 min-w-0">
@@ -341,18 +334,19 @@
       </div>
      </div>
 
-     <!-- NỘI DUNG CÂU HỎI -->
-     <div class="p-4 sm:p-8 flex-grow mobile-quiz-spacer">
+     <!-- NỘI DUNG CÂU HỎI + NÚT CÂU TRƯỚC / TIẾP THEO GẮN CHẶT NGAY BÊN DƯỚI -->
+     <div class="p-4 sm:p-8 pb-8 sm:pb-8">
       <div id="question-container" class="w-full max-w-full"></div>
-      <div id="network-error" class="hidden bg-red-100 text-red-700 p-4 rounded-xl mt-4 text-center font-bold text-sm border-2 border-red-300 mb-4 shadow-sm"></div>
-     </div>
+      <div id="network-error" class="hidden bg-red-100 text-red-700 p-4 rounded-xl mt-4 text-center font-bold text-sm border-2 border-red-300 shadow-sm"></div>
 
-     <!-- THANH ĐIỀU HƯỚNG GHIM DƯỚI ĐÁY TRÊN ĐIỆN THOẠI -->
-     <div id="nav-buttons" class="fixed bottom-0 left-0 right-0 sm:static z-30 bg-white border-t-2 border-slate-200 px-3.5 pt-3 sm:px-8 sm:pb-8 sm:pt-5 flex gap-2.5 sm:gap-4 shadow-[0_-4px_16px_rgba(15,23,42,0.08)] sm:shadow-none mobile-sticky-footer sm:rounded-b-3xl">
+      <!-- THANH ĐIỀU HƯỚNG GẮN LIỀN NGAY DƯỚI ĐÁP ÁN CUỐI -->
+      <div id="nav-buttons" class="mt-6 pt-5 border-t-2 border-slate-100 flex gap-2.5 sm:gap-4">
         <button type="button" id="prev-btn" onclick="window.prevQuestion()" class="flex-1 py-3.5 sm:py-4 bg-slate-500 text-white font-extrabold text-base sm:text-xl rounded-2xl shadow hidden">⬅ Câu trước</button>
         <button type="button" id="next-btn" onclick="window.nextQuestion()" class="flex-1 py-3.5 sm:py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-extrabold text-base sm:text-xl rounded-2xl shadow">Tiếp theo ➔</button>
         <button type="button" id="submit-btn" onclick="window.requestSubmitQuiz()" class="flex-1 py-3.5 sm:py-4 bg-gradient-to-r from-green-500 to-emerald-600 text-white font-extrabold text-base sm:text-xl rounded-2xl shadow hidden">✅ NỘP BÀI NGAY</button>
+      </div>
      </div>
+
     </div>
    </div>
 
@@ -369,28 +363,27 @@
        </div>
    </div>
 
-   <!-- POPUP GIẢI THÍCH TỨC THÌ -->
-   <div id="feedback-modal" class="fixed inset-0 hidden flex items-end sm:items-center justify-center bg-black/65 p-0 sm:p-4 z-50">
-       <div class="bg-blue-50 border-t-4 sm:border-4 border-blue-400 rounded-t-3xl sm:rounded-3xl w-full max-w-3xl shadow-2xl transform translate-y-4 sm:translate-y-0 opacity-0 flex flex-col max-h-[88dvh]" id="feedback-modal-content">
-           <div class="p-4 sm:p-7 flex-1 min-h-0 overflow-y-auto overscroll-contain" style="-webkit-overflow-scrolling: touch;">
-               <div class="w-12 h-1.5 bg-blue-200 rounded-full mx-auto mb-3 sm:hidden"></div>
+   <!-- POPUP GIẢI THÍCH TỨC THÌ (GẮN CHẶT NÚT ĐÃ HIỂU & TIẾP TỤC VÀO CÙNG MỘT KHỐI LIỀN MẠCH) -->
+   <div id="feedback-modal" class="fixed inset-0 hidden overflow-y-auto overscroll-contain bg-black/65 p-3 sm:p-5 z-50" style="-webkit-overflow-scrolling: touch;">
+       <div class="min-h-full flex items-center justify-center py-2">
+           <div class="bg-blue-50 border-4 border-blue-400 rounded-3xl w-full max-w-3xl shadow-2xl transform translate-y-4 opacity-0 p-4 sm:p-7 modal-bottom-safe" id="feedback-modal-content">
                <div id="feedback-header" class="text-center mb-4"></div>
                <div id="feedback-body" class="text-black font-extrabold text-base sm:text-lg leading-relaxed text-left"></div>
-           </div>
-           <div class="p-3.5 sm:p-4 bg-white border-t-2 border-blue-100 sm:rounded-b-2xl mobile-sticky-footer">
-               <button type="button" onclick="window.closeFeedbackModal()" class="w-full py-3.5 sm:py-4 bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-black text-base sm:text-xl rounded-xl shadow uppercase tracking-wider">Đã hiểu &amp; Tiếp tục ➔</button>
+               <div class="mt-5 pt-4 border-t-2 border-blue-200/80">
+                   <button type="button" onclick="window.closeFeedbackModal()" class="w-full py-3.5 sm:py-4 bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-black text-base sm:text-xl rounded-2xl shadow-lg uppercase tracking-wider">Đã hiểu &amp; Tiếp tục ➔</button>
+               </div>
            </div>
        </div>
    </div>
 
    <!-- TRANG KẾT QUẢ + AI PHÂN TÍCH -->
-   <div id="result-section" class="w-full max-w-4xl mx-auto hidden flex flex-col justify-center flex-grow pb-0 sm:pb-8 relative">
-    <div class="glass-card rounded-none sm:rounded-3xl p-4 sm:p-8 flex flex-col justify-start border-t-8 border-green-500 bg-white relative min-h-[100dvh] sm:min-h-0" id="result-content"></div>
+   <div id="result-section" class="w-full max-w-4xl mx-auto hidden">
+    <div class="glass-card rounded-none sm:rounded-3xl p-4 sm:p-8 border-t-8 border-green-500 bg-white relative" id="result-content"></div>
    </div>
 
    <!-- TRANG XEM LẠI BÀI LÀM -->
-   <div id="review-section" class="w-full max-w-4xl mx-auto hidden flex-grow flex flex-col relative">
-    <div class="glass-card rounded-none sm:rounded-3xl p-4 sm:p-8 flex flex-col flex-grow border-t-8 border-indigo-600 bg-white relative min-h-[100dvh] sm:min-h-0">
+   <div id="review-section" class="w-full max-w-4xl mx-auto hidden">
+    <div class="glass-card rounded-none sm:rounded-3xl p-4 sm:p-8 border-t-8 border-indigo-600 bg-white relative">
      <div class="flex flex-wrap items-center justify-between mb-5 pb-4 border-b-2 border-gray-100 gap-2.5">
       <div class="flex gap-2">
           <button type="button" onclick="window.goHome()" class="px-3.5 py-2.5 bg-gray-100 text-gray-700 rounded-xl font-bold shadow-sm border border-gray-200 flex items-center gap-1.5 text-sm">🏠 Trang chủ</button>
@@ -399,43 +392,36 @@
       <h2 class="text-lg sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">👀 Xem Lại Bài Làm</h2>
      </div>
 
-     <!-- Tóm tắt học sinh đang xem lại -->
      <div id="review-summary-banner" class="mb-5"></div>
-
-     <!-- Nội dung câu hỏi tách rõ Phần 1 và Phần 2 -->
      <div id="review-content" class="space-y-5 w-full max-w-full pb-6"></div>
     </div>
    </div>
 
-   <!-- TRANG BẢNG XẾP HẠNG -->
-   <div id="scores-section" class="w-full max-w-5xl mx-auto hidden flex-grow flex flex-col relative">
-    <div class="glass-card rounded-none sm:rounded-3xl p-4 sm:p-8 flex flex-col flex-grow border-t-8 border-orange-500 bg-white w-full max-w-full relative min-h-[100dvh] sm:min-h-0">
+   <!-- TRANG BẢNG XẾP HẠNG (1 DÒNG CHUẨN NHƯ MÁY TÍNH, VUỐT NGANG MƯỢT TRÊN ĐIỆN THOẠI) -->
+   <div id="scores-section" class="w-full max-w-5xl mx-auto hidden">
+    <div class="glass-card rounded-none sm:rounded-3xl p-4 sm:p-8 border-t-8 border-orange-500 bg-white w-full max-w-full relative">
 
      <div class="mb-4 sm:mb-5 flex flex-wrap items-center justify-between gap-3 border-b-2 border-gray-100 pb-4">
       <div class="flex items-center gap-2">
           <button type="button" onclick="window.goHome()" class="px-3.5 py-2.5 bg-gray-100 text-gray-700 rounded-xl font-bold shadow-sm border border-gray-200 flex items-center gap-1.5 text-sm sm:text-base">🏠 Trang chủ</button>
           <span id="scores-sync-indicator" class="hidden text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1.5 rounded-full border border-blue-200">🔄 Đang đồng bộ...</span>
       </div>
-      <h2 class="text-xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-red-600">🏆 Bảng xếp hạng</h2>
+      <h2 class="text-xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-red-600">🏆 BẢNG XẾP HẠNG</h2>
      </div>
 
-     <!-- THẺ THÔNG TIN HỌC SINH THI -->
      <div id="leaderboard-student-card" class="mb-4 sm:mb-5"></div>
 
-     <!-- DANH SÁCH DẠNG THẺ CHO ĐIỆN THOẠI -->
-     <div id="scores-mobile-list" class="sm:hidden space-y-3 pb-6"></div>
-
-     <!-- BẢNG DỮ LIỆU CHO MÁY TÍNH / TABLET -->
-     <div class="hidden sm:block overflow-x-auto rounded-xl border border-slate-200 flex-grow shadow-inner bg-white/60 w-full">
+     <div class="sm:hidden text-xs font-bold text-slate-400 text-right mb-1.5">← Vuốt ngang bảng để xem đầy đủ →</div>
+     <div class="overflow-x-auto table-scroll-touch rounded-xl border border-slate-200 shadow-inner bg-white/60 w-full">
       <table class="w-full text-sm sm:text-base whitespace-nowrap min-w-max">
        <thead class="bg-gradient-to-r from-orange-500 to-red-500 text-white">
         <tr>
-         <th class="px-4 py-4 text-center font-extrabold">STT</th>
-         <th class="px-4 py-4 text-center font-extrabold">Lớp</th>
-         <th class="px-4 py-4 text-left font-extrabold">Họ và tên</th>
-         <th class="px-4 py-4 text-center font-extrabold">Điểm</th>
-         <th class="px-4 py-4 text-center font-extrabold">Ngày thi</th>
-         <th class="px-4 py-4 text-center font-extrabold">Xem lại bài</th>
+         <th class="px-3 sm:px-4 py-3.5 sm:py-4 text-center font-extrabold">STT</th>
+         <th class="px-3 sm:px-4 py-3.5 sm:py-4 text-center font-extrabold">Lớp</th>
+         <th class="px-3 sm:px-4 py-3.5 sm:py-4 text-left font-extrabold">Họ và tên</th>
+         <th class="px-3 sm:px-4 py-3.5 sm:py-4 text-center font-extrabold">Điểm</th>
+         <th class="px-3 sm:px-4 py-3.5 sm:py-4 text-center font-extrabold">Ngày thi</th>
+         <th class="px-3 sm:px-4 py-3.5 sm:py-4 text-center font-extrabold">Xem lại bài</th>
         </tr>
        </thead>
        <tbody id="scores-tbody" class="bg-white/90 divide-y divide-gray-100"></tbody>
@@ -503,7 +489,7 @@
 
     /*================================================================================================
       NGÂN HÀNG CÂU HỎI: TIN HỌC 12 - BÀI 2: TRÍ TUỆ NHÂN TẠO TRONG KHOA HỌC VÀ ĐỜI SỐNG
-      Phân bố đáp án Phần I: 6A (0), 6B (1), 6C (2), 6D (3) — Không lặp quy luật
+      Phân bố đáp án Phần I: 6A (0), 6B (1), 6C (2), 6D (3) — Không trộn đề
     =================================================================================================*/
     const bai2_data = [
         {
@@ -1343,6 +1329,7 @@
     };
 
     window.goHome = function() {
+        document.body.style.overflow = '';
         if(document.getElementById('hoTen')) document.getElementById('hoTen').value = '';
         if(document.getElementById('lop')) document.getElementById('lop').value = '';
         const errDiv = document.getElementById('login-error');
@@ -1365,13 +1352,23 @@
         return Object.keys(userAnswers).length;
     }
 
-    // CHỌN ĐÁP ÁN PHẦN I VÀ PHẦN II
+    // CHỌN ĐÁP ÁN PHẦN I VÀ PHẦN II (GIỮ NGUYÊN VỊ TRÍ CUỘN KHI BẤM Ý a, b, c, d)
     window.selectAnswer = function(qId, val, type) {
+        const savedScrollY = window.scrollY;
         if (type === 'tf') {
             if (userAnswers[qId] !== undefined) return;
             userAnswers[qId] = val;
+
+            const btnT = document.getElementById(`tf_t_${qId}`);
+            const btnF = document.getElementById(`tf_f_${qId}`);
+            if (btnT && btnF) {
+                btnT.disabled = true;
+                btnF.disabled = true;
+                if (val === true) btnT.classList.add('selected');
+                else btnF.classList.add('selected');
+            }
             window.updateProgress();
-            window.renderQuestion(false);
+            renderQuestionMap();
 
             const parts = qId.split('_');
             const mainQId = parts.slice(0, 3).join('_');
@@ -1385,12 +1382,13 @@
             userAnswers[qId] = val;
             window.updateProgress();
             window.renderQuestion(false);
+            window.scrollTo({ top: savedScrollY, behavior: 'auto' });
             const q = currentQuestions[currentIdx];
             window.showFeedbackModal(q, val, 'single');
         }
     };
 
-    // POPUP PHẢN HỒI LỜI GIẢI KHOA HỌC CHI TIẾT
+    // POPUP PHẢN HỒI LỜI GIẢI CHI TIẾT (NÚT TIẾP TỤC GẮN CHẶT TRONG CÙNG MỘT KHỐI)
     window.showFeedbackModal = function(qOrItem, uAns, type = 'single') {
         const modal = document.getElementById('feedback-modal');
         const content = document.getElementById('feedback-modal-content');
@@ -1461,7 +1459,9 @@
         body.innerHTML = questionHtml + optionsHtml;
         body.innerHTML += `<div class="mt-2"><div class="inline-block bg-blue-100 text-blue-800 px-3.5 py-1.5 rounded-t-xl font-black uppercase text-base sm:text-lg border-b-4 border-blue-500">📖 Giải thích khoa học:</div><div class="p-4 sm:p-5 bg-white border-2 border-blue-200 rounded-b-2xl rounded-tr-2xl shadow-sm text-black font-medium text-lg sm:text-xl leading-relaxed safe-text text-left">${explanation}</div></div>`;
 
+        document.body.style.overflow = 'hidden';
         modal.classList.remove('hidden');
+        modal.scrollTop = 0;
         void modal.offsetWidth;
         content.classList.remove('translate-y-4', 'opacity-0');
         content.classList.add('translate-y-0', 'opacity-100');
@@ -1475,6 +1475,7 @@
         content.classList.add('translate-y-4', 'opacity-0');
         setTimeout(() => {
             modal.classList.add('hidden');
+            document.body.style.overflow = '';
             if (window.autoAdvance && currentIdx < currentQuestions.length - 1) {
                 window.nextQuestion();
             }
@@ -1513,7 +1514,7 @@
         else if (q.type === 'tf_cluster') {
             html += `<div class="flex items-center gap-2.5 mb-4 border-b-2 border-purple-100 pb-2.5"><span class="bg-gradient-to-br from-indigo-500 to-purple-600 text-white w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-xl font-black text-base sm:text-lg shadow flex-shrink-0">II</span><h3 class="text-sm sm:text-xl font-black text-indigo-700 tracking-wide uppercase">PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI</h3></div>`;
             html += `<div class="bg-red-50 text-red-800 p-3.5 sm:p-5 rounded-2xl font-bold mb-4 border-2 border-red-200 text-base sm:text-lg leading-relaxed safe-text">${q.context}</div>`;
-            html += `<div class="space-y-3 mt-3">`;
+            html += `<div class="space-y-3.5 mt-3">`;
             q.items.forEach((item) => {
                 const combinedId = q.id + '_' + item.id;
                 let ans = userAnswers[combinedId];
@@ -1524,8 +1525,8 @@
                 html += `<div class="p-3.5 sm:p-5 border-2 border-gray-200 rounded-2xl bg-white shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3.5">
                     <div class="font-bold text-gray-800 flex-1 text-base sm:text-lg leading-relaxed safe-text">${item.text}</div>
                     <div class="grid grid-cols-2 md:flex gap-2.5 shrink-0 w-full md:w-auto">
-                        <button type="button" ${hasAns ? 'disabled' : ''} onclick="window.selectAnswer('${combinedId}', true, 'tf')" class="btn-tf w-full md:w-24 py-3 rounded-xl font-extrabold text-base ${btnT}">ĐÚNG</button>
-                        <button type="button" ${hasAns ? 'disabled' : ''} onclick="window.selectAnswer('${combinedId}', false, 'tf')" class="btn-tf w-full md:w-24 py-3 rounded-xl font-extrabold text-base ${btnF}">SAI</button>
+                        <button type="button" id="tf_t_${combinedId}" ${hasAns ? 'disabled' : ''} onclick="window.selectAnswer('${combinedId}', true, 'tf')" class="btn-tf w-full md:w-24 py-3 rounded-xl font-extrabold text-base ${btnT}">ĐÚNG</button>
+                        <button type="button" id="tf_f_${combinedId}" ${hasAns ? 'disabled' : ''} onclick="window.selectAnswer('${combinedId}', false, 'tf')" class="btn-tf w-full md:w-24 py-3 rounded-xl font-extrabold text-base ${btnF}">SAI</button>
                     </div>
                 </div>`;
             });
@@ -1558,7 +1559,94 @@
     };
 
     /*================================================================================================
-      CHẤM ĐIỂM & AI PHÂN TÍCH KHOA HỌC (ĐỊNH LƯỢNG THEO MẠCH KIẾN THỨC + CHẨN ĐOÁN NHẬN THỨC)
+      PHÂN LOẠI CHUẨN 4 MỨC (ĐIỂM & PHẦN TRĂM)
+      - Dưới 5.0 (hoặc < 50%): Yếu
+      - Từ 5.0 đến 7.0 (hoặc 50% – 70%): Trung bình
+      - Trên 7.0 đến 8.9 (hoặc 71% – 89%): Khá giỏi
+      - Từ 9.0 trở lên (hoặc >= 90%): Xuất sắc
+    =================================================================================================*/
+    function classifyScoreLevel(score) {
+        if (score < 5.0) {
+            return {
+                code: 'yeu',
+                label: 'Yếu',
+                badgeText: 'YẾU 💪',
+                badgeClass: 'bg-red-100 text-red-700 border-red-300',
+                pillClass: 'bg-red-100 text-red-700 border-red-200',
+                barClass: 'bg-red-500',
+                textClass: 'text-red-600'
+            };
+        } else if (score <= 7.0) {
+            return {
+                code: 'trung_binh',
+                label: 'Trung bình',
+                badgeText: 'TRUNG BÌNH 📘',
+                badgeClass: 'bg-amber-100 text-amber-800 border-amber-300',
+                pillClass: 'bg-amber-100 text-amber-800 border-amber-200',
+                barClass: 'bg-amber-500',
+                textClass: 'text-amber-700'
+            };
+        } else if (score < 9.0) {
+            return {
+                code: 'kha_gioi',
+                label: 'Khá giỏi',
+                badgeText: 'KHÁ GIỎI 🎯',
+                badgeClass: 'bg-blue-100 text-blue-800 border-blue-300',
+                pillClass: 'bg-blue-100 text-blue-700 border-blue-200',
+                barClass: 'bg-blue-500',
+                textClass: 'text-blue-700'
+            };
+        } else {
+            return {
+                code: 'xuat_sac',
+                label: 'Xuất sắc',
+                badgeText: 'XUẤT SẮC 🌟',
+                badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+                pillClass: 'bg-emerald-100 text-emerald-700 border-emerald-200',
+                barClass: 'bg-emerald-500',
+                textClass: 'text-emerald-700'
+            };
+        }
+    }
+
+    function classifyPercentLevel(pct) {
+        if (pct < 50) {
+            return {
+                code: 'yeu',
+                label: 'Yếu',
+                pillClass: 'bg-red-100 text-red-700 border-red-200',
+                barClass: 'bg-red-500',
+                textClass: 'text-red-600'
+            };
+        } else if (pct <= 70) {
+            return {
+                code: 'trung_binh',
+                label: 'Trung bình',
+                pillClass: 'bg-amber-100 text-amber-800 border-amber-200',
+                barClass: 'bg-amber-500',
+                textClass: 'text-amber-700'
+            };
+        } else if (pct < 90) {
+            return {
+                code: 'kha_gioi',
+                label: 'Khá giỏi',
+                pillClass: 'bg-blue-100 text-blue-700 border-blue-200',
+                barClass: 'bg-blue-500',
+                textClass: 'text-blue-700'
+            };
+        } else {
+            return {
+                code: 'xuat_sac',
+                label: 'Xuất sắc',
+                pillClass: 'bg-emerald-100 text-emerald-700 border-emerald-200',
+                barClass: 'bg-emerald-500',
+                textClass: 'text-emerald-700'
+            };
+        }
+    }
+
+    /*================================================================================================
+      CHẤM ĐIỂM & AI PHÂN TÍCH KHOA HỌC
     =================================================================================================*/
     function calculateScoreBreakdown(questionsList, answersMap) {
         let part1Score = 0;
@@ -1657,7 +1745,7 @@
         const hasP2 = p2Keys.length > 0;
 
         if (!hasP1 && !hasP2) {
-            return `<div class="text-sm sm:text-base text-emerald-600 font-bold mt-2">✨ Đạt độ chính xác 100% ở mạch kiến thức này!</div>`;
+            return `<div class="text-sm sm:text-base text-emerald-600 font-bold mt-2">✨ Đạt độ chính xác 100% ở chuyên đề này!</div>`;
         }
 
         let lines = [];
@@ -1679,6 +1767,12 @@
         const score = breakdown.total;
         const p1Acc = Math.round((breakdown.part1CorrectCount / 24) * 100);
         const p2Acc = Math.round((breakdown.part2CorrectItems / 16) * 100);
+        const totalAcc = Math.round((breakdown.totalCorrectItems / breakdown.totalItems) * 100);
+
+        const overallLevel = classifyScoreLevel(score);
+        const p1Level = classifyPercentLevel(p1Acc);
+        const p2Level = classifyPercentLevel(p2Acc);
+        const totalAccLevel = classifyPercentLevel(totalAcc);
 
         const sortedTopics = [...breakdown.topicStats]
             .map(t => ({ ...t, pct: t.total > 0 ? Math.round((t.correct / t.total) * 100) : 0 }))
@@ -1687,99 +1781,151 @@
         const strongestTopic = sortedTopics[0];
         const weakestTopic = sortedTopics[sortedTopics.length - 1];
 
-        let levelTitle = "", levelBadgeClass = "", adviceText = "";
-
-        if (score >= 9.0) {
-            levelTitle = "XUẤT SẮC 🌟";
-            levelBadgeClass = "bg-emerald-100 text-emerald-800 border-emerald-300";
-            adviceText = `Chúc mừng <b>${studentName}</b>! Em thể hiện năng lực phân tích khoa học rất tốt cả ở lí thuyết nền tảng (<b>${p1Acc}% Phần 1</b>) lẫn tư duy vận dụng tình huống thực tế (<b>${p2Acc}% Phần 2</b>). Điểm mạnh nổi bật nhất của em là mạch <b>"${strongestTopic.name}" (${strongestTopic.pct}%)</b>. Hãy tiếp tục phát huy tư duy phản biện khi sử dụng các công cụ AI trong học tập và đời sống.`;
-        } else if (score >= 8.0) {
-            levelTitle = "GIỎI 🎯";
-            levelBadgeClass = "bg-blue-100 text-blue-800 border-blue-300";
-            adviceText = `Kết quả rất tốt, <b>${studentName}</b>! Em nắm vững phần lớn vai trò, giới hạn và cảnh báo rủi ro của AI (<b>${breakdown.totalCorrectItems}/40 ý đúng</b>). Tuy nhiên, hiệu suất ở mạch <b>"${weakestTopic.name}" (${weakestTopic.pct}%)</b> còn thấp hơn các phần khác. Em chỉ cần xem lại các câu sai thuộc mạch này để đạt mức 9.5 – 10.`;
-        } else if (score >= 6.5) {
-            levelTitle = "KHÁ 👍";
-            levelBadgeClass = "bg-cyan-100 text-cyan-800 border-cyan-300";
-            adviceText = `<b>${studentName}</b> đạt <b>${score.toFixed(2)} điểm</b> — đã nắm được khung kiến thức cơ bản. Chênh lệch giữa Phần 1 (<b>${p1Acc}%</b>) và Phần 2 (<b>${p2Acc}%</b>) cho thấy em cần rèn kĩ năng đọc tình huống thực tế, đối chiếu rõ giữa <i>lợi ích kĩ thuật</i> và <i>nguy cơ đạo đức/pháp lí</i>. Ưu tiên củng cố trước mạch <b>"${weakestTopic.name}" (${weakestTopic.pct}%)</b>.`;
-        } else if (score >= 5.0) {
-            levelTitle = "ĐẠT YÊU CẦU 📘";
-            levelBadgeClass = "bg-amber-100 text-amber-800 border-amber-300";
-            adviceText = `<b>${studentName}</b> đã đạt chuẩn cơ bản nhưng còn lúng túng khi phân biệt bản chất khoa học của các khái niệm (như AI hẹp vs. AI tổng quát, tính \"hộp đen\", cơ chế thu thập dữ liệu – Học máy của Google Maps). Hãy ôn kỹ mục <b>"${weakestTopic.name}"</b> ở phần tóm tắt SGK phía trên rồi bấm <b>"Xem lại bài"</b> để đối chiếu từng lời giải.`;
-        } else {
-            levelTitle = "CẦN CỐ GẮNG 💪";
-            levelBadgeClass = "bg-red-100 text-red-800 border-red-300";
-            adviceText = `Đừng nản nhé <b>${studentName}</b>! Kết quả cho thấy em cần hệ thống hoá lại 4 trụ cột kiến thức Bài 2: (1) Lĩnh vực ứng dụng AI, (2) Bản chất AI tạo sinh &amp; AI tương tác hình ảnh, (3) Bốn nhóm cảnh báo rủi ro – đạo đức, (4) Cơ chế thông minh của ứng dụng thực tế. Em hãy dành 10 phút đọc kĩ phần tóm tắt và lời giải chi tiết rồi thực hành lại nhé!`;
-        }
-
-        // Chẩn đoán khoa học về chênh lệch năng lực Nhận biết/Hiểu (Phần 1) và Vận dụng tình huống (Phần 2)
+        // 1. CHẨN ĐOÁN TƯ DUY RÕ RÀNG (KHÔNG NÓI CÂN BẰNG/ĐỒNG ĐỀU KHI ĐANG YẾU)
         let diagnosticNote = "";
-        if (p1Acc - p2Acc >= 15) {
-            diagnosticNote = `🔎 <b>Chẩn đoán tư duy:</b> Em nắm kiến thức lí thuyết đơn lẻ khá ổn (Phần 1 đạt <b>${p1Acc}%</b>) nhưng khi ghép vào tình huống thực tế nhiều dữ kiện (Phần 2 đạt <b>${p2Acc}%</b>) còn dễ bị nhiễu. Khi làm Phần 2, hãy gạch chân từ khoá kĩ thuật (VD: <i>Học máy, hộp đen, AI hẹp, dữ liệu định vị</i>) trước khi chọn Đúng/Sai.`;
+        let diagnosticBoxClass = "bg-blue-50/80 border-blue-200";
+
+        if (p1Level.code === 'yeu' && p2Level.code === 'yeu') {
+            diagnosticBoxClass = "bg-red-50/90 border-red-200";
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Mức Yếu cả 2 phần):</b> Hiện tại cả phần lí thuyết nền tảng (Phần 1: <b class="text-red-600">${p1Acc}% — Yếu</b>) lẫn kĩ năng phân tích tình huống thực tế về ứng dụng và rủi ro của AI (Phần 2: <b class="text-red-600">${p2Acc}% — Yếu</b>) của em đều đang ở mức <b>Yếu</b>. Em chưa nắm chắc vai trò AI trong các lĩnh vực, giới hạn của AI tạo sinh và 4 nhóm cảnh báo rủi ro, vì vậy cần ôn lại chậm từng phần từ gốc thay vì làm vội.`;
+        } else if (p1Level.code !== 'yeu' && p2Level.code === 'yeu') {
+            diagnosticBoxClass = "bg-amber-50/90 border-amber-200";
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Hổng kĩ năng phân tích tình huống thực tế):</b> Phần lí thuyết đơn lẻ của em đạt mức <b>${p1Level.label}</b> (Phần 1: <b>${p1Acc}%</b>), nhưng khi vận dụng vào các tình huống thực tế nhiều dữ kiện ở Phần 2 lại đang ở mức <b class="text-red-600">Yếu (${p2Acc}%)</b>. Em cần rèn cách gạch chân từ khoá kĩ thuật (<i>Học máy, tính "hộp đen", AI hẹp, dữ liệu định vị</i>) trước khi chọn Đúng/Sai.`;
+        } else if (p1Level.code === 'yeu' && p2Level.code !== 'yeu') {
+            diagnosticBoxClass = "bg-amber-50/90 border-amber-200";
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Hổng kiến thức lí thuyết nền):</b> Em phân tích tình huống thực tế ở Phần 2 đạt mức <b>${p2Level.label} (${p2Acc}%)</b>, nhưng Phần 1 lại đang ở mức <b class="text-red-600">Yếu (${p1Acc}%)</b>. Em cần hệ thống lại tên các hệ thống tiêu biểu (<i>IBM Watson for Oncology, ChatGPT, Google Lens, Street View</i>) và 4 nhóm rủi ro chuẩn SGK để không mất điểm ở câu trắc nghiệm ngắn.`;
+        } else if (p1Level.code === 'xuat_sac' && p2Level.code === 'xuat_sac') {
+            diagnosticBoxClass = "bg-emerald-50/90 border-emerald-200";
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Xuất sắc đồng đều):</b> Em đạt mức <b class="text-emerald-700">Xuất sắc</b> ở cả lí thuyết (Phần 1: <b>${p1Acc}%</b>) lẫn phân tích tình huống thực tế về ứng dụng, giới hạn và đạo đức AI (Phần 2: <b>${p2Acc}%</b>). Tư duy khoa học và nhận thức công dân số của em rất vững vàng!`;
+        } else if (p1Acc - p2Acc >= 15) {
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Lí thuyết tốt hơn vận dụng tình huống):</b> Em nắm lí thuyết khá tốt (Phần 1: <b>${p1Acc}% — ${p1Level.label}</b>), cao hơn rõ rệt so với phân tích tình huống Đúng/Sai thực tế (Phần 2: <b>${p2Acc}% — ${p2Level.label}</b>). Hãy đối chiếu kĩ hai mặt <i>lợi ích kĩ thuật</i> và <i>nguy cơ đạo đức/pháp lí</i> trong từng phát biểu ở Phần 2.`;
         } else if (p2Acc - p1Acc >= 15) {
-            diagnosticNote = `🔎 <b>Chẩn đoán tư duy:</b> Em có trực giác phân tích tình huống thực tế rất tốt (Phần 2 đạt <b>${p2Acc}%</b>), nhưng còn nhầm một số thuật ngữ và tên hệ thống tiêu biểu ở Phần 1 (<b>${p1Acc}%</b>). Hãy ôn lại chính xác các ví dụ chuẩn SGK (<i>IBM Watson for Oncology, ChatGPT, Google Lens, Street View</i>).`;
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Phân tích tình huống tốt hơn lí thuyết):</b> Khả năng suy luận tình huống thực tế của em nổi trội (Phần 2: <b>${p2Acc}% — ${p2Level.label}</b>), vượt trội hơn Phần 1 (<b>${p1Acc}% — ${p1Level.label}</b>). Rà lại nhanh phần tóm tắt SGK bên dưới sẽ giúp em kéo điểm Phần 1 lên rất nhanh.`;
+        } else if (p1Level.code === 'trung_binh' && p2Level.code === 'trung_binh') {
+            diagnosticBoxClass = "bg-amber-50/80 border-amber-200";
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Mức Trung bình ở cả 2 phần):</b> Cả Phần 1 (<b>${p1Acc}% — Trung bình</b>) và Phần 2 (<b>${p2Acc}% — Trung bình</b>) đều dừng ở mức cơ bản. Em đã nhận biết được một số ứng dụng AI phổ biến nhưng còn nhầm ở chi tiết kĩ thuật và rủi ro — hãy củng cố các chuyên đề dưới 71% để bứt lên mức Khá giỏi.`;
         } else {
-            diagnosticNote = `🔎 <b>Chẩn đoán tư duy:</b> Năng lực ghi nhớ lí thuyết (Phần 1: <b>${p1Acc}%</b>) và năng lực phân tích tình huống thực tế (Phần 2: <b>${p2Acc}%</b>) của em khá cân bằng. Tập trung lấp đầy lỗ hổng theo thứ tự các chuyên đề dưới 80% bên dưới sẽ giúp điểm số tăng nhanh và bền vững.`;
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Tốt và cân đối):</b> Em nắm vững kiến thức ở mức tốt và khá đồng đều giữa lí thuyết (Phần 1: <b>${p1Acc}% — ${p1Level.label}</b>) và phân tích tình huống thực tế (Phần 2: <b>${p2Acc}% — ${p2Level.label}</b>). Chỉ cần hoàn thiện thêm các chuyên đề dưới 90% để chạm mốc Xuất sắc.`;
         }
 
         if (breakdown.totalBlankItems >= 4) {
-            adviceText += `<br><br>⏰ <b>Lưu ý quản lí thời gian:</b> Em đang bỏ trống <b>${breakdown.totalBlankItems} câu/ý</b>. Lần sau hãy phân bổ khoảng 20 phút cho Phần 1 và 20 phút cho Phần 2 để không bỏ sót điểm đáng tiếc.`;
+            diagnosticNote += `<br><span class="inline-block mt-2 text-red-700 font-bold">⏰ Lưu ý: Em còn bỏ trống ${breakdown.totalBlankItems}/${breakdown.totalItems} câu/ý nên điểm số bị kéo xuống đáng kể. Lần sau hãy đọc kĩ và hoàn thành hết các câu nhé!</span>`;
         }
 
+        // 2. LỜI KHUYÊN CHÂN THÀNH + LỘ TRÌNH PHÙ HỢP TỪNG NHÓM HỌC SINH THEO BÀI 2
+        let adviceTitle = "";
+        let adviceBoxClass = "";
+        let adviceBodyHtml = "";
+
+        if (overallLevel.code === 'yeu') {
+            adviceTitle = `❤️ Lời nhắn chân thành & Động lực dành cho ${studentName} (Mức Yếu — ${score.toFixed(2)}đ):`;
+            adviceBoxClass = "bg-gradient-to-br from-rose-50 via-amber-50 to-orange-50 border-red-200";
+            adviceBodyHtml = `
+                <p class="mb-3">Kết quả <b>${score.toFixed(2)} điểm (Xếp loại Yếu)</b> lần này cho thấy em chưa hệ thống chắc kiến thức Bài 2 — nhưng <b>đừng nản lòng hay tự ti nhé ${studentName}!</b> Bài 2 trải rộng qua nhiều lĩnh vực từ y tế, nông nghiệp, tài chính đến AI tạo sinh và 4 nhóm rủi ro đạo đức, nên lần đầu làm bài chưa nhớ hết là chuyện rất bình thường. Điều đáng quý nhất là em đã thử sức để biết rõ chỗ mình đang hổng và ôn đúng trọng tâm!</p>
+                <div class="bg-white/90 border border-red-200 rounded-xl p-3.5 sm:p-4 space-y-2">
+                    <div class="font-black text-red-700 text-sm sm:text-base uppercase">🌱 3 bước nhỏ giúp em nắm chắc Bài 2 ngay hôm nay:</div>
+                    <ul class="list-disc pl-5 space-y-1.5 text-slate-800">
+                        <li><b>Bước 1 — Nhớ 4 ứng dụng "đinh" theo từng lĩnh vực:</b> Y học có <i>IBM Watson for Oncology</i>; Sản xuất có <i>Thị giác máy tính</i> kiểm tra lỗi; Ngôn ngữ có <i>ChatGPT (AI tạo sinh)</i>; Hình ảnh có <i>Face ID, Google Lens, bộ lọc AR</i>; và tất cả vẫn thuộc nhóm <b>AI hẹp</b> (chưa thay thế hoàn toàn con người).</li>
+                        <li><b>Bước 2 — Thuộc nhanh 4 nguy cơ lớn của AI:</b> (1) <i>Áp lực thất nghiệp</i>; (2) <i>Xâm phạm quyền riêng tư</i> (thu thập/rò rỉ dữ liệu cá nhân); (3) <i>Tính "hộp đen"</i> (thiếu minh bạch, khó giải thích &amp; quy trách nhiệm); (4) <i>An ninh, an toàn &amp; đạo đức</i> (tấn công sai lệch dữ liệu, cấm giao toàn quyền vũ khí sát thương).</li>
+                        <li><b>Bước 3 — Xem lại bài &amp; thử lại lần 2:</b> Bấm <b>"Xem lại bài &amp; Giải thích"</b> để đọc chậm từng câu sai ở mảng yếu nhất (<b>${weakestTopic.name} — ${weakestTopic.pct}%</b>) và ghi nhớ cơ chế 3 bước của Google Maps (<i>Dữ liệu định vị điện thoại → Học máy tối ưu đường → Tương tác giọng nói/Street View</i>), rồi tự tin làm lại. Cô tin chỉ cần 15 phút ôn tập nghiêm túc, lần tới điểm của em sẽ tăng vọt!</li>
+                    </ul>
+                </div>
+            `;
+        } else if (overallLevel.code === 'trung_binh') {
+            adviceTitle = `📘 Lời khuyên củng cố dành cho ${studentName} (Mức Trung bình — ${score.toFixed(2)}đ):`;
+            adviceBoxClass = "bg-gradient-to-br from-amber-50 to-orange-50 border-amber-300";
+            adviceBodyHtml = `
+                <p class="mb-3"><b>${studentName}</b> đạt <b>${score.toFixed(2)} điểm (Xếp loại Trung bình)</b> — em đã nắm được bức tranh chung về ứng dụng và tác động của AI trong Bài 2! Đây là nền tảng tốt để em nâng điểm lên mức <b>Khá giỏi (trên 7.0)</b>.</p>
+                <div class="bg-white/90 border border-amber-200 rounded-xl p-3.5 sm:p-4 space-y-1.5">
+                    <div class="font-black text-amber-800 text-sm sm:text-base uppercase">🎯 Điểm cần tập trung để vượt mốc 7.0:</div>
+                    <ul class="list-disc pl-5 space-y-1.5 text-slate-800">
+                        <li>Ưu tiên ôn kĩ chuyên đề còn thấp nhất: <b>${weakestTopic.name} (${weakestTopic.pct}%)</b>.</li>
+                        <li>Ghi nhớ bản chất khoa học của <b>tính "hộp đen"</b> (khó giải thích cơ chế suy luận bên trong mô hình), sự khác nhau giữa <b>hệ chuyên gia hiện đại có Học máy</b> với nhập luật thủ công, và nguồn <b>dữ liệu định vị tự động từ điện thoại</b> giúp Google Maps nhận biết kẹt xe.</li>
+                        <li>Mở <b>"Xem lại bài &amp; Giải thích"</b>, rà lại 4 tình huống thực tế ở Phần 2 để sửa triệt để các ý nhầm lẫn rồi làm lại 1 lượt để chắc điểm Khá giỏi nhé!</li>
+                    </ul>
+                </div>
+            `;
+        } else if (overallLevel.code === 'kha_gioi') {
+            adviceTitle = `🎯 Lời khuyên bứt phá dành cho ${studentName} (Mức Khá giỏi — ${score.toFixed(2)}đ):`;
+            adviceBoxClass = "bg-gradient-to-br from-blue-50 to-indigo-50 border-blue-300";
+            adviceBodyHtml = `
+                <p class="mb-3">Làm rất tốt, <b>${studentName}</b>! Với <b>${score.toFixed(2)} điểm (Xếp loại Khá giỏi)</b>, em đã hiểu khá vững ứng dụng AI trong khoa học – đời sống, bản chất AI tạo sinh và các cảnh báo rủi ro, nổi bật nhất là chuyên đề <b>"${strongestTopic.name}" (${strongestTopic.pct}%)</b>.</p>
+                <div class="bg-white/90 border border-blue-200 rounded-xl p-3.5 sm:p-4 space-y-1.5">
+                    <div class="font-black text-blue-800 text-sm sm:text-base uppercase">⚡ Bí quyết chạm mốc Xuất sắc (9.0 – 10):</div>
+                    <ul class="list-disc pl-5 space-y-1.5 text-slate-800">
+                        <li>Rà soát nhanh các lỗi nhỏ ở chuyên đề thấp điểm nhất: <b>${weakestTopic.name} (${weakestTopic.pct}%)</b>.</li>
+                        <li>Khi làm câu Đúng/Sai tình huống thực tế, luôn cảnh giác 3 "bẫy" hay gặp: (1) ChatGPT rất giỏi nhưng vẫn là <b>AI hẹp</b> chứ chưa phải AI tổng quát; (2) không bao giờ giao toàn quyền quyết định cuối cùng cho AI trong y tế hay vũ khí; (3) Google Maps phát hiện tắc đường chủ yếu nhờ <b>dữ liệu định vị ẩn danh tự động</b> chứ không phải chỉ do báo cáo thủ công.</li>
+                        <li>Thử tự phân tích cơ chế 3 bước (<i>Thu thập dữ liệu → Xử lí/Học máy → Tương tác</i>) cho một ứng dụng AI khác mà em hay dùng hằng ngày để rèn phản xạ tư duy hệ thống!</li>
+                    </ul>
+                </div>
+            `;
+        } else {
+            adviceTitle = `🌟 Chúc mừng & Định hướng phát triển cho ${studentName} (Mức Xuất sắc — ${score.toFixed(2)}đ):`;
+            adviceBoxClass = "bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 border-emerald-300";
+            adviceBodyHtml = `
+                <p class="mb-3">Tuyệt vời, <b>${studentName}</b>! Em đạt <b>${score.toFixed(2)} điểm (Xếp loại Xuất sắc)</b> — nắm cực kì chắc chắn kiến thức Bài 2 ở cả lí thuyết lẫn phân tích tình huống khoa học, đạo đức và cơ chế vận hành AI (nổi bật nhất là <b>"${strongestTopic.name}" — ${strongestTopic.pct}%</b>). Em hoàn toàn đủ tư duy để phát triển sâu hơn theo định hướng sau:</p>
+                <div class="bg-white/90 border border-emerald-200 rounded-xl p-3.5 sm:p-4 space-y-2">
+                    <div class="font-black text-emerald-800 text-sm sm:text-base uppercase">🚀 Hướng phát triển nâng cao từ Bài 2 (AI trong khoa học &amp; đời sống):</div>
+                    <ul class="list-disc pl-5 space-y-1.5 text-slate-800">
+                        <li><b>Khám phá hướng nghiên cứu AI giải thích được (Explainable AI – XAI):</b> Tìm hiểu cách các nhà khoa học đang mở dần "hộp đen" của mô hình Học sâu để minh bạch hoá quyết định AI trong y tế, ngân hàng và tư pháp, cũng như khái niệm <i>thiên lệch dữ liệu (AI Bias)</i>.</li>
+                        <li><b>Thực hành khai thác AI tạo sinh chuẩn học thuật &amp; an toàn:</b> Kết hợp kĩ năng đặt yêu cầu chi tiết với quy trình kiểm chứng chéo bằng nguồn tin chính thống, biết bảo vệ dữ liệu sinh trắc học/quyền riêng tư (tắt chia sẻ dữ liệu huấn luyện khi cần) và tôn trọng bản quyền số.</li>
+                        <li><b>Thử sức dự án mini thực tế:</b> Chọn một ứng dụng AI quen thuộc (Google Maps, Google Lens, hệ thống gợi ý nhạc/video hoặc công cụ dịch máy) để lập sơ đồ tư duy phân tích rõ 3 lớp: <i>Nguồn dữ liệu đầu vào – Thuật toán/Học máy xử lí – Giới hạn &amp; rủi ro cần kiểm soát</i>!</li>
+                    </ul>
+                </div>
+            `;
+        }
+
+        // 3. THANH MỨC ĐỘ TỪNG CHUYÊN ĐỀ (CHỈ HIỂN THỊ SỐ CÂU ĐÚNG & %, KHÔNG GHI NHÃN YẾU/TB...)
         const topicBarsHtml = breakdown.topicStats.map(t => {
             const pct = t.total > 0 ? Math.round((t.correct / t.total) * 100) : 0;
-            let barColor = 'bg-emerald-500';
-            let statusText = 'Vững';
-            let textColor = 'text-emerald-700';
-            if (pct < 50) {
-                barColor = 'bg-red-500';
-                statusText = 'Cần ôn gấp';
-                textColor = 'text-red-600';
-            } else if (pct < 80) {
-                barColor = 'bg-amber-500';
-                statusText = 'Cần củng cố';
-                textColor = 'text-amber-700';
-            }
+            const lv = classifyPercentLevel(pct);
 
             return `
                 <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
                     <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">
                         <span class="font-extrabold text-slate-800 text-base sm:text-lg">${t.name}</span>
-                        <span class="text-sm sm:text-base font-black ${textColor}">${t.correct}/${t.total} đúng (${pct}%) • ${statusText}</span>
+                        <span class="text-sm sm:text-base font-black ${lv.textClass}">${t.correct}/${t.total} đúng (${pct}%)</span>
                     </div>
                     <div class="text-xs sm:text-sm font-medium text-slate-500 mb-2">${t.focus}</div>
                     <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
-                        <div class="${barColor} h-full rounded-full" style="width: ${pct}%"></div>
+                        <div class="${lv.barClass} h-full rounded-full" style="width: ${pct}%"></div>
                     </div>
                     ${formatTopicMistakesHTML(t)}
                 </div>
             `;
         }).join('');
 
-        const weakTopics = [...breakdown.topicStats]
-            .filter(t => t.total > 0 && (t.correct / t.total) < 0.8)
-            .sort((a, b) => (a.correct / a.total) - (b.correct / b.total));
+        // 4. Ý CHÍNH CẦN ÔN TẬP (ƯU TIÊN CÁC CHUYÊN ĐỀ CHƯA ĐẠT >= 90%, SẮP XẾP TỪ THẤP NHẤT LÊN)
+        const needReviewTopics = [...breakdown.topicStats]
+            .map(t => ({ ...t, pct: t.total > 0 ? Math.round((t.correct / t.total) * 100) : 0 }))
+            .filter(t => t.pct < 90)
+            .sort((a, b) => a.pct - b.pct);
 
         let studyCardsHtml = '';
-        if (weakTopics.length === 0) {
+        if (needReviewTopics.length === 0) {
             studyCardsHtml = `
-                <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4">
-                    <div class="font-black text-emerald-800 text-base sm:text-lg mb-2">🌟 Em đã làm chủ toàn bộ 4 mạch kiến thức khoa học của Bài 2!</div>
+                <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4">
+                    <div class="font-black text-emerald-800 text-base sm:text-lg mb-2">🌟 Em đạt từ 90% trở lên ở tất cả 4 chuyên đề Bài 2!</div>
                     <ul class="space-y-2 text-base sm:text-lg text-slate-800 font-medium leading-relaxed list-disc pl-5">
-                        <li>Thực hành phân tích cơ chế <b>Dữ liệu đầu vào → Học máy/Thuật toán → Tương tác</b> trên các ứng dụng AI quen thuộc như Google Maps, Google Lens, ChatGPT.</li>
-                        <li>Duy trì thói quen <b>kiểm chứng chéo thông tin</b> và bảo vệ dữ liệu cá nhân khi học tập, làm việc cùng AI.</li>
+                        <li>Em đã làm chủ hoàn toàn kiến thức nền SGK Bài 2: ứng dụng AI đa lĩnh vực, AI tạo sinh &amp; AI tương tác hình ảnh, 4 nhóm cảnh báo rủi ro – đạo đức và cơ chế hoạt động thông minh của Google Maps.</li>
+                        <li>Hãy áp dụng ngay <b>Hướng phát triển nâng cao</b> ở khung phía dưới để duy trì thói quen học tập cùng AI thật khoa học và có trách nhiệm nhé!</li>
                     </ul>
                 </div>
             `;
         } else {
-            studyCardsHtml = weakTopics.map((t, idx) => {
+            studyCardsHtml = needReviewTopics.map((t, idx) => {
+                const lv = classifyPercentLevel(t.pct);
                 const bulletsHtml = TOPIC_META[t.key].bullets
                     .map(b => `<li class="leading-relaxed">${b}</li>`)
                     .join('');
                 return `
                     <div class="bg-slate-50/90 border border-indigo-100 rounded-2xl p-4">
-                        <div class="flex items-center gap-2.5 mb-2.5">
-                            <span class="w-7 h-7 rounded-full bg-indigo-600 text-white text-sm font-black flex items-center justify-center flex-shrink-0">${idx + 1}</span>
-                            <h5 class="font-black text-indigo-800 text-base sm:text-lg">${t.name}</h5>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-full bg-indigo-600 text-white text-sm font-black flex items-center justify-center flex-shrink-0">${idx + 1}</span>
+                                <h5 class="font-black text-indigo-800 text-base sm:text-lg">${t.name}</h5>
+                            </div>
+                            <span class="px-2.5 py-0.5 rounded-full border text-xs sm:text-sm font-extrabold ${lv.pillClass}">${t.pct}%</span>
                         </div>
                         <ul class="space-y-2 text-base sm:text-lg text-slate-800 font-medium list-disc pl-6">
                             ${bulletsHtml}
@@ -1791,44 +1937,54 @@
 
         const p2MiniBadges = breakdown.part2ClusterDetails.map(d => {
             const cls = d.correct === 4 ? 'bg-emerald-50 border-emerald-300 text-emerald-700'
-                      : (d.correct >= 2 ? 'bg-blue-50 border-blue-200 text-blue-700' : 'bg-red-50 border-red-200 text-red-700');
+                      : (d.correct === 3 ? 'bg-blue-50 border-blue-200 text-blue-700'
+                      : (d.correct === 2 ? 'bg-amber-50 border-amber-300 text-amber-800' : 'bg-red-50 border-red-200 text-red-700'));
             return `<span class="px-3 py-1.5 rounded-lg border text-sm sm:text-base font-extrabold ${cls}">Câu ${d.num}: ${d.correct}/4 ý (+${d.pts}đ)</span>`;
         }).join('');
 
         return `
             <div class="mt-6 rounded-2xl sm:rounded-3xl border-2 border-indigo-200 bg-gradient-to-br from-indigo-50/90 via-white to-blue-50/90 p-4 sm:p-6 shadow-md text-left">
-                <div class="flex flex-wrap items-center justify-between gap-2.5 pb-4 border-b-2 border-indigo-100 mb-5">
+                <div class="flex flex-wrap items-center justify-between gap-2.5 pb-4 border-b-2 border-indigo-100 mb-4">
                     <div class="flex items-center gap-3">
                         <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white flex items-center justify-center text-2xl shadow flex-shrink-0">🤖</div>
                         <div>
-                            <h4 class="text-lg sm:text-2xl font-black text-indigo-800 uppercase tracking-wide leading-tight">AI Phân Tích Khoa Học &amp; Lộ Trình Ôn Tập</h4>
-                            <p class="text-sm sm:text-base font-semibold text-slate-500">Định lượng theo 4 mạch kiến thức chuẩn SGK Tin học 12 – Bài 2</p>
+                            <h4 class="text-lg sm:text-2xl font-black text-indigo-800 uppercase tracking-wide leading-tight">AI Phân Tích Khoa Học &amp; Lộ Trình Học</h4>
+                            <p class="text-sm sm:text-base font-semibold text-slate-500">Đánh giá chi tiết kết quả &amp; định hướng ôn tập Bài 2</p>
                         </div>
                     </div>
-                    <span class="px-3.5 py-1.5 rounded-full border-2 font-black text-sm sm:text-base ${levelBadgeClass}">${levelTitle}</span>
+                    <span class="px-3.5 py-1.5 rounded-full border-2 font-black text-sm sm:text-base ${overallLevel.badgeClass}">${overallLevel.badgeText}</span>
                 </div>
 
-                <!-- 1. Tóm tắt số câu đúng -->
+                <!-- 1. Tóm tắt số câu đúng + Xếp loại từng phần -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
-                    <div class="bg-white rounded-2xl p-4 border border-emerald-200 shadow-sm">
-                        <div class="text-sm font-extrabold text-emerald-600 uppercase">Phần 1 (Lí thuyết – Hiểu)</div>
-                        <div class="text-2xl font-black text-slate-800 mt-1">${breakdown.part1CorrectCount} / 24 <span class="text-sm font-bold text-slate-500">(${p1Acc}%)</span></div>
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-sm font-extrabold text-slate-600 uppercase">Phần 1 (1 lựa chọn)</span>
+                            <span class="px-2 py-0.5 rounded-md border text-xs font-black ${p1Level.pillClass}">${p1Level.label}</span>
+                        </div>
+                        <div class="text-2xl font-black text-slate-800 mt-1.5">${breakdown.part1CorrectCount} / 24 <span class="text-base font-extrabold ${p1Level.textClass}">(${p1Acc}%)</span></div>
                         <div class="text-sm font-semibold text-slate-500 mt-1">Sai: ${breakdown.part1WrongCount} • Trống: ${breakdown.part1BlankCount}</div>
                     </div>
-                    <div class="bg-white rounded-2xl p-4 border border-indigo-200 shadow-sm">
-                        <div class="text-sm font-extrabold text-indigo-600 uppercase">Phần 2 (Tình huống thực tế)</div>
-                        <div class="text-2xl font-black text-slate-800 mt-1">${breakdown.part2CorrectItems} / 16 <span class="text-sm font-bold text-slate-500">(${p2Acc}%)</span></div>
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-sm font-extrabold text-slate-600 uppercase">Phần 2 (Đúng / Sai)</span>
+                            <span class="px-2 py-0.5 rounded-md border text-xs font-black ${p2Level.pillClass}">${p2Level.label}</span>
+                        </div>
+                        <div class="text-2xl font-black text-slate-800 mt-1.5">${breakdown.part2CorrectItems} / 16 <span class="text-base font-extrabold ${p2Level.textClass}">(${p2Acc}%)</span></div>
                         <div class="text-sm font-semibold text-slate-500 mt-1">Sai: ${breakdown.part2WrongItems} • Trống: ${breakdown.part2BlankItems}</div>
                     </div>
-                    <div class="bg-white rounded-2xl p-4 border border-blue-200 shadow-sm">
-                        <div class="text-sm font-extrabold text-blue-600 uppercase">Tổng độ chính xác</div>
-                        <div class="text-2xl font-black text-blue-700 mt-1">${breakdown.totalCorrectItems} / ${breakdown.totalItems} <span class="text-sm font-bold text-slate-500">(${Math.round((breakdown.totalCorrectItems / breakdown.totalItems) * 100)}%)</span></div>
-                        <div class="text-sm font-semibold text-slate-500 mt-1">Điểm: ${breakdown.total.toFixed(2)} / 10</div>
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-sm font-extrabold text-slate-600 uppercase">Tổng độ chính xác</span>
+                            <span class="px-2 py-0.5 rounded-md border text-xs font-black ${totalAccLevel.pillClass}">${totalAccLevel.label}</span>
+                        </div>
+                        <div class="text-2xl font-black text-slate-800 mt-1.5">${breakdown.totalCorrectItems} / ${breakdown.totalItems} <span class="text-base font-extrabold ${totalAccLevel.textClass}">(${totalAcc}%)</span></div>
+                        <div class="text-sm font-semibold text-slate-500 mt-1">Điểm: <b class="${overallLevel.textClass}">${breakdown.total.toFixed(2)} / 10 (${overallLevel.label})</b></div>
                     </div>
                 </div>
 
-                <!-- Chẩn đoán cân bằng tư duy -->
-                <div class="mb-5 bg-blue-50/80 border border-blue-200 rounded-2xl p-4 text-base sm:text-lg text-slate-800 font-medium leading-relaxed">
+                <!-- Chẩn đoán năng lực -->
+                <div class="mb-5 border-2 rounded-2xl p-4 text-base sm:text-lg text-slate-800 font-medium leading-relaxed ${diagnosticBoxClass}">
                     ${diagnosticNote}
                 </div>
 
@@ -1840,20 +1996,20 @@
 
                 <!-- 2. Phân tích từng chuyên đề -->
                 <div class="mb-5">
-                    <div class="text-base sm:text-lg font-black text-slate-700 uppercase tracking-wide mb-3">📊 Mức độ nắm vững theo từng mạch kiến thức:</div>
+                    <div class="text-base sm:text-lg font-black text-slate-700 uppercase tracking-wide mb-3">📊 Mức độ nắm vững theo từng chuyên đề:</div>
                     <div class="space-y-3">${topicBarsHtml}</div>
                 </div>
 
                 <!-- 3. Ý chính cần ôn tập -->
                 <div class="mb-5 bg-white p-4 sm:p-5 rounded-2xl border-2 border-indigo-100 shadow-sm">
-                    <div class="text-base sm:text-lg font-black text-indigo-700 uppercase tracking-wide mb-3.5">📚 Trọng tâm khoa học cần ôn tập (Tóm tắt SGK Bài 2):</div>
+                    <div class="text-base sm:text-lg font-black text-indigo-700 uppercase tracking-wide mb-3.5">📚 Ý chính cần ôn tập (Tóm tắt SGK Bài 2):</div>
                     <div class="space-y-3.5">${studyCardsHtml}</div>
                 </div>
 
-                <!-- 4. Lời khuyên -->
-                <div class="bg-gradient-to-r from-amber-50 to-orange-50 border-2 border-amber-200 rounded-2xl p-4 sm:p-5">
-                    <div class="text-base sm:text-lg font-black text-amber-800 uppercase tracking-wide mb-2">💬 Nhận xét &amp; Khuyến nghị cho ${studentName}:</div>
-                    <p class="text-base sm:text-lg text-slate-800 font-medium leading-relaxed">${adviceText}</p>
+                <!-- 4. Lời khuyên chân thành & Định hướng phát triển -->
+                <div class="border-2 rounded-2xl p-4 sm:p-5 ${adviceBoxClass}">
+                    <div class="text-base sm:text-lg font-black text-slate-800 uppercase tracking-wide mb-2.5">${adviceTitle}</div>
+                    <div class="text-base sm:text-lg text-slate-800 font-medium leading-relaxed">${adviceBodyHtml}</div>
                 </div>
             </div>
         `;
@@ -1886,12 +2042,13 @@
         window.submitQuiz();
     };
 
-    // NỘP BÀI SIÊU NHANH
+    // NỘP BÀI SIÊU NHANH (ĐỒNG BỘ NGẦM LÊN FIREBASE)
     window.submitQuiz = function() {
         if (!isQuizStarted) return;
         isQuizStarted = false;
         quizEndTime = new Date();
         clearInterval(timerInterval);
+        document.body.style.overflow = '';
         window.closeConfirmSubmitModal();
 
         const result = calculateScoreBreakdown(currentQuestions, userAnswers);
@@ -1920,34 +2077,21 @@
 
         window.showModalResult(scoreStr, result);
 
-        const syncEl = document.getElementById('sync-status-badge');
-        if (syncEl) {
-            syncEl.className = "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-blue-100 text-blue-700 border border-blue-200 mt-3";
-            syncEl.innerText = "⏳ Đang lưu điểm lên Bảng xếp hạng...";
-        }
-
         pushRemoteScoreFast(recordId, recordPayload, 4500)
             .then(() => {
-                if (syncEl) {
-                    syncEl.className = "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-emerald-100 text-emerald-700 border border-emerald-300 mt-3";
-                    syncEl.innerText = "☁️ Đã lưu điểm lên Bảng xếp hạng trực tuyến!";
-                }
                 fetchRemoteScoresFast(3000)
                     .then(remoteList => { allScores = mergeScoreLists(remoteList, getLocalScores()); })
                     .catch(() => {});
             })
             .catch((err) => {
                 console.warn("Đồng bộ Firebase chưa thành công:", err);
-                if (syncEl) {
-                    syncEl.className = "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-amber-100 text-amber-800 border border-amber-300 mt-3";
-                    syncEl.innerText = "💾 Đã lưu kết quả trên máy (kiểm tra mạng hoặc Rules Firebase)";
-                }
             });
     };
 
     window.showModalResult = function(score, breakdown) {
         showSection('result');
         const aiHtml = buildAIAnalysisHTML(currentStudent.hoTen, breakdown);
+        const lv = classifyScoreLevel(breakdown.total);
         const contentEl = document.getElementById('result-content');
         if(contentEl) contentEl.innerHTML = `
         <div class="flex items-center justify-between mb-4">
@@ -1955,15 +2099,18 @@
             <span class="text-xs font-extrabold text-slate-400 uppercase">${currentStudent.tenDe}</span>
         </div>
         <div class="text-center">
-            <div class="text-5xl sm:text-6xl mb-2">🎉</div>
-            <h3 class="text-2xl sm:text-3xl font-black text-emerald-600 mb-1">Hoàn thành bài kiểm tra!</h3>
+            <div class="text-5xl sm:text-6xl mb-2">${breakdown.total >= 5 ? '🎉' : '💪'}</div>
+            <h3 class="text-2xl sm:text-3xl font-black ${breakdown.total >= 5 ? 'text-emerald-600' : 'text-red-600'} mb-1">Hoàn thành bài kiểm tra!</h3>
             <p class="text-gray-600 mb-4 mt-1">
                 <span class="font-extrabold text-blue-700 text-lg sm:text-xl uppercase tracking-wider">${currentStudent.hoTen} - Lớp ${currentStudent.lop}</span>
             </p>
         </div>
         <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl sm:rounded-3xl p-5 sm:p-6 mb-5 shadow-inner text-center">
             <div class="text-xs sm:text-sm text-blue-600 font-extrabold mb-1 uppercase tracking-widest">TỔNG ĐIỂM CỦA EM</div>
-            <div class="text-5xl sm:text-6xl font-black text-blue-700 drop-shadow-sm">${score} <span class="text-2xl text-gray-400">/ 10</span></div>
+            <div class="text-5xl sm:text-6xl font-black ${lv.textClass} drop-shadow-sm">${score} <span class="text-2xl text-gray-400">/ 10</span></div>
+            <div class="mt-2">
+                <span class="inline-block px-4 py-1 rounded-full border-2 font-black text-sm sm:text-base ${lv.badgeClass}">Xếp loại: ${lv.badgeText}</span>
+            </div>
             <div class="grid grid-cols-2 gap-3 mt-4 max-w-md mx-auto">
                 <div class="bg-white rounded-2xl p-3 border border-blue-100 shadow-sm">
                     <div class="text-xs font-bold text-gray-500 uppercase">Phần 1 (24 câu)</div>
@@ -1976,7 +2123,6 @@
                     <div class="text-xs sm:text-sm text-gray-500 font-semibold">Đúng ${breakdown.part2CorrectItems}/16 ý</div>
                 </div>
             </div>
-            <div><span id="sync-status-badge" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-emerald-100 text-emerald-700 border border-emerald-300 mt-3">💾 Đã lưu kết quả</span></div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <button type="button" onclick="window.reviewCurrentQuiz()" class="w-full py-3.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl font-extrabold shadow-md text-base sm:text-lg">👀 Xem lại bài &amp; Giải thích</button>
@@ -2195,7 +2341,7 @@
     }
 
     /*================================================================================================
-      BẢNG XẾP HẠNG GỌN GÀNG + DẠNG THẺ RIÊNG CHO ĐIỆN THOẠI
+      BẢNG XẾP HẠNG 1 DÒNG CHUẨN NHƯ MÁY TÍNH (VUỐT NGANG MƯỢT TRÊN ĐIỆN THOẠI)
     =================================================================================================*/
     function getVietnameseGivenName(fullName) {
         if (!fullName) return '';
@@ -2215,7 +2361,6 @@
 
     window.renderScores = function() {
         const tbody = document.getElementById('scores-tbody');
-        const mobileList = document.getElementById('scores-mobile-list');
         const noScore = document.getElementById('no-scores');
         const studentCard = document.getElementById('leaderboard-student-card');
 
@@ -2270,7 +2415,6 @@
 
         if (sortedList.length === 0) {
             tbody.innerHTML = '';
-            if (mobileList) mobileList.innerHTML = '';
             if (noScore) noScore.classList.remove('hidden');
             return;
         }
@@ -2282,52 +2426,16 @@
 
             return `
             <tr class="${isMine ? 'my-score-row' : 'hover:bg-slate-50'} transition-colors border-b border-slate-100">
-                <td class="px-4 py-3.5 text-center font-black text-slate-600">${idx + 1}</td>
-                <td class="px-4 py-3.5 text-center font-black text-blue-600">${s.lop}</td>
-                <td class="px-4 py-3.5 font-extrabold text-slate-800">${s.hoTen} ${isMine ? '<span class="ml-1.5 bg-pink-500 text-white text-[11px] px-2 py-0.5 rounded-md">Em</span>' : ''}</td>
-                <td class="px-4 py-3.5 text-center"><span class="font-black text-lg ${s.diem >= 5 ? 'text-emerald-600' : 'text-red-600'}">${Number(s.diem).toFixed(2)}</span></td>
-                <td class="px-4 py-3.5 text-center text-sm text-slate-500 font-bold">${dateDisplay}</td>
-                <td class="px-4 py-3.5 text-center">
-                    <button type="button" onclick="window.reviewFromLeaderboard('${s.id}')" class="px-3.5 py-1.5 bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200 rounded-lg font-extrabold text-sm shadow-sm">👀 Xem lại</button>
+                <td class="px-3 sm:px-4 py-3 sm:py-3.5 text-center font-black text-slate-600">${idx + 1}</td>
+                <td class="px-3 sm:px-4 py-3 sm:py-3.5 text-center font-black text-blue-600">${s.lop}</td>
+                <td class="px-3 sm:px-4 py-3 sm:py-3.5 font-extrabold text-slate-800">${s.hoTen} ${isMine ? '<span class="ml-1.5 bg-pink-500 text-white text-[11px] px-2 py-0.5 rounded-md">Em</span>' : ''}</td>
+                <td class="px-3 sm:px-4 py-3 sm:py-3.5 text-center"><span class="font-black text-base sm:text-lg ${s.diem >= 5 ? 'text-emerald-600' : 'text-red-600'}">${Number(s.diem).toFixed(2)}</span></td>
+                <td class="px-3 sm:px-4 py-3 sm:py-3.5 text-center text-sm text-slate-500 font-bold">${dateDisplay}</td>
+                <td class="px-3 sm:px-4 py-3 sm:py-3.5 text-center">
+                    <button type="button" onclick="window.reviewFromLeaderboard('${s.id}')" class="px-3 sm:px-3.5 py-1.5 bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200 rounded-lg font-extrabold text-xs sm:text-sm shadow-sm">👀 Xem lại</button>
                 </td>
             </tr>`;
         }).join('');
-
-        if (mobileList) {
-            mobileList.innerHTML = sortedList.map((s, idx) => {
-                const isMine = (s.id === lastSubmittedId) || (s.deviceId === deviceId);
-                const dateDisplay = s.thoiGian ? new Date(s.thoiGian).toLocaleDateString('vi-VN') : '--/--/----';
-                const cardStyle = isMine
-                    ? 'bg-gradient-to-r from-pink-50 to-white border-2 border-pink-400 shadow-md'
-                    : 'bg-white border border-slate-200 shadow-sm';
-
-                return `
-                <div class="rounded-2xl p-3.5 ${cardStyle}">
-                    <div class="flex items-start justify-between gap-2.5">
-                        <div class="flex items-start gap-2.5 min-w-0 flex-1">
-                            <div class="w-8 h-8 rounded-xl ${isMine ? 'bg-pink-500 text-white' : 'bg-orange-100 text-orange-700'} font-black text-sm flex items-center justify-center flex-shrink-0 mt-0.5">${idx + 1}</div>
-                            <div class="min-w-0 flex-1">
-                                <div class="font-extrabold text-slate-800 text-base leading-snug break-words">
-                                    ${s.hoTen} ${isMine ? '<span class="inline-block align-middle ml-1 bg-pink-500 text-white text-[11px] px-2 py-0.5 rounded-md font-bold">Em</span>' : ''}
-                                </div>
-                            </div>
-                        </div>
-                        <div class="text-right flex-shrink-0 pl-1">
-                            <div class="font-black text-xl leading-none ${s.diem >= 5 ? 'text-emerald-600' : 'text-red-600'}">${Number(s.diem).toFixed(2)}</div>
-                            <div class="text-[10px] font-bold text-slate-400 uppercase mt-0.5">điểm</div>
-                        </div>
-                    </div>
-                    <div class="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
-                        <div class="text-xs font-bold text-slate-500">
-                            <span class="text-blue-600 font-extrabold">Lớp ${s.lop}</span>
-                            <span class="mx-1.5 text-slate-300">•</span>
-                            <span>${dateDisplay}</span>
-                        </div>
-                        <button type="button" onclick="window.reviewFromLeaderboard('${s.id}')" class="px-3.5 py-1.5 bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-xl font-extrabold text-xs shadow-sm">👀 Xem lại</button>
-                    </div>
-                </div>`;
-            }).join('');
-        }
     };
 
     function showSection(id) {
@@ -2361,6 +2469,16 @@
         if (!localStorage.getItem('deviceId')) localStorage.setItem('deviceId', 'dev_' + Math.random().toString(36).substr(2) + Date.now());
         deviceId = localStorage.getItem('deviceId');
     } catch (e) { deviceId = 'dev_temp_' + Math.random().toString(36).substr(2); }
+
+    function clearLoginFields() {
+        const h = document.getElementById('hoTen');
+        const l = document.getElementById('lop');
+        if (h) h.value = '';
+        if (l) l.value = '';
+    }
+    window.addEventListener('DOMContentLoaded', clearLoginFields);
+    window.addEventListener('pageshow', clearLoginFields);
+    setTimeout(clearLoginFields, 150);
 
     prefetchScoresInBackground();
   </script>
