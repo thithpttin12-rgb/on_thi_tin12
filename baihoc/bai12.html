@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi" class="w-full m-0 p-0">
+<html lang="vi">
  <head>
   <meta charset="UTF-8">
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
@@ -69,17 +69,14 @@
       width: 100%;
       margin: 0;
       padding: 0;
-      overflow-x: clip;
-      overflow-y: auto;
       -webkit-text-size-adjust: 100%;
     }
 
     body {
       width: 100%;
-      min-height: 100dvh;
+      min-height: 100vh;
       margin: 0;
       padding: 0;
-      overflow-x: clip;
       -webkit-overflow-scrolling: touch;
       font-family: 'Be Vietnam Pro', sans-serif;
       background: #eef2ff;
@@ -99,7 +96,9 @@
 
     #app {
       width: 100%;
-      min-height: 100dvh;
+      max-width: 100vw;
+      overflow-x: clip;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
@@ -166,7 +165,6 @@
       border-color: rgba(255,255,255,0.55);
     }
 
-    /* Hiệu ứng chuyển câu mượt nhẹ, không dịch chuyển khung hình */
     .soft-appear {
       animation: softAppear 0.16s ease-out;
     }
@@ -275,7 +273,7 @@
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.45);
     }
 
-    /* Thanh ghim cố định vững chắc trên điện thoại */
+    /* Thanh trên ghim gọn, không chiếm chỗ nội dung */
     .sticky-quiz-header {
       position: sticky;
       top: 0;
@@ -284,29 +282,17 @@
       border-bottom: 2px solid #e2e8f0;
     }
 
-    /* Khóa padding đáy với !important để không bị Tailwind CDN ghi đè */
-    .mobile-sticky-footer {
-      padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important;
-    }
-    .mobile-quiz-spacer {
-      padding-bottom: calc(180px + env(safe-area-inset-bottom, 0px)) !important;
-    }
-    @media (min-width: 640px) {
-      .mobile-quiz-spacer {
-        padding-bottom: 2rem !important;
-      }
-      .mobile-sticky-footer {
-        padding-bottom: 2rem !important;
-      }
+    .modal-bottom-safe {
+      padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
     }
   </style>
  </head>
  <body>
- <div id="app" class="p-0 sm:p-4 md:p-8">
+ <div id="app" class="p-0 sm:p-4 md:p-8 pb-12 sm:pb-10">
 
    <!-- TRANG ĐĂNG NHẬP -->
    <div id="login-section" class="w-full max-w-md mx-auto flex flex-col justify-center flex-grow">
-    <div class="glass-card rounded-none sm:rounded-3xl p-5 sm:p-8 flex flex-col justify-center min-h-[100dvh] sm:min-h-0 border-t-8 border-blue-600 bg-white relative">
+    <div class="glass-card rounded-none sm:rounded-3xl p-5 sm:p-8 flex flex-col justify-center min-h-screen sm:min-h-0 border-t-8 border-blue-600 bg-white relative">
      <div class="text-center mb-6">
       <div class="flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-3.5 rounded-full border-4 border-yellow-400 bg-red-600 shadow-lg">
           <span class="text-white font-black text-3xl sm:text-4xl tracking-tighter">HS</span>
@@ -350,11 +336,11 @@
     </div>
    </div>
 
-   <!-- PHẦN LÀM BÀI THI (CUỘN MƯỢT KHÔNG KẸT Ý d) -->
-   <div id="quiz-section" class="w-full max-w-4xl mx-auto hidden flex-grow flex flex-col">
-    <div class="glass-card rounded-none sm:rounded-3xl flex flex-col flex-grow relative border-t-4 sm:border-t-8 border-blue-600 bg-white min-h-[100dvh] sm:min-h-0">
+   <!-- PHẦN LÀM BÀI THI (CÂU HỎI VÀ NÚT ĐIỀU HƯỚNG GẮN LIỀN THÀNH MỘT KHỐI, CUỘN TỰ NHIÊN 100%) -->
+   <div id="quiz-section" class="w-full max-w-4xl mx-auto hidden">
+    <div class="glass-card rounded-none sm:rounded-3xl border-t-4 sm:border-t-8 border-blue-600 bg-white">
 
-     <!-- THANH TRÊN GHIM VỮNG CHẮC -->
+     <!-- THANH TRÊN -->
      <div class="sticky-quiz-header px-3.5 py-2.5 sm:px-8 sm:pt-6 sm:pb-4 sm:rounded-t-3xl">
       <div class="flex items-center justify-between gap-2">
        <div class="flex items-center gap-2.5 min-w-0">
@@ -391,19 +377,19 @@
       </div>
      </div>
 
-     <!-- NỘI DUNG CÂU HỎI (ĐỆM ĐÁY RỘNG ĐỂ LUÔN CUỘN ĐƯỢC Ý d LÊN TRÊN THANH ĐIỀU HƯỚNG) -->
-     <div class="px-4 pt-4 pb-44 sm:p-8 flex-grow mobile-quiz-spacer">
+     <!-- NỘI DUNG CÂU HỎI + NÚT CÂU TRƯỚC / TIẾP THEO GẮN CHẶT NGAY BÊN DƯỚI -->
+     <div class="p-4 sm:p-8 pb-8 sm:pb-8">
       <div id="question-container" class="w-full max-w-full"></div>
-      <div id="network-error" class="hidden bg-red-100 text-red-700 p-4 rounded-xl mt-4 text-center font-bold text-sm border-2 border-red-300 mb-4 shadow-sm"></div>
-      <div class="h-12 sm:hidden" aria-hidden="true"></div>
-     </div>
+      <div id="network-error" class="hidden bg-red-100 text-red-700 p-4 rounded-xl mt-4 text-center font-bold text-sm border-2 border-red-300 shadow-sm"></div>
 
-     <!-- THANH ĐIỀU HƯỚNG GHIM DƯỚI ĐÁY TRÊN ĐIỆN THOẠI -->
-     <div id="nav-buttons" class="fixed bottom-0 left-0 right-0 sm:static z-30 bg-white border-t-2 border-slate-200 px-3.5 pt-3 sm:px-8 sm:pb-8 sm:pt-5 flex gap-2.5 sm:gap-4 shadow-[0_-4px_16px_rgba(15,23,42,0.08)] sm:shadow-none mobile-sticky-footer sm:rounded-b-3xl">
+      <!-- THANH ĐIỀU HƯỚNG GẮN LIỀN NGAY DƯỚI ĐÁP ÁN CUỐI -->
+      <div id="nav-buttons" class="mt-6 pt-5 border-t-2 border-slate-100 flex gap-2.5 sm:gap-4">
         <button type="button" id="prev-btn" onclick="window.prevQuestion()" class="flex-1 py-3.5 sm:py-4 bg-slate-500 text-white font-extrabold text-base sm:text-xl rounded-2xl shadow hidden">⬅ Câu trước</button>
         <button type="button" id="next-btn" onclick="window.nextQuestion()" class="flex-1 py-3.5 sm:py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-extrabold text-base sm:text-xl rounded-2xl shadow">Tiếp theo ➔</button>
         <button type="button" id="submit-btn" onclick="window.requestSubmitQuiz()" class="flex-1 py-3.5 sm:py-4 bg-gradient-to-r from-green-500 to-emerald-600 text-white font-extrabold text-base sm:text-xl rounded-2xl shadow hidden">✅ NỘP BÀI NGAY</button>
+      </div>
      </div>
+
     </div>
    </div>
 
@@ -422,26 +408,26 @@
 
    <!-- POPUP GIẢI THÍCH TỨC THÌ -->
    <div id="feedback-modal" class="fixed inset-0 hidden flex items-end sm:items-center justify-center bg-black/65 p-0 sm:p-4 z-50">
-       <div class="bg-blue-50 border-t-4 sm:border-4 border-blue-400 rounded-t-3xl sm:rounded-3xl w-full max-w-3xl shadow-2xl transform translate-y-4 sm:translate-y-0 opacity-0 flex flex-col max-h-[88dvh]" id="feedback-modal-content">
+       <div class="bg-blue-50 border-t-4 sm:border-4 border-blue-400 rounded-t-3xl sm:rounded-3xl w-full max-w-3xl shadow-2xl transform translate-y-4 sm:translate-y-0 opacity-0 flex flex-col max-h-[88vh]" id="feedback-modal-content">
            <div class="p-4 sm:p-7 flex-1 min-h-0 overflow-y-auto overscroll-contain" style="-webkit-overflow-scrolling: touch;">
                <div class="w-12 h-1.5 bg-blue-200 rounded-full mx-auto mb-3 sm:hidden"></div>
                <div id="feedback-header" class="text-center mb-4"></div>
                <div id="feedback-body" class="text-black font-extrabold text-base sm:text-lg leading-relaxed text-left"></div>
            </div>
-           <div class="p-3.5 sm:p-4 bg-white border-t-2 border-blue-100 sm:rounded-b-2xl mobile-sticky-footer">
+           <div class="p-3.5 sm:p-4 bg-white border-t-2 border-blue-100 sm:rounded-b-2xl modal-bottom-safe">
                <button type="button" onclick="window.closeFeedbackModal()" class="w-full py-3.5 sm:py-4 bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-black text-base sm:text-xl rounded-xl shadow uppercase tracking-wider">Đã hiểu &amp; Tiếp tục ➔</button>
            </div>
        </div>
    </div>
 
    <!-- TRANG KẾT QUẢ + AI PHÂN TÍCH -->
-   <div id="result-section" class="w-full max-w-4xl mx-auto hidden flex flex-col justify-center flex-grow pb-0 sm:pb-8 relative">
-    <div class="glass-card rounded-none sm:rounded-3xl p-4 sm:p-8 flex flex-col justify-start border-t-8 border-green-500 bg-white relative min-h-[100dvh] sm:min-h-0" id="result-content"></div>
+   <div id="result-section" class="w-full max-w-4xl mx-auto hidden">
+    <div class="glass-card rounded-none sm:rounded-3xl p-4 sm:p-8 border-t-8 border-green-500 bg-white relative" id="result-content"></div>
    </div>
 
    <!-- TRANG XEM LẠI BÀI LÀM -->
-   <div id="review-section" class="w-full max-w-4xl mx-auto hidden flex-grow flex flex-col relative">
-    <div class="glass-card rounded-none sm:rounded-3xl p-4 sm:p-8 flex flex-col flex-grow border-t-8 border-indigo-600 bg-white relative min-h-[100dvh] sm:min-h-0">
+   <div id="review-section" class="w-full max-w-4xl mx-auto hidden">
+    <div class="glass-card rounded-none sm:rounded-3xl p-4 sm:p-8 border-t-8 border-indigo-600 bg-white relative">
      <div class="flex flex-wrap items-center justify-between mb-5 pb-4 border-b-2 border-gray-100 gap-2.5">
       <div class="flex gap-2">
           <button type="button" onclick="window.goHome()" class="px-3.5 py-2.5 bg-gray-100 text-gray-700 rounded-xl font-bold shadow-sm border border-gray-200 flex items-center gap-1.5 text-sm">🏠 Trang chủ</button>
@@ -450,17 +436,14 @@
       <h2 class="text-lg sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">👀 Xem Lại Bài Làm</h2>
      </div>
 
-     <!-- Tóm tắt học sinh đang xem lại -->
      <div id="review-summary-banner" class="mb-5"></div>
-
-     <!-- Nội dung câu hỏi tách rõ Phần 1 và Phần 2 -->
-     <div id="review-content" class="space-y-5 w-full max-w-full pb-10"></div>
+     <div id="review-content" class="space-y-5 w-full max-w-full pb-6"></div>
     </div>
    </div>
 
    <!-- TRANG BẢNG XẾP HẠNG -->
-   <div id="scores-section" class="w-full max-w-5xl mx-auto hidden flex-grow flex flex-col relative">
-    <div class="glass-card rounded-none sm:rounded-3xl p-4 sm:p-8 flex flex-col flex-grow border-t-8 border-orange-500 bg-white w-full max-w-full relative min-h-[100dvh] sm:min-h-0">
+   <div id="scores-section" class="w-full max-w-5xl mx-auto hidden">
+    <div class="glass-card rounded-none sm:rounded-3xl p-4 sm:p-8 border-t-8 border-orange-500 bg-white w-full max-w-full relative">
 
      <div class="mb-4 sm:mb-5 flex flex-wrap items-center justify-between gap-3 border-b-2 border-gray-100 pb-4">
       <div class="flex items-center gap-2">
@@ -470,14 +453,10 @@
       <h2 class="text-xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-red-600">🏆 BẢNG XẾP HẠNG</h2>
      </div>
 
-     <!-- THẺ THÔNG TIN HỌC SINH THI -->
      <div id="leaderboard-student-card" class="mb-4 sm:mb-5"></div>
+     <div id="scores-mobile-list" class="sm:hidden space-y-3 pb-6"></div>
 
-     <!-- DANH SÁCH DẠNG THẺ CHO ĐIỆN THOẠI -->
-     <div id="scores-mobile-list" class="sm:hidden space-y-3 pb-10"></div>
-
-     <!-- BẢNG DỮ LIỆU CHO MÁY TÍNH / TABLET -->
-     <div class="hidden sm:block overflow-x-auto rounded-xl border border-slate-200 flex-grow shadow-inner bg-white/60 w-full">
+     <div class="hidden sm:block overflow-x-auto rounded-xl border border-slate-200 shadow-inner bg-white/60 w-full">
       <table class="w-full text-sm sm:text-base whitespace-nowrap min-w-max">
        <thead class="bg-gradient-to-r from-orange-500 to-red-500 text-white">
         <tr>
