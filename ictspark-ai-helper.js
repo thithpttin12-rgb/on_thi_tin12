@@ -6,14 +6,12 @@
   // =========================================================================
   const CONFIG = {
     WORKER_URL: "https://ictspark-ia.thithpttin12.workers.dev/",
-    LAB_URL: "/lab.html",
-    SHOW_LAB_BUTTON: true, // Đổi thành false nếu bạn chưa tải file lab.html lên GitHub
-    MAX_AI_QUESTIONS: 3, // Tối đa 3 câu hỏi AI sinh ra
-    ADVANCED_SCORE_THRESHOLD: 9.0, // Từ 9.0 trở lên (hoặc đúng 100%) sẽ sinh câu hỏi nâng cao
-    REQUEST_TIMEOUT_MS: 35000,
-    CACHE_PREFIX: "ictspark_ai_quiz_v4_",
-    CACHE_TTL_MS: 7 * 24 * 60 * 60 * 1000, // Lưu đệm 7 ngày (0 token khi bấm lại)
-    LAB_SNIPPET_KEY: "ictspark_lab_snippet"
+    MAX_SINGLE_TOPIC_QUESTIONS: 3, // Nếu chỉ sai 1 chuyên đề -> tối đa 3 câu
+    MAX_REMEDIAL_QUESTIONS: 6,     // Nếu sai nhiều chuyên đề -> mỗi chuyên đề sai 1 câu (tối đa 6)
+    MAX_ADVANCED_QUESTIONS: 3,     // Nếu đúng 100% -> 3 câu nâng cao
+    REQUEST_TIMEOUT_MS: 38000,
+    CACHE_PREFIX: "ictspark_ai_quiz_v5_",
+    CACHE_TTL_MS: 7 * 24 * 60 * 60 * 1000
   };
 
   const PANEL_ID = "ictspark-ai-helper-panel";
@@ -45,41 +43,8 @@
         padding: 16px;
         box-shadow: 0 6px 18px rgba(37, 99, 235, 0.08);
       }
-      .isp-top-row {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        margin-bottom: 12px;
-      }
-      .isp-top-title {
-        font-size: 13.5px;
-        font-weight: 800;
-        color: #1e40af;
-        text-transform: uppercase;
-        letter-spacing: 0.03em;
-      }
-      .isp-weak-badge {
-        font-size: 12.5px;
-        font-weight: 700;
-        padding: 4px 10px;
-        border-radius: 999px;
-        background: #fef2f2;
-        border: 1px solid #fecaca;
-        color: #b91c1c;
-      }
-      .isp-weak-badge.is-perfect {
-        background: #ecfdf5;
-        border-color: #a7f3d0;
-        color: #047857;
-      }
       .isp-actions {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-      }
-      .isp-actions.is-single {
         grid-template-columns: 1fr;
       }
       .isp-btn {
@@ -89,9 +54,9 @@
         gap: 8px;
         width: 100%;
         min-height: 54px;
-        padding: 12px 16px;
+        padding: 13px 18px;
         border-radius: 14px;
-        font-size: 15px;
+        font-size: 15.5px;
         font-weight: 800;
         line-height: 1.35;
         text-align: center;
@@ -114,15 +79,6 @@
       .isp-btn-ai:hover:not(:disabled) {
         transform: translateY(-1px);
         box-shadow: 0 8px 20px rgba(37, 99, 235, 0.42);
-      }
-      .isp-btn-lab {
-        background: #ffffff;
-        color: #1d4ed8;
-        border: 2px solid #3b82f6;
-      }
-      .isp-btn-lab:hover {
-        background: #dbeafe;
-        transform: translateY(-1px);
       }
       .isp-card {
         display: none;
@@ -386,7 +342,6 @@
         to { opacity: 1; transform: translateY(0); }
       }
       @media (max-width: 640px) {
-        .isp-actions { grid-template-columns: 1fr; }
         .isp-btn { font-size: 14.5px; padding: 12px; }
         .isp-card-body { padding: 14px; font-size: 15px; }
         .isp-q-text { font-size: 15.5px; }
@@ -440,6 +395,18 @@
     return h.toString(36);
   }
 
+  function pickEvenly(arr, count) {
+    if (count <= 0 || arr.length === 0) return [];
+    if (arr.length <= count) return arr.slice();
+    if (count === 1) return [arr[0]];
+    const out = [];
+    const step = (arr.length - 1) / (count - 1);
+    for (let i = 0; i < count; i++) {
+      out.push(arr[Math.round(i * step)]);
+    }
+    return out;
+  }
+
   function readCache(key) {
     try {
       const raw = localStorage.getItem(key);
@@ -465,7 +432,7 @@
   }
 
   // =========================================================================
-  // 4. ĐỌC DỮ LIỆU BÀI LÀM & CHỌN TỐI ĐA 3 CÂU SAI ĐẠI DIỆN CÁC PHẦN YẾU
+  // 4. ĐỌC DỮ LIỆU BÀI LÀM & GOM ĐẦY ĐỦ MỌI PHẦN BỊ SAI
   // =========================================================================
   function getPageState() {
     let questions = [];
@@ -490,36 +457,36 @@
     return cleanText(document.title.split("|")[0].replace(/\s*-\s*Tin học 12\s*$/i, "")) || "Tin học 12";
   }
 
-  function selectWrongItemsAcrossTopics(topicsWithErrors, maxCount) {
-    // Rải đều theo vòng tròn từ chuyên đề yếu nhất:
-    // - Sai 1 chuyên đề (1 câu) -> lấy 1 câu
-    // - Sai 1 chuyên đề (nhiều câu) -> lấy tối đa 3 câu của chuyên đề đó
-    // - Sai 2-3 chuyên đề -> mỗi chuyên đề yếu nhất lấy ít nhất 1 câu (tổng tối đa 3)
-    const selected = [];
-    const queues = topicsWithErrors.map((t) => ({
-      topicName: t.name,
-      items: t.wrongItems.slice()
-    }));
+  function buildWrongItemsForAllWrongTopics(topicsWithErrors) {
+    if (!topicsWithErrors.length) return [];
 
-    let round = 0;
-    while (selected.length < maxCount) {
-      let pickedAny = false;
-      for (let i = 0; i < queues.length && selected.length < maxCount; i++) {
-        const q = queues[i];
-        if (round < q.items.length) {
-          const raw = q.items[round];
-          selected.push({
-            label: raw.label,
-            question: `[${q.topicName}] ${raw.question}`,
-            correctAnswer: raw.correctAnswer
-          });
-          pickedAny = true;
-        }
-      }
-      if (!pickedAny) break;
-      round++;
+    // Trường hợp 1: Chỉ sai trong đúng 1 chuyên đề -> lấy từ 1 đến tối đa 3 câu sai của chuyên đề đó
+    if (topicsWithErrors.length === 1) {
+      const onlyTopic = topicsWithErrors[0];
+      const chosen = pickEvenly(
+        onlyTopic.wrongItems,
+        Math.min(CONFIG.MAX_SINGLE_TOPIC_QUESTIONS, onlyTopic.wrongItems.length)
+      );
+      return chosen.map((item) => ({
+        topic: onlyTopic.name,
+        label: item.label,
+        question: item.question,
+        correctAnswer: item.correctAnswer
+      }));
     }
-    return selected;
+
+    // Trường hợp 2: Sai từ 2 chuyên đề trở lên -> lấy ĐẦY ĐỦ mỗi chuyên đề bị sai 1 câu đại diện
+    return topicsWithErrors
+      .slice(0, CONFIG.MAX_REMEDIAL_QUESTIONS)
+      .map((t) => {
+        const rep = t.wrongItems[0];
+        return {
+          topic: t.name,
+          label: rep.label,
+          question: rep.question,
+          correctAnswer: rep.correctAnswer
+        };
+      });
   }
 
   function analyzeLessonResult(resultEl) {
@@ -528,12 +495,12 @@
     const letters = ["A", "B", "C", "D", "E", "F"];
 
     const byTopic = {};
-    const part1AllWrong = [];
-    const part2AllWrongMap = new Map();
+    const topicOrder = [];
 
     const ensureTopic = (key) => {
       const k = key || "general";
       if (!byTopic[k]) {
+        topicOrder.push(k);
         const metaName =
           (topicMeta[k] && topicMeta[k].name) ||
           (lastBreakdown && Array.isArray(lastBreakdown.topicStats) &&
@@ -544,8 +511,7 @@
           name: metaName,
           total: 0,
           correct: 0,
-          wrongItems: [],
-          codeSnippet: ""
+          wrongItems: []
         };
       }
       return byTopic[k];
@@ -553,7 +519,6 @@
 
     let totalItems = 0;
     let totalWrong = 0;
-    let fallbackCodeSnippet = "";
 
     questions.forEach((q, qIdx) => {
       if (q.type === "single" || (Array.isArray(q.options) && typeof q.correct === "number")) {
@@ -566,7 +531,6 @@
         } else {
           totalWrong++;
           const num = q.num || qIdx + 1;
-          part1AllWrong.push(num);
           const qText = truncate(stripHtml(q.question).replace(/^Câu\s*\d+\s*[.:]\s*/i, ""), 210);
           const optText = q.options && q.options[q.correct] !== undefined ? stripHtml(q.options[q.correct]) : "";
           const prefix = letters[q.correct] ? `${letters[q.correct]}. ` : "";
@@ -578,16 +542,6 @@
         }
       } else if (q.type === "tf_cluster" && Array.isArray(q.items)) {
         const num = q.num || qIdx + 1;
-        let clusterCode = "";
-        if (q.context) {
-          const tmp = document.createElement("div");
-          tmp.innerHTML = q.context;
-          const pre = tmp.querySelector("pre.code-block, pre");
-          if (pre && pre.textContent.trim().length > 15) {
-            clusterCode = pre.textContent.trim();
-          }
-        }
-
         q.items.forEach((item, sIdx) => {
           totalItems++;
           const bucket = ensureTopic(item.topic || q.topic);
@@ -598,12 +552,6 @@
             bucket.correct++;
           } else {
             totalWrong++;
-            if (!part2AllWrongMap.has(num)) part2AllWrongMap.set(num, []);
-            part2AllWrongMap.get(num).push(itemId);
-
-            if (clusterCode && !bucket.codeSnippet) bucket.codeSnippet = clusterCode;
-            if (clusterCode && !fallbackCodeSnippet) fallbackCodeSnippet = clusterCode;
-
             const stmt = truncate(stripHtml(item.text).replace(/^[a-dA-D]\s*[.)]\s*/, ""), 210);
             const ansWord = item.correct ? "Đúng" : "Sai";
             const expl = item.expl ? stripHtml(item.expl).replace(/^(ĐÚNG|SAI)\s*[.:]\s*/i, "") : "";
@@ -617,86 +565,49 @@
       }
     });
 
-    const topicsWithErrors = Object.values(byTopic)
-      .filter((t) => t.total > 0 && t.wrongItems.length > 0)
-      .map((t) => ({ ...t, pct: Math.round((t.correct / t.total) * 100) }))
-      .sort((a, b) => (a.pct !== b.pct ? a.pct - b.pct : b.wrongItems.length - a.wrongItems.length));
+    // Giữ đúng thứ tự các phần kiến thức có câu sai trong bài
+    const topicsWithErrors = topicOrder
+      .map((k) => byTopic[k])
+      .filter((t) => t && t.total > 0 && t.wrongItems.length > 0);
 
-    const weakest = topicsWithErrors[0] || null;
-    const selectedWrongItems = selectWrongItemsAcrossTopics(topicsWithErrors, CONFIG.MAX_AI_QUESTIONS);
+    const selectedWrongItems = buildWrongItemsForAllWrongTopics(topicsWithErrors);
 
-    // Lưu sẵn đoạn mã HTML/CSS câu sai sang localStorage cho Phòng Lab
-    const snippetToSave = (weakest && weakest.codeSnippet) || fallbackCodeSnippet;
-    if (snippetToSave) {
-      try {
-        localStorage.setItem(
-          CONFIG.LAB_SNIPPET_KEY,
-          JSON.stringify({
-            lessonTitle,
-            topicKey: weakest ? weakest.key : "",
-            topicName: weakest ? weakest.name : "",
-            code: snippetToSave,
-            savedAt: Date.now()
-          })
-        );
-      } catch (_) {}
-    }
-
-    let numericScore = null;
     let scoreVal = "";
     if (lastBreakdown && typeof lastBreakdown.total === "number") {
-      numericScore = lastBreakdown.total;
       scoreVal = `${lastBreakdown.total.toFixed(2)}/10`;
     } else if (resultEl) {
       const m = cleanText(resultEl.textContent).match(/(\d+(?:[.,]\d+)?)\s*\/\s*10/);
-      if (m) {
-        numericScore = parseFloat(m[1].replace(",", "."));
-        scoreVal = `${m[1].replace(",", ".")}/10`;
-      } else {
-        scoreVal = "Chưa xác định";
-      }
+      scoreVal = m ? `${m[1].replace(",", ".")}/10` : "Chưa xác định";
     }
 
-    const isAdvancedMode =
-      totalWrong === 0 ||
-      (numericScore !== null && numericScore >= CONFIG.ADVANCED_SCORE_THRESHOLD);
-
+    const isAdvancedMode = totalWrong === 0;
     const scoreText =
       totalItems > 0
         ? `${scoreVal} (sai/chưa làm ${totalWrong}/${totalItems} ý)`
         : scoreVal;
 
-    const groupedSummary = {
-      part1: part1AllWrong,
-      part2: Array.from(part2AllWrongMap.entries()).map(([q, items]) => ({ q, items }))
-    };
-
     return {
       lessonTitle,
-      scoreVal,
       scoreText,
-      numericScore,
       isAdvancedMode,
-      groupedSummary,
-      totalWrong,
-      weakest,
+      wrongTopicsCount: topicsWithErrors.length,
       wrongItems: isAdvancedMode ? [] : selectedWrongItems
     };
   }
 
   // =========================================================================
-  // 5. GỌI CLOUDFLARE WORKER & HIỂN THỊ TỐI ĐA 3 CÂU HỎI TƯƠNG TÁC
+  // 5. GỌI CLOUDFLARE WORKER & HIỂN THỊ CÂU HỎI TƯƠNG TÁC
   // =========================================================================
   function renderLoading(cardEl, analysis) {
     cardEl.classList.add("is-open");
     const isAdv = analysis.isAdvancedMode;
     const msg = isAdv
-      ? `⏳ Gia sư AI đang biên soạn ${CONFIG.MAX_AI_QUESTIONS} câu hỏi nâng cao thử sức cho em...`
-      : `⏳ Gia sư AI đang tạo ${Math.max(1, analysis.wrongItems.length)} câu hỏi mới bám sát đúng phần em vừa làm sai...`;
+      ? `⏳ Gia sư AI đang biên soạn ${CONFIG.MAX_ADVANCED_QUESTIONS} câu hỏi nâng cao thử sức cho em...`
+      : `⏳ Gia sư AI đang tạo ${analysis.wrongItems.length} câu hỏi mới phủ đủ ${analysis.wrongTopicsCount} phần em vừa làm sai...`;
 
     cardEl.innerHTML = `
       <div class="isp-card-head ${isAdv ? "is-advanced" : ""}">
-        <h5>${isAdv ? "🚀 Thử thách nâng cao — Gia sư AI" : "🎯 Luyện tập gỡ lỗi — Gia sư AI"}</h5>
+        <h5>${isAdv ? "🚀 Thử thách nâng cao — Gia sư AI" : "🎯 Luyện tập các phần bị sai — Gia sư AI"}</h5>
         <span class="isp-tag">Đang tạo câu hỏi</span>
       </div>
       <div class="isp-card-body">
@@ -728,7 +639,7 @@
 
   function renderAIQuiz(cardEl, data, analysis, fromCache, onRegenerate) {
     const questions = Array.isArray(data.questions)
-      ? data.questions.slice(0, CONFIG.MAX_AI_QUESTIONS)
+      ? data.questions.slice(0, CONFIG.MAX_REMEDIAL_QUESTIONS)
       : [];
 
     if (!questions.length) {
@@ -743,12 +654,12 @@
     const isAdv = data.mode === "advanced" || analysis.isAdvancedMode;
     const heading =
       cleanText(data.heading) ||
-      (isAdv ? "Thử thách nâng cao từ Gia sư AI" : "Luyện tập gỡ lỗi theo phần làm sai");
+      (isAdv ? "Thử thách nâng cao từ Gia sư AI" : "Luyện tập củng cố đầy đủ các phần bị sai");
     const subtitle =
       cleanText(data.subtitle) ||
       (isAdv
-        ? `Em đã làm rất tốt! Thử sức với ${questions.length} câu hỏi vận dụng nâng cao dưới đây nhé.`
-        : `AI đã tạo ${questions.length} câu hỏi mới bám sát phần em vừa sai để ôn ngay tại chỗ.`);
+        ? `Em đã làm đúng toàn bộ bài! Thử sức với ${questions.length} câu hỏi vận dụng nâng cao dưới đây nhé.`
+        : `AI đã tạo ${questions.length} câu hỏi mới phủ đủ tất cả các phần em vừa làm sai để ôn ngay tại chỗ.`);
 
     const letters = ["A", "B", "C", "D"];
 
@@ -802,7 +713,6 @@
       </div>
     `;
 
-    // Trạng thái làm bài tại chỗ
     const answered = new Set();
     let correctCount = 0;
     const statusEl = cardEl.querySelector("#isp-quiz-status");
@@ -865,7 +775,7 @@
     const pageKey = (window.location.pathname || "lesson").toLowerCase();
     const sig = analysis.isAdvancedMode
       ? "ADVANCED"
-      : analysis.wrongItems.map((w) => w.label).sort().join("|");
+      : analysis.wrongItems.map((w) => `${w.topic}:${w.label}`).sort().join("|");
     const cacheKey =
       CONFIG.CACHE_PREFIX + hashKey(`${pageKey}::${analysis.lessonTitle}::${sig}`);
 
@@ -901,7 +811,6 @@
       const payload = {
         lessonTitle: analysis.lessonTitle,
         scoreText: analysis.scoreText,
-        groupedSummary: analysis.groupedSummary,
         wrongItems: analysis.wrongItems
       };
 
@@ -921,7 +830,7 @@
         mode: data.mode || (analysis.isAdvancedMode ? "advanced" : "remedial"),
         heading: data.heading || "",
         subtitle: data.subtitle || "",
-        questions: Array.isArray(data.questions) ? data.questions.slice(0, CONFIG.MAX_AI_QUESTIONS) : [],
+        questions: Array.isArray(data.questions) ? data.questions.slice(0, CONFIG.MAX_REMEDIAL_QUESTIONS) : [],
         error: data.error || ""
       };
 
@@ -943,20 +852,8 @@
   }
 
   // =========================================================================
-  // 6. TỰ ĐỘNG CHÈN VÀO NGAY DƯỚI KHUNG LỜI NHẮN / 3 BƯỚC LẤY LẠI GỐC
+  // 6. TỰ ĐỘNG CHÈN KHUNG GIA SƯ AI GỌN GÀNG VÀO CUỐI PHẦN PHÂN TÍCH
   // =========================================================================
-  function buildLabLink(weakest) {
-    const params = new URLSearchParams();
-    const match = (window.location.pathname || "").match(/(bai\d+)/i);
-    if (match) params.set("from", match[1].toLowerCase());
-    if (weakest) {
-      params.set("topic", weakest.key);
-      params.set("topicName", weakest.name);
-    }
-    const qs = params.toString();
-    return qs ? `${CONFIG.LAB_URL}?${qs}` : CONFIG.LAB_URL;
-  }
-
   function findInsertContainer(resultContent) {
     const aiSectionBox = resultContent.querySelector(".border-indigo-200");
     if (aiSectionBox && !aiSectionBox.closest(`#${PANEL_ID}`)) {
@@ -975,37 +872,27 @@
     injectStyles();
 
     const analysis = analyzeLessonResult(resultContent);
-    const labUrl = buildLabLink(analysis.weakest);
-
     const expectedCount = analysis.isAdvancedMode
-      ? CONFIG.MAX_AI_QUESTIONS
-      : Math.min(CONFIG.MAX_AI_QUESTIONS, Math.max(1, analysis.wrongItems.length));
+      ? CONFIG.MAX_ADVANCED_QUESTIONS
+      : analysis.wrongItems.length;
 
-    const badgeHtml = analysis.isAdvancedMode
-      ? `<span class="isp-weak-badge is-perfect">🌟 Làm rất tốt — Đủ điều kiện thử thách nâng cao</span>`
-      : `<span class="isp-weak-badge">🎯 Cần củng cố: ${escapeHtml(analysis.weakest ? analysis.weakest.name : "Phần làm sai")} (${analysis.weakest ? analysis.weakest.pct : 0}%)</span>`;
-
-    const aiBtnText = analysis.isAdvancedMode
-      ? `🚀 Nhờ Gia sư AI tạo ${expectedCount} câu hỏi nâng cao thử sức`
-      : `🤖 Nhờ Gia sư AI tạo ${expectedCount} câu hỏi luyện phần vừa sai`;
-
-    const labBtnHtml = CONFIG.SHOW_LAB_BUTTON
-      ? `<a href="${escapeHtml(labUrl)}" class="isp-btn isp-btn-lab" id="isp-open-lab-btn">💻 Sang Phòng Lab thực hành sửa lỗi ngay</a>`
-      : "";
+    let aiBtnText = "";
+    if (analysis.isAdvancedMode) {
+      aiBtnText = `🚀 Nhờ Gia sư AI tạo ${expectedCount} câu hỏi nâng cao thử sức`;
+    } else if (analysis.wrongTopicsCount > 1) {
+      aiBtnText = `🤖 Nhờ Gia sư AI tạo ${expectedCount} câu hỏi luyện đủ ${analysis.wrongTopicsCount} phần bị sai`;
+    } else {
+      aiBtnText = `🤖 Nhờ Gia sư AI tạo ${expectedCount} câu hỏi luyện phần vừa sai`;
+    }
 
     const panel = document.createElement("div");
     panel.id = PANEL_ID;
     panel.innerHTML = `
       <div class="isp-wrap">
-        <div class="isp-top-row">
-          <span class="isp-top-title">🚀 Luyện tập tức thì cùng Gia sư AI &amp; Phòng Lab</span>
-          ${badgeHtml}
-        </div>
-        <div class="isp-actions ${CONFIG.SHOW_LAB_BUTTON ? "" : "is-single"}">
+        <div class="isp-actions">
           <button type="button" class="isp-btn isp-btn-ai ${analysis.isAdvancedMode ? "is-advanced" : ""}" id="isp-ask-ai-btn">
             ${aiBtnText}
           </button>
-          ${labBtnHtml}
         </div>
         <div class="isp-card" id="isp-ai-result-card" aria-live="polite"></div>
       </div>
@@ -1019,7 +906,6 @@
     askBtn.addEventListener("click", () => handleAskAI(askBtn, cardEl, analysis, false));
   }
 
-  // Bắt trực tiếp dữ liệu breakdown khi showModalResult chạy
   if (typeof window.showModalResult === "function") {
     const origShowModalResult = window.showModalResult;
     window.showModalResult = function (score, breakdown) {
@@ -1030,7 +916,6 @@
     };
   }
 
-  // Dự phòng MutationObserver cho mọi bài học
   function startWatcher() {
     ensurePanelInjected();
     let queued = false;
