@@ -134,16 +134,6 @@
         border-radius: 14px;
         padding: 15px;
       }
-      .isp-q-topic {
-        display: inline-block;
-        margin-bottom: 8px;
-        padding: 3px 10px;
-        border-radius: 999px;
-        background: #e0e7ff;
-        color: #3730a3;
-        font-size: 12.5px;
-        font-weight: 700;
-      }
       .isp-q-text {
         color: #dc2626;
         font-size: 16.5px;
@@ -617,7 +607,6 @@
 
         return `
           <div class="isp-q-item" data-qidx="${qIdx}">
-            <div class="isp-q-topic">${escapeHtml(q.topic || "Kiến thức trọng tâm")}</div>
             <div class="isp-q-text">Câu ${qIdx + 1}: ${formatRichText(q.question)}</div>
             ${codeBlock}
             <div class="isp-opt-list">
