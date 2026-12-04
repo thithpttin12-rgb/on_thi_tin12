@@ -627,7 +627,7 @@
       <div class="isp-card-body">
         <div class="isp-loading-row">
           <div class="isp-spinner"></div>
-          <span>⏳ AI đang tạo 3 câu hỏi luyện tập mới cho em...</span>
+          <span>⏳ AI đang tạo câu hỏi luyện tập mới cho em...</span>
         </div>
       </div>
     `;
