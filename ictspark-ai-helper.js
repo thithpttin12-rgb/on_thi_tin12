@@ -1,25 +1,26 @@
 (function () {
   "use strict";
 
-  // =========================================================================
-  // 1. CẤU HÌNH DÙNG CHUNG CHO CẢ 28 BÀI HỌC (bai1.html -> bai28.html)
-  // =========================================================================
   const CONFIG = {
     WORKER_URL: "https://ictspark-ia.thithpttin12.workers.dev/",
-    MAX_QUESTIONS: 3, // Tối đa 3 câu hỏi đặc trưng mỗi lần sinh
+    MAX_QUESTIONS: 3,
     REQUEST_TIMEOUT_MS: 35000,
-    CACHE_PREFIX: "ictspark_ai_quiz_v6_",
-    MASTERED_PREFIX: "ictspark_ai_mastered_v1_",
+    SEEN_PREFIX: "ictspark_ai_seen_v3_",
+    ROUND_PREFIX: "ictspark_ai_round_v3_",
     CACHE_TTL_MS: 7 * 24 * 60 * 60 * 1000
   };
+
+  // Các góc khai thác xoay vòng để tránh sinh lại đúng 1 kiểu câu hỏi
+  const ROTATION_ANGLES = [
+    "Tình huống đọc hiểu đoạn mã CSS/HTML ngắn (có thẻ/thuộc tính cụ thể) và dự đoán kết quả hiển thị",
+    "Phân biệt cặp khái niệm hoặc thuộc tính dễ nhầm lẫn trong SGK và giải thích lý do sai của phương án nhiễu",
+    "Tình huống thực tế khi thiết kế trang web/văn bản cần chọn đúng thuộc tính hoặc giá trị phù hợp nhất"
+  ];
 
   const PANEL_ID = "ictspark-ai-helper-panel";
   const STYLE_ID = "ictspark-ai-helper-style";
   let lastBreakdown = null;
 
-  // =========================================================================
-  // 2. CSS ĐỒNG BỘ TÔNG XANH DƯƠNG, MOBILE-FIRST & FONT BE VIETNAM PRO
-  // =========================================================================
   function injectStyles() {
     if (document.getElementById(STYLE_ID)) return;
     const style = document.createElement("style");
@@ -350,11 +351,34 @@
     document.head.appendChild(style);
   }
 
-  // =========================================================================
-  // 3. TIỆN ÍCH XỬ LÝ CHUỖI, CHỐNG XSS & BỘ NHỚ ĐỆM LOCALSTORAGE
-  // =========================================================================
   function cleanText(str) {
     return String(str || "").replace(/\s+/g, " ").trim();
+  }
+
+  function normalizeForCompare(str) {
+    return cleanText(str)
+      .toLowerCase()
+      .replace(/<[^>]+>/g, " ")
+      .replace(/[^a-zà-ỹ0-9\s]/gi, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function isTooSimilar(qA, qB) {
+    const a = normalizeForCompare(qA);
+    const b = normalizeForCompare(qB);
+    if (!a || !b) return false;
+    if (a === b) return true;
+
+    const wordsA = new Set(a.split(" ").filter((w) => w.length > 2));
+    const wordsB = new Set(b.split(" ").filter((w) => w.length > 2));
+    if (!wordsA.size || !wordsB.size) return false;
+
+    let overlap = 0;
+    wordsA.forEach((w) => {
+      if (wordsB.has(w)) overlap++;
+    });
+    return overlap / Math.min(wordsA.size, wordsB.size) >= 0.6;
   }
 
   function stripHtml(html) {
@@ -394,56 +418,74 @@
     return h.toString(36);
   }
 
-  function readCache(key) {
-    try {
-      const raw = localStorage.getItem(key);
-      if (!raw) return null;
-      const obj = JSON.parse(raw);
-      if (!obj || !obj.data || !Array.isArray(obj.data.questions) || !obj.data.questions.length) {
-        return null;
-      }
-      if (Date.now() - (obj.savedAt || 0) > CONFIG.CACHE_TTL_MS) {
-        localStorage.removeItem(key);
-        return null;
-      }
-      return obj.data;
-    } catch (_) {
-      return null;
-    }
-  }
-
-  function writeCache(key, data) {
-    try {
-      localStorage.setItem(key, JSON.stringify({ savedAt: Date.now(), data }));
-    } catch (_) {}
-  }
-
-  function getMasteredKey(lessonTitle) {
+  function getSeenKey(lessonTitle) {
     const pageKey = (window.location.pathname || "lesson").toLowerCase();
-    return CONFIG.MASTERED_PREFIX + hashKey(`${pageKey}::${lessonTitle}`);
+    return CONFIG.SEEN_PREFIX + hashKey(`${pageKey}::${lessonTitle}`);
   }
 
-  function getMasteredList(lessonTitle) {
+  function getRoundKey(lessonTitle) {
+    const pageKey = (window.location.pathname || "lesson").toLowerCase();
+    return CONFIG.ROUND_PREFIX + hashKey(`${pageKey}::${lessonTitle}`);
+  }
+
+  function getNextAngle(lessonTitle) {
+    let idx = 0;
     try {
-      const raw = localStorage.getItem(getMasteredKey(lessonTitle));
-      const arr = raw ? JSON.parse(raw) : [];
-      return Array.isArray(arr) ? arr : [];
+      const raw = localStorage.getItem(getRoundKey(lessonTitle));
+      idx = raw ? parseInt(raw, 10) || 0 : 0;
+      localStorage.setItem(getRoundKey(lessonTitle), String((idx + 1) % ROTATION_ANGLES.length));
+    } catch (_) {}
+    return ROTATION_ANGLES[idx % ROTATION_ANGLES.length];
+  }
+
+  function getSeenList(lessonTitle) {
+    try {
+      const raw = localStorage.getItem(getSeenKey(lessonTitle));
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      if (!parsed || Date.now() - (parsed.savedAt || 0) > CONFIG.CACHE_TTL_MS) {
+        localStorage.removeItem(getSeenKey(lessonTitle));
+        return [];
+      }
+      return Array.isArray(parsed.items) ? parsed.items : [];
     } catch (_) {
       return [];
     }
   }
 
-  function addMasteredItems(lessonTitle, items) {
+  function recordSeenQuestions(lessonTitle, questionsList) {
     try {
-      const existing = getMasteredList(lessonTitle);
-      const merged = Array.from(new Set([...existing, ...(items || [])].map(cleanText).filter(Boolean)));
-      localStorage.setItem(getMasteredKey(lessonTitle), JSON.stringify(merged.slice(-20)));
+      const current = getSeenList(lessonTitle);
+      const summaries = (questionsList || []).map((q) => {
+        const qStr = truncate(q.question || "", 140);
+        const tStr = cleanText(q.topic || "");
+        return tStr ? `${tStr}: ${qStr}` : qStr;
+      });
+      const merged = Array.from(new Set([...current, ...summaries].filter(Boolean)));
+      localStorage.setItem(
+        getSeenKey(lessonTitle),
+        JSON.stringify({ savedAt: Date.now(), items: merged.slice(-30) })
+      );
     } catch (_) {}
   }
 
-  // =========================================================================
-  // 4. GOM CÁC PHẦN SAI & CHỌN TỐI ĐA 3 CÂU ĐẶC TRƯNG
-  // =========================================================================
+  function filterOutRepeatedQuestions(newQuestions, seenSummaries) {
+    const list = Array.isArray(newQuestions) ? newQuestions : [];
+    const seenTexts = (seenSummaries || []).map((s) => s.replace(/^[^:]+:\s*/, ""));
+    const unique = [];
+
+    for (const q of list) {
+      const qText = q && q.question ? q.question : "";
+      const duplicateInSeen = seenTexts.some((oldQ) => isTooSimilar(qText, oldQ));
+      const duplicateInBatch = unique.some((prev) => isTooSimilar(qText, prev.question));
+      if (!duplicateInSeen && !duplicateInBatch) {
+        unique.push(q);
+      }
+    }
+
+    return unique.length > 0 ? unique : list.slice(0, CONFIG.MAX_QUESTIONS);
+  }
+
   function getPageState() {
     let questions = [];
     let answers = {};
@@ -471,7 +513,6 @@
     if (!topicsWithErrors.length) return [];
     const picked = [];
 
-    // Lấy mỗi phần bị sai 1 câu đặc trưng đầu tiên (tối đa 3 câu)
     for (const t of topicsWithErrors) {
       if (picked.length >= maxCount) break;
       const firstWrong = t.wrongItems[0];
@@ -485,7 +526,6 @@
       }
     }
 
-    // Nếu số phần bị sai < 3, bổ sung thêm câu sai khác trong phần bị sai cho đủ tối đa 3 câu
     let idx = 1;
     while (picked.length < maxCount) {
       let added = false;
@@ -516,7 +556,7 @@
 
     const byTopic = {};
     const topicOrder = [];
-    const newlyMastered = [];
+    const correctQuestionHints = [];
 
     const ensureTopic = (key) => {
       const k = key || "general";
@@ -547,10 +587,10 @@
         const bucket = ensureTopic(q.topic);
         bucket.total++;
         const uAns = answers[q.id];
-        const qText = truncate(stripHtml(q.question).replace(/^Câu\s*\d+\s*[.:]\s*/i, ""), 160);
+        const qText = truncate(stripHtml(q.question).replace(/^Câu\s*\d+\s*[.:]\s*/i, ""), 150);
         if (uAns === q.correct) {
           bucket.correct++;
-          if (qText) newlyMastered.push(qText);
+          if (qText) correctQuestionHints.push(qText);
         } else {
           totalWrong++;
           const num = q.num || qIdx + 1;
@@ -570,10 +610,10 @@
           bucket.total++;
           const itemId = item.id || String.fromCharCode(97 + sIdx);
           const uAns = answers[`${q.id}_${itemId}`];
-          const stmt = truncate(stripHtml(item.text).replace(/^[a-dA-D]\s*[.)]\s*/, ""), 160);
+          const stmt = truncate(stripHtml(item.text).replace(/^[a-dA-D]\s*[.)]\s*/, ""), 150);
           if (uAns === item.correct) {
             bucket.correct++;
-            if (stmt) newlyMastered.push(stmt);
+            if (stmt) correctQuestionHints.push(stmt);
           } else {
             totalWrong++;
             const ansWord = item.correct ? "Đúng" : "Sai";
@@ -587,8 +627,6 @@
         });
       }
     });
-
-    addMasteredItems(lessonTitle, newlyMastered);
 
     const topicsWithErrors = topicOrder
       .map((k) => byTopic[k])
@@ -610,26 +648,28 @@
         ? `${scoreVal} (sai/chưa làm ${totalWrong}/${totalItems} ý)`
         : scoreVal;
 
+    const seenBefore = getSeenList(lessonTitle);
+    const excludeQuestions = Array.from(
+      new Set([...seenBefore, ...correctQuestionHints.slice(-12)])
+    );
+
     return {
       lessonTitle,
       scoreText,
       isAdvancedMode,
       wrongTopicsCount: topicsWithErrors.length,
       wrongItems: isAdvancedMode ? [] : selectedWrongItems,
-      excludeQuestions: getMasteredList(lessonTitle)
+      excludeQuestions
     };
   }
 
-  // =========================================================================
-  // 5. GỌI CLOUDFLARE WORKER & HIỂN THỊ TỐI ĐA 3 CÂU HỎI TƯƠNG TÁC
-  // =========================================================================
   function renderLoading(cardEl, analysis) {
     cardEl.classList.add("is-open");
     const isAdv = analysis.isAdvancedMode;
     const count = isAdv ? CONFIG.MAX_QUESTIONS : analysis.wrongItems.length;
     const msg = isAdv
-      ? `⏳ Gia sư AI đang biên soạn ${count} câu hỏi nâng cao thử sức cho em...`
-      : `⏳ Gia sư AI đang gom phần sai và tạo ${count} câu hỏi đặc trưng cho em...`;
+      ? `⏳ Gia sư AI đang biên soạn ${count} câu hỏi nâng cao mới cho em...`
+      : `⏳ Gia sư AI đang gom phần sai và tạo ${count} câu hỏi đặc trưng mới cho em...`;
 
     cardEl.innerHTML = `
       <div class="isp-card-head ${isAdv ? "is-advanced" : ""}">
@@ -663,7 +703,7 @@
     }
   }
 
-  function renderAIQuiz(cardEl, data, analysis, fromCache, onRegenerate) {
+  function renderAIQuiz(cardEl, data, analysis, onRegenerate) {
     const questions = Array.isArray(data.questions)
       ? data.questions.slice(0, CONFIG.MAX_QUESTIONS)
       : [];
@@ -723,7 +763,7 @@
     cardEl.innerHTML = `
       <div class="isp-card-head ${isAdv ? "is-advanced" : ""}">
         <h5>${isAdv ? "🚀" : "🎯"} ${escapeHtml(heading)}</h5>
-        <span class="isp-tag">${fromCache ? "⚡ Bộ câu hỏi đã lưu" : "✨ Gia sư AI"}</span>
+        <span class="isp-tag">✨ Câu hỏi mới</span>
       </div>
       <div class="isp-card-body">
         <p class="isp-subtitle">${escapeHtml(subtitle)}</p>
@@ -753,10 +793,7 @@
         const q = questions[qIdx];
         const correctIdx = Number(q.correctIndex);
         const isCorrect = picked === correctIdx;
-        if (isCorrect) {
-          correctCount++;
-          addMasteredItems(analysis.lessonTitle, [q.question]);
-        }
+        if (isCorrect) correctCount++;
 
         const qBox = cardEl.querySelector(`.isp-q-item[data-qidx="${qIdx}"]`);
         const allBtns = qBox.querySelectorAll(".isp-opt-btn");
@@ -800,24 +837,8 @@
     }
   }
 
-  async function handleAskAI(btnEl, cardEl, analysis, forceFresh = false) {
-    const pageKey = (window.location.pathname || "lesson").toLowerCase();
-    const sig = analysis.isAdvancedMode
-      ? "ADVANCED"
-      : analysis.wrongItems.map((w) => `${w.topic}:${w.label}`).sort().join("|");
-    const cacheKey =
-      CONFIG.CACHE_PREFIX + hashKey(`${pageKey}::${analysis.lessonTitle}::${sig}`);
-
-    const triggerRegenerate = () => handleAskAI(btnEl, cardEl, analysis, true);
-
-    if (!forceFresh) {
-      const cached = readCache(cacheKey);
-      if (cached) {
-        renderAIQuiz(cardEl, cached, analysis, true, triggerRegenerate);
-        cardEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        return;
-      }
-    }
+  async function handleAskAI(btnEl, cardEl, analysis) {
+    const triggerRegenerate = () => handleAskAI(btnEl, cardEl, analysis);
 
     const host = (window.location.hostname || "").toLowerCase();
     if (window.location.protocol === "file:" || (host && host !== "ictspark.io.vn" && host !== "www.ictspark.io.vn")) {
@@ -828,6 +849,12 @@
       cardEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
       return;
     }
+
+    const latestSeen = getSeenList(analysis.lessonTitle);
+    const excludeList = Array.from(
+      new Set([...(analysis.excludeQuestions || []), ...latestSeen])
+    ).slice(-24);
+    const focusAngle = getNextAngle(analysis.lessonTitle);
 
     btnEl.disabled = true;
     renderLoading(cardEl, analysis);
@@ -841,7 +868,8 @@
         lessonTitle: analysis.lessonTitle,
         scoreText: analysis.scoreText,
         wrongItems: analysis.wrongItems,
-        excludeQuestions: analysis.excludeQuestions
+        excludeQuestions: excludeList,
+        focusAngle
       };
 
       const res = await fetch(CONFIG.WORKER_URL, {
@@ -856,19 +884,24 @@
         throw new Error(data.error || `Máy chủ phản hồi lỗi (${res.status})`);
       }
 
+      const rawQuestions = Array.isArray(data.questions)
+        ? data.questions.slice(0, CONFIG.MAX_QUESTIONS)
+        : [];
+      const filteredQuestions = filterOutRepeatedQuestions(rawQuestions, latestSeen);
+
+      if (filteredQuestions.length > 0) {
+        recordSeenQuestions(analysis.lessonTitle, filteredQuestions);
+      }
+
       const normalized = {
         mode: data.mode || (analysis.isAdvancedMode ? "advanced" : "remedial"),
         heading: data.heading || "",
         subtitle: data.subtitle || "",
-        questions: Array.isArray(data.questions) ? data.questions.slice(0, CONFIG.MAX_QUESTIONS) : [],
+        questions: filteredQuestions,
         error: data.error || ""
       };
 
-      if (normalized.questions.length > 0) {
-        writeCache(cacheKey, normalized);
-      }
-
-      renderAIQuiz(cardEl, normalized, analysis, false, triggerRegenerate);
+      renderAIQuiz(cardEl, normalized, analysis, triggerRegenerate);
     } catch (err) {
       const msg =
         err && err.name === "AbortError"
@@ -881,9 +914,6 @@
     }
   }
 
-  // =========================================================================
-  // 6. TỰ ĐỘNG CHÈN KHUNG GIA SƯ AI GỌN GÀNG VÀO CUỐI PHẦN PHÂN TÍCH
-  // =========================================================================
   function findInsertContainer(resultContent) {
     const aiSectionBox = resultContent.querySelector(".border-indigo-200");
     if (aiSectionBox && !aiSectionBox.closest(`#${PANEL_ID}`)) {
@@ -928,7 +958,7 @@
 
     const askBtn = panel.querySelector("#isp-ask-ai-btn");
     const cardEl = panel.querySelector("#isp-ai-result-card");
-    askBtn.addEventListener("click", () => handleAskAI(askBtn, cardEl, analysis, false));
+    askBtn.addEventListener("click", () => handleAskAI(askBtn, cardEl, analysis));
   }
 
   if (typeof window.showModalResult === "function") {
