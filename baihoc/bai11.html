@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#2563eb">
   <title>Bài 11: Chèn tệp tin đa phương tiện và khung nội tuyến - Tin học 12 | ICT Spark</title>
   <meta name="robots" content="index, follow">
-  <meta name="description" content="Lý thuyết tóm tắt và bài tập trắc nghiệm ôn thi Tin học 12 Bài 11: Chèn tệp tin đa phương tiện và khung nội tuyến vào trang web (thẻ img, audio, video, iframe) có chấm điểm tự động.">
+  <meta name="description" content="Lý thuyết tóm tắt và bài tập trắc nghiệm ôn thi Tin học 12 Bài 11: Chèn tệp tin đa phương tiện và khung nội tuyến (chèn ảnh img, âm thanh audio, video, khung nội tuyến iframe và bản quyền tài nguyên) có chấm điểm tự động.">
   <link rel="canonical" href="https://ictspark.io.vn/baihoc/bai11.html">
 
   <!-- Hiển thị đẹp khi gửi link qua Zalo, Facebook cho học sinh -->
@@ -38,25 +38,6 @@
         });
       }
     }, 30000);
-  </script>
-
-  <!-- Firebase App & Analytics (Giữ nguyên mã cấu hình dự án ictspark-f5c65) -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyDn-_Cl2AbYSVk-5ry5zzhLQJp2LEtv8bY",
-      authDomain: "ictspark-f5c65.firebaseapp.com",
-      projectId: "ictspark-f5c65",
-      storageBucket: "ictspark-f5c65.firebasestorage.app",
-      messagingSenderId: "786837056051",
-      appId: "1:786837056051:web:416cbaed847f5814dc9146",
-      measurementId: "G-CXMQ1SFHQS"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const analytics = getAnalytics(app);
   </script>
 
   <style>
@@ -221,7 +202,7 @@
       word-wrap: break-word;
     }
 
-    /* TẤT CẢ MÃ CSS / HTML: NỀN XANH NHẠT & CHỮ BLUE — GỌN GÀNG TRÊN ĐIỆN THOẠI */
+    /* TẤT CẢ MÃ HTML: NỀN XANH NHẠT & CHỮ BLUE — GỌN GÀNG TRÊN ĐIỆN THOẠI */
     .code-inline {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       background-color: #e0f2fe;
@@ -292,6 +273,10 @@
     }
   </style>
  </head>
+
+
+
+
  <body>
  <div id="app" class="p-0 sm:p-4 md:p-8 pb-12 sm:pb-10">
 
@@ -302,7 +287,7 @@
       <div class="flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-3.5 rounded-full border-4 border-yellow-400 bg-red-600 shadow-lg">
           <span class="text-white font-black text-3xl sm:text-4xl tracking-tighter">HS</span>
       </div>
-      <h1 class="text-2xl sm:text-3xl font-black text-red-600 mb-1.5 leading-tight">BÀI 11: CHÈN TỆP ĐA PHƯƠNG TIỆN &amp; KHUNG NỘI TUYẾN</h1>
+      <h1 class="text-2xl sm:text-3xl font-black text-red-600 mb-1.5 leading-tight">BÀI 11: CHÈN TỆP TIN ĐA PHƯƠNG TIỆN VÀ KHUNG NỘI TUYẾN</h1>
      </div>
 
      <form id="login-form" autocomplete="off" onsubmit="event.preventDefault(); window.startQuizAction();" class="space-y-4">
@@ -311,7 +296,7 @@
       <div class="flex flex-col sm:flex-row gap-3.5">
           <div class="w-full sm:flex-1">
                <label for="hoTen" class="block text-sm font-bold text-gray-700 mb-1.5">Họ và tên học sinh</label>
-               <input type="text" id="hoTen" maxlength="50" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all font-semibold" placeholder="VD: Nguyễn Văn An">
+               <input type="text" id="hoTen" name="hs_hoten_nocache" maxlength="50" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all font-semibold" placeholder="VD: Nguyễn Văn An">
           </div>
           <div class="w-full sm:w-1/3">
                <label for="lop" class="block text-sm font-bold text-gray-700 mb-1.5">Lớp</label>
@@ -326,7 +311,7 @@
                 <input type="radio" name="chonDe" value="bai11" class="hidden de-radio" checked>
                 <div class="de-label flex items-center p-3.5 sm:p-4 border-2 border-gray-200 rounded-2xl transition-all w-full bg-white shadow-sm">
                     <div class="de-icon w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 text-white flex items-center justify-center font-black text-lg mr-3.5 shadow flex-shrink-0">11</div>
-                    <div class="de-text text-gray-800 font-extrabold text-base sm:text-xl tracking-wide leading-snug">BÀI 11: TỆP ĐA PHƯƠNG TIỆN &amp; KHUNG NỘI TUYẾN<br><span class="text-xs font-semibold text-gray-500">Phần I (24 câu) &amp; Phần II (4 câu Đ/S mã HTML)</span></div>
+                    <div class="de-text text-gray-800 font-extrabold text-base sm:text-xl tracking-wide leading-snug">BÀI 11: ĐA PHƯƠNG TIỆN &amp; KHUNG NỘI TUYẾN<br><span class="text-xs font-semibold text-gray-500">Phần I (24 câu) &amp; Phần II (4 câu Đ/S mã HTML)</span></div>
                 </div>
             </label>
         </div>
@@ -355,7 +340,7 @@
             <span class="text-white font-black text-base sm:text-xl tracking-tighter">HS</span>
         </div>
         <div class="min-w-0">
-         <h2 id="quiz-title" class="text-sm sm:text-2xl font-extrabold text-blue-700 truncate">Bài 11: Tệp đa phương tiện &amp; khung nội tuyến</h2>
+         <h2 id="quiz-title" class="text-sm sm:text-2xl font-extrabold text-blue-700 truncate">Bài 11: Đa phương tiện &amp; Khung nội tuyến</h2>
          <p id="student-info" class="text-xs sm:text-sm font-bold text-gray-500 uppercase truncate"></p>
         </div>
        </div>
@@ -456,7 +441,7 @@
           <button type="button" onclick="window.goHome()" class="px-3.5 py-2.5 bg-gray-100 text-gray-700 rounded-xl font-bold shadow-sm border border-gray-200 flex items-center gap-1.5 text-sm sm:text-base">🏠 Trang chủ</button>
           <span id="scores-sync-indicator" class="hidden text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1.5 rounded-full border border-blue-200">🔄 Đang đồng bộ...</span>
       </div>
-      <h2 class="text-xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-red-600">🏆 BẢNG XẾP HẠNG</h2>
+      <h2 class="text-xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-red-600">🏆 Bảng xếp hạng</h2>
      </div>
 
      <div id="leaderboard-student-card" class="mb-4 sm:mb-5"></div>
@@ -485,10 +470,19 @@
  </div>
 
   <script>
-    // CẤU HÌNH KẾT NỐI FIREBASE REST API SIÊU NHANH (DỰ ÁN ictspark-f5c65)
-    const DB_NODE_URL = "https://ictspark-f5c65-default-rtdb.asia-southeast1.firebasedatabase.app/bxh_tin12_bai11_media";
-    const LOCAL_STORAGE_KEY = "local_bxh_tin12_bai11";
-    const CACHE_STORAGE_KEY = "cached_bxh_tin12_bai11";
+    // CẤU HÌNH KẾT NỐI CLOUDFLARE D1 QUA WORKER (BẢO MẬT, TỰ ĐỘNG TÁCH DỮ LIỆU THEO TỪNG FILE BÀI HỌC)
+    const WORKER_D1_URL = "https://api-diem-thi.thithpttin12.workers.dev";
+    function getAutoD1QuizKey() {
+        let path = decodeURIComponent(window.location.pathname || "");
+        path = path.replace(/^\/+|\/+$/g, "").replace(/\.html?$/i, "");
+        if (path && path !== "index") {
+            return path.replace(/[^a-zA-Z0-9_-]+/g, "_");
+        }
+        return "baihoc_bai11";
+    }
+    const D1_QUIZ_KEY = getAutoD1QuizKey();
+    const LOCAL_STORAGE_KEY = "local_bxh_" + D1_QUIZ_KEY;
+    const CACHE_STORAGE_KEY = "cached_bxh_" + D1_QUIZ_KEY;
 
     let currentIdx = 0;
     let reviewReturnTarget = 'result';
@@ -499,442 +493,441 @@
       Ý CHÍNH KHOA HỌC THEO SGK TIN HỌC 12 (KẾT NỐI TRI THỨC) — PHỤC VỤ AI PHÂN TÍCH ÔN TẬP
     =================================================================================================*/
     const TOPIC_META = {
-        "image": {
-            "name": "Chèn tệp ảnh (&lt;img&gt;, định dạng, src, alt, width/height)",
-            "focus": "Phân biệt ảnh raster/vector, viết đúng thẻ đơn &lt;img&gt; và giữ chuẩn tỉ lệ khung hình.",
+        "img_format": {
+            "name": "Chèn tệp ảnh (&lt;img&gt;), phân loại định dạng và kích thước ảnh",
+            "focus": "Phân biệt đồ hoạ điểm ảnh với đồ hoạ vector, dùng đúng thẻ đơn &lt;img&gt;, thuộc tính src, alt, width và height.",
             "bullets": [
-                "Định dạng ảnh phổ biến: <b>Đồ hoạ điểm ảnh (raster)</b> gồm <code class=\"code-inline\">JPEG/JPG</code>, <code class=\"code-inline\">PNG</code>, <code class=\"code-inline\">GIF</code>, <code class=\"code-inline\">WebP</code>, <code class=\"code-inline\">APNG</code>, <code class=\"code-inline\">ICO</code>; <b>Đồ hoạ vector</b> tiêu biểu là <code class=\"code-inline\">SVG</code> (phóng to không vỡ nét).",
-                "Thẻ đơn <code class=\"code-inline\">&lt;img&gt;</code> chèn ảnh với <code class=\"code-inline\">src</code> (đường dẫn tệp ảnh) và <code class=\"code-inline\">alt</code> (văn bản thay thế khi ảnh lỗi không tải được và hỗ trợ trình đọc màn hình cho người khiếm thị).",
-                "Thuộc tính <code class=\"code-inline\">width</code>, <code class=\"code-inline\">height</code> (tính bằng pixel) chỉnh kích thước ảnh; nếu <b>chỉ đặt 1 trong 2 chiều</b>, trình duyệt tự tính chiều còn lại để giữ đúng tỉ lệ gốc, tránh làm ảnh bị méo."
+                "<b>Phân loại định dạng ảnh:</b> <b>Đồ hoạ điểm ảnh (raster)</b> gồm JPEG (JPG), PNG, GIF, WebP, APNG, ICO; <b>Đồ hoạ vector</b> tiêu biểu là SVG.",
+                "<b>Thẻ chèn ảnh (<code class=\"code-inline\">&lt;img&gt;</code>):</b> Là <b>thẻ đơn</b>, hỗ trợ nhiều định dạng ảnh (không chỉ riêng <code class=\"code-inline\">.jpg</code>). Thuộc tính <code class=\"code-inline\">src</code> chỉ đường dẫn đến tệp ảnh; thuộc tính <code class=\"code-inline\">alt</code> cung cấp văn bản thay thế khi ảnh lỗi và hỗ trợ trình đọc màn hình cho người khiếm thị.",
+                "<b>Thiết lập kích thước ảnh:</b> Dùng <code class=\"code-inline\">width</code> và <code class=\"code-inline\">height</code> (tính bằng pixel). Nếu chỉ khai báo <b>một trong hai</b> thuộc tính, trình duyệt tự động tính chiều còn lại để giữ nguyên tỉ lệ gốc, tránh làm ảnh bị méo."
             ]
         },
-        "audio_video": {
-            "name": "Chèn âm thanh &amp; video (&lt;audio&gt;, &lt;video&gt; và thuộc tính)",
-            "focus": "Nhận diện định dạng âm thanh/video web và sử dụng đúng controls, autoplay muted, poster, source.",
+        "media_av": {
+            "name": "Chèn âm thanh (&lt;audio&gt;) và video (&lt;video&gt;)",
+            "focus": "Nắm định dạng hỗ trợ (mp4, webm, mp3, wav, ogg) và các thuộc tính src, controls, autoplay, muted, poster.",
             "bullets": [
-                "Định dạng video phổ biến trên web: <code class=\"code-inline\">mp4</code>, <code class=\"code-inline\">webm</code>; định dạng âm thanh phổ biến: <code class=\"code-inline\">mp3</code>, <code class=\"code-inline\">wav</code>, <code class=\"code-inline\">ogg</code>.",
-                "Thẻ đôi <code class=\"code-inline\">&lt;video&gt;...&lt;/video&gt;</code> và <code class=\"code-inline\">&lt;audio&gt;...&lt;/audio&gt;</code> dùng <code class=\"code-inline\">src</code> (hoặc thẻ <code class=\"code-inline\">&lt;source&gt;</code> bên trong) để trỏ tới tệp đa phương tiện.",
-                "Các thuộc tính boolean: <code class=\"code-inline\">controls</code> (hiện thanh điều khiển phát/tạm dừng, âm lượng), <code class=\"code-inline\">autoplay</code> (tự động phát — nên kèm <code class=\"code-inline\">muted</code> để không bị trình duyệt chặn); <code class=\"code-inline\">poster</code> <b>chỉ dùng cho <code class=\"code-inline\">&lt;video&gt;</code></b> để hiển thị ảnh bìa trước khi phát."
+                "<b>Định dạng phổ biến:</b> Video hỗ trợ <code class=\"code-inline\">mp4</code>, <code class=\"code-inline\">webm</code> (dùng thẻ <code class=\"code-inline\">&lt;video&gt;</code>); Âm thanh hỗ trợ <code class=\"code-inline\">mp3</code>, <code class=\"code-inline\">wav</code>, <code class=\"code-inline\">ogg</code> (dùng thẻ <code class=\"code-inline\">&lt;audio&gt;</code>). Cả hai đều dùng thuộc tính <code class=\"code-inline\">src</code> (hoặc thẻ con <code class=\"code-inline\">&lt;source&gt;</code>) để chỉ đường dẫn tệp.",
+                "<b>Thuộc tính boolean (chỉ cần ghi tên, không cần giá trị):</b> <code class=\"code-inline\">controls</code> hiển thị nút phát/tạm dừng, thanh âm lượng; <code class=\"code-inline\">autoplay</code> cho phép tự động phát (nên kết hợp thêm <code class=\"code-inline\">muted</code> vì nhiều trình duyệt chặn tự động phát có âm thanh).",
+                "<b>Thuộc tính <code class=\"code-inline\">poster</code>:</b> <b>Chỉ áp dụng cho thẻ <code class=\"code-inline\">&lt;video&gt;</code></b>, cung cấp đường dẫn ảnh hiển thị trên khung video khi video chưa phát."
             ]
         },
-        "iframe": {
-            "name": "Tạo khung nội tuyến (&lt;iframe&gt;, nhúng tài nguyên &amp; liên kết)",
-            "focus": "Nhúng trang web/tài nguyên ngoài bằng &lt;iframe&gt; và mở liên kết trong khung qua target – name.",
+        "iframe_embed": {
+            "name": "Tạo khung nội tuyến (&lt;iframe&gt;) trong trang web",
+            "focus": "Hiểu công dụng của &lt;iframe&gt;, thuộc tính src/width/height, tính tương tác cục bộ và cách đặt 2 khung song song.",
             "bullets": [
-                "Thẻ đôi <code class=\"code-inline\">&lt;iframe&gt;...&lt;/iframe&gt;</code> tạo khung nhìn nội tuyến nhúng trang web khác hoặc tài nguyên bên ngoài (bản đồ Google Maps, video YouTube...) ngay trên trang hiện hành.",
-                "Khi thao tác bên trong <code class=\"code-inline\">&lt;iframe&gt;</code> (bấm phát video, mở trang con), <b>các phần còn lại của trang web không thay đổi và không bị tải lại</b>.",
-                "Thuộc tính <code class=\"code-inline\">src</code> chỉ đường dẫn nguồn nhúng; <code class=\"code-inline\">width</code>, <code class=\"code-inline\">height</code> đặt kích thước khung; liên kết <code class=\"code-inline\">&lt;a href=\"...\" target=\"ten_khung\"&gt;</code> mở nội dung vào <code class=\"code-inline\">&lt;iframe name=\"ten_khung\"&gt;</code>."
+                "<b>Khung nội tuyến (<code class=\"code-inline\">&lt;iframe&gt;</code>):</b> Tạo một vùng khung nhìn để nhúng một trang web khác hoặc tài nguyên số bên ngoài (như bản đồ Google Maps, video YouTube) vào trang web hiện hành.",
+                "<b>Thuộc tính cơ bản:</b> <code class=\"code-inline\">src</code> (đường dẫn trang/tài nguyên cần nhúng), <code class=\"code-inline\">width</code> và <code class=\"code-inline\">height</code> (chiều rộng và chiều cao khung).",
+                "<b>Tính độc lập và bố trí ngang:</b> Thao tác bên trong <code class=\"code-inline\">&lt;iframe&gt;</code> chỉ tác động cục bộ, <b>không làm tải lại hay thay đổi các phần còn lại</b> của trang. Muốn đặt hai khung song song theo phương ngang, tổng chiều rộng của chúng không được vượt quá chiều rộng màn hình."
             ]
         },
-        "practice": {
-            "name": "Thực hành bố cục, xử lí lỗi &amp; Kĩ năng số",
-            "focus": "Phát hiện nguyên nhân lỗi hiển thị ảnh, tính kích thước bố cục song song và tuân thủ bản quyền số.",
+        "practice_ip": {
+            "name": "Xử lí lỗi hiển thị đa phương tiện và bản quyền tài nguyên số",
+            "focus": "Nhận diện nguyên nhân lỗi tải ảnh và tuân thủ quy định sở hữu trí tuệ khi nhúng tài nguyên đa phương tiện.",
             "bullets": [
-                "Các nguyên nhân gây lỗi hiển thị ảnh: sai đường dẫn/tên tệp ở <code class=\"code-inline\">src</code>, trình duyệt không hỗ trợ định dạng, tệp ảnh bị xoá/hỏng hoặc mạng chậm khi tải ảnh dung lượng lớn.",
-                "Để đặt <b>hai khung <code class=\"code-inline\">&lt;iframe&gt;</code> song song trên một hàng ngang</b> mà không bị đẩy xuống dòng, tổng chiều rộng của hai khung không được vượt quá chiều rộng màn hình.",
-                "<b>Kĩ năng số (Bản quyền):</b> Khi nhúng ảnh, âm thanh, video vào trang web, cần ưu tiên tài nguyên miễn phí bản quyền hoặc ghi rõ nguồn để tuân thủ sở hữu trí tuệ."
+                "<b>Các nguyên nhân gây lỗi hiển thị ảnh:</b> Trình duyệt không hỗ trợ loại tệp; sai đường dẫn trong <code class=\"code-inline\">src</code> (sai tên tệp/thư mục); tệp ảnh gốc bị xóa hoặc hỏng; mạng chậm gây lỗi tải (đặc biệt với tệp dung lượng lớn).",
+                "<b>Kĩ năng số về bản quyền:</b> Khi sử dụng hình ảnh, âm thanh hay video để nhúng vào trang web, cần ưu tiên tài nguyên <b>miễn phí bản quyền</b> hoặc <b>ghi rõ nguồn</b> nhằm tuân thủ quy định về sở hữu trí tuệ."
             ]
         }
     };
 
     /*================================================================================================
-      NGÂN HÀNG CÂU HỎI: TIN HỌC 12 - BÀI 11: CHÈN TỆP ĐA PHƯƠNG TIỆN & KHUNG NỘI TUYẾN
-      (ĐÁP ÁN PHÂN BỐ NGẪU NHIÊN 6A - 6B - 6C - 6D, KHÔNG TRỘN ĐỀ)
+      NGÂN HÀNG CÂU HỎI: TIN HỌC 12 - BÀI 11: CHÈN TỆP TIN ĐA PHƯƠNG TIỆN VÀ KHUNG NỘI TUYẾN
+      (ĐÁP ÁN PHÂN BỐ NGẪU NHIÊN ĐỀU 6A - 6B - 6C - 6D, KHÔNG TRỘN ĐỀ)
     =================================================================================================*/
     const bai11_data = [
         {
             "id": "11_1",
             "num": 1,
             "type": "single",
-            "topic": "image",
-            "question": "Câu 1. Định dạng tệp ảnh nào sau đây thuộc nhóm <b>đồ hoạ vector</b> được trình duyệt web hỗ trợ tốt?",
+            "topic": "img_format",
+            "question": "Câu 1. Trong các định dạng tệp ảnh thường gặp trên web sau đây, định dạng nào thuộc nhóm <b>đồ hoạ vector</b>?",
             "options": [
-                "<code class=\"code-inline\">PNG</code>",
-                "<code class=\"code-inline\">JPEG</code>",
-                "<code class=\"code-inline\">SVG</code>",
-                "<code class=\"code-inline\">GIF</code>"
+                "PNG.",
+                "JPEG (JPG).",
+                "SVG.",
+                "WebP."
             ],
             "correct": 2,
-            "explanation": "Trong các định dạng ảnh phổ biến trên web: <code class=\"code-inline\">JPEG</code>, <code class=\"code-inline\">PNG</code>, <code class=\"code-inline\">GIF</code>, <code class=\"code-inline\">WebP</code> là đồ hoạ điểm ảnh (raster), còn <b><code class=\"code-inline\">SVG</code></b> là đồ hoạ vector."
+            "explanation": "<b>SVG</b> thuộc nhóm <b>đồ hoạ vector</b>; còn JPEG (JPG), PNG, GIF, WebP, APNG, ICO thuộc nhóm đồ hoạ điểm ảnh (raster)."
         },
         {
             "id": "11_2",
             "num": 2,
             "type": "single",
-            "topic": "image",
-            "question": "Câu 2. Trong HTML, thẻ nào sau đây là <b>thẻ đơn</b> dùng để chèn một tệp hình ảnh vào trang web?",
+            "topic": "img_format",
+            "question": "Câu 2. Nhóm định dạng tệp ảnh nào sau đây đều thuộc nhóm <b>đồ hoạ điểm ảnh (raster)</b>?",
             "options": [
-                "<code class=\"code-inline\">&lt;img&gt;</code>",
-                "<code class=\"code-inline\">&lt;image&gt;...&lt;/image&gt;</code>",
-                "<code class=\"code-inline\">&lt;pic&gt;</code>",
-                "<code class=\"code-inline\">&lt;iframe&gt;...&lt;/iframe&gt;</code>"
+                "JPEG (JPG), PNG, GIF, WebP, APNG, ICO.",
+                "SVG, MP4, MP3, WAV.",
+                "HTML, CSS, SVG, ICO.",
+                "SVG, PNG, WEBM, OGG."
             ],
             "correct": 0,
-            "explanation": "HTML sử dụng <b>thẻ đơn <code class=\"code-inline\">&lt;img&gt;</code></b> (không có thẻ đóng) kết hợp thuộc tính <code class=\"code-inline\">src</code> để chèn ảnh vào trang web."
+            "explanation": "Các định dạng đồ hoạ điểm ảnh (raster) phổ biến gồm: <b>JPEG (JPG), PNG, GIF, WebP, APNG, ICO</b>."
         },
         {
             "id": "11_3",
             "num": 3,
             "type": "single",
-            "topic": "image",
-            "question": "Câu 3. Thuộc tính nào sau đây là <b>bắt buộc</b> trong thẻ <code class=\"code-inline\">&lt;img&gt;</code> để chỉ định đường dẫn đến tệp ảnh cần hiển thị?",
+            "topic": "img_format",
+            "question": "Câu 3. Để chèn một tệp ảnh vào trang web HTML, ta sử dụng thẻ nào và thuộc tính bắt buộc nào để chỉ định đường dẫn đến tệp ảnh?",
             "options": [
-                "<code class=\"code-inline\">href</code>",
-                "<code class=\"code-inline\">alt</code>",
-                "<code class=\"code-inline\">poster</code>",
-                "<code class=\"code-inline\">src</code>"
+                "Thẻ đôi <code class=\"code-inline\">&lt;image&gt;...&lt;/image&gt;</code> và thuộc tính <code class=\"code-inline\">href</code>.",
+                "Thẻ đôi <code class=\"code-inline\">&lt;pic&gt;...&lt;/pic&gt;</code> và thuộc tính <code class=\"code-inline\">url</code>.",
+                "Thẻ đơn <code class=\"code-inline\">&lt;img&gt;</code> và thuộc tính <code class=\"code-inline\">href</code>.",
+                "Thẻ đơn <code class=\"code-inline\">&lt;img&gt;</code> và thuộc tính <code class=\"code-inline\">src</code>."
             ],
             "correct": 3,
-            "explanation": "Thuộc tính <code class=\"code-inline\">src</code> (source) trong thẻ <code class=\"code-inline\">&lt;img&gt;</code> dùng để chỉ định đường dẫn trỏ đến tệp hình ảnh."
+            "explanation": "HTML sử dụng <b>thẻ đơn <code class=\"code-inline\">&lt;img&gt;</code></b> với thuộc tính <b><code class=\"code-inline\">src</code></b> để chỉ định đường dẫn đến tệp ảnh cần chèn."
         },
         {
             "id": "11_4",
             "num": 4,
             "type": "single",
-            "topic": "image",
-            "question": "Câu 4. Thuộc tính <code class=\"code-inline\">alt</code> trong thẻ <code class=\"code-inline\">&lt;img&gt;</code> có tác dụng chính là gì?",
+            "topic": "img_format",
+            "question": "Câu 4. Nhận định nào sau đây là ĐÚNG về khẳng định: <i>\"Thẻ &lt;img&gt; chỉ dùng khi chèn ảnh dạng .jpg vào trang web\"</i>?",
             "options": [
-                "Tự động phóng to hình ảnh khi người dùng di chuyển chuột qua.",
-                "Cung cấp văn bản thay thế hiển thị khi ảnh không tải được và hỗ trợ phần mềm đọc màn hình cho người khiếm thị.",
-                "Thiết lập màu viền bao quanh khung hình ảnh.",
-                "Chuyển đổi tệp ảnh từ định dạng PNG sang JPEG."
+                "Đúng, vì trình duyệt chỉ đọc được ảnh <code class=\"code-inline\">.jpg</code> trong thẻ <code class=\"code-inline\">&lt;img&gt;</code>.",
+                "Sai, vì thẻ <code class=\"code-inline\">&lt;img&gt;</code> dùng để chèn nhiều định dạng ảnh được trình duyệt hỗ trợ như <code class=\"code-inline\">.png</code>, <code class=\"code-inline\">.gif</code>, <code class=\"code-inline\">.webp</code>, <code class=\"code-inline\">.svg</code>...",
+                "Đúng, các định dạng ảnh khác phải dùng thẻ <code class=\"code-inline\">&lt;video&gt;</code> để chèn.",
+                "Sai, thẻ <code class=\"code-inline\">&lt;img&gt;</code> chỉ dùng cho ảnh <code class=\"code-inline\">.png</code>, không hỗ trợ <code class=\"code-inline\">.jpg</code>."
             ],
             "correct": 1,
-            "explanation": "Thuộc tính <code class=\"code-inline\">alt</code> cung cấp <b>văn bản thay thế</b> hiển thị khi ảnh gặp lỗi không tải được và giúp trình đọc màn hình mô tả ảnh cho người khiếm thị."
+            "explanation": "Khẳng định trên là <b>Sai</b>. Thẻ <code class=\"code-inline\">&lt;img&gt;</code> hỗ trợ đa dạng các định dạng ảnh web phổ biến như PNG, JPEG/JPG, GIF, WebP, SVG..."
         },
         {
             "id": "11_5",
             "num": 5,
             "type": "single",
-            "topic": "image",
-            "question": "Câu 5. Khi thiết lập kích thước ảnh trong thẻ <code class=\"code-inline\">&lt;img&gt;</code>, nếu chỉ khai báo thuộc tính <code class=\"code-inline\">width</code> mà <b>không</b> khai báo <code class=\"code-inline\">height</code> thì trình duyệt sẽ xử lí như thế nào?",
+            "topic": "img_format",
+            "question": "Câu 5. Thuộc tính <code class=\"code-inline\">alt</code> (văn bản thay thế) trong thẻ <code class=\"code-inline\">&lt;img&gt;</code> có vai trò quan trọng nào sau đây?",
             "options": [
-                "Không hiển thị hình ảnh vì thiếu thông số chiều cao.",
-                "Đặt chiều cao ảnh bằng chiều rộng để ép ảnh thành hình vuông.",
-                "Tự động tính toán chiều cao tương ứng để giữ đúng tỉ lệ gốc của bức ảnh, tránh làm ảnh bị méo.",
-                "Giữ nguyên chiều cao gốc ban đầu của tệp ảnh dù chiều rộng đã thay đổi."
+                "Hiển thị đoạn chữ thay thế khi ảnh bị lỗi không tải được và giúp trình đọc màn hình hỗ trợ người dùng khiếm thị.",
+                "Tự động phóng to bức ảnh lấp đầy toàn bộ màn hình trình duyệt.",
+                "Chuyển đổi ảnh điểm ảnh (.png) thành ảnh vector (.svg).",
+                "Ẩn bức ảnh đi khi mở trang web trên điện thoại."
             ],
-            "correct": 2,
-            "explanation": "Nếu chỉ thiết lập một trong hai thuộc tính <code class=\"code-inline\">width</code> hoặc <code class=\"code-inline\">height</code>, trình duyệt tự động tính chiều còn lại để <b>giữ đúng tỉ lệ gốc</b>, tránh méo ảnh."
+            "correct": 0,
+            "explanation": "Thuộc tính <code class=\"code-inline\">alt</code> cung cấp văn bản mô tả hiển thị thay thế lúc ảnh lỗi không tải được, đồng thời giúp các công cụ đọc màn hình hỗ trợ người khiếm thị."
         },
         {
             "id": "11_6",
             "num": 6,
             "type": "single",
-            "topic": "image",
-            "question": "Câu 6. Nhận định nào sau đây là <b>đúng</b> về các định dạng ảnh có thể chèn bằng thẻ <code class=\"code-inline\">&lt;img&gt;</code>?",
+            "topic": "img_format",
+            "question": "Câu 6. Trong thẻ <code class=\"code-inline\">&lt;img&gt;</code>, hai thuộc tính <code class=\"code-inline\">width</code> và <code class=\"code-inline\">height</code> dùng để làm gì và thường tính bằng đơn vị nào?",
             "options": [
-                "Thẻ <code class=\"code-inline\">&lt;img&gt;</code> chèn được nhiều định dạng ảnh trình duyệt hỗ trợ như <code class=\"code-inline\">PNG</code>, <code class=\"code-inline\">JPEG</code>, <code class=\"code-inline\">GIF</code>, <code class=\"code-inline\">WebP</code>, <code class=\"code-inline\">SVG</code>...",
-                "Thẻ <code class=\"code-inline\">&lt;img&gt;</code> chỉ chèn được duy nhất ảnh định dạng <code class=\"code-inline\">.jpg</code>.",
-                "Thẻ <code class=\"code-inline\">&lt;img&gt;</code> có thể chèn trực tiếp cả tệp âm thanh <code class=\"code-inline\">.mp3</code> và video <code class=\"code-inline\">.mp4</code>.",
-                "Ảnh <code class=\"code-inline\">PNG</code> và <code class=\"code-inline\">JPEG</code> là ảnh vector nên phóng to vô hạn vẫn không bị vỡ nét."
+                "Chỉnh độ sáng và độ tương phản của ảnh, tính bằng phần trăm.",
+                "Xác định dung lượng tối đa của ảnh, tính bằng megabyte (MB).",
+                "Thiết lập chiều rộng và chiều cao của ảnh, tính bằng pixel.",
+                "Thiết lập tốc độ chạy của ảnh động, tính bằng giây."
             ],
-            "correct": 0,
-            "explanation": "Thẻ <code class=\"code-inline\">&lt;img&gt;</code> hỗ trợ đa dạng các định dạng ảnh trên web (<code class=\"code-inline\">PNG</code>, <code class=\"code-inline\">JPEG</code>, <code class=\"code-inline\">GIF</code>, <code class=\"code-inline\">WebP</code>, <code class=\"code-inline\">SVG</code>...), không giới hạn ở <code class=\"code-inline\">.jpg</code>."
+            "correct": 2,
+            "explanation": "Hai thuộc tính <code class=\"code-inline\">width</code> (chiều rộng) và <code class=\"code-inline\">height</code> (chiều cao) dùng để thiết lập kích thước hiển thị của ảnh, tính bằng đơn vị <b>pixel</b>."
         },
         {
             "id": "11_7",
             "num": 7,
             "type": "single",
-            "topic": "audio_video",
-            "question": "Câu 7. Những định dạng tệp <b>âm thanh</b> phổ biến nào sau đây thường được hỗ trợ chèn trực tiếp vào trang web bằng thẻ <code class=\"code-inline\">&lt;audio&gt;</code>?",
+            "topic": "img_format",
+            "question": "Câu 7. Khi thiết lập kích thước cho thẻ <code class=\"code-inline\">&lt;img&gt;</code>, điều gì xảy ra nếu ta chỉ khai báo <b>một trong hai</b> thuộc tính <code class=\"code-inline\">width</code> hoặc <code class=\"code-inline\">height</code>?",
             "options": [
-                "<code class=\"code-inline\">png</code>, <code class=\"code-inline\">jpg</code>, <code class=\"code-inline\">svg</code>",
-                "<code class=\"code-inline\">docx</code>, <code class=\"code-inline\">pdf</code>, <code class=\"code-inline\">txt</code>",
-                "<code class=\"code-inline\">html</code>, <code class=\"code-inline\">css</code>, <code class=\"code-inline\">js</code>",
-                "<code class=\"code-inline\">mp3</code>, <code class=\"code-inline\">wav</code>, <code class=\"code-inline\">ogg</code>"
+                "Trình duyệt báo lỗi và không hiển thị bức ảnh.",
+                "Ảnh tự động bị cắt bỏ một nửa chiều còn lại.",
+                "Chiều còn lại mặc định bằng 0 pixel nên ảnh biến mất.",
+                "Trình duyệt tự động tính toán chiều còn lại để giữ đúng tỉ lệ gốc của bức ảnh, tránh làm ảnh bị méo."
             ],
             "correct": 3,
-            "explanation": "Các định dạng tệp âm thanh phổ biến được trình duyệt web hỗ trợ trong thẻ <code class=\"code-inline\">&lt;audio&gt;</code> gồm <code class=\"code-inline\">mp3</code>, <code class=\"code-inline\">wav</code>, <code class=\"code-inline\">ogg</code>."
+            "explanation": "Khi chỉ khai báo <code class=\"code-inline\">width</code> hoặc <code class=\"code-inline\">height</code>, trình duyệt sẽ <b>tự động tính toán chiều còn lại theo đúng tỉ lệ khung hình gốc</b> để ảnh không bị biến dạng."
         },
         {
             "id": "11_8",
             "num": 8,
             "type": "single",
-            "topic": "audio_video",
-            "question": "Câu 8. Hai định dạng tệp <b>video</b> phổ biến thường được sử dụng để chèn vào trang web bằng thẻ <code class=\"code-inline\">&lt;video&gt;</code> là gì?",
+            "topic": "img_format",
+            "question": "Câu 8. Đoạn mã <code class=\"code-inline\">&lt;p&gt;Tôi muốn uống một cốc &lt;img src=\"images/coffee.png\"&gt; ngay bây giờ.&lt;/p&gt;</code> có tác dụng gì?",
             "options": [
-                "<code class=\"code-inline\">mp3</code> và <code class=\"code-inline\">wav</code>",
-                "<code class=\"code-inline\">mp4</code> và <code class=\"code-inline\">webm</code>",
-                "<code class=\"code-inline\">png</code> và <code class=\"code-inline\">gif</code>",
-                "<code class=\"code-inline\">svg</code> và <code class=\"code-inline\">webp</code>"
+                "Tạo liên kết tải tệp <code class=\"code-inline\">coffee.png</code> về máy.",
+                "Chèn tệp ảnh <code class=\"code-inline\">coffee.png</code> (nằm trong thư mục <code class=\"code-inline\">images</code>) vào giữa đoạn văn bản đang hiển thị.",
+                "Đổi ảnh nền cho toàn bộ trang web thành hình tách cà phê.",
+                "Chèn một đoạn video ngắn tên <code class=\"code-inline\">coffee.png</code>."
             ],
             "correct": 1,
-            "explanation": "Theo SGK Tin học 12, hai định dạng tệp video phổ biến được hỗ trợ trên web là <b><code class=\"code-inline\">mp4</code></b> và <b><code class=\"code-inline\">webm</code></b>."
+            "explanation": "Thẻ <code class=\"code-inline\">&lt;img src=\"images/coffee.png\"&gt;</code> đặt trong thẻ <code class=\"code-inline\">&lt;p&gt;</code> sẽ chèn trực tiếp hình ảnh <code class=\"code-inline\">coffee.png</code> từ thư mục con <code class=\"code-inline\">images</code> ngay tại vị trí đặt thẻ trong dòng văn bản."
         },
         {
             "id": "11_9",
             "num": 9,
             "type": "single",
-            "topic": "audio_video",
-            "question": "Câu 9. Thuộc tính <code class=\"code-inline\">controls</code> trong thẻ <code class=\"code-inline\">&lt;audio&gt;</code> và <code class=\"code-inline\">&lt;video&gt;</code> có chức năng gì?",
+            "topic": "media_av",
+            "question": "Câu 9. Các định dạng tệp video và âm thanh phổ biến được thẻ <code class=\"code-inline\">&lt;video&gt;</code> và <code class=\"code-inline\">&lt;audio&gt;</code> trong HTML hỗ trợ lần lượt là gì?",
             "options": [
-                "Bắt buộc video phải tự động phát ngay lập tức khi vừa mở trang.",
-                "Chèn một hình ảnh tĩnh làm ảnh bìa trước khi video chạy.",
-                "Hiển thị thanh nút điều khiển như phát/tạm dừng, thanh tiến trình và điều chỉnh âm lượng.",
-                "Tắt hoàn toàn âm thanh của tệp đa phương tiện."
+                "Video: <code class=\"code-inline\">png, jpg</code>; Âm thanh: <code class=\"code-inline\">svg, gif</code>.",
+                "Video: <code class=\"code-inline\">mp3, wav</code>; Âm thanh: <code class=\"code-inline\">mp4, webm</code>.",
+                "Video: <code class=\"code-inline\">mp4, webm</code>; Âm thanh: <code class=\"code-inline\">mp3, wav, ogg</code>.",
+                "Video: <code class=\"code-inline\">docx, pdf</code>; Âm thanh: <code class=\"code-inline\">txt, html</code>."
             ],
             "correct": 2,
-            "explanation": "<code class=\"code-inline\">controls</code> là thuộc tính boolean dùng để <b>hiển thị các nút điều khiển</b> (phát/tạm dừng, thanh trượt âm lượng...) cho người dùng tương tác."
+            "explanation": "Các định dạng video phổ biến được HTML hỗ trợ là <b>mp4, webm</b>; còn các định dạng âm thanh phổ biến là <b>mp3, wav, ogg</b>."
         },
         {
             "id": "11_10",
             "num": 10,
             "type": "single",
-            "topic": "audio_video",
-            "question": "Câu 10. Khi dùng thuộc tính <code class=\"code-inline\">autoplay</code> cho thẻ <code class=\"code-inline\">&lt;video&gt;</code>, vì sao thường nên kết hợp thêm thuộc tính <code class=\"code-inline\">muted</code>?",
+            "topic": "media_av",
+            "question": "Câu 10. Thuộc tính <code class=\"code-inline\">src</code> đối với thẻ <code class=\"code-inline\">&lt;audio&gt;</code> có tác dụng gì?",
             "options": [
-                "Vì nhiều trình duyệt hiện đại chặn tính năng tự động phát video có âm thanh, thêm <code class=\"code-inline\">muted</code> (tắt tiếng) giúp video tự động phát ổn định.",
-                "Vì nếu không có <code class=\"code-inline\">muted</code> thì thẻ <code class=\"code-inline\">&lt;video&gt;</code> không thể đọc tệp <code class=\"code-inline\">.mp4</code>.",
-                "Vì thuộc tính <code class=\"code-inline\">muted</code> giúp tăng độ phân giải video lên chuẩn 4K.",
-                "Vì <code class=\"code-inline\">muted</code> có tác dụng hiển thị thanh nút điều khiển trên video."
+                "Xác định đường dẫn trỏ tới tệp tin âm thanh cần chèn vào trang web.",
+                "Thiết lập âm lượng tối đa cho bản nhạc.",
+                "Hiển thị ảnh đại diện cho bản nhạc.",
+                "Bật chế độ lặp lại vô hạn cho tệp âm thanh."
             ],
             "correct": 0,
-            "explanation": "Nhiều trình duyệt chặn tự động phát (<code class=\"code-inline\">autoplay</code>) nếu có âm thanh để tránh làm phiền người dùng, nên cần kết hợp <code class=\"code-inline\">muted</code> (tắt tiếng)."
+            "explanation": "Tương tự thẻ <code class=\"code-inline\">&lt;img&gt;</code> và <code class=\"code-inline\">&lt;video&gt;</code>, thuộc tính <code class=\"code-inline\">src</code> (source) trong thẻ <code class=\"code-inline\">&lt;audio&gt;</code> xác định <b>đường dẫn đến tệp âm thanh</b> cần nhúng."
         },
         {
             "id": "11_11",
             "num": 11,
             "type": "single",
-            "topic": "audio_video",
-            "question": "Câu 11. Thuộc tính <code class=\"code-inline\">poster</code> trong thẻ <code class=\"code-inline\">&lt;video&gt;</code> có tác dụng gì?",
+            "topic": "media_av",
+            "question": "Câu 11. Thuộc tính <code class=\"code-inline\">controls</code> trong thẻ <code class=\"code-inline\">&lt;video&gt;</code> và <code class=\"code-inline\">&lt;audio&gt;</code> thuộc loại thuộc tính nào và có chức năng gì?",
             "options": [
-                "Gửi tệp video lên máy chủ để chia sẻ cho người khác.",
-                "Điều chỉnh tốc độ phát nhanh hay chậm của đoạn phim.",
-                "Thiết lập tên tác giả hiển thị dưới khung video.",
-                "Chỉ định đường dẫn đến một tệp ảnh hiển thị trên khung video khi video chưa bắt đầu phát."
+                "Thuộc tính nhận đường dẫn ảnh; dùng để hiển thị ảnh bìa video.",
+                "Thuộc tính nhận số pixel; dùng để chỉnh chiều rộng khung phát.",
+                "Thuộc tính bắt buộc có giá trị <code class=\"code-inline\">\"true\"</code>; dùng để tắt tiếng tệp media.",
+                "Thuộc tính dạng boolean (chỉ cần ghi tên, không cần giá trị); dùng để hiển thị các nút điều khiển như phát/tạm dừng, thanh trượt âm lượng."
             ],
             "correct": 3,
-            "explanation": "<code class=\"code-inline\">poster</code> (chỉ áp dụng cho <code class=\"code-inline\">&lt;video&gt;</code>) cung cấp đường dẫn tới một tệp ảnh hiển thị làm ảnh đại diện trên khung video trước khi phát."
+            "explanation": "<code class=\"code-inline\">controls</code> là <b>thuộc tính dạng boolean</b> (chỉ cần viết tên thuộc tính), giúp hiển thị thanh điều khiển (phát/tạm dừng, tua, âm lượng...) cho người dùng."
         },
         {
             "id": "11_12",
             "num": 12,
             "type": "single",
-            "topic": "audio_video",
-            "question": "Câu 12. Đoạn mã <code class=\"code-inline\">&lt;video src=\"videos/war_is_over.mp4\" width=\"300\" height=\"250\" autoplay&gt;&lt;/video&gt;</code> thực hiện chức năng nào sau đây?",
+            "topic": "media_av",
+            "question": "Câu 12. Vì sao khi sử dụng thuộc tính <code class=\"code-inline\">autoplay</code> cho thẻ <code class=\"code-inline\">&lt;video&gt;</code>, ta thường nên kết hợp thêm thuộc tính <code class=\"code-inline\">muted</code>?",
             "options": [
-                "Chèn ảnh tĩnh <code class=\"code-inline\">war_is_over.mp4</code> rộng 300px, cao 250px.",
-                "Chèn tệp video <code class=\"code-inline\">war_is_over.mp4</code> trong thư mục <code class=\"code-inline\">videos</code>, kích thước rộng 300px, cao 250px và tự động phát khi hiển thị.",
-                "Tạo liên kết tải xuống tệp <code class=\"code-inline\">war_is_over.mp4</code> khi bấm chuột.",
-                "Chèn tệp âm thanh chỉ phát tiếng trong thư mục <code class=\"code-inline\">videos</code>."
+                "Vì thuộc tính <code class=\"code-inline\">autoplay</code> không thể chạy nếu thiếu thẻ <code class=\"code-inline\">&lt;audio&gt;</code>.",
+                "Vì một số trình duyệt chặn tự động phát video có âm thanh, nên kết hợp <code class=\"code-inline\">muted</code> (tắt tiếng) giúp video tự động phát ổn định hơn.",
+                "Vì thuộc tính <code class=\"code-inline\">muted</code> giúp tăng gấp đôi độ phân giải hình ảnh video.",
+                "Vì <code class=\"code-inline\">muted</code> là thuộc tính dùng để hiển thị nút phát và tạm dừng."
             ],
             "correct": 1,
-            "explanation": "Đoạn mã chèn tệp video <code class=\"code-inline\">war_is_over.mp4</code> (trong thư mục <code class=\"code-inline\">videos</code>), đặt chiều rộng 300px, chiều cao 250px và thiết lập chế độ tự động phát (<code class=\"code-inline\">autoplay</code>)."
+            "explanation": "Nhiều trình duyệt hiện đại chặn tính năng tự động phát khi có âm thanh để tránh làm phiền người dùng, do đó nên kết hợp <code class=\"code-inline\">autoplay</code> cùng <code class=\"code-inline\">muted</code> (tắt tiếng)."
         },
         {
             "id": "11_13",
             "num": 13,
             "type": "single",
-            "topic": "audio_video",
-            "question": "Câu 13. Thuộc tính nào sau đây là thuộc tính dạng <b>boolean</b> (chỉ cần ghi tên thuộc tính, không cần gán giá trị) trong thẻ <code class=\"code-inline\">&lt;audio&gt;</code> và <code class=\"code-inline\">&lt;video&gt;</code>?",
+            "topic": "media_av",
+            "question": "Câu 13. Thuộc tính <code class=\"code-inline\">poster</code> chỉ áp dụng cho thẻ nào và có tác dụng gì?",
             "options": [
-                "<code class=\"code-inline\">src</code> và <code class=\"code-inline\">poster</code>",
-                "<code class=\"code-inline\">width</code> và <code class=\"code-inline\">height</code>",
-                "<code class=\"code-inline\">alt</code> và <code class=\"code-inline\">type</code>",
-                "<code class=\"code-inline\">controls</code> và <code class=\"code-inline\">autoplay</code>"
+                "Chỉ áp dụng cho thẻ <code class=\"code-inline\">&lt;video&gt;</code>; cung cấp đường dẫn đến một tệp ảnh để hiển thị trên khung video khi video chưa bắt đầu phát.",
+                "Chỉ áp dụng cho thẻ <code class=\"code-inline\">&lt;audio&gt;</code>; dùng để tạo lời bài hát chạy theo nhạc.",
+                "Chỉ áp dụng cho thẻ <code class=\"code-inline\">&lt;img&gt;</code>; dùng để tạo khung viền trang trí.",
+                "Áp dụng cho cả <code class=\"code-inline\">&lt;audio&gt;</code> và <code class=\"code-inline\">&lt;iframe&gt;</code>; dùng để tự động phát nội dung."
             ],
-            "correct": 3,
-            "explanation": "<code class=\"code-inline\">controls</code>, <code class=\"code-inline\">autoplay</code> (và <code class=\"code-inline\">muted</code>) là các thuộc tính dạng <b>boolean</b> — chỉ cần viết tên thuộc tính vào thẻ mở mà không cần gán giá trị."
+            "correct": 0,
+            "explanation": "Thuộc tính <code class=\"code-inline\">poster</code> <b>chỉ áp dụng cho thẻ <code class=\"code-inline\">&lt;video&gt;</code></b> để chỉ định một tệp ảnh hiển thị trên khung hình trước khi video bắt đầu phát."
         },
         {
             "id": "11_14",
             "num": 14,
             "type": "single",
-            "topic": "iframe",
-            "question": "Câu 14. Thẻ <code class=\"code-inline\">&lt;iframe&gt;</code> trong HTML được sử dụng với mục đích chính là gì?",
+            "topic": "media_av",
+            "question": "Câu 14. Đoạn mã <code class=\"code-inline\">&lt;video src=\"videos/war_is_over.mp4\" width=\"300\" height=\"250\" autoplay&gt;&lt;/video&gt;</code> thực hiện chức năng nào sau đây?",
             "options": [
-                "Tạo khung nhìn nội tuyến để nhúng một trang web khác hoặc tài nguyên bên ngoài (bản đồ, video YouTube...) vào trang web hiện tại.",
-                "Tạo danh sách liệt kê có đánh số thứ tự trên trang web.",
-                "Định dạng phông chữ và màu nền cho toàn bộ văn bản.",
-                "Thu thập dữ liệu người dùng nhập từ bàn phím gửi về máy chủ."
+                "Chèn ảnh <code class=\"code-inline\">war_is_over.mp4</code> có kích thước 300×250 pixel kèm nút điều khiển.",
+                "Chèn tệp âm thanh <code class=\"code-inline\">war_is_over.mp4</code> và hiển thị ảnh bìa.",
+                "Chèn tệp video <code class=\"code-inline\">war_is_over.mp4</code> trong thư mục <code class=\"code-inline\">videos</code>, kích thước rộng 300px, cao 250px và cho phép tự động phát khi hiển thị.",
+                "Tạo khung nội tuyến mở trang web <code class=\"code-inline\">war_is_over.mp4</code>."
             ],
-            "correct": 0,
-            "explanation": "Thẻ <code class=\"code-inline\">&lt;iframe&gt;</code> tạo <b>khung nội tuyến</b> để chèn một trang web khác hoặc tài nguyên số bên ngoài (Google Maps, YouTube...) ngay trong trang web hiện hành."
+            "correct": 2,
+            "explanation": "Đoạn mã dùng thẻ <code class=\"code-inline\">&lt;video&gt;</code> để chèn <code class=\"code-inline\">videos/war_is_over.mp4</code> với kích thước rộng 300 pixel, cao 250 pixel và bật thuộc tính <code class=\"code-inline\">autoplay</code> (tự động phát)."
         },
         {
             "id": "11_15",
             "num": 15,
             "type": "single",
-            "topic": "iframe",
-            "question": "Câu 15. Khi người dùng thao tác (như bấm phát video hoặc kéo thanh thời gian) bên trong một khung nội tuyến <code class=\"code-inline\">&lt;iframe&gt;</code> trên trang web, điều gì xảy ra với các phần còn lại của trang web?",
+            "topic": "media_av",
+            "question": "Câu 15. Trong đoạn mã <code class=\"code-inline\">&lt;video width=\"320\" height=\"240\" controls&gt;&lt;source src=\"movie.mp4\" type=\"video/mp4\"&gt;&lt;/video&gt;</code>, thẻ con <code class=\"code-inline\">&lt;source&gt;</code> dùng để làm gì?",
             "options": [
-                "Toàn bộ trang web bên ngoài bị tải lại từ đầu.",
-                "Các phần còn lại của trang web không thay đổi và không bị tải lại; thao tác chỉ diễn ra cục bộ trong khung.",
-                "Tất cả văn bản và hình ảnh bên ngoài khung <code class=\"code-inline\">&lt;iframe&gt;</code> bị ẩn đi.",
-                "Trình duyệt tự động đóng trang hiện tại và mở sang một cửa sổ mới."
+                "Tạo chú thích văn bản bên dưới video.",
+                "Chỉ định nguồn tệp video (<code class=\"code-inline\">src</code>) và loại định dạng phương tiện (<code class=\"code-inline\">type</code>) cho thẻ <code class=\"code-inline\">&lt;video&gt;</code>.",
+                "Chặn người dùng không cho bấm tạm dừng video.",
+                "Thiết lập chiều rộng và chiều cao cho khung video."
             ],
             "correct": 1,
-            "explanation": "Thao tác trong <code class=\"code-inline\">&lt;iframe&gt;</code> chỉ tương tác <b>cục bộ bên trong khung nội tuyến</b>; các phần còn lại của trang web không thay đổi và không bị tải lại."
+            "explanation": "Thẻ <code class=\"code-inline\">&lt;source&gt;</code> đặt bên trong <code class=\"code-inline\">&lt;video&gt;</code> (hoặc <code class=\"code-inline\">&lt;audio&gt;</code>) dùng để cung cấp đường dẫn tệp (<code class=\"code-inline\">src</code>) cùng kiểu định dạng (<code class=\"code-inline\">type</code>)."
         },
         {
             "id": "11_16",
             "num": 16,
             "type": "single",
-            "topic": "iframe",
-            "question": "Câu 16. Theo chuẩn HTML, để khi nhấp vào một siêu liên kết <code class=\"code-inline\">&lt;a&gt;</code> thì nội dung trang đích mở ra <b>bên trong một khung <code class=\"code-inline\">&lt;iframe&gt;</code></b>, cần thiết lập cặp thuộc tính nào trùng tên với nhau?",
+            "topic": "media_av",
+            "question": "Câu 16. Cú pháp nào sau đây chèn tệp âm thanh <code class=\"code-inline\">music.mp3</code> vào trang web kèm đầy đủ thanh điều khiển phát/tạm dừng cho người dùng?",
             "options": [
-                "<code class=\"code-inline\">href</code> của <code class=\"code-inline\">&lt;a&gt;</code> trùng với <code class=\"code-inline\">src</code> của <code class=\"code-inline\">&lt;iframe&gt;</code>.",
-                "<code class=\"code-inline\">title</code> của <code class=\"code-inline\">&lt;a&gt;</code> trùng với <code class=\"code-inline\">alt</code> của <code class=\"code-inline\">&lt;iframe&gt;</code>.",
-                "<code class=\"code-inline\">target</code> của <code class=\"code-inline\">&lt;a&gt;</code> trùng với <code class=\"code-inline\">name</code> của <code class=\"code-inline\">&lt;iframe&gt;</code>.",
-                "<code class=\"code-inline\">src</code> của <code class=\"code-inline\">&lt;a&gt;</code> trùng với <code class=\"code-inline\">width</code> của <code class=\"code-inline\">&lt;iframe&gt;</code>."
+                "<code class=\"code-inline\">&lt;sound src=\"music.mp3\" controls&gt;&lt;/sound&gt;</code>",
+                "<code class=\"code-inline\">&lt;audio href=\"music.mp3\" poster&gt;&lt;/audio&gt;</code>",
+                "<code class=\"code-inline\">&lt;img src=\"music.mp3\" controls&gt;</code>",
+                "<code class=\"code-inline\">&lt;audio src=\"music.mp3\" controls&gt;&lt;/audio&gt;</code>"
             ],
-            "correct": 2,
-            "explanation": "Theo chuẩn HTML, thuộc tính <code class=\"code-inline\">target</code> của thẻ liên kết <code class=\"code-inline\">&lt;a&gt;</code> phải trỏ tới đúng giá trị thuộc tính <code class=\"code-inline\">name</code> của thẻ <code class=\"code-inline\">&lt;iframe&gt;</code>."
+            "correct": 3,
+            "explanation": "Để chèn âm thanh có thanh điều khiển, sử dụng cặp thẻ <code class=\"code-inline\">&lt;audio&gt;...&lt;/audio&gt;</code> với thuộc tính <code class=\"code-inline\">src=\"music.mp3\"</code> và thuộc tính boolean <code class=\"code-inline\">controls</code>."
         },
         {
             "id": "11_17",
             "num": 17,
             "type": "single",
-            "topic": "iframe",
-            "question": "Câu 17. Đoạn mã HTML nào sau đây tạo đúng một khung nội tuyến nhúng trang <code class=\"code-inline\">CLB.html</code> có chiều rộng 600 pixel và chiều cao 400 pixel?",
+            "topic": "iframe_embed",
+            "question": "Câu 17. Thẻ khung nội tuyến <code class=\"code-inline\">&lt;iframe&gt;</code> trong HTML được sử dụng để làm gì?",
             "options": [
-                "<code class=\"code-inline\">&lt;iframe href=\"CLB.html\" width=\"600\" height=\"400\"&gt;&lt;/iframe&gt;</code>",
-                "<code class=\"code-inline\">&lt;iframe src=\"CLB.html\" width=\"600\" height=\"400\"&gt;&lt;/iframe&gt;</code>",
-                "<code class=\"code-inline\">&lt;img src=\"CLB.html\" width=\"600\" height=\"400\"&gt;</code>",
-                "<code class=\"code-inline\">&lt;frame link=\"CLB.html\" size=\"600x400\"&gt;&lt;/frame&gt;</code>"
+                "Tạo một khu vực khung nhìn để nhúng một trang web khác hoặc tài nguyên số bên ngoài (như Google Maps, video YouTube) vào trang web hiện hành.",
+                "Tạo một bảng dữ liệu gồm nhiều hàng và cột.",
+                "Định dạng phông chữ và màu chữ cho toàn bộ trang web.",
+                "Tạo danh sách có thứ tự nhiều cấp."
             ],
-            "correct": 1,
-            "explanation": "Thẻ đôi <code class=\"code-inline\">&lt;iframe&gt;...&lt;/iframe&gt;</code> dùng thuộc tính <code class=\"code-inline\">src</code> để chỉ nguồn trang nhúng cùng với <code class=\"code-inline\">width</code> và <code class=\"code-inline\">height</code> để đặt kích thước."
+            "correct": 0,
+            "explanation": "Thẻ <code class=\"code-inline\">&lt;iframe&gt;</code> tạo khung nội tuyến giúp nhúng trực tiếp một trang web khác hoặc tài nguyên ngoài (bản đồ, video YouTube...) vào bên trong trang web hiện tại."
         },
         {
             "id": "11_18",
             "num": 18,
             "type": "single",
-            "topic": "practice",
-            "question": "Câu 18. Trường hợp nào sau đây <b>KHÔNG</b> phải là nguyên nhân gây lỗi không hiển thị được hình ảnh trên trang web?",
+            "topic": "iframe_embed",
+            "question": "Câu 18. Các thuộc tính thường dùng nhất của thẻ <code class=\"code-inline\">&lt;iframe&gt;</code> để chỉ định nội dung nhúng và kích thước khung là gì?",
             "options": [
-                "Đường dẫn khai báo trong thuộc tính <code class=\"code-inline\">src</code> bị sai tên tệp hoặc sai thư mục.",
-                "Tệp ảnh gốc đã bị xoá, hỏng hoặc trình duyệt không hỗ trợ định dạng tệp ảnh đó.",
-                "Đường truyền mạng quá chậm khiến việc tải ảnh dung lượng lớn bị sự cố.",
-                "Khai báo thêm thuộc tính <code class=\"code-inline\">alt</code> để mô tả nội dung hình ảnh."
+                "<code class=\"code-inline\">href</code>, <code class=\"code-inline\">alt</code>, <code class=\"code-inline\">poster</code>.",
+                "<code class=\"code-inline\">controls</code>, <code class=\"code-inline\">autoplay</code>, <code class=\"code-inline\">muted</code>.",
+                "<code class=\"code-inline\">src</code>, <code class=\"code-inline\">width</code>, <code class=\"code-inline\">height</code>.",
+                "<code class=\"code-inline\">rowspan</code>, <code class=\"code-inline\">colspan</code>, <code class=\"code-inline\">start</code>."
             ],
-            "correct": 3,
-            "explanation": "Thuộc tính <code class=\"code-inline\">alt</code> không gây lỗi hiển thị ảnh; ngược lại, nó còn giúp hiện chữ mô tả khi ảnh gặp lỗi do sai <code class=\"code-inline\">src</code>, hỏng tệp, không hỗ trợ định dạng hoặc mạng chậm."
+            "correct": 2,
+            "explanation": "Thẻ <code class=\"code-inline\">&lt;iframe&gt;</code> thường dùng các thuộc tính <code class=\"code-inline\">src</code> (đường dẫn tới trang/tài nguyên cần nhúng), <code class=\"code-inline\">width</code> (chiều rộng) và <code class=\"code-inline\">height</code> (chiều cao)."
         },
         {
             "id": "11_19",
             "num": 19,
             "type": "single",
-            "topic": "practice",
-            "question": "Câu 19. Một bức ảnh gốc có kích thước rộng 800px, cao 600px. Nếu chèn ảnh bằng mã <code class=\"code-inline\">&lt;img src=\"hoa.jpg\" width=\"400\"&gt;</code> thì ảnh hiển thị trên trình duyệt sẽ có chiều cao là bao nhiêu?",
+            "topic": "iframe_embed",
+            "question": "Câu 19. Đoạn mã HTML nào sau đây nhúng đúng trang <code class=\"code-inline\">CLB.html</code> vào một khung nội tuyến rộng 600px, cao 400px?",
             "options": [
-                "<code class=\"code-inline\">300px</code> (trình duyệt tự tính theo tỉ lệ gốc 800:600 = 400:300).",
-                "<code class=\"code-inline\">600px</code> (giữ nguyên chiều cao gốc nên ảnh bị kéo dài).",
-                "<code class=\"code-inline\">400px</code> (tự động cắt thành hình vuông).",
-                "<code class=\"code-inline\">200px</code> (giảm đi 3 lần so với chiều cao gốc)."
+                "<code class=\"code-inline\">&lt;iframe href=\"CLB.html\" width=\"600\" height=\"400\"&gt;&lt;/iframe&gt;</code>",
+                "<code class=\"code-inline\">&lt;frame src=\"CLB.html\" size=\"600x400\"&gt;</code>",
+                "<code class=\"code-inline\">&lt;img src=\"CLB.html\" width=\"600\" height=\"400\"&gt;</code>",
+                "<code class=\"code-inline\">&lt;iframe src=\"CLB.html\" width=\"600\" height=\"400\"&gt;&lt;/iframe&gt;</code>"
             ],
-            "correct": 0,
-            "explanation": "Khi chỉ đặt <code class=\"code-inline\">width=\"400\"</code> (giảm một nửa so với 800px), trình duyệt tự động thu nhỏ chiều cao theo đúng tỉ lệ gốc: <code class=\"code-inline\">600 × (400 / 800) = 300px</code>."
+            "correct": 3,
+            "explanation": "Cú pháp chuẩn tạo khung nội tuyến là cặp thẻ đôi <code class=\"code-inline\">&lt;iframe src=\"CLB.html\" width=\"600\" height=\"400\"&gt;&lt;/iframe&gt;</code>."
         },
         {
             "id": "11_20",
             "num": 20,
             "type": "single",
-            "topic": "practice",
-            "question": "Câu 20. Để đặt hai khung nội tuyến <code class=\"code-inline\">&lt;iframe&gt;</code> hiển thị <b>song song trên cùng một hàng ngang</b> mà không bị đẩy xuống dòng, cần lưu ý điều kiện nào về kích thước?",
+            "topic": "iframe_embed",
+            "question": "Câu 20. Khi người dùng bấm phát video hoặc kéo thanh thời gian bên trong một khung nội tuyến (<code class=\"code-inline\">&lt;iframe&gt;</code>) trên trang web, điều gì xảy ra với giao diện của cả trang web chứa khung đó?",
             "options": [
-                "Hai khung bắt buộc phải dùng cùng một đường dẫn <code class=\"code-inline\">src</code>.",
-                "Chiều cao của khung thứ hai phải nhỏ hơn chiều cao của khung thứ nhất.",
-                "Tổng chiều rộng của hai khung không được vượt quá chiều rộng của khung nhìn màn hình.",
-                "Không được khai báo thuộc tính <code class=\"code-inline\">width</code> cho cả hai khung."
+                "Toàn bộ trang web bị tải lại từ đầu mỗi lần bấm chuột.",
+                "Các phần còn lại của trang web không thay đổi và không bị tải lại; thao tác chỉ tương tác cục bộ bên trong khung nội tuyến.",
+                "Các đoạn văn bản bên ngoài khung bị xóa sạch khỏi màn hình.",
+                "Trình duyệt tự động đóng tab hiện tại và chuyển sang cửa sổ mới."
             ],
-            "correct": 2,
-            "explanation": "Để hai khung <code class=\"code-inline\">&lt;iframe&gt;</code> nằm song song theo phương ngang không bị rớt dòng, <b>tổng chiều rộng của chúng không được vượt quá chiều rộng màn hình</b>."
+            "correct": 1,
+            "explanation": "Mọi thao tác bên trong <code class=\"code-inline\">&lt;iframe&gt;</code> chỉ diễn ra <b>cục bộ trong khung đó</b>, không làm thay đổi hay tải lại các phần nội dung còn lại của trang web."
         },
         {
             "id": "11_21",
             "num": 21,
             "type": "single",
-            "topic": "practice",
-            "question": "Câu 21. Đoạn mã HTML nào sau đây thực hiện đúng yêu cầu chèn tệp âm thanh <code class=\"code-inline\">quocca.mp3</code> có hiển thị nút điều khiển và chế độ tự động phát?",
+            "topic": "iframe_embed",
+            "question": "Câu 21. Để hai khung nội tuyến viết liền nhau (<code class=\"code-inline\">&lt;iframe src=\"page1.html\" ...&gt;</code> và <code class=\"code-inline\">&lt;iframe src=\"page2.html\" ...&gt;</code>) hiển thị song song trên cùng một hàng ngang mà không bị đẩy xuống dòng, cần đảm bảo điều kiện nào?",
             "options": [
-                "<code class=\"code-inline\">&lt;sound src=\"quocca.mp3\" autoplay controls&gt;</code>",
-                "<code class=\"code-inline\">&lt;video href=\"quocca.mp3\" play=\"auto\"&gt;&lt;/video&gt;</code>",
-                "<code class=\"code-inline\">&lt;audio link=\"quocca.mp3\" controls=\"false\"&gt;&lt;/audio&gt;</code>",
-                "<code class=\"code-inline\">&lt;audio src=\"quocca.mp3\" autoplay controls&gt;&lt;/audio&gt;</code>"
+                "Tổng chiều rộng của hai khung nội tuyến không vượt quá chiều rộng của màn hình (khung nhìn).",
+                "Phải đặt thêm thẻ <code class=\"code-inline\">&lt;br&gt;</code> vào giữa hai thẻ <code class=\"code-inline\">&lt;iframe&gt;</code>.",
+                "Phải đặt chiều rộng của mỗi khung bằng 100% màn hình.",
+                "Phải đặt cả hai thẻ <code class=\"code-inline\">&lt;iframe&gt;</code> vào bên trong thẻ <code class=\"code-inline\">&lt;head&gt;</code>."
             ],
-            "correct": 3,
-            "explanation": "Theo Nhiệm vụ 2 SGK Tin học 12: chèn âm thanh <code class=\"code-inline\">quocca.mp3</code> tự động phát có nút điều khiển viết là <code class=\"code-inline\">&lt;audio src=\"quocca.mp3\" autoplay controls&gt;&lt;/audio&gt;</code>."
+            "correct": 0,
+            "explanation": "Để hai khung <code class=\"code-inline\">&lt;iframe&gt;</code> nằm song song theo phương ngang trên cùng hàng, <b>tổng chiều rộng của chúng không được vượt quá chiều rộng của màn hình</b>."
         },
         {
             "id": "11_22",
             "num": 22,
             "type": "single",
-            "topic": "practice",
-            "question": "Câu 22. Khi thiết kế trang web có sử dụng hình ảnh, âm thanh và video sưu tầm trên Internet, hành động nào sau đây thể hiện đúng <b>kĩ năng số và tôn trọng sở hữu trí tuệ</b>?",
+            "topic": "practice_ip",
+            "question": "Câu 22. Nguyên nhân nào sau đây KHÔNG phải là trường hợp gây lỗi hiển thị ảnh trên trang web?",
             "options": [
-                "Tải bất kì hình ảnh, video nào trên mạng rồi xoá logo tác giả để dùng làm của mình.",
-                "Chỉ cần đổi tên tệp ảnh thành tên mới là không còn vi phạm bản quyền.",
-                "Ưu tiên sử dụng tài nguyên có bản quyền miễn phí hoặc ghi nguồn rõ ràng khi nhúng vào trang web.",
-                "Nhúng trực tiếp video bản quyền mà không cần quan tâm đến giấy phép sử dụng."
+                "Đường dẫn cung cấp trong thuộc tính <code class=\"code-inline\">src</code> bị sai tên tệp hoặc sai thư mục.",
+                "Tệp ảnh gốc đã bị xóa, bị hỏng hoặc trình duyệt không hỗ trợ định dạng ảnh đó.",
+                "Khai báo thêm thuộc tính <code class=\"code-inline\">alt</code> chứa văn bản mô tả ngắn gọn cho bức ảnh.",
+                "Mạng chậm khiến việc tải tệp ảnh dung lượng lớn gặp sự cố."
             ],
             "correct": 2,
-            "explanation": "Kĩ năng số SGK nhấn mạnh: cần <b>ưu tiên tài nguyên có bản quyền miễn phí hoặc ghi nguồn rõ ràng</b> để tuân thủ quy định về sở hữu trí tuệ."
+            "explanation": "Thuộc tính <code class=\"code-inline\">alt</code> không gây lỗi hiển thị ảnh mà ngược lại là thuộc tính tốt cần bổ sung để hiển thị văn bản thay thế khi ảnh bị lỗi."
         },
         {
             "id": "11_23",
             "num": 23,
             "type": "single",
-            "topic": "audio_video",
-            "question": "Câu 23. Trong cấu trúc <code class=\"code-inline\">&lt;video width=\"320\" height=\"240\" controls&gt;&lt;source src=\"movie.mp4\" type=\"video/mp4\"&gt;&lt;/video&gt;</code>, thẻ <code class=\"code-inline\">&lt;source&gt;</code> bên trong dùng để làm gì?",
+            "topic": "practice_ip",
+            "question": "Câu 23. Khi muốn nhúng hình ảnh, âm thanh hoặc video từ Internet vào trang web của mình, em cần thực hiện nguyên tắc nào để tuân thủ quy định về sở hữu trí tuệ?",
             "options": [
-                "Khai báo đường dẫn nguồn tệp video và loại định dạng (MIME type) cho trình duyệt phát.",
-                "Tạo chú thích văn bản chạy phía dưới khung video.",
-                "Tạo đường viền trang trí bao quanh trình phát video.",
-                "Chèn thêm một trang web khác lồng vào bên trong video."
+                "Tự ý sao chép bất kì tệp nào trên mạng và xóa hết tên tác giả gốc.",
+                "Đổi tên tệp ảnh sang tên khác để coi như do mình tự sáng tạo.",
+                "Chụp ảnh màn hình các tác phẩm có bản quyền rồi đăng lên không cần xin phép.",
+                "Ưu tiên sử dụng các tài nguyên có bản quyền miễn phí hoặc ghi nguồn rõ ràng theo quy định."
             ],
-            "correct": 0,
-            "explanation": "Thẻ <code class=\"code-inline\">&lt;source src=\"movie.mp4\" type=\"video/mp4\"&gt;</code> đặt trong <code class=\"code-inline\">&lt;video&gt;</code> dùng để chỉ định đường dẫn tệp video và kiểu định dạng để trình duyệt chọn nguồn phát phù hợp."
+            "correct": 3,
+            "explanation": "Theo Kĩ năng số, khi nhúng hình ảnh, âm thanh, video vào trang web cần <b>ưu tiên tài nguyên có bản quyền miễn phí hoặc ghi nguồn rõ ràng</b> để tôn trọng quyền sở hữu trí tuệ."
         },
         {
             "id": "11_24",
             "num": 24,
             "type": "single",
-            "topic": "image",
-            "question": "Câu 24. So với sách văn bản thuần tuý, việc chèn thêm tệp đa phương tiện (hình ảnh, âm thanh, video) vào trang web mang lại ưu điểm nổi bật nào?",
+            "topic": "practice_ip",
+            "question": "Câu 24. Một bức ảnh gốc có kích thước 800×400 pixel (tỉ lệ rộng:cao là 2:1). Nếu học sinh chèn ảnh bằng mã <code class=\"code-inline\">&lt;img src=\"banner.png\" width=\"400\"&gt;</code> (không khai báo <code class=\"code-inline\">height</code>), ảnh hiển thị trên trình duyệt sẽ có chiều cao là bao nhiêu để không bị méo?",
             "options": [
-                "Làm giảm hoàn toàn dung lượng tệp HTML xuống bằng 0 KB.",
-                "Giúp nội dung sinh động, trực quan, dễ hiểu, tăng tính tương tác nghe – nhìn và hứng thú cho người xem.",
-                "Giúp trang web tự động dịch toàn bộ văn bản sang mọi ngôn ngữ.",
-                "Thay thế hoàn toàn nhu cầu sử dụng thẻ văn bản trong HTML."
+                "400 pixel.",
+                "200 pixel.",
+                "800 pixel.",
+                "100 pixel."
             ],
             "correct": 1,
-            "explanation": "Đa phương tiện giúp trang web <b>sinh động, trực quan, dễ hiểu</b>, tạo tương tác nghe – nhìn chuyển động và kích thích sự chú ý của người xem hơn văn bản tĩnh."
+            "explanation": "Vì chỉ khai báo <code class=\"code-inline\">width=\"400\"</code> (giảm một nửa so với 800px), trình duyệt tự động tính chiều cao giữ nguyên tỉ lệ gốc 2:1 nên chiều cao bằng <b>200 pixel</b>."
         },
         {
             "id": "11_II_1",
             "num": 1,
             "type": "tf_cluster",
-            "context": "Câu 1. Cho đoạn mã HTML chèn hai tệp hình ảnh minh hoạ vào trang giới thiệu Câu lạc bộ Thể thao của trường:<pre class=\"code-block\"><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">!DOCTYPE</span> <span class=\"hl-attr\">html</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">html</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">body</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">h2</span><span class=\"hl-punc\">&gt;</span>Giới thiệu Câu lạc bộ Thể thao<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">h2</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">p</span><span class=\"hl-punc\">&gt;</span>Logo CLB: <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">img</span> <span class=\"hl-attr\">src</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;images/logo.svg&quot;</span> <span class=\"hl-attr\">alt</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;Biểu trưng CLB Thể thao&quot;</span> <span class=\"hl-attr\">width</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;80&quot;</span><span class=\"hl-punc\">&gt;</span><span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">p</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">img</span> <span class=\"hl-attr\">src</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;images/bongda.png&quot;</span> <span class=\"hl-attr\">alt</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;Hoạt động bóng đá học sinh&quot;</span> <span class=\"hl-attr\">width</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;400&quot;</span> <span class=\"hl-attr\">height</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;250&quot;</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">body</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">html</span><span class=\"hl-punc\">&gt;</span></pre>",
+            "context": "Câu 1. Cho đoạn mã HTML chèn hình ảnh minh họa vào một trang web giới thiệu đồ uống:<pre class=\"code-block\"><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">p</span><span class=\"hl-punc\">&gt;</span>Tôi muốn uống một cốc\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">img</span> <span class=\"hl-attr\">src</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;images/coffee.png&quot;</span> <span class=\"hl-attr\">alt</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;Cốc cà phê nóng&quot;</span> <span class=\"hl-attr\">width</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;120&quot;</span><span class=\"hl-punc\">&gt;</span>\n  ngay bây giờ.\n<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">p</span><span class=\"hl-punc\">&gt;</span></pre>",
             "items": [
                 {
                     "id": "a",
-                    "topic": "image",
-                    "text": "a) Tệp <code class=\"code-inline\">logo.svg</code> thuộc nhóm đồ hoạ vector (phóng to không bị vỡ nét), còn tệp <code class=\"code-inline\">bongda.png</code> thuộc nhóm đồ hoạ điểm ảnh (raster).",
+                    "topic": "img_format",
+                    "text": "a) Thẻ <code class=\"code-inline\">&lt;img&gt;</code> là thẻ đơn hợp lệ; thuộc tính <code class=\"code-inline\">src=\"images/coffee.png\"</code> chỉ định chèn tệp ảnh đồ hoạ điểm ảnh PNG nằm trong thư mục <code class=\"code-inline\">images</code>.",
                     "correct": true,
-                    "expl": "<b>ĐÚNG.</b> <code class=\"code-inline\">SVG</code> là định dạng ảnh đồ hoạ vector, còn <code class=\"code-inline\">PNG</code> (cùng <code class=\"code-inline\">JPEG</code>, <code class=\"code-inline\">GIF</code>, <code class=\"code-inline\">WebP</code>) thuộc nhóm đồ hoạ điểm ảnh."
+                    "expl": "<b>ĐÚNG.</b> <code class=\"code-inline\">&lt;img&gt;</code> là thẻ đơn, <code class=\"code-inline\">src</code> trỏ tới đường dẫn tệp ảnh và PNG thuộc nhóm đồ hoạ điểm ảnh (raster)."
                 },
                 {
                     "id": "b",
-                    "topic": "image",
-                    "text": "b) Ở thẻ <code class=\"code-inline\">&lt;img&gt;</code> đầu tiên chỉ khai báo <code class=\"code-inline\">width=\"80\"</code>, trình duyệt sẽ tự động tính chiều cao <code class=\"code-inline\">height</code> tương ứng để giữ đúng tỉ lệ gốc của logo.",
+                    "topic": "img_format",
+                    "text": "b) Do đoạn mã chỉ khai báo <code class=\"code-inline\">width=\"120\"</code> mà không ghi <code class=\"code-inline\">height</code>, trình duyệt sẽ tự động tính toán chiều cao tương ứng để giữ đúng tỉ lệ gốc, tránh làm méo ảnh.",
                     "correct": true,
-                    "expl": "<b>ĐÚNG.</b> Khi chỉ thiết lập một chiều (<code class=\"code-inline\">width</code> hoặc <code class=\"code-inline\">height</code>), trình duyệt tự động tính chiều còn lại giúp ảnh không bị méo."
+                    "expl": "<b>ĐÚNG.</b> Chỉ khai báo một trong hai thuộc tính <code class=\"code-inline\">width</code> hoặc <code class=\"code-inline\">height</code> giúp trình duyệt tự bảo toàn tỉ lệ gốc của ảnh."
                 },
                 {
                     "id": "c",
-                    "topic": "practice",
-                    "text": "c) Nếu tệp <code class=\"code-inline\">images/bongda.png</code> bị xoá hoặc sai đường dẫn, trình duyệt sẽ tự động lấy tệp <code class=\"code-inline\">logo.svg</code> ở trên để hiển thị thay thế.",
+                    "topic": "img_format",
+                    "text": "c) Nếu đổi tệp <code class=\"code-inline\">coffee.png</code> thành ảnh vector <code class=\"code-inline\">coffee.svg</code>, thẻ <code class=\"code-inline\">&lt;img&gt;</code> không thể hiển thị được vì nó chỉ dùng cho ảnh <code class=\"code-inline\">.jpg</code> và <code class=\"code-inline\">.png</code>.",
                     "correct": false,
-                    "expl": "<b>SAI.</b> Khi ảnh <code class=\"code-inline\">bongda.png</code> không tải được, trình duyệt sẽ hiển thị <b>văn bản thay thế</b> ở thuộc tính <code class=\"code-inline\">alt</code> (\"Hoạt động bóng đá học sinh\"), không lấy ảnh khác thay thế."
+                    "expl": "<b>SAI.</b> Thẻ <code class=\"code-inline\">&lt;img&gt;</code> hỗ trợ tốt cả các định dạng đồ hoạ điểm ảnh (PNG, JPEG, GIF, WebP...) lẫn đồ hoạ vector như <b>SVG</b>."
                 },
                 {
                     "id": "d",
-                    "topic": "practice",
-                    "text": "d) Ở thẻ <code class=\"code-inline\">&lt;img&gt;</code> thứ hai, nếu ảnh gốc <code class=\"code-inline\">bongda.png</code> không có tỉ lệ khung hình là <code class=\"code-inline\">400:250</code> thì việc ép cố định cả <code class=\"code-inline\">width=\"400\"</code> và <code class=\"code-inline\">height=\"250\"</code> có thể làm hình ảnh bị méo.",
+                    "topic": "practice_ip",
+                    "text": "d) Nếu tệp <code class=\"code-inline\">images/coffee.png</code> bị xóa hoặc gõ sai tên tệp trong <code class=\"code-inline\">src</code>, dòng chữ \"Cốc cà phê nóng\" trong thuộc tính <code class=\"code-inline\">alt</code> sẽ hiển thị thay thế.",
                     "correct": true,
-                    "expl": "<b>ĐÚNG.</b> Đặt đồng thời cả <code class=\"code-inline\">width</code> và <code class=\"code-inline\">height</code> lệch với tỉ lệ gốc sẽ kéo giãn hoặc nén ảnh gây méo hình."
+                    "expl": "<b>ĐÚNG.</b> Thuộc tính <code class=\"code-inline\">alt</code> cung cấp văn bản thay thế hiển thị khi ảnh không tải được và hỗ trợ trình đọc màn hình cho người khiếm thị."
                 }
             ]
         },
@@ -942,35 +935,35 @@
             "id": "11_II_2",
             "num": 2,
             "type": "tf_cluster",
-            "context": "Câu 2. Quan sát đoạn mã HTML chèn video giới thiệu nhà trường vào trang chủ website:<pre class=\"code-block\"><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">!DOCTYPE</span> <span class=\"hl-attr\">html</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">html</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">body</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">h2</span><span class=\"hl-punc\">&gt;</span>Video giới thiệu trường THPT<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">h2</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">video</span> <span class=\"hl-attr\">width</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;480&quot;</span> <span class=\"hl-attr\">height</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;270&quot;</span> <span class=\"hl-attr\">controls</span> <span class=\"hl-attr\">autoplay</span> <span class=\"hl-attr\">muted</span> <span class=\"hl-attr\">poster</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;images/bia_truong.jpg&quot;</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">source</span> <span class=\"hl-attr\">src</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;videos/gioi_thieu.mp4&quot;</span> <span class=\"hl-attr\">type</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;video/mp4&quot;</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">video</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">body</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">html</span><span class=\"hl-punc\">&gt;</span></pre>",
+            "context": "Câu 2. Quan sát đoạn mã HTML chèn video và âm thanh vào một trang web giải trí:<pre class=\"code-block\"><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">video</span> <span class=\"hl-attr\">width</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;320&quot;</span> <span class=\"hl-attr\">height</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;240&quot;</span> <span class=\"hl-attr\">controls</span> <span class=\"hl-attr\">autoplay</span> <span class=\"hl-attr\">muted</span> <span class=\"hl-attr\">poster</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;images/bia.jpg&quot;</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">source</span> <span class=\"hl-attr\">src</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;movie.mp4&quot;</span> <span class=\"hl-attr\">type</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;video/mp4&quot;</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">video</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">audio</span> <span class=\"hl-attr\">src</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;nhac_nen.mp3&quot;</span> <span class=\"hl-attr\">controls</span><span class=\"hl-punc\">&gt;&lt;/</span><span class=\"hl-tag\">audio</span><span class=\"hl-punc\">&gt;</span></pre>",
             "items": [
                 {
                     "id": "a",
-                    "topic": "audio_video",
-                    "text": "a) Khung phát video có chiều rộng <code class=\"code-inline\">480px</code>, chiều cao <code class=\"code-inline\">270px</code> và hiển thị đầy đủ thanh nút điều khiển (phát/tạm dừng, âm lượng) nhờ thuộc tính <code class=\"code-inline\">controls</code>.",
+                    "topic": "media_av",
+                    "text": "a) Các thuộc tính <code class=\"code-inline\">controls</code>, <code class=\"code-inline\">autoplay</code> và <code class=\"code-inline\">muted</code> đều là thuộc tính dạng boolean, chỉ cần viết tên mà không cần kèm giá trị.",
                     "correct": true,
-                    "expl": "<b>ĐÚNG.</b> <code class=\"code-inline\">width=\"480\" height=\"270\"</code> quy định kích thước khung video tính theo pixel, còn thuộc tính boolean <code class=\"code-inline\">controls</code> bật thanh điều khiển."
+                    "expl": "<b>ĐÚNG.</b> <code class=\"code-inline\">controls</code>, <code class=\"code-inline\">autoplay</code>, <code class=\"code-inline\">muted</code> là các thuộc tính boolean chỉ cần ghi tên để kích hoạt."
                 },
                 {
                     "id": "b",
-                    "topic": "audio_video",
-                    "text": "b) Việc kết hợp hai thuộc tính <code class=\"code-inline\">autoplay muted</code> giúp video có thể tự động phát ở chế độ tắt tiếng mà không bị trình duyệt chặn tự động phát có âm thanh.",
+                    "topic": "media_av",
+                    "text": "b) Thuộc tính <code class=\"code-inline\">muted</code> kết hợp với <code class=\"code-inline\">autoplay</code> giúp video có thể tự động phát ở chế độ tắt tiếng mà không bị trình duyệt chặn.",
                     "correct": true,
-                    "expl": "<b>ĐÚNG.</b> Do nhiều trình duyệt chặn <code class=\"code-inline\">autoplay</code> có âm thanh, việc ghép thêm <code class=\"code-inline\">muted</code> cho phép video tự động phát khi trang hiển thị."
+                    "expl": "<b>ĐÚNG.</b> Do nhiều trình duyệt chặn tự động phát có âm thanh nên kết hợp <code class=\"code-inline\">autoplay</code> cùng <code class=\"code-inline\">muted</code> là cách làm chuẩn xác."
                 },
                 {
                     "id": "c",
-                    "topic": "audio_video",
-                    "text": "c) Thuộc tính <code class=\"code-inline\">poster=\"images/bia_truong.jpg\"</code> có tác dụng chèn thêm một bức ảnh tĩnh đứng cố định bên cạnh video trong suốt thời gian trang web mở.",
+                    "topic": "media_av",
+                    "text": "c) Thuộc tính <code class=\"code-inline\">poster=\"images/bia.jpg\"</code> cung cấp ảnh hiển thị trên khung video khi video chưa phát, và có thể dùng tương tự cho thẻ <code class=\"code-inline\">&lt;audio&gt;</code>.",
                     "correct": false,
-                    "expl": "<b>SAI.</b> Thuộc tính <code class=\"code-inline\">poster</code> chỉ hiển thị ảnh đại diện <b>ngay trên khung video khi video chưa bắt đầu phát</b>, không tạo ảnh tĩnh nằm bên cạnh."
+                    "expl": "<b>SAI.</b> Thuộc tính <code class=\"code-inline\">poster</code> <b>chỉ áp dụng cho thẻ <code class=\"code-inline\">&lt;video&gt;</code></b>, không áp dụng cho thẻ <code class=\"code-inline\">&lt;audio&gt;</code>."
                 },
                 {
                     "id": "d",
-                    "topic": "audio_video",
-                    "text": "d) Tệp video <code class=\"code-inline\">gioi_thieu.mp4</code> đang được đặt ở định dạng <code class=\"code-inline\">mp4</code> — đây là định dạng không được các trình duyệt web hỗ trợ nên video sẽ không chạy được.",
-                    "correct": false,
-                    "expl": "<b>SAI.</b> <code class=\"code-inline\">mp4</code> (cùng <code class=\"code-inline\">webm</code>) là hai định dạng tệp video phổ biến nhất được hầu hết các trình duyệt web hiện đại hỗ trợ."
+                    "topic": "media_av",
+                    "text": "d) Thẻ <code class=\"code-inline\">&lt;audio&gt;</code> ở dòng cuối chèn tệp âm thanh định dạng <code class=\"code-inline\">mp3</code> phổ biến kèm thanh điều khiển phát/tạm dừng và âm lượng.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> <code class=\"code-inline\">mp3</code> là một trong các định dạng âm thanh phổ biến (cùng với <code class=\"code-inline\">wav</code>, <code class=\"code-inline\">ogg</code>) và thuộc tính <code class=\"code-inline\">controls</code> hiển thị thanh điều khiển."
                 }
             ]
         },
@@ -978,35 +971,35 @@
             "id": "11_II_3",
             "num": 3,
             "type": "tf_cluster",
-            "context": "Câu 3. Một học sinh viết đoạn mã HTML chèn hai tệp âm thanh vào trang tin hoạt động đoàn thể của trường:<pre class=\"code-block\"><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">!DOCTYPE</span> <span class=\"hl-attr\">html</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">html</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">body</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">h2</span><span class=\"hl-punc\">&gt;</span>Âm nhạc chào cờ đầu tuần<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">h2</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">audio</span> <span class=\"hl-attr\">src</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;media/quocca.mp3&quot;</span> <span class=\"hl-attr\">controls</span> <span class=\"hl-attr\">autoplay</span><span class=\"hl-punc\">&gt;</span><span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">audio</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">p</span><span class=\"hl-punc\">&gt;</span>Tệp nhạc dự phòng định dạng WAV:<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">p</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">audio</span> <span class=\"hl-attr\">src</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;media/nhacnen.wav&quot;</span> <span class=\"hl-attr\">controls</span><span class=\"hl-punc\">&gt;</span><span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">audio</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">body</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">html</span><span class=\"hl-punc\">&gt;</span></pre>",
+            "context": "Câu 3. Một học sinh viết đoạn mã HTML sử dụng khung nội tuyến <code class=\"code-inline\">&lt;iframe&gt;</code> để hiển thị hai trang web song song trên màn hình máy tính có độ rộng 1280px:<pre class=\"code-block\"><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">h2</span><span class=\"hl-punc\">&gt;</span>So sánh nội dung hai trang câu lạc bộ<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">h2</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">iframe</span> <span class=\"hl-attr\">src</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;page1.html&quot;</span> <span class=\"hl-attr\">width</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;400&quot;</span> <span class=\"hl-attr\">height</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;300&quot;</span><span class=\"hl-punc\">&gt;&lt;/</span><span class=\"hl-tag\">iframe</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">iframe</span> <span class=\"hl-attr\">src</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;page2.html&quot;</span> <span class=\"hl-attr\">width</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;400&quot;</span> <span class=\"hl-attr\">height</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;300&quot;</span><span class=\"hl-punc\">&gt;&lt;/</span><span class=\"hl-tag\">iframe</span><span class=\"hl-punc\">&gt;</span></pre>",
             "items": [
                 {
                     "id": "a",
-                    "topic": "audio_video",
-                    "text": "a) Hai tệp <code class=\"code-inline\">quocca.mp3</code> và <code class=\"code-inline\">nhacnen.wav</code> sử dụng hai định dạng âm thanh phổ biến (<code class=\"code-inline\">mp3</code> và <code class=\"code-inline\">wav</code>) đều được trình duyệt web hỗ trợ qua thẻ <code class=\"code-inline\">&lt;audio&gt;</code>.",
+                    "topic": "iframe_embed",
+                    "text": "a) Hai khung nội tuyến có kích thước bằng nhau (rộng 400px, cao 300px) và có thể hiển thị song song theo phương ngang vì tổng chiều rộng (800px) nhỏ hơn độ rộng màn hình (1280px).",
                     "correct": true,
-                    "expl": "<b>ĐÚNG.</b> Các định dạng âm thanh phổ biến trên web gồm <code class=\"code-inline\">mp3</code>, <code class=\"code-inline\">wav</code> và <code class=\"code-inline\">ogg</code>."
+                    "expl": "<b>ĐÚNG.</b> Tổng chiều rộng 2 khung là 800px &lt; 1280px nên cả hai hiển thị song song trên cùng một hàng ngang mà không bị đẩy xuống dòng."
                 },
                 {
                     "id": "b",
-                    "topic": "audio_video",
-                    "text": "b) Trong thẻ <code class=\"code-inline\">&lt;audio&gt;</code> đầu tiên, thuộc tính <code class=\"code-inline\">src=\"media/quocca.mp3\"</code> xác định đường dẫn tới tệp âm thanh, còn <code class=\"code-inline\">controls</code> giúp hiển thị thanh điều khiển phát nhạc.",
+                    "topic": "iframe_embed",
+                    "text": "b) Khi người dùng cuộn trang hoặc nhấp vào liên kết bên trong khung <code class=\"code-inline\">page1.html</code>, dòng tiêu đề <code class=\"code-inline\">&lt;h2&gt;</code> và khung <code class=\"code-inline\">page2.html</code> bên ngoài vẫn giữ nguyên, không bị tải lại.",
                     "correct": true,
-                    "expl": "<b>ĐÚNG.</b> <code class=\"code-inline\">src</code> trỏ tới tệp âm thanh trong thư mục <code class=\"code-inline\">media</code>, và <code class=\"code-inline\">controls</code> hiển thị nút phát/tạm dừng, thanh âm lượng."
+                    "expl": "<b>ĐÚNG.</b> Mọi tương tác bên trong một khung <code class=\"code-inline\">&lt;iframe&gt;</code> đều diễn ra cục bộ, không ảnh hưởng hay làm tải lại các phần còn lại của trang web."
                 },
                 {
                     "id": "c",
-                    "topic": "audio_video",
-                    "text": "c) Nếu muốn hiển thị một hình ảnh bìa trên khung phát nhạc của thẻ <code class=\"code-inline\">&lt;audio&gt;</code> khi chưa phát, học sinh chỉ cần bổ sung thuộc tính <code class=\"code-inline\">poster=\"bia.png\"</code> vào thẻ <code class=\"code-inline\">&lt;audio&gt;</code>.",
+                    "topic": "iframe_embed",
+                    "text": "c) Thẻ <code class=\"code-inline\">&lt;iframe&gt;</code> chỉ dùng để nhúng các tệp HTML nằm trên máy tính cá nhân, không thể nhúng bản đồ Google Maps hay video từ YouTube.",
                     "correct": false,
-                    "expl": "<b>SAI.</b> Theo chuẩn HTML và SGK, thuộc tính <code class=\"code-inline\">poster</code> <b>chỉ áp dụng cho thẻ <code class=\"code-inline\">&lt;video&gt;</code></b>, không áp dụng cho thẻ <code class=\"code-inline\">&lt;audio&gt;</code>."
+                    "expl": "<b>SAI.</b> Thẻ <code class=\"code-inline\">&lt;iframe&gt;</code> rất phổ biến để nhúng cả trang nội bộ lẫn các tài nguyên bên ngoài như <b>Google Maps</b> và <b>video YouTube</b>."
                 },
                 {
                     "id": "d",
-                    "topic": "practice",
-                    "text": "d) Khi mở trang web, trình phát âm thanh thứ hai (<code class=\"code-inline\">nhacnen.wav</code>) chỉ hiển thị thanh điều khiển chờ người dùng tự bấm phát chứ không tự động phát do không khai báo thuộc tính <code class=\"code-inline\">autoplay</code>.",
-                    "correct": true,
-                    "expl": "<b>ĐÚNG.</b> Thẻ <code class=\"code-inline\">&lt;audio&gt;</code> thứ hai chỉ có <code class=\"code-inline\">controls</code> mà không có <code class=\"code-inline\">autoplay</code> nên người dùng phải tự bấm nút phát."
+                    "topic": "iframe_embed",
+                    "text": "d) Nếu mở trang web trên một thiết bị màn hình hẹp có chiều rộng 600px, hai khung nội tuyến rộng 400px vẫn bắt buộc nằm dính chặt trên cùng một hàng ngang mà không thể xuống dòng.",
+                    "correct": false,
+                    "expl": "<b>SAI.</b> Khi tổng chiều rộng hai khung (800px) vượt quá chiều rộng màn hình (600px), khung thứ hai sẽ bị đẩy xuống dòng bên dưới."
                 }
             ]
         },
@@ -1014,35 +1007,35 @@
             "id": "11_II_4",
             "num": 4,
             "type": "tf_cluster",
-            "context": "Câu 4. Cho đoạn mã HTML tạo cổng thông tin Câu lạc bộ sử dụng khung nội tuyến có thể chuyển đổi nội dung khi nhấn liên kết:<pre class=\"code-block\"><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">!DOCTYPE</span> <span class=\"hl-attr\">html</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">html</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">body</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">h2</span><span class=\"hl-punc\">&gt;</span>Cổng thông tin Câu lạc bộ<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">h2</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">p</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">a</span> <span class=\"hl-attr\">href</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;the_thao.html&quot;</span> <span class=\"hl-attr\">target</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;khung_hien_thi&quot;</span><span class=\"hl-punc\">&gt;</span>CLB Thể thao<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">a</span><span class=\"hl-punc\">&gt;</span> |\n    <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">a</span> <span class=\"hl-attr\">href</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;nghe_thuat.html&quot;</span> <span class=\"hl-attr\">target</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;khung_hien_thi&quot;</span><span class=\"hl-punc\">&gt;</span>CLB Nghệ thuật<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">a</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">p</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">iframe</span> <span class=\"hl-attr\">name</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;khung_hien_thi&quot;</span> <span class=\"hl-attr\">src</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;the_thao.html&quot;</span> <span class=\"hl-attr\">width</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;60%&quot;</span> <span class=\"hl-attr\">height</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;500&quot;</span><span class=\"hl-punc\">&gt;</span><span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">iframe</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">body</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">html</span><span class=\"hl-punc\">&gt;</span></pre>",
+            "context": "Câu 4. Trong dự án xây dựng trang web giới thiệu danh lam thắng cảnh quê hương, một nhóm học sinh thảo luận về cách chọn định dạng tài nguyên, xử lí lỗi hiển thị và vấn đề bản quyền:",
             "items": [
                 {
                     "id": "a",
-                    "topic": "iframe",
-                    "text": "a) Khi người dùng nhấp vào liên kết \"CLB Nghệ thuật\", nội dung trang <code class=\"code-inline\">nghe_thuat.html</code> sẽ được hiển thị ngay bên trong khung nội tuyến nhờ thuộc tính <code class=\"code-inline\">target=\"khung_hien_thi\"</code> trùng với <code class=\"code-inline\">name=\"khung_hien_thi\"</code>.",
+                    "topic": "practice_ip",
+                    "text": "a) Khi dùng biểu tượng (logo) cần phóng to trên nhiều màn hình mà không bị vỡ nét, nhóm nên ưu tiên chọn ảnh đồ hoạ vector (định dạng <code class=\"code-inline\">.svg</code>) thay vì ảnh điểm ảnh độ phân giải thấp.",
                     "correct": true,
-                    "expl": "<b>ĐÚNG.</b> Thuộc tính <code class=\"code-inline\">target</code> của thẻ <code class=\"code-inline\">&lt;a&gt;</code> trỏ tới đúng <code class=\"code-inline\">name</code> của <code class=\"code-inline\">&lt;iframe&gt;</code> nên trang đích mở ngay trong khung nội tuyến đó."
+                    "expl": "<b>ĐÚNG.</b> Ảnh đồ hoạ vector (<code class=\"code-inline\">.svg</code>) không bị vỡ nét khi phóng to như ảnh điểm ảnh (raster)."
                 },
                 {
                     "id": "b",
-                    "topic": "iframe",
-                    "text": "b) Mỗi khi người dùng bấm chuyển đổi giữa \"CLB Thể thao\" và \"CLB Nghệ thuật\", toàn bộ trang web chính (kể cả tiêu đề <code class=\"code-inline\">&lt;h2&gt;</code> và thanh liên kết phía trên) đều sẽ bị tải lại từ đầu.",
-                    "correct": false,
-                    "expl": "<b>SAI.</b> Khi chuyển đổi nội dung bên trong <code class=\"code-inline\">&lt;iframe&gt;</code>, chỉ vùng khung nội tuyến thay đổi; <b>các phần còn lại của trang web không thay đổi và không bị tải lại</b>."
+                    "topic": "practice_ip",
+                    "text": "b) Nếu một bức ảnh dung lượng quá lớn gặp mạng chậm hoặc bị sai đường dẫn trong <code class=\"code-inline\">src</code>, trang web có thể xảy ra lỗi không hiển thị được hình ảnh đó.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Sai đường dẫn <code class=\"code-inline\">src</code>, tệp hỏng/xóa, trình duyệt không hỗ trợ hoặc mạng chậm với ảnh dung lượng lớn đều là các nguyên nhân phổ biến gây lỗi tải ảnh."
                 },
                 {
                     "id": "c",
-                    "topic": "iframe",
-                    "text": "c) Khung nội tuyến được thiết lập chiều rộng bằng <code class=\"code-inline\">60%</code> chiều rộng vùng chứa, chiều cao <code class=\"code-inline\">500px</code> và mặc định ban đầu hiển thị sẵn nội dung trang <code class=\"code-inline\">the_thao.html</code>.",
-                    "correct": true,
-                    "expl": "<b>ĐÚNG.</b> <code class=\"code-inline\">width=\"60%\"</code> đặt độ rộng tỉ lệ phần trăm, <code class=\"code-inline\">height=\"500\"</code> đặt chiều cao 500px, còn <code class=\"code-inline\">src=\"the_thao.html\"</code> nạp sẵn trang thể thao khi vừa mở."
+                    "topic": "practice_ip",
+                    "text": "c) Nhóm có thể tùy ý lấy mọi bức ảnh nghệ thuật và bản nhạc bản quyền trên Internet để nhúng vào trang web công khai mà không cần ghi nguồn hay xin phép.",
+                    "correct": false,
+                    "expl": "<b>SAI.</b> Để tuân thủ quy định về sở hữu trí tuệ, cần ưu tiên dùng tài nguyên miễn phí bản quyền hoặc phải ghi rõ nguồn, xin phép tác giả theo đúng quy định."
                 },
                 {
                     "id": "d",
-                    "topic": "practice",
-                    "text": "d) Nếu chèn thêm một khung <code class=\"code-inline\">&lt;iframe&gt;</code> thứ hai có <code class=\"code-inline\">width=\"60%\"</code> ngay sau khung hiện tại, hai khung này chắc chắn luôn nằm song song trên cùng một hàng ngang trên mọi màn hình.",
-                    "correct": false,
-                    "expl": "<b>SAI.</b> Tổng chiều rộng hai khung là <code class=\"code-inline\">60% + 60% = 120%</code> vượt quá <code class=\"code-inline\">100%</code> chiều rộng màn hình nên khung thứ hai sẽ bị đẩy xuống dòng."
+                    "topic": "practice_ip",
+                    "text": "d) Khi nhúng video giới thiệu địa danh lên trang web, nhóm có thể dùng thẻ <code class=\"code-inline\">&lt;video&gt;</code> cho tệp <code class=\"code-inline\">.mp4</code> lưu sẵn hoặc dùng thẻ <code class=\"code-inline\">&lt;iframe&gt;</code> để nhúng trực tiếp video từ YouTube.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> HTML cho phép chèn tệp video trực tiếp (<code class=\"code-inline\">mp4</code>, <code class=\"code-inline\">webm</code>) qua thẻ <code class=\"code-inline\">&lt;video&gt;</code> hoặc nhúng video từ nền tảng ngoài như YouTube bằng thẻ <code class=\"code-inline\">&lt;iframe&gt;</code>."
                 }
             ]
         }
@@ -1146,7 +1139,7 @@
     }
 
     /*================================================================================================
-      ĐỒNG BỘ DỮ LIỆU SIÊU TỐC (REST API + CACHE HIỂN THỊ TỨC THÌ 0ms + TẢI TRƯỚC NỀN)
+      ĐỒNG BỘ DỮ LIỆU AN TOÀN VỚI CLOUDFLARE D1 QUA WORKER (+ CACHE HIỂN THỊ TỨC THÌ 0ms)
     =================================================================================================*/
     function getLocalScores() {
         try {
@@ -1184,20 +1177,45 @@
         return Array.from(map.values());
     }
 
-    async function fetchRemoteScoresFast(timeoutMs = 3000) {
+    async function fetchRemoteScoresFast(timeoutMs = 5000) {
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), timeoutMs);
         try {
-            const res = await fetch(`${DB_NODE_URL}.json`, {
+            const res = await fetch(`${WORKER_D1_URL}?maDe=${encodeURIComponent(D1_QUIZ_KEY)}`, {
                 method: 'GET',
                 cache: 'no-store',
                 signal: controller.signal
             });
             clearTimeout(timer);
             if (!res.ok) throw new Error('HTTP_' + res.status);
-            const data = await res.json();
-            const remoteList = data
-                ? Object.keys(data).map(key => ({ ...data[key], id: key }))
+            const rows = await res.json();
+            const remoteList = Array.isArray(rows)
+                ? rows.map(row => {
+                    let extra = {};
+                    try {
+                        extra = typeof row.BAI_LAM === 'string'
+                            ? JSON.parse(row.BAI_LAM || '{}')
+                            : (row.BAI_LAM || {});
+                    } catch (e) { extra = {}; }
+
+                    return {
+                        id: extra.recordId || ('d1_' + row.ID),
+                        d1Id: row.ID,
+                        hoTen: row.HO_TEN,
+                        lop: row.LOP,
+                        maDe: extra.maDe || 'bai11',
+                        tenDe: extra.tenDe || 'Bài 11: Chèn tệp tin đa phương tiện và khung nội tuyến',
+                        diem: Number(row.DIEM),
+                        diemP1: extra.diemP1,
+                        diemP2: extra.diemP2,
+                        soCauDungP1: extra.soCauDungP1,
+                        soYDungP2: extra.soYDungP2,
+                        thoiGian: extra.thoiGian || null,
+                        ngayThiText: row.NGAY_THI || '--/--/----',
+                        deviceId: extra.deviceId || '',
+                        answers: extra.answers || {}
+                    };
+                })
                 : [];
             saveCachedRemoteScores(remoteList);
             return remoteList;
@@ -1207,18 +1225,37 @@
         }
     }
 
-    async function pushRemoteScoreFast(recordId, payload, timeoutMs = 4000) {
+    async function pushRemoteScoreFast(recordId, payload, timeoutMs = 6000) {
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), timeoutMs);
         try {
-            const res = await fetch(`${DB_NODE_URL}/${encodeURIComponent(recordId)}.json`, {
-                method: 'PUT',
+            const res = await fetch(WORKER_D1_URL, {
+                method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload),
+                body: JSON.stringify({
+                    maDe: D1_QUIZ_KEY,
+                    hoTen: payload.hoTen,
+                    lop: payload.lop,
+                    diem: payload.diem,
+                    baiLam: {
+                        recordId: recordId,
+                        maDe: payload.maDe,
+                        tenDe: payload.tenDe,
+                        diemP1: payload.diemP1,
+                        diemP2: payload.diemP2,
+                        soCauDungP1: payload.soCauDungP1,
+                        soYDungP2: payload.soYDungP2,
+                        thoiGian: payload.thoiGian,
+                        deviceId: payload.deviceId,
+                        answers: payload.answers
+                    }
+                }),
                 signal: controller.signal
             });
             clearTimeout(timer);
             if (!res.ok) throw new Error('HTTP_' + res.status);
+            const data = await res.json();
+            if (!data.success) throw new Error(data.error || 'D1_SAVE_FAILED');
             return true;
         } catch (err) {
             clearTimeout(timer);
@@ -1228,7 +1265,7 @@
 
     function prefetchScoresInBackground() {
         allScores = mergeScoreLists(getCachedRemoteScores(), getLocalScores());
-        fetchRemoteScoresFast(3500)
+        fetchRemoteScoresFast(5000)
             .then(remoteList => {
                 allScores = mergeScoreLists(remoteList, getLocalScores());
                 const scoresSection = document.getElementById('scores-section');
@@ -1264,7 +1301,7 @@
             const checkedRadio = document.querySelector('input[name="chonDe"]:checked');
             if (checkedRadio) {
                 const maDe = checkedRadio.value;
-                const tenDe = "Bài 11: Tệp đa phương tiện & khung nội tuyến";
+                const tenDe = "Bài 11: Chèn tệp tin đa phương tiện và khung nội tuyến";
                 currentStudent = { hoTen: check.hoTen, lop: check.lop, maDe: maDe, tenDe: tenDe };
                 currentQuestions = JSON.parse(JSON.stringify(testBanks[maDe]));
                 quizStartTime = new Date();
@@ -1356,7 +1393,7 @@
         mapEl.innerHTML = html;
     }
 
-    // MỞ BẢNG XẾP HẠNG TỨC THÌ (0ms) + TỰ ĐỘNG CẬP NHẬT DỮ LIỆU MỚI NHẤT TRONG NỀN
+    // MỞ BẢNG XẾP HẠNG TỨC THÌ (0ms) + TỰ ĐỘNG CẬP NHẬT DỮ LIỆU MỚI NHẤT TỪ CLOUDFLARE D1
     window.viewScoresAction = function() {
         allScores = mergeScoreLists(allScores.length ? allScores : getCachedRemoteScores(), getLocalScores());
         window.renderScores();
@@ -1365,7 +1402,7 @@
         const syncIndicator = document.getElementById('scores-sync-indicator');
         if (syncIndicator) syncIndicator.classList.remove('hidden');
 
-        fetchRemoteScoresFast(3500)
+        fetchRemoteScoresFast(5000)
             .then(remoteList => {
                 allScores = mergeScoreLists(remoteList, getLocalScores());
                 window.renderScores();
@@ -1725,7 +1762,7 @@
 
         questionsList.forEach(q => {
             if (q.type === 'single') {
-                const tKey = q.topic || 'image';
+                const tKey = q.topic || 'img_format';
                 topicStats[tKey].total++;
                 const uAns = answersMap ? answersMap[q.id] : undefined;
                 if (uAns === undefined) {
@@ -1742,7 +1779,7 @@
             } else if (q.type === 'tf_cluster') {
                 let c = 0;
                 q.items.forEach(item => {
-                    const tKey = item.topic || 'image';
+                    const tKey = item.topic || 'img_format';
                     topicStats[tKey].total++;
                     const uAns = answersMap ? answersMap[q.id + '_' + item.id] : undefined;
                     if (uAns === undefined) {
@@ -1831,29 +1868,29 @@
         const strongestTopic = sortedTopics[0];
         const weakestTopic = sortedTopics[sortedTopics.length - 1];
 
-        // 1. CHẨN ĐOÁN TƯ DUY RÕ RÀNG (KHÔNG NÓI CÂN BẰNG/ĐỒNG ĐỀU KHI ĐANG YẾU)
+        // 1. CHẨN ĐOÁN TƯ DUY RÕ RÀNG
         let diagnosticNote = "";
         let diagnosticBoxClass = "bg-blue-50/80 border-blue-200";
 
         if (p1Level.code === 'yeu' && p2Level.code === 'yeu') {
             diagnosticBoxClass = "bg-red-50/90 border-red-200";
-            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Mức Yếu cả 2 phần):</b> Hiện tại cả phần lí thuyết cơ bản (Phần 1: <b class="text-red-600">${p1Acc}% — Yếu</b>) lẫn kĩ năng đọc hiểu mã HTML đa phương tiện &amp; khung nội tuyến (Phần 2: <b class="text-red-600">${p2Acc}% — Yếu</b>) của em đều đang ở mức <b>Yếu</b>. Em chưa nắm chắc vai trò 4 thẻ cốt lõi (<code class="code-inline">&lt;img&gt;</code>, <code class="code-inline">&lt;audio&gt;</code>, <code class="code-inline">&lt;video&gt;</code>, <code class="code-inline">&lt;iframe&gt;</code>), vì vậy cần ôn lại chậm từng phần từ gốc thay vì làm nhanh.`;
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Mức Yếu cả 2 phần):</b> Hiện tại cả phần lí thuyết về đa phương tiện &amp; khung nội tuyến (Phần 1: <b class="text-red-600">${p1Acc}% — Yếu</b>) lẫn kĩ năng đọc hiểu mã HTML thực tế (Phần 2: <b class="text-red-600">${p2Acc}% — Yếu</b>) của em đều đang ở mức <b>Yếu</b>. Em nên ôn chậm 4 thẻ trọng tâm (<code class="code-inline">&lt;img&gt;</code>, <code class="code-inline">&lt;video&gt;</code>, <code class="code-inline">&lt;audio&gt;</code>, <code class="code-inline">&lt;iframe&gt;</code>) cùng các thuộc tính đặc trưng như <code class="code-inline">src</code>, <code class="code-inline">alt</code>, <code class="code-inline">controls</code>, <code class="code-inline">poster</code>.`;
         } else if (p1Level.code !== 'yeu' && p2Level.code === 'yeu') {
             diagnosticBoxClass = "bg-amber-50/90 border-amber-200";
-            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Hổng kĩ năng đọc mã HTML):</b> Phần lí thuyết đơn lẻ của em đạt mức <b>${p1Level.label}</b> (Phần 1: <b>${p1Acc}%</b>), nhưng kĩ năng phân tích đoạn mã HTML thực tế ở Phần 2 đang ở mức <b class="text-red-600">Yếu (${p2Acc}%)</b>. Em cần rèn thói quen soi kĩ từng thuộc tính trực tiếp trên mã nguồn như tỉ lệ <code class="code-inline">width</code>/<code class="code-inline">height</code>, <code class="code-inline">poster</code> chỉ dành cho <code class="code-inline">&lt;video&gt;</code> và cặp <code class="code-inline">target</code> – <code class="code-inline">name</code> của <code class="code-inline">&lt;iframe&gt;</code>.`;
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Hổng kĩ năng đọc mã HTML):</b> Phần lí thuyết đơn lẻ của em đạt mức <b>${p1Level.label}</b> (Phần 1: <b>${p1Acc}%</b>), nhưng kĩ năng phân tích tình huống mã HTML đa phương tiện ở Phần 2 đang ở mức <b class="text-red-600">Yếu (${p2Acc}%)</b>. Em cần luyện nhận biết thuộc tính boolean (<code class="code-inline">controls</code>, <code class="code-inline">autoplay</code>, <code class="code-inline">muted</code>), phạm vi của <code class="code-inline">poster</code> và điều kiện xếp ngang hai thẻ <code class="code-inline">&lt;iframe&gt;</code>.`;
         } else if (p1Level.code === 'yeu' && p2Level.code !== 'yeu') {
             diagnosticBoxClass = "bg-amber-50/90 border-amber-200";
-            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Hổng kiến thức lí thuyết nền):</b> Em đọc tình huống mã HTML ở Phần 2 đạt mức <b>${p2Level.label} (${p2Acc}%)</b>, nhưng Phần 1 lại đang ở mức <b class="text-red-600">Yếu (${p1Acc}%)</b>. Em cần hệ thống lại các định dạng ảnh/âm thanh/video và tên thuộc tính chuẩn trong SGK để không mất điểm ở các câu trắc nghiệm ngắn.`;
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Hổng kiến thức lí thuyết nền):</b> Em đọc tình huống mã HTML ở Phần 2 đạt mức <b>${p2Level.label} (${p2Acc}%)</b>, nhưng Phần 1 lại đang ở mức <b class="text-red-600">Yếu (${p1Acc}%)</b>. Em cần hệ thống lại phân loại định dạng ảnh raster/vector, định dạng video/audio chuẩn và công dụng từng thuộc tính trong SGK để không mất điểm ở câu trắc nghiệm ngắn.`;
         } else if (p1Level.code === 'xuat_sac' && p2Level.code === 'xuat_sac') {
             diagnosticBoxClass = "bg-emerald-50/90 border-emerald-200";
-            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Xuất sắc đồng đều):</b> Em đạt mức <b class="text-emerald-700">Xuất sắc</b> ở cả lí thuyết (Phần 1: <b>${p1Acc}%</b>) lẫn đọc hiểu &amp; phân tích mã HTML đa phương tiện (Phần 2: <b>${p2Acc}%</b>). Tư duy khái niệm và khả năng bắt lỗi code của em đều rất chắc chắn!`;
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Xuất sắc đồng đều):</b> Em đạt mức <b class="text-emerald-700">Xuất sắc</b> ở cả lí thuyết (Phần 1: <b>${p1Acc}%</b>) lẫn phân tích mã nguồn đa phương tiện &amp; khung nội tuyến (Phần 2: <b>${p2Acc}%</b>). Tư duy xây dựng trang web đa phương tiện của em rất vững vàng!`;
         } else if (p1Acc - p2Acc >= 15) {
-            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Lí thuyết tốt hơn đọc code):</b> Em nắm lí thuyết khá tốt (Phần 1: <b>${p1Acc}% — ${p1Level.label}</b>), cao hơn rõ rệt so với đọc hiểu đoạn mã HTML thực tế (Phần 2: <b>${p2Acc}% — ${p2Level.label}</b>). Hãy kiểm tra kĩ từng thuộc tính trong các đoạn mã Phần 2 để không bỏ sót chi tiết nhỏ.`;
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Lí thuyết tốt hơn đọc code):</b> Em nắm lí thuyết khá tốt (Phần 1: <b>${p1Acc}% — ${p1Level.label}</b>), cao hơn rõ rệt so với phân tích mã HTML thực tế (Phần 2: <b>${p2Acc}% — ${p2Level.label}</b>). Hãy rà kĩ các bẫy về <code class="code-inline">poster</code>, ảnh <code class="code-inline">.svg</code> trong <code class="code-inline">&lt;img&gt;</code> và độ rộng màn hình chứa <code class="code-inline">&lt;iframe&gt;</code> ở Phần 2.`;
         } else if (p2Acc - p1Acc >= 15) {
-            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Đọc code tốt hơn lí thuyết):</b> Khả năng phân tích mã HTML của em nổi trội (Phần 2: <b>${p2Acc}% — ${p2Level.label}</b>), vượt trội hơn Phần 1 (<b>${p1Acc}% — ${p1Level.label}</b>). Ôn lại nhanh phần tóm tắt SGK bên dưới sẽ giúp em kéo điểm Phần 1 lên rất nhanh.`;
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Đọc code tốt hơn lí thuyết):</b> Khả năng phân tích mã HTML của em nổi trội (Phần 2: <b>${p2Acc}% — ${p2Level.label}</b>), vượt trội hơn Phần 1 (<b>${p1Acc}% — ${p1Level.label}</b>). Xem nhanh phần tóm tắt SGK bên dưới sẽ giúp em kéo điểm Phần 1 lên rất nhanh.`;
         } else if (p1Level.code === 'trung_binh' && p2Level.code === 'trung_binh') {
             diagnosticBoxClass = "bg-amber-50/80 border-amber-200";
-            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Mức Trung bình ở cả 2 phần):</b> Cả Phần 1 (<b>${p1Acc}% — Trung bình</b>) và Phần 2 (<b>${p2Acc}% — Trung bình</b>) đều dừng ở mức cơ bản. Em đã nhận diện được các thẻ chèn đa phương tiện nhưng còn nhầm ở chi tiết định dạng và thuộc tính — hãy củng cố các chuyên đề dưới 71% để bứt lên mức Khá giỏi.`;
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Mức Trung bình ở cả 2 phần):</b> Cả Phần 1 (<b>${p1Acc}% — Trung bình</b>) và Phần 2 (<b>${p2Acc}% — Trung bình</b>) đều dừng ở mức cơ bản. Em đã nhận diện được các thẻ chính nhưng còn dễ nhầm định dạng tệp hoặc thuộc tính — hãy củng cố các chuyên đề dưới 71% để lên mức Khá giỏi.`;
         } else {
             diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Tốt và cân đối):</b> Em nắm vững kiến thức ở mức tốt và khá đồng đều giữa lí thuyết (Phần 1: <b>${p1Acc}% — ${p1Level.label}</b>) và đọc hiểu mã HTML (Phần 2: <b>${p2Acc}% — ${p2Level.label}</b>). Chỉ cần hoàn thiện thêm các chuyên đề dưới 90% để chạm mốc Xuất sắc.`;
         }
@@ -1871,13 +1908,13 @@
             adviceTitle = `❤️ Lời nhắn chân thành & Động lực dành cho ${studentName} (Mức Yếu — ${score.toFixed(2)}đ):`;
             adviceBoxClass = "bg-gradient-to-br from-rose-50 via-amber-50 to-orange-50 border-red-200";
             adviceBodyHtml = `
-                <p class="mb-3">Kết quả <b>${score.toFixed(2)} điểm (Xếp loại Yếu)</b> lần này cho thấy em chưa nắm vững Bài 11 — nhưng <b>đừng nản lòng hay tự ti nhé ${studentName}!</b> Khi mới học HTML, việc nhầm lẫn giữa <code class="code-inline">src</code> với <code class="code-inline">href</code>, hay quên các thuộc tính của <code class="code-inline">&lt;img&gt;</code>, <code class="code-inline">&lt;audio&gt;</code>, <code class="code-inline">&lt;video&gt;</code>, <code class="code-inline">&lt;iframe&gt;</code> là chuyện rất bình thường. Điều quan trọng nhất là em đã làm bài để biết chính xác chỗ nào còn hổng để kịp thời bù đắp!</p>
+                <p class="mb-3">Kết quả <b>${score.toFixed(2)} điểm (Xếp loại Yếu)</b> lần này chỉ giúp em xác định phần nào mình còn chưa chắc — <b>đừng nản lòng nhé ${studentName}!</b> Bài 11 gắn liền với những thứ rất quen thuộc hằng ngày (ảnh, nhạc, video, nhúng YouTube/Maps), nắm chắc 4 thẻ cơ bản là điểm sẽ lên ngay.</p>
                 <div class="bg-white/90 border border-red-200 rounded-xl p-3.5 sm:p-4 space-y-2">
-                    <div class="font-black text-red-700 text-sm sm:text-base uppercase">🌱 3 bước nhỏ giúp em lấy lại gốc ngay hôm nay:</div>
+                    <div class="font-black text-red-700 text-sm sm:text-base uppercase">🌱 3 bước nhỏ giúp em lấy lại gốc Bài 11 ngay hôm nay:</div>
                     <ul class="list-disc pl-5 space-y-1.5 text-slate-800">
-                        <li><b>Bước 1 — Nắm chắc 4 thẻ cốt lõi:</b> Chỉ cần nhớ trước: <code class="code-inline">&lt;img&gt;</code> (thẻ đơn chèn ảnh), <code class="code-inline">&lt;audio&gt;</code> (chèn âm thanh <code class="code-inline">mp3/wav/ogg</code>), <code class="code-inline">&lt;video&gt;</code> (chèn video <code class="code-inline">mp4/webm</code>) và <code class="code-inline">&lt;iframe&gt;</code> (nhúng trang web/tài nguyên ngoài) — cả 4 đều dùng thuộc tính <code class="code-inline">src</code> chỉ đường dẫn!</li>
-                        <li><b>Bước 2 — Ghi nhớ 4 quy tắc "ăn điểm" chắc chắn:</b> (1) <code class="code-inline">alt</code> là chữ thay thế khi ảnh lỗi; (2) chỉ đặt 1 chiều <code class="code-inline">width</code> hoặc <code class="code-inline">height</code> để ảnh không bị méo; (3) <code class="code-inline">controls</code> hiện nút điều khiển, <code class="code-inline">poster</code> <b>chỉ dùng cho video</b>; (4) mở liên kết vào <code class="code-inline">&lt;iframe&gt;</code> thì <code class="code-inline">target</code> của <code class="code-inline">&lt;a&gt;</code> phải trùng <code class="code-inline">name</code> của <code class="code-inline">&lt;iframe&gt;</code>.</li>
-                        <li><b>Bước 3 — Xem lại bài &amp; thử lại lần 2:</b> Bấm nút <b>"Xem lại bài &amp; Giải thích"</b> để đọc chậm từng câu sai ở mảng yếu nhất (<b>${weakestTopic.name} — ${weakestTopic.pct}%</b>), rồi tự tin làm lại bài. Cô tin chỉ cần kiên trì 15 phút ôn tập, lần tới điểm của em sẽ tăng vọt!</li>
+                        <li><b>Bước 1 — Nhớ 4 thẻ đều dùng thuộc tính <code class="code-inline">src</code>:</b> Ảnh → <code class="code-inline">&lt;img&gt;</code> (thẻ đơn, có <code class="code-inline">alt</code>); Video → <code class="code-inline">&lt;video&gt;</code> (có <code class="code-inline">controls</code>, <code class="code-inline">autoplay</code>, <code class="code-inline">muted</code>, <code class="code-inline">poster</code>); Âm thanh → <code class="code-inline">&lt;audio&gt;</code>; Nhúng trang/Maps/YouTube → <code class="code-inline">&lt;iframe&gt;</code>.</li>
+                        <li><b>Bước 2 — Nhớ nhanh phân loại định dạng:</b> Ảnh vector là <b>SVG</b>; ảnh điểm ảnh là <b>JPG, PNG, GIF, WebP</b>; video là <b>mp4, webm</b>; âm thanh là <b>mp3, wav, ogg</b>.</li>
+                        <li><b>Bước 3 — Xem lại bài &amp; làm lại lần 2:</b> Bấm <b>"Xem lại bài &amp; Giải thích"</b> để đọc kĩ các câu sai ở mảng yếu nhất (<b>${weakestTopic.name} — ${weakestTopic.pct}%</b>), rồi thử làm lại 1 lượt để nâng điểm ngay nhé!</li>
                     </ul>
                 </div>
             `;
@@ -1885,13 +1922,13 @@
             adviceTitle = `📘 Lời khuyên củng cố dành cho ${studentName} (Mức Trung bình — ${score.toFixed(2)}đ):`;
             adviceBoxClass = "bg-gradient-to-br from-amber-50 to-orange-50 border-amber-300";
             adviceBodyHtml = `
-                <p class="mb-3"><b>${studentName}</b> đạt <b>${score.toFixed(2)} điểm (Xếp loại Trung bình)</b> — em đã nắm được khung kiến thức cơ bản của Bài 11 về chèn tệp đa phương tiện và khung nội tuyến! Đây là nền tảng tốt để em bứt lên mức <b>Khá giỏi (trên 7.0)</b>.</p>
+                <p class="mb-3"><b>${studentName}</b> đạt <b>${score.toFixed(2)} điểm (Xếp loại Trung bình)</b> — em đã nhận diện được các thẻ chèn đa phương tiện cơ bản trong Bài 11! Đây là nền tảng tốt để em bứt phá lên mức <b>Khá giỏi (trên 7.0)</b>.</p>
                 <div class="bg-white/90 border border-amber-200 rounded-xl p-3.5 sm:p-4 space-y-1.5">
                     <div class="font-black text-amber-800 text-sm sm:text-base uppercase">🎯 Điểm cần tập trung để vượt mốc 7.0:</div>
                     <ul class="list-disc pl-5 space-y-1.5 text-slate-800">
-                        <li>Ưu tiên ôn kĩ chuyên đề còn thấp nhất: <b>${weakestTopic.name} (${weakestTopic.pct}%)</b>.</li>
-                        <li>Phân biệt thật chắc ảnh vector (<code class="code-inline">SVG</code>) với ảnh điểm ảnh (<code class="code-inline">PNG</code>, <code class="code-inline">JPEG</code>, <code class="code-inline">GIF</code>, <code class="code-inline">WebP</code>), cũng như cặp thuộc tính <code class="code-inline">autoplay muted</code> và giới hạn của <code class="code-inline">poster</code>.</li>
-                        <li>Mở <b>"Xem lại bài &amp; Giải thích"</b>, đối chiếu kĩ từng đoạn mã HTML ở Phần 2 để sửa triệt để những câu nhầm lẫn rồi làm lại 1 lượt để chắc điểm Khá giỏi nhé!</li>
+                        <li>Ưu tiên củng cố chuyên đề còn thấp nhất: <b>${weakestTopic.name} (${weakestTopic.pct}%)</b>.</li>
+                        <li>Chú ý 3 chi tiết hay bị bẫy: chỉ đặt 1 trong 2 thuộc tính <code class="code-inline">width</code>/<code class="code-inline">height</code> để giữ tỉ lệ ảnh; <code class="code-inline">poster</code> chỉ dành cho <code class="code-inline">&lt;video&gt;</code>; hai thẻ <code class="code-inline">&lt;iframe&gt;</code> chỉ nằm ngang khi tổng chiều rộng không vượt quá độ rộng màn hình.</li>
+                        <li>Mở <b>"Xem lại bài &amp; Giải thích"</b>, rà lại 4 câu đọc mã ở Phần 2 rồi thử làm lại để chắc điểm Khá giỏi nhé!</li>
                     </ul>
                 </div>
             `;
@@ -1899,13 +1936,13 @@
             adviceTitle = `🎯 Lời khuyên bứt phá dành cho ${studentName} (Mức Khá giỏi — ${score.toFixed(2)}đ):`;
             adviceBoxClass = "bg-gradient-to-br from-blue-50 to-indigo-50 border-blue-300";
             adviceBodyHtml = `
-                <p class="mb-3">Làm rất tốt, <b>${studentName}</b>! Với <b>${score.toFixed(2)} điểm (Xếp loại Khá giỏi)</b>, em đã hiểu khá vững cách chèn hình ảnh, âm thanh, video và khung nội tuyến, nổi bật nhất là chuyên đề <b>"${strongestTopic.name}" (${strongestTopic.pct}%)</b>.</p>
+                <p class="mb-3">Làm rất tốt, <b>${studentName}</b>! Với <b>${score.toFixed(2)} điểm (Xếp loại Khá giỏi)</b>, em đã làm chủ phần lớn kĩ thuật nhúng ảnh, âm thanh, video và khung nội tuyến, nổi bật nhất là chuyên đề <b>"${strongestTopic.name}" (${strongestTopic.pct}%)</b>.</p>
                 <div class="bg-white/90 border border-blue-200 rounded-xl p-3.5 sm:p-4 space-y-1.5">
                     <div class="font-black text-blue-800 text-sm sm:text-base uppercase">⚡ Bí quyết chạm mốc Xuất sắc (9.0 – 10):</div>
                     <ul class="list-disc pl-5 space-y-1.5 text-slate-800">
                         <li>Rà soát nhanh các lỗi nhỏ ở chuyên đề thấp điểm nhất: <b>${weakestTopic.name} (${weakestTopic.pct}%)</b>.</li>
-                        <li>Khi đọc mã HTML Phần 2, luôn kiểm tra 3 "bẫy" hay gặp: (1) ép cả <code class="code-inline">width</code> và <code class="code-inline">height</code> lệch tỉ lệ gây méo ảnh; (2) gán nhầm <code class="code-inline">poster</code> cho thẻ <code class="code-inline">&lt;audio&gt;</code>; (3) cộng tổng chiều rộng hai <code class="code-inline">&lt;iframe&gt;</code> xem có vượt quá 100% hay không.</li>
-                        <li>Tự tay gõ lại trang <code class="code-inline">CLB.html</code> có đầy đủ ảnh, nhạc, video và khung nội tuyến chuyển trang bằng <code class="code-inline">target</code> – <code class="code-inline">name</code> để thành thạo thực chiến!</li>
+                        <li>Ghi nhớ kĩ vai trò của từng thuộc tính boolean (<code class="code-inline">controls</code>, <code class="code-inline">autoplay</code>, <code class="code-inline">muted</code>) và lí do thực tế khi trình duyệt chặn video tự động phát có tiếng.</li>
+                        <li>Tự thử tạo một trang HTML nhúng ảnh, một đoạn video ngắn có ảnh <code class="code-inline">poster</code> và một bản đồ Google Maps qua <code class="code-inline">&lt;iframe&gt;</code> để kiểm chứng trực quan!</li>
                     </ul>
                 </div>
             `;
@@ -1913,19 +1950,19 @@
             adviceTitle = `🌟 Chúc mừng & Định hướng phát triển cho ${studentName} (Mức Xuất sắc — ${score.toFixed(2)}đ):`;
             adviceBoxClass = "bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 border-emerald-300";
             adviceBodyHtml = `
-                <p class="mb-3">Tuyệt vời, <b>${studentName}</b>! Em đạt <b>${score.toFixed(2)} điểm (Xếp loại Xuất sắc)</b> — nắm cực kì chắc chắn kiến thức Bài 11 ở cả lí thuyết lẫn đọc hiểu, bắt lỗi mã nguồn HTML (nổi bật nhất là <b>"${strongestTopic.name}" — ${strongestTopic.pct}%</b>). Em hoàn toàn đủ nền tảng để nâng trình thiết kế web đa phương tiện theo lộ trình sau:</p>
+                <p class="mb-3">Tuyệt vời, <b>${studentName}</b>! Em đạt <b>${score.toFixed(2)} điểm (Xếp loại Xuất sắc)</b> — nắm cực kì chắc chắn kiến thức Bài 11 từ phân loại định dạng ảnh/video/âm thanh, thuộc tính điều khiển đến nhúng khung nội tuyến và ý thức bản quyền số (nổi bật nhất là <b>"${strongestTopic.name}" — ${strongestTopic.pct}%</b>).</p>
                 <div class="bg-white/90 border border-emerald-200 rounded-xl p-3.5 sm:p-4 space-y-2">
-                    <div class="font-black text-emerald-800 text-sm sm:text-base uppercase">🚀 Hướng phát triển nâng cao từ Bài 11 (Đa phương tiện &amp; Khung nội tuyến):</div>
+                    <div class="font-black text-emerald-800 text-sm sm:text-base uppercase">🚀 Hướng phát triển nâng cao từ Bài 11:</div>
                     <ul class="list-disc pl-5 space-y-1.5 text-slate-800">
-                        <li><b>Tối ưu tốc độ tải ảnh &amp; media chuẩn thực tế:</b> Khám phá thuộc tính <code class="code-inline">loading="lazy"</code> cho thẻ <code class="code-inline">&lt;img&gt;</code> (tải ảnh khi cuộn tới), ưu tiên định dạng nhẹ <code class="code-inline">WebP</code> cho ảnh chụp và <code class="code-inline">SVG</code> cho biểu trưng, đồng thời dùng thẻ <code class="code-inline">&lt;figure&gt;</code> + <code class="code-inline">&lt;figcaption&gt;</code> để chú thích ảnh chuẩn ngữ nghĩa.</li>
-                        <li><b>Làm chủ nhúng tài nguyên hiện đại với <code class="code-inline">&lt;iframe&gt;</code>:</b> Thực hành lấy mã nhúng Google Maps (bản đồ trường học) hoặc video YouTube có <code class="code-inline">allowfullscreen</code>, kết hợp thuộc tính CSS <code class="code-inline">aspect-ratio: 16/9</code> và <code class="code-inline">max-width: 100%</code> để khung tự co giãn đẹp trên cả điện thoại lẫn máy tính.</li>
-                        <li><b>Thử sức dự án mini thực tế:</b> Tự xây dựng một <i>Trang giới thiệu Câu lạc bộ hoặc Du lịch quê hương</i> gồm bộ sưu tập ảnh không vỡ tỉ lệ, nhạc nền có nút điều khiển, video kèm ảnh bìa <code class="code-inline">poster</code>, menu chuyển trang mượt qua <code class="code-inline">&lt;iframe&gt;</code> và ghi nguồn bản quyền đầy đủ!</li>
+                        <li><b>Tối ưu tốc độ tải trang đa phương tiện:</b> Tìm hiểu thuộc tính <code class="code-inline">loading="lazy"</code> cho thẻ <code class="code-inline">&lt;img&gt;</code> và <code class="code-inline">&lt;iframe&gt;</code>, cùng định dạng ảnh hiện đại <code class="code-inline">WebP</code> để trang web tải siêu nhanh.</li>
+                        <li><b>Thẻ đa phương tiện linh hoạt:</b> Khám phá thêm thẻ <code class="code-inline">&lt;figure&gt;</code> kết hợp <code class="code-inline">&lt;figcaption&gt;</code> để thêm chú thích nguồn ảnh khoa học và thuộc tính <code class="code-inline">loop</code>, <code class="code-inline">playsinline</code> cho video.</li>
+                        <li><b>Thử sức dự án mini:</b> Xây dựng trang <i>Giới thiệu địa điểm du lịch địa phương</i> có bộ sưu tập ảnh ghi nguồn rõ ràng (tối ưu <code class="code-inline">alt</code>), video giới thiệu kèm <code class="code-inline">poster</code> và nhúng bản đồ chỉ đường từ Google Maps bằng <code class="code-inline">&lt;iframe&gt;</code>!</li>
                     </ul>
                 </div>
             `;
         }
 
-        // 3. THANH MỨC ĐỘ TỪNG CHUYÊN ĐỀ (CHỈ HIỂN THỊ SỐ CÂU ĐÚNG & %, KHÔNG GHI NHÃN YẾU/TB...)
+        // 3. THANH MỨC ĐỘ TỪNG CHUYÊN ĐỀ
         const topicBarsHtml = breakdown.topicStats.map(t => {
             const pct = t.total > 0 ? Math.round((t.correct / t.total) * 100) : 0;
             const lv = classifyPercentLevel(pct);
@@ -1945,7 +1982,7 @@
             `;
         }).join('');
 
-        // 4. Ý CHÍNH CẦN ÔN TẬP (ƯU TIÊN CÁC CHUYÊN ĐỀ CHƯA ĐẠT >= 90%, SẮP XẾP TỪ THẤP NHẤT LÊN)
+        // 4. Ý CHÍNH CẦN ÔN TẬP
         const needReviewTopics = [...breakdown.topicStats]
             .map(t => ({ ...t, pct: t.total > 0 ? Math.round((t.correct / t.total) * 100) : 0 }))
             .filter(t => t.pct < 90)
@@ -1957,8 +1994,8 @@
                 <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4">
                     <div class="font-black text-emerald-800 text-base sm:text-lg mb-2">🌟 Em đạt từ 90% trở lên ở tất cả 4 chuyên đề Bài 11!</div>
                     <ul class="space-y-2 text-base sm:text-lg text-slate-800 font-medium leading-relaxed list-disc pl-5">
-                        <li>Em đã làm chủ hoàn toàn kiến thức nền SGK Bài 11: chèn ảnh <code class="code-inline">&lt;img&gt;</code>, âm thanh <code class="code-inline">&lt;audio&gt;</code>, video <code class="code-inline">&lt;video&gt;</code>, khung nội tuyến <code class="code-inline">&lt;iframe&gt;</code> và nguyên tắc bản quyền số.</li>
-                        <li>Hãy áp dụng ngay <b>Hướng phát triển nâng cao</b> ở khung phía dưới để tự tạo một trang web đa phương tiện thật ấn tượng nhé!</li>
+                        <li>Em đã làm chủ hoàn toàn kiến thức nền SGK Bài 11: chèn tệp ảnh (<code class="code-inline">&lt;img&gt;</code>), âm thanh (<code class="code-inline">&lt;audio&gt;</code>), video (<code class="code-inline">&lt;video&gt;</code>), khung nội tuyến (<code class="code-inline">&lt;iframe&gt;</code>) và tuân thủ bản quyền số.</li>
+                        <li>Hãy áp dụng ngay <b>Hướng phát triển nâng cao</b> ở khung phía dưới để xây dựng một trang web đa phương tiện thật sinh động nhé!</li>
                     </ul>
                 </div>
             `;
@@ -2092,7 +2129,7 @@
         window.submitQuiz();
     };
 
-    // NỘP BÀI SIÊU NHANH (ĐỒNG BỘ NGẦM LÊN FIREBASE)
+    // NỘP BÀI SIÊU NHANH (ĐỒNG BỘ NGẦM LÊN CLOUDFLARE D1 QUA WORKER)
     window.submitQuiz = function() {
         if (!isQuizStarted) return;
         isQuizStarted = false;
@@ -2127,14 +2164,14 @@
 
         window.showModalResult(scoreStr, result);
 
-        pushRemoteScoreFast(recordId, recordPayload, 4500)
+        pushRemoteScoreFast(recordId, recordPayload, 6000)
             .then(() => {
-                fetchRemoteScoresFast(3000)
+                fetchRemoteScoresFast(5000)
                     .then(remoteList => { allScores = mergeScoreLists(remoteList, getLocalScores()); })
                     .catch(() => {});
             })
             .catch((err) => {
-                console.warn("Đồng bộ Firebase chưa thành công:", err);
+                console.warn("Đồng bộ Cloudflare D1 chưa thành công:", err);
             });
     };
 
@@ -2209,7 +2246,8 @@
             diem: rec.diem,
             diemP1: rec.diemP1 !== undefined ? rec.diemP1 : breakdown.part1Score,
             diemP2: rec.diemP2 !== undefined ? rec.diemP2 : breakdown.part2Score,
-            thoiGian: rec.thoiGian
+            thoiGian: rec.thoiGian,
+            ngayThiText: rec.ngayThiText
         }, qBank, ansMap);
     };
 
@@ -2228,7 +2266,9 @@
 
         const banner = document.getElementById('review-summary-banner');
         if (banner) {
-            const dateStr = studentMeta.thoiGian ? new Date(studentMeta.thoiGian).toLocaleDateString('vi-VN') : '--/--/----';
+            const dateStr = studentMeta.thoiGian
+                ? new Date(studentMeta.thoiGian).toLocaleDateString('vi-VN')
+                : (studentMeta.ngayThiText || '--/--/----');
             banner.innerHTML = `
                 <div class="bg-gradient-to-r from-indigo-50 via-blue-50 to-purple-50 border-2 border-indigo-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 shadow-sm">
                     <div>
@@ -2472,7 +2512,9 @@
 
         tbody.innerHTML = sortedList.map((s, idx) => {
             const isMine = (s.id === lastSubmittedId) || (s.deviceId === deviceId);
-            const dateDisplay = s.thoiGian ? new Date(s.thoiGian).toLocaleDateString('vi-VN') : '--/--/----';
+            const dateDisplay = s.thoiGian
+                ? new Date(s.thoiGian).toLocaleDateString('vi-VN')
+                : (s.ngayThiText || '--/--/----');
 
             return `
             <tr class="${isMine ? 'my-score-row' : 'hover:bg-slate-50'} transition-colors border-b border-slate-100">
@@ -2532,5 +2574,9 @@
 
     prefetchScoresInBackground();
   </script>
+  <script src="/ictspark-ai-helper.js"></script>
  </body>
+
+
+
 </html>
