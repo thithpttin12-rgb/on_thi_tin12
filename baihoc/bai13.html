@@ -5,15 +5,15 @@
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#2563eb">
-  <title>Bài 13: Một số khái niệm và vai trò của CSS - Tin học 12 | ICT Spark</title>
+  <title>Bài 13: Khái niệm, vai trò của CSS - Tin học 12 | ICT Spark</title>
   <meta name="robots" content="index, follow">
-  <meta name="description" content="Lý thuyết tóm tắt và bài tập trắc nghiệm ôn thi Tin học 12 Bài 13: Một số khái niệm và vai trò của CSS (khái niệm, cấu trúc và 3 cách thiết lập CSS) có chấm điểm tự động.">
+  <meta name="description" content="Lý thuyết tóm tắt và bài tập trắc nghiệm ôn thi Tin học 12 Bài 13: Khái niệm, vai trò của CSS (khái niệm mẫu định dạng, cấu trúc CSS, 3 cách thiết lập CSS và vai trò của CSS) có chấm điểm tự động.">
   <link rel="canonical" href="https://ictspark.io.vn/baihoc/bai13.html">
 
   <!-- Hiển thị đẹp khi gửi link qua Zalo, Facebook cho học sinh -->
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Bài 13: Một số khái niệm và vai trò của CSS - Tin học 12 | ICT Spark">
-  <meta property="og:description" content="Lý thuyết tóm tắt và bài tập trắc nghiệm ôn thi Tin học 12 Bài 13: Một số khái niệm và vai trò của CSS có giải thích chi tiết và AI phân tích.">
+  <meta property="og:title" content="Bài 13: Khái niệm, vai trò của CSS - Tin học 12 | ICT Spark">
+  <meta property="og:description" content="Lý thuyết tóm tắt và bài tập trắc nghiệm ôn thi Tin học 12 Bài 13: Khái niệm, vai trò của CSS có giải thích chi tiết và AI phân tích.">
   <meta property="og:url" content="https://ictspark.io.vn/baihoc/bai13.html">
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -38,25 +38,6 @@
         });
       }
     }, 30000);
-  </script>
-
-  <!-- Firebase App & Analytics (Giữ nguyên mã cấu hình dự án ictspark-f5c65) -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyDn-_Cl2AbYSVk-5ry5zzhLQJp2LEtv8bY",
-      authDomain: "ictspark-f5c65.firebaseapp.com",
-      projectId: "ictspark-f5c65",
-      storageBucket: "ictspark-f5c65.firebasestorage.app",
-      messagingSenderId: "786837056051",
-      appId: "1:786837056051:web:416cbaed847f5814dc9146",
-      measurementId: "G-CXMQ1SFHQS"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const analytics = getAnalytics(app);
   </script>
 
   <style>
@@ -292,6 +273,10 @@
     }
   </style>
  </head>
+
+
+
+
  <body>
  <div id="app" class="p-0 sm:p-4 md:p-8 pb-12 sm:pb-10">
 
@@ -456,7 +441,7 @@
           <button type="button" onclick="window.goHome()" class="px-3.5 py-2.5 bg-gray-100 text-gray-700 rounded-xl font-bold shadow-sm border border-gray-200 flex items-center gap-1.5 text-sm sm:text-base">🏠 Trang chủ</button>
           <span id="scores-sync-indicator" class="hidden text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1.5 rounded-full border border-blue-200">🔄 Đang đồng bộ...</span>
       </div>
-      <h2 class="text-xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-red-600">🏆 BẢNG XẾP HẠNG</h2>
+      <h2 class="text-xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-red-600">🏆 Bảng xếp hạng</h2>
      </div>
 
      <div id="leaderboard-student-card" class="mb-4 sm:mb-5"></div>
@@ -485,10 +470,19 @@
  </div>
 
   <script>
-    // CẤU HÌNH KẾT NỐI FIREBASE REST API SIÊU NHANH (DỰ ÁN ictspark-f5c65)
-    const DB_NODE_URL = "https://ictspark-f5c65-default-rtdb.asia-southeast1.firebasedatabase.app/bxh_tin12_bai13_css";
-    const LOCAL_STORAGE_KEY = "local_bxh_tin12_bai13";
-    const CACHE_STORAGE_KEY = "cached_bxh_tin12_bai13";
+    // CẤU HÌNH KẾT NỐI CLOUDFLARE D1 QUA WORKER (BẢO MẬT, TỰ ĐỘNG TÁCH DỮ LIỆU THEO TỪNG FILE BÀI HỌC)
+    const WORKER_D1_URL = "https://api-diem-thi.thithpttin12.workers.dev";
+    function getAutoD1QuizKey() {
+        let path = decodeURIComponent(window.location.pathname || "");
+        path = path.replace(/^\/+|\/+$/g, "").replace(/\.html?$/i, "");
+        if (path && path !== "index") {
+            return path.replace(/[^a-zA-Z0-9_-]+/g, "_");
+        }
+        return "baihoc_bai13";
+    }
+    const D1_QUIZ_KEY = getAutoD1QuizKey();
+    const LOCAL_STORAGE_KEY = "local_bxh_" + D1_QUIZ_KEY;
+    const CACHE_STORAGE_KEY = "cached_bxh_" + D1_QUIZ_KEY;
 
     let currentIdx = 0;
     let reviewReturnTarget = 'result';
@@ -499,40 +493,40 @@
       Ý CHÍNH KHOA HỌC THEO SGK TIN HỌC 12 (KẾT NỐI TRI THỨC) — PHỤC VỤ AI PHÂN TÍCH ÔN TẬP
     =================================================================================================*/
     const TOPIC_META = {
-        concept: {
-            name: "Khái niệm & vai trò của CSS",
-            focus: "Hiểu bản chất ngôn ngữ định dạng CSS, lợi ích tách biệt nội dung – giao diện và cơ chế cache.",
-            bullets: [
-                "<b>CSS</b> (<i>Cascading Style Sheets</i>) là ngôn ngữ định dạng <b>độc lập với HTML</b>, dùng để thiết lập các mẫu định dạng cho trang web.",
-                "<b>Vai trò:</b> Tách riêng việc nhập nội dung (HTML) và định dạng giao diện (CSS) thành 2 việc độc lập.",
-                "<b>Ý nghĩa:</b> Định dạng nhanh, thống nhất, khoa học; viết 1 lần dùng nhiều lần cho cả website và tận dụng bộ nhớ đệm (cache) giúp tải trang nhanh hơn."
+        "css_concept": {
+            "name": "Khái niệm mẫu định dạng CSS",
+            "focus": "Hiểu CSS là ngôn ngữ định dạng độc lập với HTML, áp dụng đồng thời cho các phần tử cùng loại và cách trình bày linh hoạt.",
+            "bullets": [
+                "<b>CSS</b> là viết tắt của <i>Cascading Style Sheets</i> — một ngôn ngữ định dạng <b>độc lập với chuẩn HTML</b> (CSS không phải là HTML), có cú pháp và quy tắc mô tả riêng để thiết lập giao diện và kiểu trình bày cho trang web.",
+                "Mẫu định dạng CSS chỉ cần viết <b>một lần</b> là có thể áp dụng đồng thời cho tất cả các phần tử cùng loại trên trang web (ví dụ mọi thẻ <code class=\"code-inline\">&lt;h1&gt;</code> hoặc mọi đoạn <code class=\"code-inline\">&lt;p&gt;</code>).",
+                "Các mẫu định dạng CSS có thể được viết linh hoạt trên <b>một hàng hoặc nhiều hàng</b> để thuận tiện cho việc quan sát và chỉnh sửa."
             ]
         },
-        syntax: {
-            name: "Cấu trúc mẫu định dạng CSS",
-            focus: "Phân biệt Bộ chọn – Vùng mô tả, dùng đúng ngoặc nhọn { }, dấu :, dấu ; và dấu phẩy ,.",
-            bullets: [
-                "Gồm 2 phần: <b>Bộ chọn (Selector)</b> đứng trước (chọn thẻ HTML) và <b>Vùng mô tả (Declaration block)</b> đặt trong <code class=\"code-inline\">{ }</code>.",
-                "Cú pháp: <code class=\"code-inline\">bộ chọn { thuộc tính: giá trị; }</code> — nhiều quy định trong cùng vùng mô tả cách nhau bởi dấu chấm phẩy <code class=\"code-inline\">;</code>.",
-                "Áp dụng đồng thời nhiều thẻ thì ngăn cách bộ chọn bằng dấu phẩy <code class=\"code-inline\">,</code> (VD: <code class=\"code-inline\">h1, h2, h3 { color: red; }</code>)."
+        "css_syntax": {
+            "name": "Cấu trúc và cú pháp mẫu định dạng CSS",
+            "focus": "Nắm vững 2 phần chính (bộ chọn và vùng mô tả), cú pháp thuộc tính : giá trị ; và bộ chọn nhóm.",
+            "bullets": [
+                "<b>Cấu trúc tổng quát</b> của một mẫu CSS gồm 2 phần: <b>Bộ chọn (selector)</b> xác định các thẻ/phần tử HTML chịu tác động và <b>Vùng mô tả (declaration block)</b> đặt trong cặp ngoặc nhọn <code class=\"code-inline\">{ }</code>.",
+                "Mỗi quy định trong vùng mô tả có dạng <code class=\"code-inline\">thuộc tính : giá trị ;</code>, các quy định ngăn cách nhau bởi dấu chấm phẩy <code class=\"code-inline\">;</code> (quy định viết sai cú pháp sẽ bị trình duyệt bỏ qua).",
+                "<b>Áp dụng đồng thời nhiều bộ chọn:</b> Liệt kê các thẻ cách nhau bằng dấu phẩy <code class=\"code-inline\">,</code> — ví dụ <code class=\"code-inline\">h1, h2, h3 { border: 2px solid red; }</code> kẻ khung viền liền dày 2px màu đỏ cho cả 3 mức tiêu đề."
             ]
         },
-        methods: {
-            name: "3 cách thiết lập CSS (Internal, External, Inline)",
-            focus: "Phân biệt vị trí đặt mã, cú pháp liên kết và ưu/nhược điểm của từng cách thiết lập CSS.",
-            bullets: [
-                "<b>CSS trong (Internal):</b> Đặt trong cặp thẻ <code class=\"code-inline\">&lt;style&gt;...&lt;/style&gt;</code> ở phần <code class=\"code-inline\">&lt;head&gt;</code> — chỉ áp dụng cho trang HTML hiện tại.",
-                "<b>CSS ngoài (External):</b> Viết vào tệp <code class=\"code-inline\">.css</code> riêng, liên kết qua <code class=\"code-inline\">&lt;link href=\"style.css\" rel=\"stylesheet\"&gt;</code> ở <code class=\"code-inline\">&lt;head&gt;</code> — dùng chung nhiều trang, sửa 1 lần áp dụng toàn website.",
-                "<b>CSS nội tuyến (Inline):</b> Viết trực tiếp trong thẻ mở HTML qua thuộc tính <code class=\"code-inline\">style=\"...\"</code> — chỉ tác động lên duy nhất thẻ đó, khó bảo trì."
+        "css_methods": {
+            "name": "Ba cách thiết lập CSS (Trong, Ngoài, Nội tuyến)",
+            "focus": "Phân biệt vị trí đặt mã, cú pháp (&lt;style&gt;, &lt;link&gt;, @import, style=\"...\") và phạm vi tác động của từng cách.",
+            "bullets": [
+                "<b>CSS trong (Internal CSS):</b> Đặt bên trong cặp thẻ <code class=\"code-inline\">&lt;style&gt;...&lt;/style&gt;</code> thuộc phần <code class=\"code-inline\">&lt;head&gt;</code>; phạm vi áp dụng cho toàn bộ phần tử tương ứng trong chính tệp HTML đó.",
+                "<b>CSS ngoài (External CSS):</b> Viết trong tệp văn bản riêng có phần mở rộng <code class=\"code-inline\">.css</code> (ví dụ <code class=\"code-inline\">styles.css</code>), kết nối vào phần <code class=\"code-inline\">&lt;head&gt;</code> bằng thẻ <code class=\"code-inline\">&lt;link href=\"styles.css\" rel=\"stylesheet\" type=\"text/css\"&gt;</code> hoặc lệnh <code class=\"code-inline\">@import \"styles.css\";</code> trong <code class=\"code-inline\">&lt;style&gt;</code> — áp dụng đồng thời cho <b>nhiều trang web</b>.",
+                "<b>CSS nội tuyến (Inline CSS):</b> Viết trực tiếp bằng thuộc tính <code class=\"code-inline\">style=\"thuộc tính: giá trị;\"</code> trong thẻ mở của phần tử HTML; chỉ tác động duy nhất lên chính phần tử đó."
             ]
         },
-        properties: {
-            name: "Các thuộc tính CSS cơ bản",
-            focus: "Đọc hiểu và viết chuẩn các thuộc tính color, text-indent và border (solid / dashed).",
-            bullets: [
-                "<code class=\"code-inline\">color</code>: Đổi màu chữ của phần tử (VD: <code class=\"code-inline\">h1 { color: red; }</code>, <code class=\"code-inline\">p { color: blue; }</code>).",
-                "<code class=\"code-inline\">text-indent</code>: Thụt lề dòng đầu tiên của đoạn văn (VD: <code class=\"code-inline\">p { text-indent: 15px; }</code>).",
-                "<code class=\"code-inline\">border</code>: Tạo khung viền gồm độ dày, kiểu nét (<code class=\"code-inline\">solid</code>: nét liền, <code class=\"code-inline\">dashed</code>: nét đứt) và màu sắc (VD: <code class=\"code-inline\">border: 2px solid red;</code>)."
+        "css_role": {
+            "name": "Vai trò, ý nghĩa của CSS và tổ chức giao diện website",
+            "focus": "Hiểu giá trị của việc tách rời nội dung và định dạng, tái sử dụng mẫu CSS và quản lí tập trung website nhiều trang.",
+            "bullets": [
+                "<b>Tách rời nội dung và định dạng:</b> Tách quá trình nhập nội dung (HTML) và thiết kế trình bày (CSS) thành hai công việc độc lập, giảm nhẹ việc tạo lập nội dung và nâng cao tính chuyên nghiệp.",
+                "<b>Tái sử dụng mẫu định dạng:</b> Khai báo một lần và áp dụng chung cho mọi phần tử phù hợp, khắc phục tình trạng lặp lại thủ công tốn công sức và thiếu nhất quán.",
+                "<b>Thống nhất toàn bộ website:</b> Đặt định dạng trong tệp <code class=\"code-inline\">.css</code> ngoài giúp quản lí giao diện tập trung, tiết kiệm băng thông và thay đổi diện mạo toàn website nhanh chóng chỉ bằng một lần chỉnh sửa."
             ]
         }
     };
@@ -543,326 +537,398 @@
     =================================================================================================*/
     const bai13_data = [
         {
-            id: "13_1", num: 1, type: "single", topic: "concept",
-            question: "Câu 1. CSS là chữ viết tắt của cụm từ nào?",
-            options: [
-                "Computer Style Sheets.",
+            "id": "13_1",
+            "num": 1,
+            "type": "single",
+            "topic": "css_concept",
+            "question": "Câu 1. Thuật ngữ <code class=\"code-inline\">CSS</code> là viết tắt của cụm từ tiếng Anh nào sau đây?",
+            "options": [
+                "Computer Style System.",
+                "Creative Style Syntax.",
                 "Cascading Style Sheets.",
-                "Creative Style System.",
-                "Colorful Style Sheets."
+                "Colorful Sheet Structure."
             ],
-            correct: 1,
-            explanation: "<b>CSS</b> là viết tắt của <b>Cascading Style Sheets</b> — ngôn ngữ định dạng độc lập với HTML, dùng để thiết lập các mẫu định dạng cho trang web."
+            "correct": 2,
+            "explanation": "<b>CSS</b> là viết tắt của <i>Cascading Style Sheets</i> — ngôn ngữ định dạng độc lập với HTML dùng để thiết lập các mẫu định dạng và kiểu trình bày cho trang web."
         },
         {
-            id: "13_2", num: 2, type: "single", topic: "concept",
-            question: "Câu 2. CSS được sử dụng trong lập trình web với mục đích chính là gì?",
-            options: [
-                "Viết mã logic xử lí tính toán cho trang web.",
-                "Tạo cấu trúc cơ bản và nội dung thô cho trang web.",
-                "Tìm và định dạng các phần tử hiển thị trên trang web (màu sắc, phông chữ, bố cục...).",
-                "Quản lí cơ sở dữ liệu trên máy chủ."
+            "id": "13_2",
+            "num": 2,
+            "type": "single",
+            "topic": "css_concept",
+            "question": "Câu 2. Khẳng định nào sau đây là ĐÚNG khi nói về mối quan hệ giữa ngôn ngữ CSS và ngôn ngữ HTML?",
+            "options": [
+                "CSS không phải là HTML; CSS là ngôn ngữ định dạng độc lập có cú pháp và quy tắc mô tả riêng biệt với chuẩn HTML.",
+                "CSS là một thẻ mở rộng bắt buộc phải dùng thay thế hoàn toàn cho HTML.",
+                "CSS chỉ là tên gọi khác của ngôn ngữ đánh dấu siêu văn bản HTML.",
+                "CSS chỉ có thể dùng để tạo bảng dữ liệu, không áp dụng được cho văn bản."
             ],
-            correct: 2,
-            explanation: "HTML tạo nội dung và cấu trúc trang web, còn <b>CSS</b> dùng để tìm chọn và định dạng các phần tử hiển thị (màu sắc, phông chữ, căn lề, bố cục...) nhanh và thống nhất."
+            "correct": 0,
+            "explanation": "<b>Ngôn ngữ CSS không phải là HTML</b>. CSS là một ngôn ngữ định dạng độc lập, có cú pháp và quy tắc mô tả riêng biệt với chuẩn HTML."
         },
         {
-            id: "13_3", num: 3, type: "single", topic: "concept",
-            question: "Câu 3. Đặc điểm nổi bật nhất khi sử dụng CSS kết hợp với HTML là gì?",
-            options: [
-                "Giúp tách biệt phần nội dung (HTML) và phần trình bày giao diện (CSS).",
-                "Tự động dịch mã HTML sang tiếng Việt.",
-                "Làm cho trang web chạy được mà không cần kết nối mạng.",
-                "Thay thế hoàn toàn thẻ HTML bằng thẻ CSS."
+            "id": "13_3",
+            "num": 3,
+            "type": "single",
+            "topic": "css_concept",
+            "question": "Câu 3. Trong tệp mã nguồn hoặc thẻ định dạng, các mẫu định dạng CSS thường được mô tả như thế nào?",
+            "options": [
+                "Bắt buộc đặt trong một bảng HTML.",
+                "Bắt buộc phải viết tất cả trên duy nhất một hàng.",
+                "Có thể viết linh hoạt trên một hàng hoặc trải dài trên nhiều hàng để dễ quan sát và chỉnh sửa.",
+                "Chỉ được viết bằng chữ in hoa không có dấu cách."
             ],
-            correct: 0,
-            explanation: "CSS giúp <b>tách việc nhập nội dung (HTML) và định dạng giao diện (CSS)</b> thành hai công việc độc lập, giảm công sức và tăng tính chuyên nghiệp."
+            "correct": 2,
+            "explanation": "Các mẫu định dạng CSS <b>có thể viết trên một hàng hoặc nhiều hàng</b> để thuận tiện cho việc đọc hiểu, quản lí và chỉnh sửa mã nguồn."
         },
         {
-            id: "13_4", num: 4, type: "single", topic: "syntax",
-            question: "Câu 4. Cấu trúc tổng quát của một mẫu định dạng CSS bao gồm hai phần chính nào?",
-            options: [
-                "Thẻ mở và thẻ đóng.",
-                "Tên phần tử và giá trị thuộc tính.",
-                "Tiêu đề và thân bài.",
-                "Bộ chọn (Selector) và Vùng mô tả (Declaration block)."
+            "id": "13_4",
+            "num": 4,
+            "type": "single",
+            "topic": "css_concept",
+            "question": "Câu 4. Một trong những ưu điểm trực tiếp của mẫu định dạng CSS khi viết một lần trong trang web là gì?",
+            "options": [
+                "Chỉ áp dụng được cho dòng văn bản đầu tiên của trang web.",
+                "Có thể áp dụng đồng thời cho tất cả các phần tử HTML cùng loại tương ứng trên trang web.",
+                "Tự động xóa bỏ mọi thẻ <code class=\"code-inline\">&lt;body&gt;</code> trong trang web.",
+                "Tự động dịch nội dung trang web sang tiếng Anh."
             ],
-            correct: 3,
-            explanation: "Một mẫu định dạng CSS luôn gồm 2 phần: <b>Bộ chọn (Selector)</b> đứng trước và <b>Vùng mô tả (Declaration block)</b> nằm trong cặp ngoặc nhọn <code class=\"code-inline\">{ }</code>."
+            "correct": 1,
+            "explanation": "Chỉ cần viết mẫu định dạng CSS một lần là có thể <b>áp dụng đồng thời cho tất cả các phần tử cùng loại</b> trên trang web (ví dụ mọi thẻ <code class=\"code-inline\">&lt;h1&gt;</code> hoặc mọi đoạn <code class=\"code-inline\">&lt;p&gt;</code>)."
         },
         {
-            id: "13_5", num: 5, type: "single", topic: "syntax",
-            question: "Câu 5. Trong cấu trúc CSS, \"Bộ chọn\" (Selector) có vai trò gì?",
-            options: [
-                "Khai báo màu sắc cho văn bản.",
-                "Xác định phần tử HTML nào sẽ chịu tác động của định dạng.",
-                "Lưu trữ dữ liệu hình ảnh.",
-                "Kết nối trang web với Internet."
+            "id": "13_5",
+            "num": 5,
+            "type": "single",
+            "topic": "css_concept",
+            "question": "Câu 5. Mục đích chính của việc sử dụng CSS trong xây dựng trang web là gì?",
+            "options": [
+                "Tạo kết nối mạng Internet tốc độ cao cho máy tính.",
+                "Lưu trữ dữ liệu người dùng nhập từ biểu mẫu trên máy chủ.",
+                "Biên dịch tệp âm thanh MP3 thành tệp video MP4.",
+                "Thiết lập các mẫu định dạng, giao diện và kiểu trình bày cho nội dung trang web nhanh hơn, khoa học và thuận tiện hơn."
             ],
-            correct: 1,
-            explanation: "<b>Bộ chọn (Selector)</b> quy định chính xác những thẻ/phần tử HTML nào trên trang web sẽ được áp dụng mẫu định dạng CSS."
+            "correct": 3,
+            "explanation": "CSS là công cụ hỗ trợ thiết lập các mẫu định dạng, giao diện và kiểu trình bày cho trang web một cách nhanh chóng, khoa học và thuận tiện."
         },
         {
-            id: "13_6", num: 6, type: "single", topic: "syntax",
-            question: "Câu 6. Vùng mô tả trong CSS được bao bọc bởi cặp dấu nào?",
-            options: [
-                "Ngoặc tròn ( )",
-                "Ngoặc vuông [ ]",
-                "Ngoặc nhọn { }",
-                "Ngoặc kép \" \""
+            "id": "13_6",
+            "num": 6,
+            "type": "single",
+            "topic": "css_syntax",
+            "question": "Câu 6. Cấu trúc tổng quát của một mẫu định dạng CSS bao gồm hai phần chính nào sau đây?",
+            "options": [
+                "Bộ chọn (selector) và vùng mô tả (declaration block).",
+                "Thẻ bắt đầu và thẻ kết thúc.",
+                "Đường dẫn tuyệt đối và đường dẫn tương đối.",
+                "Phần đầu (<code class=\"code-inline\">&lt;head&gt;</code>) và phần thân (<code class=\"code-inline\">&lt;body&gt;</code>)."
             ],
-            correct: 2,
-            explanation: "Vùng mô tả chứa các quy định định dạng luôn được đặt trong cặp dấu <b>ngoặc nhọn <code class=\"code-inline\">{ }</code></b>."
+            "correct": 0,
+            "explanation": "Mỗi mẫu định dạng CSS có cấu trúc tổng quát gồm 2 phần: <b>Bộ chọn (selector)</b> và <b>Vùng mô tả (declaration block)</b>."
         },
         {
-            id: "13_7", num: 7, type: "single", topic: "syntax",
-            question: "Câu 7. Cú pháp cơ bản bên trong vùng mô tả của CSS là gì?",
-            options: [
+            "id": "13_7",
+            "num": 7,
+            "type": "single",
+            "topic": "css_syntax",
+            "question": "Câu 7. Trong một mẫu định dạng CSS, phần <b>bộ chọn (selector)</b> có nhiệm vụ gì?",
+            "options": [
+                "Khai báo tên tệp CSS ngoài cần nhúng.",
+                "Xác định những thẻ hoặc phần tử HTML nào sẽ được áp dụng định dạng.",
+                "Quy định màu sắc và độ dày của đường viền.",
+                "Chứa chú thích giải thích cho lập trình viên."
+            ],
+            "correct": 1,
+            "explanation": "<b>Bộ chọn (selector)</b> đứng trước dấu ngoặc nhọn <code class=\"code-inline\">{</code>, dùng để xác định các thẻ hoặc phần tử HTML chịu tác động của mẫu định dạng."
+        },
+        {
+            "id": "13_8",
+            "num": 8,
+            "type": "single",
+            "topic": "css_syntax",
+            "question": "Câu 8. Trong cú pháp CSS, vùng mô tả (declaration block) được đặt trong cặp dấu nào và các quy định định dạng bên trong được ngăn cách bởi kí tự nào?",
+            "options": [
+                "Cặp dấu ngoặc đơn <code class=\"code-inline\">( )</code>, ngăn cách bởi dấu phẩy <code class=\"code-inline\">,</code>.",
+                "Cặp dấu ngoặc vuông <code class=\"code-inline\">[ ]</code>, ngăn cách bởi dấu cách.",
+                "Cặp dấu ngoặc nhọn <code class=\"code-inline\">&lt; &gt;</code>, ngăn cách bởi dấu gạch chéo <code class=\"code-inline\">/</code>.",
+                "Cặp dấu ngoặc nhọn <code class=\"code-inline\">{ }</code>, ngăn cách bởi dấu chấm phẩy <code class=\"code-inline\">;</code>."
+            ],
+            "correct": 3,
+            "explanation": "Vùng mô tả CSS đặt trong cặp dấu ngoặc nhọn <code class=\"code-inline\">{ }</code>, chứa một hoặc nhiều quy định định dạng ngăn cách nhau bởi dấu chấm phẩy <code class=\"code-inline\">;</code>."
+        },
+        {
+            "id": "13_9",
+            "num": 9,
+            "type": "single",
+            "topic": "css_syntax",
+            "question": "Câu 9. Cú pháp đúng của một quy định định dạng đơn lẻ bên trong vùng mô tả CSS là gì?",
+            "options": [
+                "<code class=\"code-inline\">thuộc tính = \"giá trị\";</code>",
+                "<code class=\"code-inline\">giá trị : thuộc tính;</code>",
                 "<code class=\"code-inline\">thuộc tính : giá trị;</code>",
-                "<code class=\"code-inline\">thuộc tính = giá trị;</code>",
-                "<code class=\"code-inline\">thuộc tính - giá trị;</code>",
-                "<code class=\"code-inline\">thuộc tính \"giá trị\";</code>"
+                "<code class=\"code-inline\">thuộc tính (giá trị);</code>"
             ],
-            correct: 0,
-            explanation: "Mỗi quy định trong vùng mô tả có dạng <code class=\"code-inline\">thuộc tính: giá trị;</code> (dấu hai chấm <code class=\"code-inline\">:</code> ngăn cách thuộc tính và giá trị, dấu <code class=\"code-inline\">;</code> kết thúc quy định)."
+            "correct": 2,
+            "explanation": "Mỗi quy định định dạng trong vùng mô tả CSS có cú pháp chuẩn là <code class=\"code-inline\">thuộc tính : giá trị;</code> (ngăn cách tên thuộc tính và giá trị bằng dấu hai chấm <code class=\"code-inline\">:</code>)."
         },
         {
-            id: "13_8", num: 8, type: "single", topic: "syntax",
-            question: "Câu 8. Cho đoạn mã CSS: <code class=\"code-inline\">h1 { color: red; }</code>. Yếu tố <code class=\"code-inline\">h1</code> đóng vai trò gì?",
-            options: [
-                "Thuộc tính.",
-                "Giá trị.",
-                "Vùng mô tả.",
-                "Bộ chọn."
+            "id": "13_10",
+            "num": 10,
+            "type": "single",
+            "topic": "css_syntax",
+            "question": "Câu 10. Muốn thiết lập cho <b>tất cả</b> các đoạn văn bản trên trang web đều có chữ màu xanh lam (<code class=\"code-inline\">blue</code>), ta viết mẫu định dạng CSS nào?",
+            "options": [
+                "<code class=\"code-inline\">p { color: blue; }</code>",
+                "<code class=\"code-inline\">p ( color = blue )</code>",
+                "<code class=\"code-inline\">&lt;p&gt; { color: blue; }</code>",
+                "<code class=\"code-inline\">blue { color: p; }</code>"
             ],
-            correct: 3,
-            explanation: "Trong <code class=\"code-inline\">h1 { color: red; }</code>: <code class=\"code-inline\">h1</code> là <b>Bộ chọn</b> (chọn tất cả các thẻ <code class=\"code-inline\">&lt;h1&gt;</code>), <code class=\"code-inline\">color</code> là thuộc tính và <code class=\"code-inline\">red</code> là giá trị."
+            "correct": 0,
+            "explanation": "Bộ chọn thẻ đoạn văn là <code class=\"code-inline\">p</code> (không ghi dấu ngoặc nhọn <code class=\"code-inline\">&lt; &gt;</code>), vùng mô tả là <code class=\"code-inline\">{ color: blue; }</code>."
         },
         {
-            id: "13_9", num: 9, type: "single", topic: "syntax",
-            question: "Câu 9. Để áp dụng cùng một định dạng cho nhiều thẻ khác nhau (ví dụ thẻ h1, h2, h3), ta viết bộ chọn như thế nào?",
-            options: [
-                "<code class=\"code-inline\">h1 h2 h3 { ... }</code>",
-                "<code class=\"code-inline\">h1; h2; h3 { ... }</code>",
-                "<code class=\"code-inline\">h1, h2, h3 { ... }</code>",
-                "<code class=\"code-inline\">h1+h2+h3 { ... }</code>"
+            "id": "13_11",
+            "num": 11,
+            "type": "single",
+            "topic": "css_syntax",
+            "question": "Câu 11. Mẫu định dạng CSS <code class=\"code-inline\">h1, h2, h3 { border: 2px solid red; }</code> mang ý nghĩa nào sau đây?",
+            "options": [
+                "Chỉ kẻ viền màu đỏ cho thẻ <code class=\"code-inline\">&lt;h1&gt;</code>, bỏ qua <code class=\"code-inline\">&lt;h2&gt;</code> và <code class=\"code-inline\">&lt;h3&gt;</code>.",
+                "Đổi màu chữ của thẻ <code class=\"code-inline\">&lt;h1&gt;</code>, <code class=\"code-inline\">&lt;h2&gt;</code>, <code class=\"code-inline\">&lt;h3&gt;</code> thành màu đỏ và cỡ chữ 2px.",
+                "Tạo 2 đường kẻ ngang nằm giữa các thẻ tiêu đề.",
+                "Thiết lập khung viền nét liền, độ dày 2 pixel, màu đỏ đồng thời cho tất cả các phần tử tiêu đề <code class=\"code-inline\">&lt;h1&gt;</code>, <code class=\"code-inline\">&lt;h2&gt;</code> và <code class=\"code-inline\">&lt;h3&gt;</code>."
             ],
-            correct: 2,
-            explanation: "Để áp dụng cùng một định dạng cho nhiều thẻ, ta liệt kê các thẻ và ngăn cách nhau bởi <b>dấu phẩy (<code class=\"code-inline\">,</code>)</b>: <code class=\"code-inline\">h1, h2, h3 { ... }</code>."
+            "correct": 3,
+            "explanation": "Liệt kê các bộ chọn ngăn cách bởi dấu phẩy (<code class=\"code-inline\">h1, h2, h3</code>) giúp áp dụng chung khung viền nét liền (<code class=\"code-inline\">solid</code>), dày <code class=\"code-inline\">2px</code>, màu đỏ (<code class=\"code-inline\">red</code>) cho cả 3 mức tiêu đề."
         },
         {
-            id: "13_10", num: 10, type: "single", topic: "methods",
-            question: "Câu 10. Có bao nhiêu phương pháp chính để chèn CSS vào trang web?",
-            options: [
-                "2",
-                "3",
-                "4",
-                "1"
+            "id": "13_12",
+            "num": 12,
+            "type": "single",
+            "topic": "css_syntax",
+            "question": "Câu 12. Khi áp dụng mẫu định dạng <code class=\"code-inline\">p { text-indent: 15px; color: blue; }</code>, các đoạn văn bản trên trang web sẽ hiển thị như thế nào?",
+            "options": [
+                "Chữ in đậm 15px và có khung viền màu xanh lam.",
+                "Thụt lề đầu dòng 15px và chữ có màu xanh lam.",
+                "Căn giữa màn hình và chữ có màu đỏ.",
+                "Bị lỗi cú pháp do có tới hai quy định trong cùng một vùng mô tả."
             ],
-            correct: 1,
-            explanation: "Có <b>3 cách thiết lập CSS</b>: <b>CSS trong</b> (Internal CSS), <b>CSS ngoài</b> (External CSS) và <b>CSS nội tuyến</b> (Inline CSS)."
+            "correct": 1,
+            "explanation": "Vùng mô tả chứa 2 quy định ngăn cách bằng dấu chấm phẩy: <code class=\"code-inline\">text-indent: 15px;</code> (thụt lề dòng đầu 15px) và <code class=\"code-inline\">color: blue;</code> (chữ màu xanh lam)."
         },
         {
-            id: "13_11", num: 11, type: "single", topic: "methods",
-            question: "Câu 11. Khi thiết lập CSS trong (Internal CSS), toàn bộ mã CSS được đặt bên trong thẻ nào?",
-            options: [
-                "<code class=\"code-inline\">&lt;css&gt;</code>",
-                "<code class=\"code-inline\">&lt;script&gt;</code>",
-                "<code class=\"code-inline\">&lt;format&gt;</code>",
-                "<code class=\"code-inline\">&lt;style&gt;</code>"
+            "id": "13_13",
+            "num": 13,
+            "type": "single",
+            "topic": "css_methods",
+            "question": "Câu 13. Có bao nhiêu cách thiết lập CSS cho trang web và đó là những cách nào?",
+            "options": [
+                "2 cách: CSS đầu trang và CSS cuối trang.",
+                "2 cách: CSS đơn giản và CSS nâng cao.",
+                "3 cách: CSS trong (Internal CSS), CSS ngoài (External CSS) và CSS nội tuyến (Inline CSS).",
+                "4 cách: CSS văn bản, CSS bảng, CSS ảnh và CSS biểu mẫu."
             ],
-            correct: 3,
-            explanation: "Với <b>CSS trong (Internal CSS)</b>, toàn bộ các mẫu định dạng được đặt bên trong cặp thẻ <code class=\"code-inline\">&lt;style&gt;...&lt;/style&gt;</code>."
+            "correct": 2,
+            "explanation": "Có <b>3 cách</b> thiết lập CSS cho trang web: <b>CSS trong</b> (Internal), <b>CSS ngoài</b> (External) và <b>CSS nội tuyến</b> (Inline)."
         },
         {
-            id: "13_12", num: 12, type: "single", topic: "methods",
-            question: "Câu 12. Thẻ <code class=\"code-inline\">&lt;style&gt;</code> thường được đặt ở phần nào của cấu trúc tài liệu HTML?",
-            options: [
-                "Bên trong phần <code class=\"code-inline\">&lt;head&gt;</code>.",
-                "Bên trong thẻ <code class=\"code-inline\">&lt;body&gt;</code>.",
-                "Ở cuối cùng của tệp HTML.",
-                "Bên ngoài thẻ <code class=\"code-inline\">&lt;html&gt;</code>."
+            "id": "13_14",
+            "num": 14,
+            "type": "single",
+            "topic": "css_methods",
+            "question": "Câu 14. Phương pháp thiết lập <b>CSS trong (Internal CSS)</b> đặt mã định dạng ở vị trí nào?",
+            "options": [
+                "Đặt bên trong cặp thẻ <code class=\"code-inline\">&lt;style&gt;...&lt;/style&gt;</code> thuộc phần <code class=\"code-inline\">&lt;head&gt;</code> của tệp HTML.",
+                "Đặt trong một tệp văn bản tách rời có phần mở rộng <code class=\"code-inline\">.css</code>.",
+                "Đặt trực tiếp trong thuộc tính <code class=\"code-inline\">style</code> của từng thẻ mở ở phần <code class=\"code-inline\">&lt;body&gt;</code>.",
+                "Đặt bên ngoài thẻ đóng <code class=\"code-inline\">&lt;/html&gt;</code> ở cuối tệp."
             ],
-            correct: 0,
-            explanation: "Thẻ <code class=\"code-inline\">&lt;style&gt;</code> được đặt trong phần tử <code class=\"code-inline\">&lt;head&gt;</code> của tệp HTML và áp dụng cho toàn bộ trang HTML hiện tại."
+            "correct": 0,
+            "explanation": "<b>CSS trong (Internal CSS)</b> khai báo toàn bộ mẫu định dạng bên trong thẻ <code class=\"code-inline\">&lt;style&gt;</code> đặt tại phần <code class=\"code-inline\">&lt;head&gt;</code> của tệp HTML."
         },
         {
-            id: "13_13", num: 13, type: "single", topic: "methods",
-            question: "Câu 13. Phương pháp thiết lập CSS ngoài (External CSS) sử dụng tệp tin có phần mở rộng (đuôi) là gì?",
-            options: [
+            "id": "13_15",
+            "num": 15,
+            "type": "single",
+            "topic": "css_methods",
+            "question": "Câu 15. Khi chỉ cần thiết lập định dạng CSS để áp dụng cho toàn bộ các phần tử tương ứng trong <b>một tệp HTML duy nhất</b>, cách làm thuận tiện nhất là gì?",
+            "options": [
+                "Viết lặp lại thuộc tính <code class=\"code-inline\">style</code> cho từng thẻ HTML một trong <code class=\"code-inline\">&lt;body&gt;</code>.",
+                "Sử dụng phương pháp CSS trong: khai báo các mẫu định dạng trong thẻ <code class=\"code-inline\">&lt;style&gt;...&lt;/style&gt;</code> ở phần <code class=\"code-inline\">&lt;head&gt;</code> của tệp HTML đó.",
+                "Chuyển toàn bộ tệp HTML thành tệp <code class=\"code-inline\">.txt</code>.",
+                "Đặt tất cả văn bản vào một khung nội tuyến <code class=\"code-inline\">&lt;iframe&gt;</code>."
+            ],
+            "correct": 1,
+            "explanation": "Để áp dụng định dạng cho toàn bộ một tệp HTML, cách thuận tiện nhất là dùng <b>CSS trong (Internal CSS)</b> qua thẻ <code class=\"code-inline\">&lt;style&gt;</code> trong phần <code class=\"code-inline\">&lt;head&gt;</code>."
+        },
+        {
+            "id": "13_16",
+            "num": 16,
+            "type": "single",
+            "topic": "css_methods",
+            "question": "Câu 16. Khi sử dụng phương pháp <b>CSS ngoài (External CSS)</b>, mã định dạng được lưu trong tệp văn bản riêng có phần mở rộng là gì?",
+            "options": [
                 "<code class=\"code-inline\">.html</code>",
-                "<code class=\"code-inline\">.css</code>",
-                "<code class=\"code-inline\">.txt</code>",
-                "<code class=\"code-inline\">.js</code>"
+                "<code class=\"code-inline\">.docx</code>",
+                "<code class=\"code-inline\">.style</code>",
+                "<code class=\"code-inline\">.css</code>"
             ],
-            correct: 1,
-            explanation: "CSS ngoài viết các mẫu định dạng trong một tệp riêng biệt có phần mở rộng là <b><code class=\"code-inline\">.css</code></b>, nằm bên ngoài tệp HTML."
+            "correct": 3,
+            "explanation": "CSS ngoài được viết trong tệp văn bản riêng có phần mở rộng là <b><code class=\"code-inline\">.css</code></b> (ví dụ <code class=\"code-inline\">styles.css</code>), sau đó liên kết vào các trang HTML."
         },
         {
-            id: "13_14", num: 14, type: "single", topic: "methods",
-            question: "Câu 14. Để liên kết tệp HTML với tệp CSS ngoài (ví dụ: <code class=\"code-inline\">styles.css</code>), ta sử dụng thẻ nào trong phần <code class=\"code-inline\">&lt;head&gt;</code>?",
-            options: [
-                "<code class=\"code-inline\">&lt;style src=\"styles.css\"&gt;</code>",
-                "<code class=\"code-inline\">&lt;a href=\"styles.css\"&gt;CSS&lt;/a&gt;</code>",
-                "<code class=\"code-inline\">&lt;link href=\"styles.css\" rel=\"stylesheet\"&gt;</code>",
-                "<code class=\"code-inline\">&lt;css&gt;styles.css&lt;/css&gt;</code>"
+            "id": "13_17",
+            "num": 17,
+            "type": "single",
+            "topic": "css_methods",
+            "question": "Câu 17. Để kết nối một tệp HTML với tệp CSS ngoài (<code class=\"code-inline\">styles.css</code>), ta có thể dùng hai cách nào đặt trong phần <code class=\"code-inline\">&lt;head&gt;</code>?",
+            "options": [
+                "Sử dụng thẻ <code class=\"code-inline\">&lt;link&gt;</code> hoặc sử dụng lệnh <code class=\"code-inline\">@import</code> trong thẻ <code class=\"code-inline\">&lt;style&gt;</code>.",
+                "Sử dụng thẻ <code class=\"code-inline\">&lt;a&gt;</code> hoặc sử dụng thẻ <code class=\"code-inline\">&lt;img&gt;</code>.",
+                "Sử dụng thẻ <code class=\"code-inline\">&lt;iframe&gt;</code> hoặc sử dụng thẻ <code class=\"code-inline\">&lt;form&gt;</code>.",
+                "Sử dụng thẻ <code class=\"code-inline\">&lt;table&gt;</code> hoặc sử dụng thẻ <code class=\"code-inline\">&lt;meta&gt;</code>."
             ],
-            correct: 2,
-            explanation: "Để kết nối tệp HTML với tệp CSS ngoài, ta đặt thẻ <code class=\"code-inline\">&lt;link href=\"styles.css\" rel=\"stylesheet\"&gt;</code> (hoặc dùng <code class=\"code-inline\">@import</code> trong thẻ <code class=\"code-inline\">&lt;style&gt;</code>) ở vùng <code class=\"code-inline\">&lt;head&gt;</code>."
+            "correct": 0,
+            "explanation": "Trong phần <code class=\"code-inline\">&lt;head&gt;</code>, có 2 cách kết nối tệp CSS ngoài: dùng thẻ <b><code class=\"code-inline\">&lt;link&gt;</code></b> hoặc dùng lệnh <b><code class=\"code-inline\">@import</code></b> bên trong <code class=\"code-inline\">&lt;style&gt;</code>."
         },
         {
-            id: "13_15", num: 15, type: "single", topic: "methods",
-            question: "Câu 15. Định dạng nội tuyến (Inline CSS) được thực hiện như thế nào?",
-            options: [
-                "Viết mã CSS vào một tệp riêng biệt.",
-                "Viết mã CSS vào phần <code class=\"code-inline\">&lt;head&gt;</code> của trang.",
-                "Dùng phần mềm Word để định dạng.",
-                "Định dạng trực tiếp bên trong thẻ HTML thông qua thuộc tính <code class=\"code-inline\">style</code>."
+            "id": "13_18",
+            "num": 18,
+            "type": "single",
+            "topic": "css_methods",
+            "question": "Câu 18. Cú pháp nào sau đây dùng thẻ <code class=\"code-inline\">&lt;link&gt;</code> ĐÚNG chuẩn để kết nối tệp <code class=\"code-inline\">styles.css</code> vào tệp HTML?",
+            "options": [
+                "<code class=\"code-inline\">&lt;link src=\"styles.css\" type=\"css\"&gt;</code>",
+                "<code class=\"code-inline\">&lt;a href=\"styles.css\" rel=\"stylesheet\"&gt;&lt;/a&gt;</code>",
+                "<code class=\"code-inline\">&lt;link href=\"styles.css\" rel=\"stylesheet\" type=\"text/css\"&gt;</code>",
+                "<code class=\"code-inline\">&lt;style href=\"styles.css\" rel=\"stylesheet\"&gt;&lt;/style&gt;</code>"
             ],
-            correct: 3,
-            explanation: "<b>CSS nội tuyến (Inline CSS)</b> thiết lập định dạng trực tiếp ngay bên trong thẻ mở của phần tử HTML bằng thuộc tính <code class=\"code-inline\">style</code>."
+            "correct": 2,
+            "explanation": "Cú pháp chuẩn kết nối tệp CSS ngoài bằng thẻ <code class=\"code-inline\">&lt;link&gt;</code> trong <code class=\"code-inline\">&lt;head&gt;</code> là <code class=\"code-inline\">&lt;link href=\"styles.css\" rel=\"stylesheet\" type=\"text/css\"&gt;</code>."
         },
         {
-            id: "13_16", num: 16, type: "single", topic: "methods",
-            question: "Câu 16. Phương pháp chèn CSS nào được khuyên dùng nhất khi muốn áp dụng một mẫu giao diện đồng bộ cho toàn bộ nhiều trang web trong một website?",
-            options: [
-                "CSS ngoài (External CSS).",
-                "CSS nội tuyến (Inline CSS).",
-                "CSS trong (Internal CSS).",
-                "Định dạng bằng thuộc tính HTML cũ."
+            "id": "13_19",
+            "num": 19,
+            "type": "single",
+            "topic": "css_methods",
+            "question": "Câu 19. Đoạn mã nào sau đây sử dụng ĐÚNG lệnh <code class=\"code-inline\">@import</code> để kết nối tệp CSS ngoài <code class=\"code-inline\">styles.css</code> trong phần <code class=\"code-inline\">&lt;head&gt;</code>?",
+            "options": [
+                "<code class=\"code-inline\">&lt;link&gt; @import \"styles.css\"; &lt;/link&gt;</code>",
+                "<code class=\"code-inline\">&lt;style&gt; @import \"styles.css\"; &lt;/style&gt;</code>",
+                "<code class=\"code-inline\">&lt;body&gt; @import \"styles.css\"; &lt;/body&gt;</code>",
+                "<code class=\"code-inline\">&lt;meta @import=\"styles.css\"&gt;</code>"
             ],
-            correct: 0,
-            explanation: "<b>CSS ngoài (External CSS)</b> cho phép kết nối một tệp <code class=\"code-inline\">.css</code> với nhiều trang web, giúp đồng bộ giao diện và khi cần chỉnh sửa chỉ phải sửa một lần trong tệp CSS."
+            "correct": 1,
+            "explanation": "Lệnh <code class=\"code-inline\">@import \"styles.css\";</code> được đặt bên trong cặp thẻ <code class=\"code-inline\">&lt;style&gt;...&lt;/style&gt;</code> thuộc phần <code class=\"code-inline\">&lt;head&gt;</code>."
         },
         {
-            id: "13_17", num: 17, type: "single", topic: "methods",
-            question: "Câu 17. Nhược điểm lớn nhất của cách thiết lập CSS nội tuyến (Inline CSS) là gì?",
-            options: [
-                "Tốc độ tải trang web quá nhanh.",
-                "Khó quản lí, mã nguồn rối và không tận dụng được khả năng tái sử dụng định dạng.",
-                "Không hỗ trợ định dạng màu sắc.",
-                "Bắt buộc phải tạo tệp riêng."
+            "id": "13_20",
+            "num": 20,
+            "type": "single",
+            "topic": "css_methods",
+            "question": "Câu 20. <b>CSS nội tuyến (Inline CSS)</b> được khai báo ở đâu và có phạm vi tác động như thế nào?",
+            "options": [
+                "Đặt trong tệp <code class=\"code-inline\">.css</code> ngoài, áp dụng cho toàn bộ website.",
+                "Đặt trong thẻ <code class=\"code-inline\">&lt;style&gt;</code> ở <code class=\"code-inline\">&lt;head&gt;</code>, áp dụng cho cả tệp HTML.",
+                "Đặt trong thẻ <code class=\"code-inline\">&lt;title&gt;</code>, áp dụng cho tên tab trình duyệt.",
+                "Đặt trực tiếp trong thẻ mở của phần tử HTML bằng thuộc tính <code class=\"code-inline\">style=\"...\"</code>, chỉ tác động duy nhất lên chính phần tử chứa thuộc tính đó."
             ],
-            correct: 1,
-            explanation: "CSS nội tuyến phải viết trực tiếp vào từng thẻ HTML nên mất thời gian, làm mã nguồn rối, khó quản lí và không tái sử dụng lại định dạng được."
+            "correct": 3,
+            "explanation": "<b>CSS nội tuyến (Inline CSS)</b> khai báo qua thuộc tính <code class=\"code-inline\">style=\"thuộc tính: giá trị;\"</code> ngay trong thẻ mở và <b>chỉ tác động duy nhất lên phần tử HTML đó</b>."
         },
         {
-            id: "13_18", num: 18, type: "single", topic: "concept",
-            question: "Câu 18. Lợi ích của việc tách biệt nội dung (HTML) và hình thức (CSS) là gì?",
-            options: [
-                "Tăng dung lượng của tệp HTML.",
-                "Trình duyệt không thể đọc được mã HTML nữa.",
-                "Mã hóa dữ liệu tự động.",
-                "Giúp mã nguồn HTML trong sáng, dễ đọc và dễ bảo trì hơn."
+            "id": "13_21",
+            "num": 21,
+            "type": "single",
+            "topic": "css_methods",
+            "question": "Câu 21. Muốn thiết lập định dạng CSS để áp dụng <b>đồng thời cho nhiều trang web khác nhau</b> trong cùng một hệ thống website, ta nên chọn phương pháp nào?",
+            "options": [
+                "CSS ngoài (External CSS): tạo tệp <code class=\"code-inline\">.css</code> riêng rồi liên kết vào tất cả các trang web qua <code class=\"code-inline\">&lt;link&gt;</code> hoặc <code class=\"code-inline\">@import</code>.",
+                "CSS nội tuyến (Inline CSS): gõ thuộc tính <code class=\"code-inline\">style</code> vào từng thẻ trên mọi trang.",
+                "CSS trong (Internal CSS): sao chép thẻ <code class=\"code-inline\">&lt;style&gt;</code> vào từng thẻ <code class=\"code-inline\">&lt;p&gt;</code>.",
+                "Không dùng CSS mà dùng thẻ <code class=\"code-inline\">&lt;table&gt;</code> cho tất cả các trang."
             ],
-            correct: 3,
-            explanation: "Tách biệt HTML và CSS giúp giảm bớt công việc khi nhập nội dung, mã HTML gọn gàng, trong sáng, dễ đọc và dễ chỉnh sửa giao diện."
+            "correct": 0,
+            "explanation": "<b>CSS ngoài (External CSS)</b> cho phép kết nối một tệp <code class=\"code-inline\">.css</code> duy nhất tới nhiều trang web khác nhau để áp dụng định dạng đồng thời và thống nhất."
         },
         {
-            id: "13_19", num: 19, type: "single", topic: "concept",
-            question: "Câu 19. Một trong những lí do khiến CSS giúp tăng tốc độ tải trang web là gì?",
-            options: [
-                "CSS nén hình ảnh lại.",
-                "CSS xóa bớt các đoạn văn bản dài.",
-                "Trình duyệt có thể lưu bộ nhớ đệm (cache) tệp CSS ngoài, giúp các trang sau tải nhanh hơn.",
-                "CSS tự động chặn quảng cáo."
+            "id": "13_22",
+            "num": 22,
+            "type": "single",
+            "topic": "css_role",
+            "question": "Câu 22. Nếu không sử dụng CSS mà định dạng nội dung trực tiếp qua các thuộc tính trên từng phần tử HTML, hạn chế lớn nhất gặp phải là gì?",
+            "options": [
+                "Trình duyệt không thể hiển thị được văn bản tiếng Việt.",
+                "Không thể tạo được siêu liên kết giữa các trang web.",
+                "Tốn nhiều thời gian, công sức và rất khó bảo đảm tính nhất quán của trang web.",
+                "Các thẻ tiêu đề <code class=\"code-inline\">&lt;h1&gt;</code> đến <code class=\"code-inline\">&lt;h6&gt;</code> không còn hoạt động."
             ],
-            correct: 2,
-            explanation: "Tệp CSS ngoài chỉ cần tải một lần rồi được trình duyệt lưu vào <b>bộ nhớ đệm (cache)</b>, nên khi mở các trang khác trong website sẽ tải nhanh hơn."
+            "correct": 2,
+            "explanation": "Định dạng thủ công trên từng phần tử HTML không dùng CSS sẽ <b>tốn nhiều thời gian, công sức lặp lại và khó duy trì sự nhất quán</b> về phong cách trình bày."
         },
         {
-            id: "13_20", num: 20, type: "single", topic: "concept",
-            question: "Câu 20. Ngôn ngữ CSS và ngôn ngữ HTML có mối quan hệ như thế nào?",
-            options: [
-                "CSS là ngôn ngữ mô tả kiểu dáng, hoàn toàn độc lập và có cú pháp riêng biệt so với HTML.",
-                "CSS chính là phiên bản nâng cấp của HTML.",
-                "HTML và CSS là một, cú pháp hoàn toàn giống nhau.",
-                "Cần phải dịch HTML sang CSS mới chạy được trang web."
+            "id": "13_23",
+            "num": 23,
+            "type": "single",
+            "topic": "css_role",
+            "question": "Câu 23. Vai trò <i>\"tách rời nội dung và định dạng\"</i> của CSS mang lại lợi ích cốt lõi nào sau đây?",
+            "options": [
+                "Bắt buộc phải xóa toàn bộ tệp HTML sau khi viết xong tệp CSS.",
+                "Tách việc nhập nội dung bằng HTML và công việc định dạng bằng CSS thành hai quá trình độc lập, giảm nhẹ việc tạo lập nội dung và nâng cao tính chuyên nghiệp khi thiết kế giao diện.",
+                "Giúp người dùng không cần sử dụng trình duyệt web vẫn xem được trang web.",
+                "Tự động tạo ra nội dung văn bản mà không cần người biên soạn."
             ],
-            correct: 0,
-            explanation: "CSS sử dụng ngôn ngữ mô tả định dạng <b>riêng biệt, hoàn toàn độc lập với chuẩn HTML</b> và phối hợp với HTML để trình bày trang web."
+            "correct": 1,
+            "explanation": "Tách rời nội dung (HTML) và định dạng (CSS) thành hai quá trình độc lập giúp công việc biên soạn nội dung nhẹ nhàng hơn và việc thiết kế giao diện chuyên nghiệp hơn."
         },
         {
-            id: "13_21", num: 21, type: "single", topic: "properties",
-            question: "Câu 21. Thuộc tính <code class=\"code-inline\">border</code> trong CSS dùng để làm gì?",
-            options: [
-                "Thay đổi màu chữ.",
-                "Đổi phông chữ.",
-                "Canh lề văn bản.",
-                "Tạo khung viền cho phần tử."
+            "id": "13_24",
+            "num": 24,
+            "type": "single",
+            "topic": "css_role",
+            "question": "Câu 24. Theo Kĩ năng số, khi xây dựng website gồm nhiều trang, việc tổ chức toàn bộ mã định dạng vào một tệp CSS ngoài mang lại ưu điểm vượt trội nào?",
+            "options": [
+                "Mỗi lần muốn đổi màu tiêu đề phải mở thủ công từng trang HTML để sửa lại.",
+                "Làm tăng dung lượng truyền tải và giảm tốc độ mở trang web.",
+                "Chỉ cho phép hiển thị trang web trên máy tính để bàn.",
+                "Giúp quản lí cấu trúc giao diện tập trung, tiết kiệm băng thông và dễ dàng thay đổi diện mạo toàn bộ website chỉ bằng một lần chỉnh sửa."
             ],
-            correct: 3,
-            explanation: "Thuộc tính <code class=\"code-inline\">border</code> dùng để tạo khung viền (độ dày, kiểu nét và màu sắc) bao quanh phần tử HTML."
-        },
-        {
-            id: "13_22", num: 22, type: "single", topic: "properties",
-            question: "Câu 22. Mẫu định dạng <code class=\"code-inline\">p { color: blue; }</code> mang ý nghĩa gì?",
-            options: [
-                "Tất cả các thẻ p đều có khung viền màu xanh.",
-                "Xóa tất cả các đoạn văn bản màu xanh.",
-                "Tất cả các đoạn văn bản (thẻ p) sẽ có chữ màu xanh dương (blue).",
-                "Đổi nền của trang web thành màu xanh."
-            ],
-            correct: 2,
-            explanation: "Bộ chọn <code class=\"code-inline\">p</code> áp dụng cho tất cả thẻ đoạn văn <code class=\"code-inline\">&lt;p&gt;</code>, còn <code class=\"code-inline\">color: blue;</code> thiết lập màu chữ là xanh dương."
-        },
-        {
-            id: "13_23", num: 23, type: "single", topic: "properties",
-            question: "Câu 23. Ý nghĩa của giá trị <code class=\"code-inline\">solid</code> trong khai báo <code class=\"code-inline\">border: 2px solid red;</code> là gì?",
-            options: [
-                "Đường viền có màu đỏ.",
-                "Đường viền là nét liền.",
-                "Đường viền dày 2 pixel.",
-                "Đường viền là nét đứt."
-            ],
-            correct: 1,
-            explanation: "Trong <code class=\"code-inline\">border: 2px solid red;</code>: <code class=\"code-inline\">2px</code> là độ dày, <code class=\"code-inline\">solid</code> là <b>đường viền nét liền</b>, còn <code class=\"code-inline\">red</code> là màu đỏ."
-        },
-        {
-            id: "13_24", num: 24, type: "single", topic: "concept",
-            question: "Câu 24. Khi so sánh Style Sheet trong MS Word và CSS của trang web, điểm khác biệt là gì?",
-            options: [
-                "Word áp dụng cho từng đối tượng đoạn văn có tên riêng, CSS áp dụng tự động cho phần tử ghi trong bộ chọn.",
-                "Cả hai đều không thể đổi màu chữ.",
-                "CSS chỉ dùng cho văn bản in ra giấy.",
-                "Word sử dụng mã nguồn mở còn CSS thì không."
-            ],
-            correct: 0,
-            explanation: "Style Sheet trong MS Word gắn cho từng đoạn văn bản được chọn theo tên kiểu, còn CSS tự động áp dụng đồng loạt cho mọi phần tử HTML ghi trong <b>bộ chọn</b>."
+            "correct": 3,
+            "explanation": "Tập trung toàn bộ định dạng vào tệp CSS ngoài giúp <b>quản lí giao diện thống nhất, tiết kiệm băng thông và thay đổi diện mạo toàn website nhanh chóng chỉ tại một nơi duy nhất</b>."
         },
         {
             "id": "13_II_1",
             "num": 1,
             "type": "tf_cluster",
-            "context": "Câu 1. Cho đoạn mã HTML thiết kế trang tin tức trường học có sử dụng CSS để định dạng tiêu đề và đoạn văn:<pre class=\"code-block\"><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">!DOCTYPE</span> <span class=\"hl-attr\">html</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">html</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">head</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">style</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-tag\">h1</span> <span class=\"hl-punc\">{</span> <span class=\"hl-prop\">color</span><span class=\"hl-punc\">:</span> <span class=\"hl-cval\">red</span><span class=\"hl-punc\">;</span> <span class=\"hl-prop\">border</span><span class=\"hl-punc\">:</span> <span class=\"hl-cval\">1px</span> <span class=\"hl-cval\">dashed</span> <span class=\"hl-cval\">black</span><span class=\"hl-punc\">;</span> <span class=\"hl-punc\">}</span>\n    <span class=\"hl-tag\">p</span> <span class=\"hl-punc\">{</span> <span class=\"hl-prop\">color</span><span class=\"hl-punc\">:</span> <span class=\"hl-cval\">blue</span><span class=\"hl-punc\">;</span> <span class=\"hl-punc\">}</span>\n  <span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">style</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">head</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">body</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">h1</span><span class=\"hl-punc\">&gt;</span>Tin tức trường học<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">h1</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">p</span><span class=\"hl-punc\">&gt;</span>Thông báo lịch sinh hoạt ngoại khóa tuần mới.<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">p</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">body</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">html</span><span class=\"hl-punc\">&gt;</span></pre>",
+            "context": "Câu 1. Quan sát mã nguồn trang web giới thiệu lịch sử phát triển HTML có sử dụng mẫu định dạng CSS dưới đây:<pre class=\"code-block\"><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">!DOCTYPE</span> <span class=\"hl-attr\">html</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">html</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">head</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">meta</span> <span class=\"hl-attr\">charset</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;utf-8&quot;</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">title</span><span class=\"hl-punc\">&gt;</span>Lịch sử phát triển HTML<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">title</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">style</span><span class=\"hl-punc\">&gt;</span>\n      <span class=\"hl-tag\">h1</span> <span class=\"hl-punc\">{</span><span class=\"hl-prop\">color</span><span class=\"hl-punc\">:</span> <span class=\"hl-cval\">red</span><span class=\"hl-punc\">;}</span>\n      <span class=\"hl-tag\">h1</span> <span class=\"hl-punc\">{</span><span class=\"hl-prop\">border</span><span class=\"hl-punc\">:</span> <span class=\"hl-cval\">2px solid blue</span><span class=\"hl-punc\">;}</span>\n      <span class=\"hl-tag\">p</span> <span class=\"hl-punc\">{</span><span class=\"hl-prop\">text-indent</span><span class=\"hl-punc\">:</span> <span class=\"hl-cval\">15px</span><span class=\"hl-punc\">;}</span>\n    <span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">style</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">head</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">body</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">h1</span><span class=\"hl-punc\">&gt;</span>Lịch sử phát triển HTML<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">h1</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">p</span><span class=\"hl-punc\">&gt;</span>Các chuẩn HTML của trang web hiện nay được Tim Berners-Lee đưa ra vào những năm 1990.<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">p</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">p</span><span class=\"hl-punc\">&gt;</span>Ý tưởng ban đầu là thiết lập chuẩn chung chia sẻ văn bản bên trong cơ quan CERN.<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">p</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">body</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">html</span><span class=\"hl-punc\">&gt;</span></pre>",
             "items": [
                 {
                     "id": "a",
-                    "topic": "properties",
-                    "text": "a) Khi hiển thị trên trình duyệt, tiêu đề <code class=\"code-inline\">&lt;h1&gt;</code> có chữ màu đỏ và được bao quanh bởi đường viền nét đứt (<code class=\"code-inline\">dashed</code>) dày <code class=\"code-inline\">1px</code> màu đen.",
+                    "topic": "css_methods",
+                    "text": "a) Đoạn mã trên sử dụng phương pháp <b>CSS trong (Internal CSS)</b> vì các mẫu định dạng đặt bên trong thẻ <code class=\"code-inline\">&lt;style&gt;</code> thuộc phần <code class=\"code-inline\">&lt;head&gt;</code>.",
                     "correct": true,
-                    "expl": "<b>ĐÚNG.</b> <code class=\"code-inline\">color: red;</code> đặt màu chữ đỏ, còn <code class=\"code-inline\">border: 1px dashed black;</code> tạo khung viền nét đứt dày 1px màu đen cho thẻ <code class=\"code-inline\">&lt;h1&gt;</code>."
+                    "expl": "<b>ĐÚNG.</b> Đặt mã CSS trong cặp thẻ <code class=\"code-inline\">&lt;style&gt;...&lt;/style&gt;</code> tại phần <code class=\"code-inline\">&lt;head&gt;</code> là cách thiết lập CSS trong, tác động lên toàn bộ tệp HTML này."
                 },
                 {
                     "id": "b",
-                    "topic": "syntax",
-                    "text": "b) Trong mẫu định dạng <code class=\"code-inline\">h1 { color: red; border: 1px dashed black; }</code>, <code class=\"code-inline\">h1</code> được gọi là Vùng mô tả, còn phần nằm trong cặp ngoặc nhọn <code class=\"code-inline\">{ }</code> là Bộ chọn.",
-                    "correct": false,
-                    "expl": "<b>SAI.</b> Bị đảo ngược: <code class=\"code-inline\">h1</code> là <b>Bộ chọn (Selector)</b>, còn phần nằm trong cặp dấu ngoặc nhọn <code class=\"code-inline\">{ }</code> mới là <b>Vùng mô tả (Declaration block)</b>."
+                    "topic": "css_syntax",
+                    "text": "b) Khi mở trên trình duyệt, tiêu đề <code class=\"code-inline\">&lt;h1&gt;</code> vừa có chữ màu đỏ (<code class=\"code-inline\">color: red;</code>), vừa có khung viền nét liền dày 2px màu xanh lam (<code class=\"code-inline\">border: 2px solid blue;</code>).",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Hai mẫu định dạng cho bộ chọn <code class=\"code-inline\">h1</code> quy định hai thuộc tính khác nhau (<code class=\"code-inline\">color</code> và <code class=\"code-inline\">border</code>) nên cùng được áp dụng lên tiêu đề <code class=\"code-inline\">&lt;h1&gt;</code>."
                 },
                 {
                     "id": "c",
-                    "topic": "syntax",
-                    "text": "c) Dấu chấm phẩy (<code class=\"code-inline\">;</code>) bắt buộc được dùng để ngăn cách giữa quy định <code class=\"code-inline\">color: red</code> và quy định <code class=\"code-inline\">border: 1px dashed black</code> bên trong vùng mô tả.",
+                    "topic": "css_concept",
+                    "text": "c) Mẫu định dạng <code class=\"code-inline\">p {text-indent: 15px;}</code> chỉ cần viết một lần nhưng được áp dụng đồng thời cho cả hai đoạn văn bản <code class=\"code-inline\">&lt;p&gt;</code> trong phần <code class=\"code-inline\">&lt;body&gt;</code>.",
                     "correct": true,
-                    "expl": "<b>ĐÚNG.</b> Khi vùng mô tả có từ hai quy định định dạng trở lên, các quy định bắt buộc phải ngăn cách nhau bởi dấu chấm phẩy (<code class=\"code-inline\">;</code>)."
+                    "expl": "<b>ĐÚNG.</b> Đây là đặc trưng nổi bật của CSS: viết một lần cho bộ chọn <code class=\"code-inline\">p</code> sẽ tự động định dạng thụt đầu dòng 15px cho tất cả các phần tử <code class=\"code-inline\">&lt;p&gt;</code> trong trang."
                 },
                 {
                     "id": "d",
-                    "topic": "methods",
-                    "text": "d) Đoạn mã trên sử dụng phương pháp <b>CSS trong (Internal CSS)</b> đặt trong thẻ <code class=\"code-inline\">&lt;style&gt;</code> ở phần <code class=\"code-inline\">&lt;head&gt;</code> nên chỉ áp dụng cho trang HTML hiện tại.",
-                    "correct": true,
-                    "expl": "<b>ĐÚNG.</b> Đặt mã CSS trong cặp thẻ <code class=\"code-inline\">&lt;style&gt;...&lt;/style&gt;</code> ở vùng <code class=\"code-inline\">&lt;head&gt;</code> là phương pháp <b>CSS trong</b>, chỉ tác động lên trang HTML hiện tại."
+                    "topic": "css_concept",
+                    "text": "d) Nếu ta viết tách các quy định bên trong thẻ <code class=\"code-inline\">&lt;style&gt;</code> thành nhiều hàng khác nhau, trình duyệt sẽ báo lỗi cú pháp và không áp dụng định dạng.",
+                    "correct": false,
+                    "expl": "<b>SAI.</b> Các mẫu định dạng CSS có thể viết linh hoạt trên <b>một hàng hoặc nhiều hàng</b> đều hoàn toàn hợp lệ."
                 }
             ]
         },
@@ -870,35 +936,35 @@
             "id": "13_II_2",
             "num": 2,
             "type": "tf_cluster",
-            "context": "Câu 2. Quan sát đoạn mã HTML của trang chủ một website câu lạc bộ có liên kết tới tệp định dạng riêng:<pre class=\"code-block\"><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">!DOCTYPE</span> <span class=\"hl-attr\">html</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">html</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">head</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">meta</span> <span class=\"hl-attr\">charset</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;UTF-8&quot;</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">link</span> <span class=\"hl-attr\">href</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;style.css&quot;</span> <span class=\"hl-attr\">rel</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;stylesheet&quot;</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">head</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">body</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">h1</span><span class=\"hl-punc\">&gt;</span>Trang chủ Website CLB Tin học<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">h1</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">p</span><span class=\"hl-punc\">&gt;</span>Chào mừng các bạn đến với không gian học tập số.<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">p</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">body</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">html</span><span class=\"hl-punc\">&gt;</span></pre>",
+            "context": "Câu 2. Cho đoạn mã CSS khai báo nhiều quy định và áp dụng cho nhóm bộ chọn như sau:<pre class=\"code-block\"><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">style</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-tag\">h1</span><span class=\"hl-punc\">,</span> <span class=\"hl-tag\">h2</span><span class=\"hl-punc\">,</span> <span class=\"hl-tag\">h3</span> <span class=\"hl-punc\">{</span>\n    <span class=\"hl-prop\">color</span><span class=\"hl-punc\">:</span> <span class=\"hl-cval\">red</span><span class=\"hl-punc\">;</span>\n    <span class=\"hl-prop\">border</span><span class=\"hl-punc\">:</span> <span class=\"hl-cval\">2px solid red</span><span class=\"hl-punc\">;</span>\n  <span class=\"hl-punc\">}</span>\n  <span class=\"hl-tag\">p</span> <span class=\"hl-punc\">{</span>\n    <span class=\"hl-prop\">text-indent</span><span class=\"hl-punc\">:</span> <span class=\"hl-cval\">15px</span><span class=\"hl-punc\">;</span>\n    <span class=\"hl-prop\">color</span><span class=\"hl-punc\">:</span> <span class=\"hl-cval\">blue</span><span class=\"hl-punc\">;</span>\n  <span class=\"hl-punc\">}</span>\n<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">style</span><span class=\"hl-punc\">&gt;</span></pre>",
             "items": [
                 {
                     "id": "a",
-                    "topic": "methods",
-                    "text": "a) Đoạn mã trên đang áp dụng phương pháp <b>CSS trong (Internal CSS)</b> vì thẻ <code class=\"code-inline\">&lt;link&gt;</code> được đặt bên trong phần <code class=\"code-inline\">&lt;head&gt;</code> của tệp HTML.",
-                    "correct": false,
-                    "expl": "<b>SAI.</b> Liên kết tới tệp <code class=\"code-inline\">.css</code> riêng biệt bằng thẻ <code class=\"code-inline\">&lt;link&gt;</code> ở vùng <code class=\"code-inline\">&lt;head&gt;</code> là phương pháp <b>CSS ngoài (External CSS)</b>, không phải CSS trong."
+                    "topic": "css_syntax",
+                    "text": "a) Trong mẫu <code class=\"code-inline\">p { text-indent: 15px; color: blue; }</code>, <code class=\"code-inline\">p</code> là bộ chọn (selector), còn phần nằm trong cặp dấu <code class=\"code-inline\">{ }</code> là vùng mô tả chứa 2 quy định ngăn cách nhau bởi dấu chấm phẩy <code class=\"code-inline\">;</code>.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Cấu trúc chuẩn của CSS gồm bộ chọn (<code class=\"code-inline\">p</code>) đứng trước và vùng mô tả trong <code class=\"code-inline\">{ }</code> gồm các cặp <code class=\"code-inline\">thuộc tính: giá trị;</code>."
                 },
                 {
                     "id": "b",
-                    "topic": "methods",
-                    "text": "b) Toàn bộ các mẫu định dạng giao diện dùng chung được lưu ở tệp riêng <code class=\"code-inline\">style.css</code> và kết nối vào trang HTML nhờ thẻ <code class=\"code-inline\">&lt;link href=\"style.css\" rel=\"stylesheet\"&gt;</code>.",
+                    "topic": "css_syntax",
+                    "text": "b) Nhờ khai báo nhóm bộ chọn <code class=\"code-inline\">h1, h2, h3</code>, tất cả các thẻ <code class=\"code-inline\">&lt;h1&gt;</code>, <code class=\"code-inline\">&lt;h2&gt;</code> và <code class=\"code-inline\">&lt;h3&gt;</code> trên trang đều có chữ màu đỏ và khung viền nét liền dày 2px màu đỏ.",
                     "correct": true,
-                    "expl": "<b>ĐÚNG.</b> Với CSS ngoài, mã định dạng đặt ở tệp riêng có đuôi <code class=\"code-inline\">.css</code> và được liên kết qua thẻ <code class=\"code-inline\">&lt;link href=\"style.css\" rel=\"stylesheet\"&gt;</code>."
+                    "expl": "<b>ĐÚNG.</b> Các bộ chọn ngăn cách bởi dấu phẩy <code class=\"code-inline\">,</code> dùng chung toàn bộ vùng mô tả định dạng phía sau."
                 },
                 {
                     "id": "c",
-                    "topic": "concept",
-                    "text": "c) Nếu website gồm 5 trang HTML cùng liên kết tới <code class=\"code-inline\">style.css</code>, khi cần thay đổi màu tiêu đề đồng bộ cho cả 5 trang thì chỉ cần chỉnh sửa một lần trong tệp <code class=\"code-inline\">style.css</code>.",
-                    "correct": true,
-                    "expl": "<b>ĐÚNG.</b> CSS ngoài tách biệt nội dung và hình thức, cho phép viết một lần dùng chung cho nhiều trang web; khi chỉnh sửa chỉ cần sửa một lần trong tệp <code class=\"code-inline\">.css</code>."
+                    "topic": "css_syntax",
+                    "text": "c) Nếu viết thiếu dấu hai chấm <code class=\"code-inline\">:</code> (ví dụ viết <code class=\"code-inline\">color blue;</code>) trong vùng mô tả, trình duyệt vẫn hiểu và tô màu xanh lam cho chữ.",
+                    "correct": false,
+                    "expl": "<b>SAI.</b> Quy định định dạng CSS bắt buộc tuân thủ cú pháp <code class=\"code-inline\">thuộc tính : giá trị;</code>; quy định viết sai cú pháp sẽ bị trình duyệt bỏ qua."
                 },
                 {
                     "id": "d",
-                    "topic": "concept",
-                    "text": "d) Việc tách mã định dạng ra tệp <code class=\"code-inline\">style.css</code> như trên sẽ làm chậm đáng kể tốc độ tải các trang tiếp theo do trình duyệt không thể lưu bộ nhớ đệm (cache) cho tệp <code class=\"code-inline\">.css</code>.",
-                    "correct": false,
-                    "expl": "<b>SAI.</b> Trình duyệt <b>có thể lưu bộ nhớ đệm (cache)</b> tệp CSS ngoài sau lần tải đầu tiên, giúp các trang sau trong website tải nhanh hơn."
+                    "topic": "css_concept",
+                    "text": "d) Nếu bổ sung thêm một đoạn văn bản <code class=\"code-inline\">&lt;p&gt;</code> mới vào phần <code class=\"code-inline\">&lt;body&gt;</code>, đoạn văn mới này sẽ tự động được thụt đầu dòng 15px và đổi chữ sang màu xanh lam.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Mọi phần tử <code class=\"code-inline\">&lt;p&gt;</code> mới thêm vào trang đều tự động nhận mẫu định dạng đã khai báo sẵn cho bộ chọn <code class=\"code-inline\">p</code>."
                 }
             ]
         },
@@ -906,35 +972,35 @@
             "id": "13_II_3",
             "num": 3,
             "type": "tf_cluster",
-            "context": "Câu 3. Cho đoạn mã HTML kết hợp CSS để định dạng đồng thời nhiều phần tử văn bản và tiêu đề trên trang web:<pre class=\"code-block\"><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">!DOCTYPE</span> <span class=\"hl-attr\">html</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">html</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">head</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">style</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-tag\">h1</span><span class=\"hl-punc\">,</span> <span class=\"hl-tag\">h2</span> <span class=\"hl-punc\">{</span> <span class=\"hl-prop\">color</span><span class=\"hl-punc\">:</span> <span class=\"hl-cval\">red</span><span class=\"hl-punc\">;</span> <span class=\"hl-punc\">}</span>\n    <span class=\"hl-tag\">p</span><span class=\"hl-punc\">,</span> <span class=\"hl-tag\">div</span> <span class=\"hl-punc\">{</span> <span class=\"hl-prop\">text-indent</span><span class=\"hl-punc\">:</span> <span class=\"hl-cval\">20px</span><span class=\"hl-punc\">;</span> <span class=\"hl-prop\">color</span><span class=\"hl-punc\">:</span> <span class=\"hl-cval\">green</span><span class=\"hl-punc\">;</span> <span class=\"hl-prop\">border</span><span class=\"hl-punc\">:</span> <span class=\"hl-cval\">2px</span> <span class=\"hl-cval\">solid</span> <span class=\"hl-cval\">blue</span><span class=\"hl-punc\">;</span> <span class=\"hl-punc\">}</span>\n  <span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">style</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">head</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">body</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">h1</span><span class=\"hl-punc\">&gt;</span>Chuyên mục lập trình<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">h1</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">h2</span><span class=\"hl-punc\">&gt;</span>Làm quen với CSS<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">h2</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">p</span><span class=\"hl-punc\">&gt;</span>Đoạn văn bản giới thiệu về các bộ chọn cơ bản.<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">p</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">div</span><span class=\"hl-punc\">&gt;</span>Khối nội dung minh họa định dạng đồng thời.<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">div</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">body</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">html</span><span class=\"hl-punc\">&gt;</span></pre>",
+            "context": "Câu 3. Quan sát cách tổ chức tệp CSS ngoài <code class=\"code-inline\">styles.css</code> và các cách kết nối vào trang HTML dưới đây:<pre class=\"code-block\"><span class=\"hl-comment\">/* Tệp thông tin CSS ngoài styles.css */</span>\n<span class=\"hl-tag\">h1</span> <span class=\"hl-punc\">{</span><span class=\"hl-prop\">color</span><span class=\"hl-punc\">:</span> <span class=\"hl-cval\">red</span><span class=\"hl-punc\">;}</span>\n<span class=\"hl-tag\">p</span> <span class=\"hl-punc\">{</span><span class=\"hl-prop\">text-indent</span><span class=\"hl-punc\">:</span> <span class=\"hl-cval\">15px</span><span class=\"hl-punc\">;}</span>\n\n<span class=\"hl-comment\">&lt;!-- Kết nối trong phần &lt;head&gt; của tệp index.html --&gt;</span>\n<span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">link</span> <span class=\"hl-attr\">href</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;styles.css&quot;</span> <span class=\"hl-attr\">rel</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;stylesheet&quot;</span> <span class=\"hl-attr\">type</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;text/css&quot;</span><span class=\"hl-punc\">&gt;</span></pre>",
             "items": [
                 {
                     "id": "a",
-                    "topic": "syntax",
-                    "text": "a) Cú pháp bộ chọn <code class=\"code-inline\">p, div</code> (ngăn cách bởi dấu phẩy) giúp áp dụng đồng thời cùng một mẫu định dạng cho cả thẻ <code class=\"code-inline\">&lt;p&gt;</code> và thẻ <code class=\"code-inline\">&lt;div&gt;</code>.",
+                    "topic": "css_methods",
+                    "text": "a) Cách tổ chức trên thuộc phương pháp <b>CSS ngoài (External CSS)</b>, giúp định dạng có thể áp dụng đồng thời cho nhiều trang web khác nhau cùng liên kết tới <code class=\"code-inline\">styles.css</code>.",
                     "correct": true,
-                    "expl": "<b>ĐÚNG.</b> Liệt kê các bộ chọn ngăn cách bởi <b>dấu phẩy (<code class=\"code-inline\">,</code>)</b> sẽ áp dụng cùng một mẫu định dạng cho tất cả các thẻ được nêu."
+                    "expl": "<b>ĐÚNG.</b> Tệp <code class=\"code-inline\">.css</code> ngoài cho phép nhiều trang HTML cùng liên kết tới để dùng chung toàn bộ mẫu định dạng."
                 },
                 {
                     "id": "b",
-                    "topic": "properties",
-                    "text": "b) Cả đoạn văn <code class=\"code-inline\">&lt;p&gt;</code> và khối <code class=\"code-inline\">&lt;div&gt;</code> đều có chữ màu xanh lá cây (<code class=\"code-inline\">green</code>), thụt lề dòng đầu <code class=\"code-inline\">20px</code> và có khung viền nét liền (<code class=\"code-inline\">solid</code>) dày <code class=\"code-inline\">2px</code> màu xanh dương.",
+                    "topic": "css_methods",
+                    "text": "b) Thay vì thẻ <code class=\"code-inline\">&lt;link&gt;</code>, ta cũng có thể kết nối tệp <code class=\"code-inline\">styles.css</code> bằng cách viết <code class=\"code-inline\">&lt;style&gt; @import \"styles.css\"; &lt;/style&gt;</code> trong phần <code class=\"code-inline\">&lt;head&gt;</code>.",
                     "correct": true,
-                    "expl": "<b>ĐÚNG.</b> <code class=\"code-inline\">text-indent: 20px</code> thụt đầu dòng 20px, <code class=\"code-inline\">color: green</code> đặt màu chữ xanh lá cây, còn <code class=\"code-inline\">border: 2px solid blue</code> tạo viền nét liền dày 2px màu xanh dương."
+                    "expl": "<b>ĐÚNG.</b> Có 2 cách kết nối tệp CSS ngoài trong <code class=\"code-inline\">&lt;head&gt;</code>: dùng thẻ <code class=\"code-inline\">&lt;link&gt;</code> hoặc dùng lệnh <code class=\"code-inline\">@import</code> trong thẻ <code class=\"code-inline\">&lt;style&gt;</code>."
                 },
                 {
                     "id": "c",
-                    "topic": "methods",
-                    "text": "c) Đoạn mã trên minh họa phương pháp thiết lập <b>CSS nội tuyến (Inline CSS)</b> vì định dạng được viết trực tiếp bên trong tệp HTML.",
-                    "correct": false,
-                    "expl": "<b>SAI.</b> Viết CSS trong thẻ <code class=\"code-inline\">&lt;style&gt;</code> ở phần <code class=\"code-inline\">&lt;head&gt;</code> là phương pháp <b>CSS trong (Internal CSS)</b>; CSS nội tuyến phải viết qua thuộc tính <code class=\"code-inline\">style</code> ngay trong thẻ mở HTML."
+                    "topic": "css_methods",
+                    "text": "c) Nếu trong <code class=\"code-inline\">index.html</code> có thêm một đoạn viết <code class=\"code-inline\">&lt;p style=\"color: green;\"&gt;Ghi chú&lt;/p&gt;</code>, đây là CSS nội tuyến và chỉ tác động duy nhất lên phần tử <code class=\"code-inline\">&lt;p&gt;</code> đó.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> CSS nội tuyến (Inline CSS) đặt trong thuộc tính <code class=\"code-inline\">style</code> của thẻ mở chỉ tác động lên chính phần tử chứa nó."
                 },
                 {
                     "id": "d",
-                    "topic": "syntax",
-                    "text": "d) Nếu bỏ dấu phẩy ở bộ chọn <code class=\"code-inline\">p, div</code> thành <code class=\"code-inline\">p div { ... }</code> thì kết quả định dạng cho thẻ <code class=\"code-inline\">&lt;p&gt;</code> và <code class=\"code-inline\">&lt;div&gt;</code> trong đoạn mã trên vẫn hoàn toàn không đổi.",
+                    "topic": "css_methods",
+                    "text": "d) Trong tệp <code class=\"code-inline\">styles.css</code>, bắt buộc phải đặt thêm cặp thẻ <code class=\"code-inline\">&lt;style&gt;...&lt;/style&gt;</code> bao quanh các mẫu định dạng thì trình duyệt mới đọc được.",
                     "correct": false,
-                    "expl": "<b>SAI.</b> Khi bỏ dấu phẩy, <code class=\"code-inline\">p div</code> chỉ chọn thẻ <code class=\"code-inline\">&lt;div&gt;</code> nằm bên trong thẻ <code class=\"code-inline\">&lt;p&gt;</code>; trong đoạn mã trên <code class=\"code-inline\">&lt;p&gt;</code> và <code class=\"code-inline\">&lt;div&gt;</code> nằm ngang hàng nên sẽ không còn thẻ nào được áp dụng."
+                    "expl": "<b>SAI.</b> Tệp CSS ngoài (<code class=\"code-inline\">.css</code>) chỉ chứa trực tiếp các mẫu định dạng CSS và chú thích <code class=\"code-inline\">/* ... */</code>, <b>không viết thẻ HTML <code class=\"code-inline\">&lt;style&gt;</code></b> bên trong tệp <code class=\"code-inline\">.css</code>."
                 }
             ]
         },
@@ -942,35 +1008,35 @@
             "id": "13_II_4",
             "num": 4,
             "type": "tf_cluster",
-            "context": "Câu 4. Một học sinh viết đoạn mã HTML định dạng trực tiếp từng thẻ cho trang thông báo cuộc thi như sau:<pre class=\"code-block\"><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">!DOCTYPE</span> <span class=\"hl-attr\">html</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">html</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">body</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">h1</span> <span class=\"hl-attr\">style</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;color: red; border: 2px solid orange;&quot;</span><span class=\"hl-punc\">&gt;</span>Thông báo cuộc thi<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">h1</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">p</span> <span class=\"hl-attr\">style</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;color: blue; text-indent: 15px;&quot;</span><span class=\"hl-punc\">&gt;</span>\n    Học sinh đăng kí tham gia trước ngày 20/12.\n  <span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">p</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">p</span><span class=\"hl-punc\">&gt;</span>Lưu ý: Mang theo thẻ học sinh khi dự thi.<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">p</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">body</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">html</span><span class=\"hl-punc\">&gt;</span></pre>",
+            "context": "Câu 4. Một nhóm học sinh lớp 12 được giao xây dựng website giới thiệu trường học gồm 10 trang web khác nhau (Trang chủ, Giới thiệu, Câu lạc bộ, Tin tức, Liên hệ...) có cùng phong cách màu sắc và phông chữ:",
             "items": [
                 {
                     "id": "a",
-                    "topic": "methods",
-                    "text": "a) Đoạn mã trên sử dụng phương pháp <b>CSS nội tuyến (Inline CSS)</b> thông qua thuộc tính <code class=\"code-inline\">style</code> viết trực tiếp trong thẻ mở <code class=\"code-inline\">&lt;h1&gt;</code> và thẻ <code class=\"code-inline\">&lt;p&gt;</code> thứ nhất.",
+                    "topic": "css_role",
+                    "text": "a) Nếu nhóm định dạng thủ công bằng thuộc tính trực tiếp trên từng phần tử HTML ở cả 10 trang mà không dùng CSS, quá trình làm sẽ tốn nhiều công sức và khó giữ sự nhất quán.",
                     "correct": true,
-                    "expl": "<b>ĐÚNG.</b> Đặt trực tiếp các quy định CSS vào thuộc tính <code class=\"code-inline\">style=\"...\"</code> của thẻ mở HTML là phương pháp <b>CSS nội tuyến (Inline CSS)</b>."
+                    "expl": "<b>ĐÚNG.</b> Không dùng CSS khiến việc định dạng lặp lại rất nhiều lần, tốn thời gian và dễ sai lệch giao diện giữa các trang."
                 },
                 {
                     "id": "b",
-                    "topic": "concept",
-                    "text": "b) Do thẻ <code class=\"code-inline\">&lt;p&gt;</code> thứ nhất đã khai báo <code class=\"code-inline\">style=\"color: blue; text-indent: 15px;\"</code>, nên thẻ <code class=\"code-inline\">&lt;p&gt;</code> thứ hai bên dưới cũng tự động có chữ màu xanh dương và thụt đầu dòng <code class=\"code-inline\">15px</code>.",
-                    "correct": false,
-                    "expl": "<b>SAI.</b> CSS nội tuyến chỉ có tác dụng lên <b>duy nhất phần tử chứa thuộc tính <code class=\"code-inline\">style</code> đó</b>, không tự động áp dụng cho thẻ <code class=\"code-inline\">&lt;p&gt;</code> thứ hai."
+                    "topic": "css_role",
+                    "text": "b) Nhóm nên viết chung toàn bộ mã định dạng vào một tệp CSS ngoài (<code class=\"code-inline\">.css</code>) rồi liên kết vào cả 10 trang để dễ quản lí tập trung, tiết kiệm băng thông và đổi giao diện toàn website chỉ bằng một lần sửa.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Đây là vai trò và ưu điểm lớn nhất của CSS ngoài đối với các website nhiều trang."
                 },
                 {
                     "id": "c",
-                    "topic": "properties",
-                    "text": "c) Tiêu đề <code class=\"code-inline\">&lt;h1&gt;</code> hiển thị chữ màu đỏ kèm khung viền nét liền dày <code class=\"code-inline\">2px</code> màu cam, còn đoạn văn <code class=\"code-inline\">&lt;p&gt;</code> đầu tiên có chữ màu xanh dương và thụt lề dòng đầu <code class=\"code-inline\">15px</code>.",
+                    "topic": "css_role",
+                    "text": "c) Sử dụng CSS giúp nhóm có thể phân công tách rời giữa bạn phụ trách biên soạn nội dung (HTML) và bạn phụ trách thiết kế giao diện (CSS) một cách độc lập, chuyên nghiệp.",
                     "correct": true,
-                    "expl": "<b>ĐÚNG.</b> <code class=\"code-inline\">border: 2px solid orange;</code> tạo khung viền nét liền dày 2px màu cam cho <code class=\"code-inline\">&lt;h1&gt;</code>, còn <code class=\"code-inline\">color: blue; text-indent: 15px;</code> định dạng chữ xanh dương và thụt đầu dòng 15px cho đoạn <code class=\"code-inline\">&lt;p&gt;</code> đầu tiên."
+                    "expl": "<b>ĐÚNG.</b> CSS tách rời nội dung và định dạng thành hai quá trình độc lập, rất thuận lợi cho làm việc nhóm và bảo trì website."
                 },
                 {
                     "id": "d",
-                    "topic": "concept",
-                    "text": "d) Nhược điểm của cách viết CSS nội tuyến như trên là mã nguồn HTML rối, khó quản lí và không tái sử dụng được mẫu định dạng cho nhiều phần tử giống nhau như khi dùng CSS trong hoặc CSS ngoài.",
-                    "correct": true,
-                    "expl": "<b>ĐÚNG.</b> CSS nội tuyến trộn lẫn định dạng vào từng thẻ HTML nên khó bảo trì và mất đi ưu điểm tách biệt nội dung – hình thức, tái sử dụng một lần cho nhiều phần tử của CSS."
+                    "topic": "css_concept",
+                    "text": "d) Vì CSS chỉ là một tập thẻ phụ nằm trong chuẩn HTML nên mọi quy tắc CSS đều có thể bỏ qua dấu ngoặc nhọn <code class=\"code-inline\">{ }</code> khi viết trong tệp <code class=\"code-inline\">.css</code>.",
+                    "correct": false,
+                    "expl": "<b>SAI.</b> CSS là ngôn ngữ định dạng độc lập với HTML, có cú pháp riêng bắt buộc phải có cặp dấu ngoặc nhọn <code class=\"code-inline\">{ }</code> bao quanh vùng mô tả."
                 }
             ]
         }
@@ -1074,7 +1140,7 @@
     }
 
     /*================================================================================================
-      ĐỒNG BỘ DỮ LIỆU SIÊU TỐC (REST API + CACHE HIỂN THỊ TỨC THÌ 0ms + TẢI TRƯỚC NỀN)
+      ĐỒNG BỘ DỮ LIỆU AN TOÀN VỚI CLOUDFLARE D1 QUA WORKER (+ CACHE HIỂN THỊ TỨC THÌ 0ms)
     =================================================================================================*/
     function getLocalScores() {
         try {
@@ -1112,20 +1178,45 @@
         return Array.from(map.values());
     }
 
-    async function fetchRemoteScoresFast(timeoutMs = 3000) {
+    async function fetchRemoteScoresFast(timeoutMs = 5000) {
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), timeoutMs);
         try {
-            const res = await fetch(`${DB_NODE_URL}.json`, {
+            const res = await fetch(`${WORKER_D1_URL}?maDe=${encodeURIComponent(D1_QUIZ_KEY)}`, {
                 method: 'GET',
                 cache: 'no-store',
                 signal: controller.signal
             });
             clearTimeout(timer);
             if (!res.ok) throw new Error('HTTP_' + res.status);
-            const data = await res.json();
-            const remoteList = data
-                ? Object.keys(data).map(key => ({ ...data[key], id: key }))
+            const rows = await res.json();
+            const remoteList = Array.isArray(rows)
+                ? rows.map(row => {
+                    let extra = {};
+                    try {
+                        extra = typeof row.BAI_LAM === 'string'
+                            ? JSON.parse(row.BAI_LAM || '{}')
+                            : (row.BAI_LAM || {});
+                    } catch (e) { extra = {}; }
+
+                    return {
+                        id: extra.recordId || ('d1_' + row.ID),
+                        d1Id: row.ID,
+                        hoTen: row.HO_TEN,
+                        lop: row.LOP,
+                        maDe: extra.maDe || 'bai13',
+                        tenDe: extra.tenDe || 'Bài 13: Khái niệm, vai trò của CSS',
+                        diem: Number(row.DIEM),
+                        diemP1: extra.diemP1,
+                        diemP2: extra.diemP2,
+                        soCauDungP1: extra.soCauDungP1,
+                        soYDungP2: extra.soYDungP2,
+                        thoiGian: extra.thoiGian || null,
+                        ngayThiText: row.NGAY_THI || '--/--/----',
+                        deviceId: extra.deviceId || '',
+                        answers: extra.answers || {}
+                    };
+                })
                 : [];
             saveCachedRemoteScores(remoteList);
             return remoteList;
@@ -1135,18 +1226,37 @@
         }
     }
 
-    async function pushRemoteScoreFast(recordId, payload, timeoutMs = 4000) {
+    async function pushRemoteScoreFast(recordId, payload, timeoutMs = 6000) {
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), timeoutMs);
         try {
-            const res = await fetch(`${DB_NODE_URL}/${encodeURIComponent(recordId)}.json`, {
-                method: 'PUT',
+            const res = await fetch(WORKER_D1_URL, {
+                method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload),
+                body: JSON.stringify({
+                    maDe: D1_QUIZ_KEY,
+                    hoTen: payload.hoTen,
+                    lop: payload.lop,
+                    diem: payload.diem,
+                    baiLam: {
+                        recordId: recordId,
+                        maDe: payload.maDe,
+                        tenDe: payload.tenDe,
+                        diemP1: payload.diemP1,
+                        diemP2: payload.diemP2,
+                        soCauDungP1: payload.soCauDungP1,
+                        soYDungP2: payload.soYDungP2,
+                        thoiGian: payload.thoiGian,
+                        deviceId: payload.deviceId,
+                        answers: payload.answers
+                    }
+                }),
                 signal: controller.signal
             });
             clearTimeout(timer);
             if (!res.ok) throw new Error('HTTP_' + res.status);
+            const data = await res.json();
+            if (!data.success) throw new Error(data.error || 'D1_SAVE_FAILED');
             return true;
         } catch (err) {
             clearTimeout(timer);
@@ -1156,7 +1266,7 @@
 
     function prefetchScoresInBackground() {
         allScores = mergeScoreLists(getCachedRemoteScores(), getLocalScores());
-        fetchRemoteScoresFast(3500)
+        fetchRemoteScoresFast(5000)
             .then(remoteList => {
                 allScores = mergeScoreLists(remoteList, getLocalScores());
                 const scoresSection = document.getElementById('scores-section');
@@ -1284,7 +1394,7 @@
         mapEl.innerHTML = html;
     }
 
-    // MỞ BẢNG XẾP HẠNG TỨC THÌ (0ms) + TỰ ĐỘNG CẬP NHẬT DỮ LIỆU MỚI NHẤT TRONG NỀN
+    // MỞ BẢNG XẾP HẠNG TỨC THÌ (0ms) + TỰ ĐỘNG CẬP NHẬT DỮ LIỆU MỚI NHẤT TỪ CLOUDFLARE D1
     window.viewScoresAction = function() {
         allScores = mergeScoreLists(allScores.length ? allScores : getCachedRemoteScores(), getLocalScores());
         window.renderScores();
@@ -1293,7 +1403,7 @@
         const syncIndicator = document.getElementById('scores-sync-indicator');
         if (syncIndicator) syncIndicator.classList.remove('hidden');
 
-        fetchRemoteScoresFast(3500)
+        fetchRemoteScoresFast(5000)
             .then(remoteList => {
                 allScores = mergeScoreLists(remoteList, getLocalScores());
                 window.renderScores();
@@ -1653,7 +1763,7 @@
 
         questionsList.forEach(q => {
             if (q.type === 'single') {
-                const tKey = q.topic || 'concept';
+                const tKey = q.topic || 'css_concept';
                 topicStats[tKey].total++;
                 const uAns = answersMap ? answersMap[q.id] : undefined;
                 if (uAns === undefined) {
@@ -1670,7 +1780,7 @@
             } else if (q.type === 'tf_cluster') {
                 let c = 0;
                 q.items.forEach(item => {
-                    const tKey = item.topic || 'concept';
+                    const tKey = item.topic || 'css_concept';
                     topicStats[tKey].total++;
                     const uAns = answersMap ? answersMap[q.id + '_' + item.id] : undefined;
                     if (uAns === undefined) {
@@ -1759,29 +1869,29 @@
         const strongestTopic = sortedTopics[0];
         const weakestTopic = sortedTopics[sortedTopics.length - 1];
 
-        // 1. CHẨN ĐOÁN TƯ DUY RÕ RÀNG (KHÔNG NÓI CÂN BẰNG/ĐỒNG ĐỀU KHI ĐANG YẾU)
+        // 1. CHẨN ĐOÁN TƯ DUY RÕ RÀNG
         let diagnosticNote = "";
         let diagnosticBoxClass = "bg-blue-50/80 border-blue-200";
 
         if (p1Level.code === 'yeu' && p2Level.code === 'yeu') {
             diagnosticBoxClass = "bg-red-50/90 border-red-200";
-            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Mức Yếu cả 2 phần):</b> Hiện tại cả phần lí thuyết cơ bản (Phần 1: <b class="text-red-600">${p1Acc}% — Yếu</b>) lẫn kĩ năng đọc hiểu mã HTML/CSS (Phần 2: <b class="text-red-600">${p2Acc}% — Yếu</b>) của em đều đang ở mức <b>Yếu</b>. Em chưa nắm chắc cấu trúc mẫu định dạng CSS và 3 cách chèn CSS, vì vậy cần ôn lại chậm từng ý từ gốc thay vì làm nhanh.`;
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Mức Yếu cả 2 phần):</b> Hiện tại cả phần lí thuyết về khái niệm, cấu trúc CSS (Phần 1: <b class="text-red-600">${p1Acc}% — Yếu</b>) lẫn kĩ năng đọc hiểu mã HTML/CSS và chọn phương pháp thiết lập CSS (Phần 2: <b class="text-red-600">${p2Acc}% — Yếu</b>) của em đều đang ở mức <b>Yếu</b>. Em nên ôn chậm từ cú pháp <code class="code-inline">bộ chọn { thuộc tính: giá trị; }</code> và phân biệt rõ 3 cách thiết lập CSS (Trong, Ngoài, Nội tuyến).`;
         } else if (p1Level.code !== 'yeu' && p2Level.code === 'yeu') {
             diagnosticBoxClass = "bg-amber-50/90 border-amber-200";
-            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Hổng kĩ năng đọc mã HTML/CSS):</b> Phần lí thuyết đơn lẻ của em đạt mức <b>${p1Level.label}</b> (Phần 1: <b>${p1Acc}%</b>), nhưng kĩ năng phân tích đoạn mã HTML kết hợp CSS ở Phần 2 đang ở mức <b class="text-red-600">Yếu (${p2Acc}%)</b>. Em cần rèn thói quen nhận diện trực tiếp trên code: đâu là CSS trong/ngoài/nội tuyến, sự khác biệt giữa <code class="code-inline">p, div</code> và <code class="code-inline">p div</code>, cũng như phạm vi tác động của thuộc tính <code class="code-inline">style</code>.`;
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Hổng kĩ năng đọc mã HTML/CSS):</b> Phần lí thuyết đơn lẻ của em đạt mức <b>${p1Level.label}</b> (Phần 1: <b>${p1Acc}%</b>), nhưng kĩ năng phân tích tình huống mã CSS thực tế ở Phần 2 đang ở mức <b class="text-red-600">Yếu (${p2Acc}%)</b>. Em cần luyện nhận diện phạm vi tác động của CSS trong/ngoài/nội tuyến, cú pháp kết nối <code class="code-inline">&lt;link&gt;</code>/<code class="code-inline">@import</code> và quy tắc viết tệp <code class="code-inline">.css</code> ngoài.`;
         } else if (p1Level.code === 'yeu' && p2Level.code !== 'yeu') {
             diagnosticBoxClass = "bg-amber-50/90 border-amber-200";
-            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Hổng kiến thức lí thuyết nền):</b> Em đọc tình huống mã HTML/CSS ở Phần 2 đạt mức <b>${p2Level.label} (${p2Acc}%)</b>, nhưng Phần 1 lại đang ở mức <b class="text-red-600">Yếu (${p1Acc}%)</b>. Em cần hệ thống lại các khái niệm, tên thành phần cấu trúc CSS và vai trò tách biệt HTML – CSS trong SGK để không mất điểm ở câu trắc nghiệm ngắn.`;
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Hổng kiến thức lí thuyết nền):</b> Em đọc tình huống mã HTML/CSS ở Phần 2 đạt mức <b>${p2Level.label} (${p2Acc}%)</b>, nhưng Phần 1 lại đang ở mức <b class="text-red-600">Yếu (${p1Acc}%)</b>. Em cần hệ thống lại khái niệm CSS, tên các phần cấu trúc và bảng so sánh 3 cách thiết lập CSS trong SGK để không mất điểm ở câu trắc nghiệm ngắn.`;
         } else if (p1Level.code === 'xuat_sac' && p2Level.code === 'xuat_sac') {
             diagnosticBoxClass = "bg-emerald-50/90 border-emerald-200";
-            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Xuất sắc đồng đều):</b> Em đạt mức <b class="text-emerald-700">Xuất sắc</b> ở cả lí thuyết (Phần 1: <b>${p1Acc}%</b>) lẫn đọc hiểu &amp; phân tích mã HTML/CSS (Phần 2: <b>${p2Acc}%</b>). Nền tảng tư duy CSS của em rất vững vàng!`;
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Xuất sắc đồng đều):</b> Em đạt mức <b class="text-emerald-700">Xuất sắc</b> ở cả lí thuyết (Phần 1: <b>${p1Acc}%</b>) lẫn phân tích mã nguồn &amp; ứng dụng CSS thực tế (Phần 2: <b>${p2Acc}%</b>). Nền tảng bước vào chủ đề CSS của em rất vững vàng!`;
         } else if (p1Acc - p2Acc >= 15) {
-            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Lí thuyết tốt hơn đọc code):</b> Em nắm lí thuyết khá tốt (Phần 1: <b>${p1Acc}% — ${p1Level.label}</b>), cao hơn rõ rệt so với đọc hiểu đoạn mã HTML/CSS thực tế (Phần 2: <b>${p2Acc}% — ${p2Level.label}</b>). Hãy kiểm tra kĩ từng dòng khai báo CSS ở Phần 2 để không bỏ sót chi tiết nhỏ.`;
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Lí thuyết tốt hơn đọc code):</b> Em nắm lí thuyết khá tốt (Phần 1: <b>${p1Acc}% — ${p1Level.label}</b>), cao hơn rõ rệt so với phân tích mã HTML/CSS thực tế (Phần 2: <b>${p2Acc}% — ${p2Level.label}</b>). Hãy rà kĩ các bẫy về không đặt thẻ <code class="code-inline">&lt;style&gt;</code> trong tệp <code class="code-inline">.css</code> và lỗi thiếu dấu hai chấm <code class="code-inline\">:</code> ở Phần 2.`;
         } else if (p2Acc - p1Acc >= 15) {
-            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Đọc code tốt hơn lí thuyết):</b> Khả năng phân tích mã HTML/CSS của em nổi trội (Phần 2: <b>${p2Acc}% — ${p2Level.label}</b>), vượt trội hơn Phần 1 (<b>${p1Acc}% — ${p1Level.label}</b>). Ôn nhanh phần tóm tắt SGK bên dưới sẽ giúp em kéo điểm Phần 1 lên rất nhanh.`;
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Đọc code tốt hơn lí thuyết):</b> Khả năng phân tích mã HTML/CSS của em nổi trội (Phần 2: <b>${p2Acc}% — ${p2Level.label}</b>), vượt trội hơn Phần 1 (<b>${p1Acc}% — ${p1Level.label}</b>). Xem nhanh phần tóm tắt SGK bên dưới sẽ giúp em kéo điểm Phần 1 lên rất nhanh.`;
         } else if (p1Level.code === 'trung_binh' && p2Level.code === 'trung_binh') {
             diagnosticBoxClass = "bg-amber-50/80 border-amber-200";
-            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Mức Trung bình ở cả 2 phần):</b> Cả Phần 1 (<b>${p1Acc}% — Trung bình</b>) và Phần 2 (<b>${p2Acc}% — Trung bình</b>) đều dừng ở mức cơ bản. Em đã nhận biết được CSS nhưng còn hay nhầm ở cú pháp bộ chọn và 3 cách chèn CSS — hãy củng cố các chuyên đề dưới 71% để bứt lên mức Khá giỏi.`;
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Mức Trung bình ở cả 2 phần):</b> Cả Phần 1 (<b>${p1Acc}% — Trung bình</b>) và Phần 2 (<b>${p2Acc}% — Trung bình</b>) đều dừng ở mức cơ bản. Em đã nhận diện được CSS nhưng còn dễ nhầm cú pháp thẻ <code class="code-inline">&lt;link&gt;</code> với <code class="code-inline">&lt;style&gt;</code> hoặc phạm vi của 3 cách chèn CSS — hãy củng cố các chuyên đề dưới 71% để lên mức Khá giỏi.`;
         } else {
             diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Tốt và cân đối):</b> Em nắm vững kiến thức ở mức tốt và khá đồng đều giữa lí thuyết (Phần 1: <b>${p1Acc}% — ${p1Level.label}</b>) và đọc hiểu mã HTML/CSS (Phần 2: <b>${p2Acc}% — ${p2Level.label}</b>). Chỉ cần hoàn thiện thêm các chuyên đề dưới 90% để chạm mốc Xuất sắc.`;
         }
@@ -1799,13 +1909,13 @@
             adviceTitle = `❤️ Lời nhắn chân thành & Động lực dành cho ${studentName} (Mức Yếu — ${score.toFixed(2)}đ):`;
             adviceBoxClass = "bg-gradient-to-br from-rose-50 via-amber-50 to-orange-50 border-red-200";
             adviceBodyHtml = `
-                <p class="mb-3">Kết quả <b>${score.toFixed(2)} điểm (Xếp loại Yếu)</b> lần này cho thấy em chưa nắm chắc Bài 13 — nhưng <b>đừng nản lòng hay tự ti nhé ${studentName}!</b> CSS là bài mở đầu cho cả chương định dạng giao diện web, nên lúc mới chuyển từ HTML sang cú pháp mới (<code class="code-inline">{ }</code>, <code class="code-inline">:</code>, <code class="code-inline">;</code>, <code class="code-inline">&lt;link&gt;</code>, <code class="code-inline">&lt;style&gt;</code>) rất nhiều bạn bị nhầm lẫn. Điều đáng quý là em đã làm bài để thấy rõ chỗ hổng mà kịp thời bù lại từ gốc!</p>
+                <p class="mb-3">Kết quả <b>${score.toFixed(2)} điểm (Xếp loại Yếu)</b> lần này cho thấy em mới làm quen với ngôn ngữ CSS nên còn nhầm cú pháp với HTML — <b>đừng nản lòng nhé ${studentName}!</b> Bài 13 là bài mở đầu rất ngắn gọn của phần CSS, chỉ cần thuộc đúng 1 công thức cấu trúc và bảng 3 cách thiết lập là điểm sẽ tăng vọt ngay.</p>
                 <div class="bg-white/90 border border-red-200 rounded-xl p-3.5 sm:p-4 space-y-2">
-                    <div class="font-black text-red-700 text-sm sm:text-base uppercase">🌱 3 bước nhỏ giúp em làm chủ Bài 13 ngay hôm nay:</div>
+                    <div class="font-black text-red-700 text-sm sm:text-base uppercase">🌱 3 bước nhỏ giúp em lấy lại gốc Bài 13 ngay hôm nay:</div>
                     <ul class="list-disc pl-5 space-y-1.5 text-slate-800">
-                        <li><b>Bước 1 — Thuộc lòng công thức vàng của CSS:</b> Mọi mẫu CSS đều có đúng 1 khuôn: <code class="code-inline">bộ chọn { thuộc tính: giá trị; }</code> — bộ chọn đứng ngoài ngoặc nhọn, vùng mô tả nằm trong <code class="code-inline">{ }</code>, nhiều dòng cách nhau bằng <code class="code-inline">;</code>.</li>
-                        <li><b>Bước 2 — Phân biệt nhanh 3 cách thiết lập CSS:</b> (1) <b>CSS trong</b> nằm trong <code class="code-inline">&lt;style&gt;</code> ở <code class="code-inline">&lt;head&gt;</code>; (2) <b>CSS ngoài</b> viết ra tệp <code class="code-inline">.css</code> riêng và nối bằng <code class="code-inline">&lt;link href="style.css" rel="stylesheet"&gt;</code>; (3) <b>CSS nội tuyến</b> viết thẳng <code class="code-inline">style="..."</code> vào thẻ mở và chỉ có tác dụng lên đúng thẻ đó.</li>
-                        <li><b>Bước 3 — Xem lại bài &amp; thử lại lần 2:</b> Bấm <b>"Xem lại bài &amp; Giải thích"</b> để đọc chậm từng câu sai ở mảng yếu nhất (<b>${weakestTopic.name} — ${weakestTopic.pct}%</b>), rồi tự tin làm lại. Chỉ cần 15 phút ôn chắc phần này, em không chỉ kéo điểm Bài 13 lên cao mà còn học rất nhẹ nhàng các bài CSS tiếp theo!</li>
+                        <li><b>Bước 1 — Thuộc lòng 1 dòng công thức CSS:</b> <code class="code-inline">bộ chọn { thuộc tính : giá trị ; }</code> — nhớ kĩ: bộ chọn không có dấu <code class="code-inline">&lt; &gt;</code>, nhiều bộ chọn cách nhau dấu phẩy <code class="code-inline\">,</code>, nhiều quy định cách nhau dấu chấm phẩy <code class="code-inline\">;</code>.</li>
+                        <li><b>Bước 2 — Nhớ bảng 3 cách thiết lập CSS theo phạm vi:</b> (1) <b>Nội tuyến</b> (<code class="code-inline">style="..."</code>) → 1 thẻ; (2) <b>CSS trong</b> (<code class="code-inline">&lt;style&gt;</code> ở <code class="code-inline">&lt;head&gt;</code>) → 1 trang; (3) <b>CSS ngoài</b> (tệp <code class="code-inline\">.css</code> nối qua <code class="code-inline\">&lt;link&gt;</code> hoặc <code class="code-inline\">@import</code>) → nhiều trang.</li>
+                        <li><b>Bước 3 — Xem lại bài &amp; làm lại lần 2:</b> Bấm <b>"Xem lại bài &amp; Giải thích"</b> để đọc kĩ các câu sai ở mảng yếu nhất (<b>${weakestTopic.name} — ${weakestTopic.pct}%</b>), sau đó thử làm lại 1 lượt để lấy điểm cao ngay nhé!</li>
                     </ul>
                 </div>
             `;
@@ -1813,13 +1923,13 @@
             adviceTitle = `📘 Lời khuyên củng cố dành cho ${studentName} (Mức Trung bình — ${score.toFixed(2)}đ):`;
             adviceBoxClass = "bg-gradient-to-br from-amber-50 to-orange-50 border-amber-300";
             adviceBodyHtml = `
-                <p class="mb-3"><b>${studentName}</b> đạt <b>${score.toFixed(2)} điểm (Xếp loại Trung bình)</b> — em đã hiểu được ý tưởng cơ bản của CSS trong việc làm đẹp trang web! Đây là bước đệm tốt để em bứt phá lên mức <b>Khá giỏi (trên 7.0)</b>.</p>
+                <p class="mb-3"><b>${studentName}</b> đạt <b>${score.toFixed(2)} điểm (Xếp loại Trung bình)</b> — em đã nắm được ý niệm cơ bản của CSS trong Bài 13! Đây là nền tảng tốt để em bứt phá lên mức <b>Khá giỏi (trên 7.0)</b>.</p>
                 <div class="bg-white/90 border border-amber-200 rounded-xl p-3.5 sm:p-4 space-y-1.5">
                     <div class="font-black text-amber-800 text-sm sm:text-base uppercase">🎯 Điểm cần tập trung để vượt mốc 7.0:</div>
                     <ul class="list-disc pl-5 space-y-1.5 text-slate-800">
-                        <li>Ưu tiên ôn kĩ chuyên đề còn thấp nhất: <b>${weakestTopic.name} (${weakestTopic.pct}%)</b>.</li>
-                        <li>Phân biệt rạch ròi 3 cách chèn CSS (đặc biệt đừng nhầm <code class="code-inline">&lt;link&gt;</code> ở <code class="code-inline">&lt;head&gt;</code> là CSS trong — đó là <b>CSS ngoài</b>!), và nhớ phân biệt nét viền <code class="code-inline">solid</code> (nét liền) với <code class="code-inline">dashed</code> (nét đứt).</li>
-                        <li>Mở <b>"Xem lại bài &amp; Giải thích"</b>, soi lại từng đoạn mã HTML/CSS ở Phần 2 để sửa triệt để các câu nhầm lẫn rồi làm lại 1 lượt để chắc điểm Khá giỏi nhé!</li>
+                        <li>Ưu tiên củng cố chuyên đề còn thấp nhất: <b>${weakestTopic.name} (${weakestTopic.pct}%)</b>.</li>
+                        <li>Chú ý 3 điểm dễ bị bẫy: CSS <b>không phải là HTML</b>; tệp <code class="code-inline">.css</code> ngoài không chứa thẻ <code class="code-inline">&lt;style&gt;</code>; cú pháp kết nối bằng <code class="code-inline">&lt;link href="styles.css" rel="stylesheet" type="text/css"&gt;</code> dùng <code class="code-inline">href</code> (không phải <code class="code-inline">src</code>).</li>
+                        <li>Mở <b>"Xem lại bài &amp; Giải thích"</b>, rà lại 4 câu đọc mã ở Phần 2 rồi thử làm lại để chắc điểm Khá giỏi nhé!</li>
                     </ul>
                 </div>
             `;
@@ -1827,13 +1937,13 @@
             adviceTitle = `🎯 Lời khuyên bứt phá dành cho ${studentName} (Mức Khá giỏi — ${score.toFixed(2)}đ):`;
             adviceBoxClass = "bg-gradient-to-br from-blue-50 to-indigo-50 border-blue-300";
             adviceBodyHtml = `
-                <p class="mb-3">Làm rất tốt, <b>${studentName}</b>! Với <b>${score.toFixed(2)} điểm (Xếp loại Khá giỏi)</b>, em đã nắm khá chắc khái niệm, cấu trúc và cách thiết lập CSS, nổi bật nhất là chuyên đề <b>"${strongestTopic.name}" (${strongestTopic.pct}%)</b>.</p>
+                <p class="mb-3">Làm rất tốt, <b>${studentName}</b>! Với <b>${score.toFixed(2)} điểm (Xếp loại Khá giỏi)</b>, em đã làm chủ phần lớn kiến thức về cú pháp, cách thiết lập và vai trò của CSS, nổi bật nhất là chuyên đề <b>"${strongestTopic.name}" (${strongestTopic.pct}%)</b>.</p>
                 <div class="bg-white/90 border border-blue-200 rounded-xl p-3.5 sm:p-4 space-y-1.5">
                     <div class="font-black text-blue-800 text-sm sm:text-base uppercase">⚡ Bí quyết chạm mốc Xuất sắc (9.0 – 10):</div>
                     <ul class="list-disc pl-5 space-y-1.5 text-slate-800">
                         <li>Rà soát nhanh các lỗi nhỏ ở chuyên đề thấp điểm nhất: <b>${weakestTopic.name} (${weakestTopic.pct}%)</b>.</li>
-                        <li>Khi làm câu Đúng/Sai mã HTML/CSS, luôn kiểm tra 3 "bẫy" hay gặp: (1) đảo ngược tên Bộ chọn và Vùng mô tả; (2) bỏ dấu phẩy giữa <code class="code-inline">p, div</code> biến thành bộ chọn lồng <code class="code-inline">p div</code>; (3) nhầm phạm vi tác động của CSS nội tuyến (<code class="code-inline">style="..."</code> chỉ áp dụng cho đúng 1 thẻ).</li>
-                        <li>Tự tạo thử 2 trang HTML cùng liên kết tới một tệp <code class="code-inline">style.css</code> ngoài rồi đổi màu tiêu đề 1 lần để thấy trực quan sức mạnh của External CSS!</li>
+                        <li>Ghi nhớ thật chính xác từng chi tiết của 2 cách nhúng CSS ngoài: thẻ <code class="code-inline">&lt;link&gt;</code> đặt trực tiếp trong <code class="code-inline">&lt;head&gt;</code>, còn lệnh <code class="code-inline">@import "styles.css";</code> đặt bên trong cặp thẻ <code class="code-inline">&lt;style&gt;...&lt;/style&gt;</code> ở <code class="code-inline">&lt;head&gt;</code>.</li>
+                        <li>Tự tạo 2 tệp <code class="code-inline">index.html</code> và <code class="code-inline">styles.css</code> trên Sublime Text rồi thử đổi màu chữ trong <code class="code-inline">styles.css</code> để trải nghiệm sức mạnh của CSS ngoài!</li>
                     </ul>
                 </div>
             `;
@@ -1841,19 +1951,19 @@
             adviceTitle = `🌟 Chúc mừng & Định hướng phát triển cho ${studentName} (Mức Xuất sắc — ${score.toFixed(2)}đ):`;
             adviceBoxClass = "bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 border-emerald-300";
             adviceBodyHtml = `
-                <p class="mb-3">Tuyệt vời, <b>${studentName}</b>! Em đạt <b>${score.toFixed(2)} điểm (Xếp loại Xuất sắc)</b> — nắm cực kì chắc chắn nền tảng Bài 13 ở cả lí thuyết lẫn đọc hiểu mã nguồn HTML/CSS (nổi bật nhất là <b>"${strongestTopic.name}" — ${strongestTopic.pct}%</b>). Em hoàn toàn sẵn sàng bứt tốc sang tư duy thiết kế giao diện web chuyên nghiệp theo lộ trình sau:</p>
+                <p class="mb-3">Tuyệt vời, <b>${studentName}</b>! Em đạt <b>${score.toFixed(2)} điểm (Xếp loại Xuất sắc)</b> — nắm cực kì chắc chắn kiến thức Bài 13 từ khái niệm, cấu trúc cú pháp, 3 cách thiết lập đến vai trò chiến lược của CSS trong phát triển web (nổi bật nhất là <b>"${strongestTopic.name}" — ${strongestTopic.pct}%</b>).</p>
                 <div class="bg-white/90 border border-emerald-200 rounded-xl p-3.5 sm:p-4 space-y-2">
-                    <div class="font-black text-emerald-800 text-sm sm:text-base uppercase">🚀 Hướng phát triển nâng cao từ Bài 13 (Nền tảng CSS):</div>
+                    <div class="font-black text-emerald-800 text-sm sm:text-base uppercase">🚀 Hướng phát triển nâng cao từ Bài 13:</div>
                     <ul class="list-disc pl-5 space-y-1.5 text-slate-800">
-                        <li><b>Đón đầu các bài CSS chuyên sâu tiếp theo:</b> Tìm hiểu sớm về <b>bộ chọn lớp (<code class="code-inline">.class</code>)</b>, <b>bộ chọn định danh (<code class="code-inline">#id</code>)</b>, quy tắc thứ tự ưu tiên (<i>Cascade &amp; Specificity</i>: Inline &gt; ID &gt; Class &gt; Tag) và mô hình hộp <b>Box Model</b> (<code class="code-inline">margin</code>, <code class="code-inline">border</code>, <code class="code-inline">padding</code>).</li>
-                        <li><b>Thực hành kiến trúc đa trang chuẩn thực tế:</b> Xây dựng mini-website gồm 3 trang (<code class="code-inline">index.html</code>, <code class="code-inline">tintuc.html</code>, <code class="code-inline">lienhe.html</code>) dùng chung một tệp <code class="code-inline">style.css</code> ngoài, thử khai báo biến màu sắc với <code class="code-inline">:root { --main-color: #2563eb; }</code> để đổi chủ đề toàn site chỉ bằng 1 dòng code.</li>
-                        <li><b>Rèn kĩ năng kiểm tra bằng DevTools (F12):</b> Mở công cụ <i>Inspect</i> trên trình duyệt để quan sát trực tiếp cách trình duyệt áp dụng từng quy tắc CSS, kiểm tra tệp <code class="code-inline">.css</code> được cache trong tab Network và thử tinh chỉnh giao diện trực tiếp!</li>
+                        <li><b>Tổ chức kiến trúc CSS ngoài chuyên nghiệp:</b> Tập thói quen tách thư mục <code class="code-inline">css/styles.css</code> riêng và liên kết vào toàn bộ các trang của dự án, ưu tiên thẻ <code class="code-inline">&lt;link&gt;</code> thay vì <code class="code-inline">@import</code> để trình duyệt tải song song nhanh hơn.</li>
+                        <li><b>Soi mã CSS trực tiếp trên trình duyệt (DevTools F12):</b> Mở một trang web yêu thích, nhấn F12 (tab Elements → Styles) để quan sát cách các tệp CSS ngoài điều khiển toàn bộ giao diện mà không cần đụng vào nội dung HTML.</li>
+                        <li><b>Sẵn sàng bứt phá sang Bài 14 &amp; các bài CSS tiếp theo:</b> Với nền tảng cú pháp vững vàng này, em đã sẵn sàng khám phá sâu về định dạng văn bản, tạo màu sắc, mô hình hộp (Box Model) và bộ chọn nâng cao!</li>
                     </ul>
                 </div>
             `;
         }
 
-        // 3. THANH MỨC ĐỘ TỪNG CHUYÊN ĐỀ (CHỈ HIỂN THỊ SỐ CÂU ĐÚNG & %, KHÔNG GHI NHÃN YẾU/TB...)
+        // 3. THANH MỨC ĐỘ TỪNG CHUYÊN ĐỀ
         const topicBarsHtml = breakdown.topicStats.map(t => {
             const pct = t.total > 0 ? Math.round((t.correct / t.total) * 100) : 0;
             const lv = classifyPercentLevel(pct);
@@ -1873,7 +1983,7 @@
             `;
         }).join('');
 
-        // 4. Ý CHÍNH CẦN ÔN TẬP (ƯU TIÊN CÁC CHUYÊN ĐỀ CHƯA ĐẠT >= 90%, SẮP XẾP TỪ THẤP NHẤT LÊN)
+        // 4. Ý CHÍNH CẦN ÔN TẬP
         const needReviewTopics = [...breakdown.topicStats]
             .map(t => ({ ...t, pct: t.total > 0 ? Math.round((t.correct / t.total) * 100) : 0 }))
             .filter(t => t.pct < 90)
@@ -1885,8 +1995,8 @@
                 <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4">
                     <div class="font-black text-emerald-800 text-base sm:text-lg mb-2">🌟 Em đạt từ 90% trở lên ở tất cả 4 chuyên đề Bài 13!</div>
                     <ul class="space-y-2 text-base sm:text-lg text-slate-800 font-medium leading-relaxed list-disc pl-5">
-                        <li>Em đã làm chủ hoàn toàn kiến thức nền SGK Bài 13: khái niệm và vai trò CSS, cấu trúc bộ chọn – vùng mô tả, 3 cách thiết lập CSS và các thuộc tính cơ bản.</li>
-                        <li>Hãy áp dụng ngay <b>Hướng phát triển nâng cao</b> ở khung phía dưới để tự thiết kế một website đa trang đồng bộ với tệp <code class="code-inline">style.css</code> nhé!</li>
+                        <li>Em đã làm chủ hoàn toàn kiến thức nền SGK Bài 13: khái niệm CSS, cấu trúc bộ chọn – vùng mô tả, 3 cách thiết lập CSS (Trong, Ngoài, Nội tuyến) và vai trò tách biệt nội dung với định dạng.</li>
+                        <li>Hãy áp dụng ngay <b>Hướng phát triển nâng cao</b> ở khung phía dưới để thực hành liên kết tệp <code class="code-inline">styles.css</code> cho một website nhiều trang nhé!</li>
                     </ul>
                 </div>
             `;
@@ -2020,7 +2130,7 @@
         window.submitQuiz();
     };
 
-    // NỘP BÀI SIÊU NHANH (ĐỒNG BỘ NGẦM LÊN FIREBASE)
+    // NỘP BÀI SIÊU NHANH (ĐỒNG BỘ NGẦM LÊN CLOUDFLARE D1 QUA WORKER)
     window.submitQuiz = function() {
         if (!isQuizStarted) return;
         isQuizStarted = false;
@@ -2055,14 +2165,14 @@
 
         window.showModalResult(scoreStr, result);
 
-        pushRemoteScoreFast(recordId, recordPayload, 4500)
+        pushRemoteScoreFast(recordId, recordPayload, 6000)
             .then(() => {
-                fetchRemoteScoresFast(3000)
+                fetchRemoteScoresFast(5000)
                     .then(remoteList => { allScores = mergeScoreLists(remoteList, getLocalScores()); })
                     .catch(() => {});
             })
             .catch((err) => {
-                console.warn("Đồng bộ Firebase chưa thành công:", err);
+                console.warn("Đồng bộ Cloudflare D1 chưa thành công:", err);
             });
     };
 
@@ -2137,7 +2247,8 @@
             diem: rec.diem,
             diemP1: rec.diemP1 !== undefined ? rec.diemP1 : breakdown.part1Score,
             diemP2: rec.diemP2 !== undefined ? rec.diemP2 : breakdown.part2Score,
-            thoiGian: rec.thoiGian
+            thoiGian: rec.thoiGian,
+            ngayThiText: rec.ngayThiText
         }, qBank, ansMap);
     };
 
@@ -2156,7 +2267,9 @@
 
         const banner = document.getElementById('review-summary-banner');
         if (banner) {
-            const dateStr = studentMeta.thoiGian ? new Date(studentMeta.thoiGian).toLocaleDateString('vi-VN') : '--/--/----';
+            const dateStr = studentMeta.thoiGian
+                ? new Date(studentMeta.thoiGian).toLocaleDateString('vi-VN')
+                : (studentMeta.ngayThiText || '--/--/----');
             banner.innerHTML = `
                 <div class="bg-gradient-to-r from-indigo-50 via-blue-50 to-purple-50 border-2 border-indigo-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 shadow-sm">
                     <div>
@@ -2400,7 +2513,9 @@
 
         tbody.innerHTML = sortedList.map((s, idx) => {
             const isMine = (s.id === lastSubmittedId) || (s.deviceId === deviceId);
-            const dateDisplay = s.thoiGian ? new Date(s.thoiGian).toLocaleDateString('vi-VN') : '--/--/----';
+            const dateDisplay = s.thoiGian
+                ? new Date(s.thoiGian).toLocaleDateString('vi-VN')
+                : (s.ngayThiText || '--/--/----');
 
             return `
             <tr class="${isMine ? 'my-score-row' : 'hover:bg-slate-50'} transition-colors border-b border-slate-100">
@@ -2460,5 +2575,9 @@
 
     prefetchScoresInBackground();
   </script>
+  <script src="/ictspark-ai-helper.js"></script>
  </body>
+
+
+
 </html>
