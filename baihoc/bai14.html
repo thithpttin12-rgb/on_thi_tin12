@@ -40,25 +40,6 @@
     }, 30000);
   </script>
 
-  <!-- Firebase App & Analytics (Giữ nguyên mã cấu hình dự án ictspark-f5c65) -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyDn-_Cl2AbYSVk-5ry5zzhLQJp2LEtv8bY",
-      authDomain: "ictspark-f5c65.firebaseapp.com",
-      projectId: "ictspark-f5c65",
-      storageBucket: "ictspark-f5c65.firebasestorage.app",
-      messagingSenderId: "786837056051",
-      appId: "1:786837056051:web:416cbaed847f5814dc9146",
-      measurementId: "G-CXMQ1SFHQS"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const analytics = getAnalytics(app);
-  </script>
-
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -489,10 +470,19 @@
  </div>
 
   <script>
-    // CẤU HÌNH KẾT NỐI FIREBASE REST API SIÊU NHANH (DỰ ÁN ictspark-f5c65)
-    const DB_NODE_URL = "https://ictspark-f5c65-default-rtdb.asia-southeast1.firebasedatabase.app/bxh_tin12_bai14_css";
-    const LOCAL_STORAGE_KEY = "local_bxh_tin12_bai14";
-    const CACHE_STORAGE_KEY = "cached_bxh_tin12_bai14";
+    // CẤU HÌNH KẾT NỐI CLOUDFLARE D1 QUA WORKER (BẢO MẬT, TỰ ĐỘNG TÁCH DỮ LIỆU THEO TỪNG FILE BÀI HỌC)
+    const WORKER_D1_URL = "https://api-diem-thi.thithpttin12.workers.dev";
+    function getAutoD1QuizKey() {
+        let path = decodeURIComponent(window.location.pathname || "");
+        path = path.replace(/^\/+|\/+$/g, "").replace(/\.html?$/i, "");
+        if (path && path !== "index") {
+            return path.replace(/[^a-zA-Z0-9_-]+/g, "_");
+        }
+        return "baihoc_bai14";
+    }
+    const D1_QUIZ_KEY = getAutoD1QuizKey();
+    const LOCAL_STORAGE_KEY = "local_bxh_" + D1_QUIZ_KEY;
+    const CACHE_STORAGE_KEY = "cached_bxh_" + D1_QUIZ_KEY;
 
     let currentIdx = 0;
     let reviewReturnTarget = 'result';
@@ -1151,7 +1141,7 @@
     }
 
     /*================================================================================================
-      ĐỒNG BỘ DỮ LIỆU SIÊU TỐC (REST API + CACHE HIỂN THỊ TỨC THÌ 0ms + TẢI TRƯỚC NỀN)
+      ĐỒNG BỘ DỮ LIỆU AN TOÀN VỚI CLOUDFLARE D1 QUA WORKER (+ CACHE HIỂN THỊ TỨC THÌ 0ms)
     =================================================================================================*/
     function getLocalScores() {
         try {
@@ -1189,20 +1179,45 @@
         return Array.from(map.values());
     }
 
-    async function fetchRemoteScoresFast(timeoutMs = 3000) {
+    async function fetchRemoteScoresFast(timeoutMs = 5000) {
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), timeoutMs);
         try {
-            const res = await fetch(`${DB_NODE_URL}.json`, {
+            const res = await fetch(`${WORKER_D1_URL}?maDe=${encodeURIComponent(D1_QUIZ_KEY)}`, {
                 method: 'GET',
                 cache: 'no-store',
                 signal: controller.signal
             });
             clearTimeout(timer);
             if (!res.ok) throw new Error('HTTP_' + res.status);
-            const data = await res.json();
-            const remoteList = data
-                ? Object.keys(data).map(key => ({ ...data[key], id: key }))
+            const rows = await res.json();
+            const remoteList = Array.isArray(rows)
+                ? rows.map(row => {
+                    let extra = {};
+                    try {
+                        extra = typeof row.BAI_LAM === 'string'
+                            ? JSON.parse(row.BAI_LAM || '{}')
+                            : (row.BAI_LAM || {});
+                    } catch (e) { extra = {}; }
+
+                    return {
+                        id: extra.recordId || ('d1_' + row.ID),
+                        d1Id: row.ID,
+                        hoTen: row.HO_TEN,
+                        lop: row.LOP,
+                        maDe: extra.maDe || 'bai14',
+                        tenDe: extra.tenDe || 'Bài 14: Định dạng văn bản bằng CSS',
+                        diem: Number(row.DIEM),
+                        diemP1: extra.diemP1,
+                        diemP2: extra.diemP2,
+                        soCauDungP1: extra.soCauDungP1,
+                        soYDungP2: extra.soYDungP2,
+                        thoiGian: extra.thoiGian || null,
+                        ngayThiText: row.NGAY_THI || '--/--/----',
+                        deviceId: extra.deviceId || '',
+                        answers: extra.answers || {}
+                    };
+                })
                 : [];
             saveCachedRemoteScores(remoteList);
             return remoteList;
@@ -1212,18 +1227,37 @@
         }
     }
 
-    async function pushRemoteScoreFast(recordId, payload, timeoutMs = 4000) {
+    async function pushRemoteScoreFast(recordId, payload, timeoutMs = 6000) {
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), timeoutMs);
         try {
-            const res = await fetch(`${DB_NODE_URL}/${encodeURIComponent(recordId)}.json`, {
-                method: 'PUT',
+            const res = await fetch(WORKER_D1_URL, {
+                method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload),
+                body: JSON.stringify({
+                    maDe: D1_QUIZ_KEY,
+                    hoTen: payload.hoTen,
+                    lop: payload.lop,
+                    diem: payload.diem,
+                    baiLam: {
+                        recordId: recordId,
+                        maDe: payload.maDe,
+                        tenDe: payload.tenDe,
+                        diemP1: payload.diemP1,
+                        diemP2: payload.diemP2,
+                        soCauDungP1: payload.soCauDungP1,
+                        soYDungP2: payload.soYDungP2,
+                        thoiGian: payload.thoiGian,
+                        deviceId: payload.deviceId,
+                        answers: payload.answers
+                    }
+                }),
                 signal: controller.signal
             });
             clearTimeout(timer);
             if (!res.ok) throw new Error('HTTP_' + res.status);
+            const data = await res.json();
+            if (!data.success) throw new Error(data.error || 'D1_SAVE_FAILED');
             return true;
         } catch (err) {
             clearTimeout(timer);
@@ -1233,7 +1267,7 @@
 
     function prefetchScoresInBackground() {
         allScores = mergeScoreLists(getCachedRemoteScores(), getLocalScores());
-        fetchRemoteScoresFast(3500)
+        fetchRemoteScoresFast(5000)
             .then(remoteList => {
                 allScores = mergeScoreLists(remoteList, getLocalScores());
                 const scoresSection = document.getElementById('scores-section');
@@ -1361,7 +1395,7 @@
         mapEl.innerHTML = html;
     }
 
-    // MỞ BẢNG XẾP HẠNG TỨC THÌ (0ms) + TỰ ĐỘNG CẬP NHẬT DỮ LIỆU MỚI NHẤT TRONG NỀN
+    // MỞ BẢNG XẾP HẠNG TỨC THÌ (0ms) + TỰ ĐỘNG CẬP NHẬT DỮ LIỆU MỚI NHẤT TỪ CLOUDFLARE D1
     window.viewScoresAction = function() {
         allScores = mergeScoreLists(allScores.length ? allScores : getCachedRemoteScores(), getLocalScores());
         window.renderScores();
@@ -1370,7 +1404,7 @@
         const syncIndicator = document.getElementById('scores-sync-indicator');
         if (syncIndicator) syncIndicator.classList.remove('hidden');
 
-        fetchRemoteScoresFast(3500)
+        fetchRemoteScoresFast(5000)
             .then(remoteList => {
                 allScores = mergeScoreLists(remoteList, getLocalScores());
                 window.renderScores();
@@ -2097,7 +2131,7 @@
         window.submitQuiz();
     };
 
-    // NỘP BÀI SIÊU NHANH (ĐỒNG BỘ NGẦM LÊN FIREBASE)
+    // NỘP BÀI SIÊU NHANH (ĐỒNG BỘ NGẦM LÊN CLOUDFLARE D1 QUA WORKER)
     window.submitQuiz = function() {
         if (!isQuizStarted) return;
         isQuizStarted = false;
@@ -2132,14 +2166,14 @@
 
         window.showModalResult(scoreStr, result);
 
-        pushRemoteScoreFast(recordId, recordPayload, 4500)
+        pushRemoteScoreFast(recordId, recordPayload, 6000)
             .then(() => {
-                fetchRemoteScoresFast(3000)
+                fetchRemoteScoresFast(5000)
                     .then(remoteList => { allScores = mergeScoreLists(remoteList, getLocalScores()); })
                     .catch(() => {});
             })
             .catch((err) => {
-                console.warn("Đồng bộ Firebase chưa thành công:", err);
+                console.warn("Đồng bộ Cloudflare D1 chưa thành công:", err);
             });
     };
 
@@ -2214,7 +2248,8 @@
             diem: rec.diem,
             diemP1: rec.diemP1 !== undefined ? rec.diemP1 : breakdown.part1Score,
             diemP2: rec.diemP2 !== undefined ? rec.diemP2 : breakdown.part2Score,
-            thoiGian: rec.thoiGian
+            thoiGian: rec.thoiGian,
+            ngayThiText: rec.ngayThiText
         }, qBank, ansMap);
     };
 
@@ -2233,7 +2268,9 @@
 
         const banner = document.getElementById('review-summary-banner');
         if (banner) {
-            const dateStr = studentMeta.thoiGian ? new Date(studentMeta.thoiGian).toLocaleDateString('vi-VN') : '--/--/----';
+            const dateStr = studentMeta.thoiGian
+                ? new Date(studentMeta.thoiGian).toLocaleDateString('vi-VN')
+                : (studentMeta.ngayThiText || '--/--/----');
             banner.innerHTML = `
                 <div class="bg-gradient-to-r from-indigo-50 via-blue-50 to-purple-50 border-2 border-indigo-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 shadow-sm">
                     <div>
@@ -2477,7 +2514,9 @@
 
         tbody.innerHTML = sortedList.map((s, idx) => {
             const isMine = (s.id === lastSubmittedId) || (s.deviceId === deviceId);
-            const dateDisplay = s.thoiGian ? new Date(s.thoiGian).toLocaleDateString('vi-VN') : '--/--/----';
+            const dateDisplay = s.thoiGian
+                ? new Date(s.thoiGian).toLocaleDateString('vi-VN')
+                : (s.ngayThiText || '--/--/----');
 
             return `
             <tr class="${isMine ? 'my-score-row' : 'hover:bg-slate-50'} transition-colors border-b border-slate-100">
