@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#2563eb">
   <title>Bài 1: Làm quen với Trí tuệ nhân tạo - Tin học 12 | ICT Spark</title>
   <meta name="robots" content="index, follow">
-  <meta name="description" content="Lý thuyết tóm tắt và bài tập trắc nghiệm ôn thi Tin học 12 Bài 1: Làm quen với Trí tuệ nhân tạo (khái niệm AI, đặc trưng cơ bản, phân loại và ứng dụng điển hình) có chấm điểm tự động.">
+  <meta name="description" content="Lý thuyết tóm tắt và bài tập trắc nghiệm ôn thi Tin học 12 Bài 1: Làm quen với Trí tuệ nhân tạo (khái niệm AI, đặc trưng, phân loại và các ứng dụng tiêu biểu của AI) có chấm điểm tự động.">
   <link rel="canonical" href="https://ictspark.io.vn/baihoc/bai1.html">
 
   <!-- Hiển thị đẹp khi gửi link qua Zalo, Facebook cho học sinh -->
@@ -33,30 +33,11 @@
       if (!document.hidden) {
         gtag('event', 'keep_alive', {
           'event_category': 'Engagement',
-          'event_label': 'Học sinh đang thực hành Bài 1 Trí tuệ nhân tạo',
+          'event_label': 'Học sinh đang thực hành Bài 1 AI',
           'non_interaction': false
         });
       }
     }, 30000);
-  </script>
-
-  <!-- Firebase App & Analytics (Giữ nguyên mã cấu hình dự án ictspark-f5c65) -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyDn-_Cl2AbYSVk-5ry5zzhLQJp2LEtv8bY",
-      authDomain: "ictspark-f5c65.firebaseapp.com",
-      projectId: "ictspark-f5c65",
-      storageBucket: "ictspark-f5c65.firebasestorage.app",
-      messagingSenderId: "786837056051",
-      appId: "1:786837056051:web:416cbaed847f5814dc9146",
-      measurementId: "G-CXMQ1SFHQS"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const analytics = getAnalytics(app);
   </script>
 
   <style>
@@ -159,6 +140,11 @@
     input[type="radio"].single-radio:checked + .option-label div:last-child {
       color: white;
     }
+    input[type="radio"].single-radio:checked + .option-label .code-inline {
+      background-color: rgba(255,255,255,0.22);
+      color: #ffffff;
+      border-color: rgba(255,255,255,0.55);
+    }
 
     .soft-appear {
       animation: softAppear 0.16s ease-out;
@@ -216,6 +202,51 @@
       word-wrap: break-word;
     }
 
+    /* TỪ KHÓA / THUẬT NGỮ NỔI BẬT: NỀN XANH NHẠT & CHỮ BLUE — GỌN GÀNG TRÊN ĐIỆN THOẠI */
+    .code-inline {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background-color: #e0f2fe;
+      color: #1d4ed8;
+      border: 1.5px solid #93c5fd;
+      border-radius: 7px;
+      padding: 1px 6px;
+      font-size: 0.92em;
+      font-weight: 700;
+      display: inline;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      line-height: 1.6;
+    }
+    .code-block {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background-color: #e0f2fe;
+      color: #0f172a;
+      border: 2px solid #93c5fd;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-top: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.7;
+      text-align: left;
+      max-width: 100%;
+      overflow-x: auto;
+      touch-action: pan-x pan-y;
+      white-space: pre-wrap;
+      word-break: break-word;
+      box-shadow: inset 0 1px 3px rgba(29, 78, 216, 0.08);
+    }
+    .code-block .hl-punc { color: #0369a1; font-weight: 700; }
+    .code-block .hl-tag { color: #be123c; font-weight: 800; }
+    .code-block .hl-attr { color: #6d28d9; font-weight: 700; }
+    .code-block .hl-val { color: #166534; font-weight: 700; }
+    .code-block .hl-prop { color: #1d4ed8; font-weight: 700; }
+    .code-block .hl-cval { color: #c2410c; font-weight: 700; }
+    .code-block .hl-imp { color: #b45309; background-color: #fef3c7; padding: 0 4px; border-radius: 4px; font-weight: 800; }
+    .code-block .hl-comment { color: #475569; font-style: italic; }
+
     .q-pill {
       transition: background-color 0.14s ease, border-color 0.14s ease;
     }
@@ -242,6 +273,10 @@
     }
   </style>
  </head>
+
+
+
+
  <body>
  <div id="app" class="p-0 sm:p-4 md:p-8 pb-12 sm:pb-10">
 
@@ -275,8 +310,8 @@
             <label class="cursor-pointer">
                 <input type="radio" name="chonDe" value="bai1" class="hidden de-radio" checked>
                 <div class="de-label flex items-center p-3.5 sm:p-4 border-2 border-gray-200 rounded-2xl transition-all w-full bg-white shadow-sm">
-                    <div class="de-icon w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 text-white flex items-center justify-center font-black text-lg mr-3.5 shadow flex-shrink-0">01</div>
-                    <div class="de-text text-gray-800 font-extrabold text-base sm:text-xl tracking-wide leading-snug">BÀI 1: LÀM QUEN VỚI TRÍ TUỆ NHÂN TẠO<br><span class="text-xs font-semibold text-gray-500">Phần I (24 câu) &amp; Phần II (4 câu Đ/S tình huống thực tế)</span></div>
+                    <div class="de-icon w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 text-white flex items-center justify-center font-black text-lg mr-3.5 shadow flex-shrink-0">1</div>
+                    <div class="de-text text-gray-800 font-extrabold text-base sm:text-xl tracking-wide leading-snug">BÀI 1: LÀM QUEN VỚI TRÍ TUỆ NHÂN TẠO<br><span class="text-xs font-semibold text-gray-500">Phần I (24 câu) &amp; Phần II (4 câu Đ/S tình huống AI)</span></div>
                 </div>
             </label>
         </div>
@@ -406,7 +441,7 @@
           <button type="button" onclick="window.goHome()" class="px-3.5 py-2.5 bg-gray-100 text-gray-700 rounded-xl font-bold shadow-sm border border-gray-200 flex items-center gap-1.5 text-sm sm:text-base">🏠 Trang chủ</button>
           <span id="scores-sync-indicator" class="hidden text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1.5 rounded-full border border-blue-200">🔄 Đang đồng bộ...</span>
       </div>
-      <h2 class="text-xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-red-600">🏆 BẢNG XẾP HẠNG</h2>
+      <h2 class="text-xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-red-600">🏆 Bảng xếp hạng</h2>
      </div>
 
      <div id="leaderboard-student-card" class="mb-4 sm:mb-5"></div>
@@ -435,10 +470,19 @@
  </div>
 
   <script>
-    // CẤU HÌNH KẾT NỐI FIREBASE REST API SIÊU NHANH (DỰ ÁN ictspark-f5c65)
-    const DB_NODE_URL = "https://ictspark-f5c65-default-rtdb.asia-southeast1.firebasedatabase.app/bxh_tin12_bai1_ai";
-    const LOCAL_STORAGE_KEY = "local_bxh_tin12_bai1";
-    const CACHE_STORAGE_KEY = "cached_bxh_tin12_bai1";
+    // CẤU HÌNH KẾT NỐI CLOUDFLARE D1 QUA WORKER (BẢO MẬT, TỰ ĐỘNG TÁCH DỮ LIỆU THEO TỪNG FILE BÀI HỌC)
+    const WORKER_D1_URL = "https://api-diem-thi.thithpttin12.workers.dev";
+    function getAutoD1QuizKey() {
+        let path = decodeURIComponent(window.location.pathname || "");
+        path = path.replace(/^\/+|\/+$/g, "").replace(/\.html?$/i, "");
+        if (path && path !== "index") {
+            return path.replace(/[^a-zA-Z0-9_-]+/g, "_");
+        }
+        return "baihoc_bai1";
+    }
+    const D1_QUIZ_KEY = getAutoD1QuizKey();
+    const LOCAL_STORAGE_KEY = "local_bxh_" + D1_QUIZ_KEY;
+    const CACHE_STORAGE_KEY = "cached_bxh_" + D1_QUIZ_KEY;
 
     let currentIdx = 0;
     let reviewReturnTarget = 'result';
@@ -446,44 +490,44 @@
     let isQuizStarted = false;
 
     /*================================================================================================
-      Ý CHÍNH KHOA HỌC THEO SGK TIN HỌC 12 (KẾT NỐI TRI THỨC) — BÀI 1: LÀM QUEN VỚI TRÍ TUỆ NHÂN TẠO
+      Ý CHÍNH KHOA HỌC THEO SGK TIN HỌC 12 (KẾT NỐI TRI THỨC) — PHỤC VỤ AI PHÂN TÍCH ÔN TẬP
     =================================================================================================*/
     const TOPIC_META = {
-        "concept": {
-            "name": "Khái niệm AI & Phân biệt với tự động hoá",
-            "focus": "Hiểu đúng bản chất Trí tuệ nhân tạo và phân biệt hệ thống AI với thiết bị tự động hoá cơ học/cảm biến thuần tuý.",
+        "ai_concept": {
+            "name": "Khái niệm AI và phân biệt AI với tự động hoá thuần tuý",
+            "focus": "Hiểu khái niệm Trí tuệ nhân tạo (AI) và phân biệt rõ AI với các hệ thống tự động hoá cơ học, cảm biến vật lí.",
             "bullets": [
-                "<b>Trí tuệ nhân tạo (AI – Artificial Intelligence)</b> là khả năng của máy tính có thể làm những công việc mang tính trí tuệ của con người như đọc hiểu, tiếng nói, dịch thuật, lái xe hay học và ra quyết định.",
-                "<b>Phân biệt cốt lõi:</b> Hệ thống tự động hoá thuần tuý chỉ lặp lại thao tác cố định (như ấm đun nước tự ngắt bằng rơ-le nhiệt, cửa tự động dùng cảm biến chuyển động, guồng nước quay nhờ dòng chảy), còn hệ thống AI kết hợp các đặc trưng trí tuệ để ra quyết định linh hoạt.",
-                "Các công cụ như máy tìm kiếm, phần mềm dịch máy, kiểm tra lỗi chính tả nâng cao là ứng dụng AI vì chúng phân tích ngữ nghĩa, ngữ cảnh và học từ dữ liệu."
+                "<b>Trí tuệ nhân tạo (AI – Artificial Intelligence):</b> Là khả năng của máy tính có thể thực hiện những công việc mang tính trí tuệ của con người như đọc hiểu, tiếng nói, dịch thuật, lái xe hay khả năng học và ra quyết định.",
+                "<b>Sự khác biệt cốt lõi với tự động hoá thuần tuý:</b> Hệ thống tự động hoá thuần tuý hoạt động lặp đi lặp lại theo khuôn mẫu cố định (như ấm đun nước tự ngắt nhờ rơ-le nhiệt, cửa tự động mở nhờ cảm biến chuyển động, guồng nước quay nhờ động năng dòng chảy), trong khi AI kết hợp các đặc trưng trí tuệ và vận dụng tri thức để ra quyết định linh hoạt.",
+                "<b>Ví dụ nhận diện:</b> Máy tìm kiếm Internet (như Google) là ứng dụng AI vì dùng xử lí ngôn ngữ tự nhiên và học máy để hiểu ý định người dùng và đề xuất kết quả phù hợp nhất."
             ]
         },
-        "features": {
-            "name": "Các đặc trưng cơ bản của Trí tuệ nhân tạo",
-            "focus": "Nhận diện chuẩn 5 đặc trưng trí tuệ (học, suy luận, nhận thức, hiểu ngôn ngữ, giải quyết vấn đề) qua tình huống thực tế.",
+        "ai_features": {
+            "name": "5 đặc trưng cơ bản và 2 loại hình AI (AI hẹp / AI tổng quát)",
+            "focus": "Nhận diện chuẩn xác 5 đặc trưng trí tuệ của AI qua ví dụ thực tế và phân biệt AI hẹp (yếu) với AI tổng quát (mạnh).",
             "bullets": [
-                "<b>Khả năng học:</b> Nắm bắt thông tin từ dữ liệu và điều chỉnh hành vi (VD: YouTube gợi ý video dựa trên lịch sử xem).",
-                "<b>Khả năng suy luận:</b> Vận dụng logic và tri thức để đưa ra quyết định, kết luận (VD: hệ thống chẩn đoán y tế).",
-                "<b>Khả năng nhận thức:</b> Cảm nhận và hiểu biết môi trường xung quanh (VD: xe tự lái dùng radar và camera tránh vật cản).",
-                "<b>Khả năng hiểu ngôn ngữ</b> (xử lí văn bản và tiếng nói như tìm kiếm bằng giọng nói, trợ lí ảo) và <b>Khả năng giải quyết vấn đề</b> (tìm giải pháp cho tình huống phức tạp như dự báo thời tiết). Mọi ứng dụng AI đều kết hợp các đặc trưng này ở các mức độ khác nhau."
+                "<b>5 đặc trưng cơ bản của AI:</b> (1) <b>Khả năng học</b> (gợi ý video YouTube theo lịch sử xem); (2) <b>Khả năng suy luận</b> (chẩn đoán y tế dựa trên logic và tri thức); (3) <b>Khả năng nhận thức</b> (xe tự lái dùng radar, camera tránh vật cản); (4) <b>Khả năng hiểu ngôn ngữ</b> (xử lí truy vấn văn bản, giọng nói); (5) <b>Khả năng giải quyết vấn đề</b> (dự báo thời tiết).",
+                "<b>Ứng dụng dịch máy &amp; kiểm tra lỗi chính tả là AI:</b> Vì cần phân tích cấu trúc câu, ngữ pháp, ngữ nghĩa và suy luận theo ngữ cảnh chứ không chỉ so khớp từ điển cố định.",
+                "<b>Phân loại theo chức năng:</b> <b>AI hẹp (AI yếu)</b> thiết kế cho một nhiệm vụ cụ thể (chơi cờ, nhận dạng khuôn mặt); <b>AI tổng quát (AI mạnh)</b> có thể tự học, tự thích nghi làm nhiều công việc như con người và hiện vẫn là mục tiêu dài hạn."
             ]
         },
-        "types": {
-            "name": "Phân loại Trí tuệ nhân tạo (AI hẹp & AI tổng quát)",
-            "focus": "Phân biệt rõ chức năng, phạm vi nhiệm vụ của AI hẹp (AI yếu) và mục tiêu dài hạn AI tổng quát (AI mạnh).",
+        "ai_apps": {
+            "name": "Một số ứng dụng tiêu biểu của Trí tuệ nhân tạo",
+            "focus": "Nắm rõ chức năng, đặc điểm của MYCIN, Robot Asimo, Google Translator, nhận dạng khuôn mặt, nhận dạng chữ viết tay và trợ lí ảo.",
             "bullets": [
-                "<b>AI hẹp (AI yếu):</b> Được thiết kế để thực hiện một nhiệm vụ cụ thể (chơi cờ, nhận dạng khuôn mặt, dịch máy, trợ lí ảo...). Phần lớn ứng dụng AI hiện nay thuộc nhóm này.",
-                "<b>AI tổng quát (AI mạnh):</b> Có khả năng tự học, tự thích nghi và thực hiện nhiều công việc giống như con người. Hiện nay đây vẫn là mục tiêu dài hạn của giới khoa học."
+                "<b>Hệ chuyên gia MYCIN (Stanford, 1972):</b> Dùng cơ sở tri thức khoảng 600 luật suy diễn để chẩn đoán vi khuẩn nhiễm trùng máu và đề xuất kháng sinh (tuy chưa dùng Học máy hiện đại nhưng là bước tiến quan trọng của AI).",
+                "<b>Robot Asimo (Honda, 2000):</b> Một trong những robot hình người đầu tiên tích hợp AI giúp di chuyển thăng bằng, nhận dạng hình ảnh/khuôn mặt và hiểu ngôn ngữ tự nhiên.",
+                "<b>Google Translator &amp; Nhận dạng:</b> Google Translator xử lí đa dạng đầu vào (văn bản, tệp, trang web, ảnh chụp), tự phát hiện ngôn ngữ; <b>Nhận dạng khuôn mặt</b> giúp mở khoá, xác minh danh tính, kiểm tra an ninh, tự gắn thẻ ảnh; <b>Nhận dạng chữ viết tay</b> hỗ trợ tự động hoá nhập liệu, xử lí hoá đơn và xác minh chữ kí điện tử.",
+                "<b>Trợ lí ảo:</b> Xử lí yêu cầu qua văn bản hoặc giọng nói như Google Assistant, Siri (Apple), Bixby (Samsung), Cortana (Microsoft)."
             ]
         },
-        "apps": {
-            "name": "Các ứng dụng điển hình của AI trong thực tế",
-            "focus": "Nắm vững các mốc tiêu biểu (MYCIN, Asimo) và cơ chế ứng dụng AI trong dịch thuật, nhận dạng, trợ lí ảo, y tế, tài chính.",
+        "ai_practice": {
+            "name": "Ứng dụng AI thực tiễn, cơ chế trợ lí ảo và kĩ năng tìm kiếm thông tin",
+            "focus": "Hiểu ứng dụng AI đa ngành (Y tế, Tài chính, Giao thông, Sản xuất), quy trình hoạt động trợ lí ảo và kĩ năng số tìm kiếm.",
             "bullets": [
-                "<b>Hệ chuyên gia MYCIN (1972 – ĐH Stanford):</b> Hỗ trợ y học với khoảng 600 luật suy diễn để chẩn đoán vi khuẩn gây nhiễm trùng máu và đề xuất kháng sinh (chưa dùng Học máy hiện đại).",
-                "<b>Robot Asimo (2000 – Honda):</b> Robot hình người tích hợp AI giúp di chuyển thăng bằng, nhận dạng hình ảnh, khuôn mặt và hiểu ngôn ngữ tự nhiên.",
-                "<b>Google Translator:</b> Dịch văn bản, tệp tin, trang web và hình ảnh; tự động phát hiện ngôn ngữ, nhận văn bản từ ảnh chụp và phiên dịch tức thời.",
-                "<b>Các ứng dụng phổ biến khác:</b> Nhận dạng khuôn mặt (mở khoá, an ninh, gắn thẻ ảnh), nhận dạng chữ viết tay (nhập liệu, xử lí hoá đơn, xác minh chữ kí điện tử), trợ lí ảo (Siri, Google Assistant, Bixby, Cortana, Alexa) và AI trong y tế, tài chính, giao thông, sản xuất."
+                "<b>AI trong đời sống đa lĩnh vực:</b> Y tế (phân tích X-quang, MRI phát hiện sớm khối u); Tài chính (phát hiện giao dịch gian lận ngân hàng); Giao thông (điều hướng tránh tắc đường, xe tự lái); Sản xuất (robot kiểm tra chất lượng linh kiện).",
+                "<b>Cơ chế hoạt động trợ lí ảo:</b> Kích hoạt bằng giọng nói/thao tác → chuyển giọng nói thành văn bản và phân tích ngữ nghĩa → tìm kiếm hoặc gửi lệnh thực thi → chuyển kết quả thành giọng nói hoặc hiển thị.",
+                "<b>Khả năng của trợ lí ảo hiện đại &amp; Kĩ năng số:</b> Quản lí nhà thông minh (Siri, Alexa), tích hợp sâu hệ điều hành (Cortana, Siri), hỗ trợ mua sắm/giải trí và cá nhân hoá theo giọng nói. Khi tìm hiểu công nghệ, nên dùng <b>từ khoá rõ ràng kết hợp tên tiếng Anh</b> để tìm được nguồn uy tín."
             ]
         }
     };
@@ -497,395 +541,395 @@
             "id": "1_1",
             "num": 1,
             "type": "single",
-            "topic": "concept",
-            "question": "Câu 1. Theo cách hiểu thông thường, Trí tuệ nhân tạo (AI) là gì?",
+            "topic": "ai_concept",
+            "question": "Câu 1. Thuật ngữ <code class=\"code-inline\">AI</code> trong lĩnh vực Tin học là viết tắt của cụm từ tiếng Anh nào sau đây?",
             "options": [
-                "Khả năng máy móc thực hiện lặp đi lặp lại một thao tác cơ học cố định.",
-                "Khả năng của máy tính làm những công việc mang tính trí tuệ của con người.",
-                "Hệ thống thiết bị điện tử hoạt động tự động nhờ các cảm biến nhiệt và quang.",
-                "Mạng lưới máy tính kết nối toàn cầu dùng để lưu trữ và truyền tải dữ liệu."
+                "Automatic Information.",
+                "Advanced Internet.",
+                "Artificial Intelligence.",
+                "Applied Informatics."
             ],
-            "correct": 1,
-            "explanation": "Theo cách hiểu thông thường, AI là <b>khả năng của máy tính có thể làm những công việc mang tính trí tuệ của con người</b> như đọc hiểu, tiếng nói, dịch thuật, lái xe hay học và ra quyết định."
+            "correct": 2,
+            "explanation": "<b>AI</b> là viết tắt của <i>Artificial Intelligence</i> (Trí tuệ nhân tạo)."
         },
         {
             "id": "1_2",
             "num": 2,
             "type": "single",
-            "topic": "concept",
-            "question": "Câu 2. Thuật ngữ AI là viết tắt của cụm từ tiếng Anh nào sau đây?",
+            "topic": "ai_concept",
+            "question": "Câu 2. Theo cách hiểu thông thường, Trí tuệ nhân tạo (AI) được định nghĩa như thế nào?",
             "options": [
-                "Artificial Intelligence",
-                "Automated Information",
-                "Applied Informatics",
-                "Advanced Integration"
+                "Là khả năng của máy tính có thể làm những công việc mang tính trí tuệ của con người như đọc hiểu, tiếng nói, dịch thuật, lái xe hay học và ra quyết định.",
+                "Là bất kì thiết bị cơ khí hay điện tử nào có thể tự động hoạt động mà không cần con người bật công tắc.",
+                "Là một phần mềm soạn thảo văn bản trơn chỉ dùng để gõ và lưu trữ dữ liệu cố định.",
+                "Là hệ thống dây cáp mạng kết nối các máy tính trên toàn thế giới."
             ],
             "correct": 0,
-            "explanation": "AI là viết tắt của <b>Artificial Intelligence</b>, nghĩa là Trí tuệ nhân tạo."
+            "explanation": "<b>AI</b> là khả năng của máy tính thực hiện những công việc mang tính trí tuệ của con người như đọc hiểu, xử lí tiếng nói, dịch thuật, lái xe, học và ra quyết định."
         },
         {
             "id": "1_3",
             "num": 3,
             "type": "single",
-            "topic": "concept",
-            "question": "Câu 3. Trong các ví dụ dưới đây, trường hợp nào KHÔNG được coi là ứng dụng của Trí tuệ nhân tạo?",
+            "topic": "ai_concept",
+            "question": "Câu 3. Trong các trường hợp sau đây, trường hợp nào ĐƯỢC coi là ứng dụng của Trí tuệ nhân tạo (AI)?",
             "options": [
-                "Tìm kiếm thông tin trên Internet nhờ máy tìm kiếm.",
-                "Mở khoá điện thoại thông minh bằng nhận dạng khuôn mặt.",
-                "Ấm đun nước tự động ngắt điện khi nước đã sôi.",
-                "Hệ thống đề xuất video trên YouTube theo sở thích người dùng."
+                "Ấm đun nước tự ngắt điện khi nước sôi.",
+                "Cửa ra vào ở siêu thị tự động mở khi có người tới gần.",
+                "Những guồng nước (bánh xe nước) tự động quay nhờ dòng chảy từ khe suối.",
+                "Tìm kiếm thông tin trên Internet nhờ máy tìm kiếm (như Google)."
             ],
-            "correct": 2,
-            "explanation": "Ấm đun nước tự ngắt điện hoạt động nhờ <b>rơ-le nhiệt dựa trên tính chất vật lí</b> (sự giãn nở vì nhiệt của kim loại), không xử lí thông tin hay có khả năng học, suy luận nên không phải AI."
+            "correct": 3,
+            "explanation": "Máy tìm kiếm Internet sử dụng kĩ thuật xử lí ngôn ngữ tự nhiên và học máy để hiểu ý định người dùng và đề xuất kết quả liên quan nhất; ba trường hợp còn lại chỉ là tự động hoá cơ học hoặc cảm biến vật lí thuần tuý."
         },
         {
             "id": "1_4",
             "num": 4,
             "type": "single",
-            "topic": "concept",
-            "question": "Câu 4. Vì sao cửa ra vào tự động ở siêu thị mở khi có người bước đến gần KHÔNG được coi là ứng dụng của AI?",
+            "topic": "ai_concept",
+            "question": "Câu 4. Vì sao ấm đun nước tự ngắt điện khi nước sôi KHÔNG được coi là một ứng dụng của AI?",
             "options": [
-                "Vì cửa chỉ hoạt động được vào ban ngày khi có đủ ánh sáng tự nhiên.",
-                "Vì cửa hoàn toàn không sử dụng nguồn điện hay bất kì mạch điều khiển nào.",
-                "Vì cửa chỉ phục vụ người đi bộ mà không nhận diện được hàng hoá mang theo.",
-                "Vì cửa chỉ dùng cảm biến vật lí và thực thi lệnh đóng mở cố định, không học hay suy luận."
+                "Vì ấm đun nước không có màn hình hiển thị kết quả.",
+                "Vì ấm chỉ dùng rơ-le nhiệt ngắt điện dựa trên tính chất vật lí (sự giãn nở vì nhiệt của kim loại), không liên quan đến xử lí thông tin hay khả năng học, suy luận.",
+                "Vì ấm đun nước chỉ hoạt động được khi có kết nối mạng Internet.",
+                "Vì ấm đun nước thuộc loại AI tổng quát chứ không phải AI ứng dụng."
             ],
-            "correct": 3,
-            "explanation": "Cửa tự động dùng cảm biến chuyển động (hồng ngoại, radar) để nhận tín hiệu vật lí và <b>thực thi lệnh đóng/mở cố định</b>, không nhận dạng danh tính hay ra quyết định linh hoạt."
+            "correct": 1,
+            "explanation": "Ấm đun nước tự ngắt hoạt động thuần tuý nhờ tính chất vật lí giãn nở vì nhiệt của rơ-le nhiệt, không có khả năng xử lí thông tin, học hay suy luận."
         },
         {
             "id": "1_5",
             "num": 5,
             "type": "single",
-            "topic": "concept",
-            "question": "Câu 5. Guồng nước (bánh xe nước) tự động quay dẫn nước từ khe suối đi xa không phải là AI vì nó hoạt động dựa trên yếu tố nào?",
+            "topic": "ai_concept",
+            "question": "Câu 5. Điểm khác biệt cốt lõi giữa hệ thống Trí tuệ nhân tạo (AI) và hệ thống tự động hoá thuần tuý là gì?",
             "options": [
-                "Các cảm biến hồng ngoại gắn dọc theo máng dẫn nước.",
-                "Động năng tự nhiên của dòng chảy làm quay bánh xe nước.",
-                "Hệ thống luật suy diễn được lập trình sẵn trong trục quay.",
-                "Mạng lưới máy chủ tính toán lưu lượng nước từ xa."
+                "Hệ thống tự động hoá thường thực hiện lặp đi lặp lại thao tác theo khuôn mẫu cố định, còn AI kết hợp các đặc trưng trí tuệ và vận dụng tri thức để ra quyết định linh hoạt.",
+                "Hệ thống AI không bao giờ cần đến dữ liệu đầu vào, còn tự động hoá luôn cần dữ liệu lớn.",
+                "Hệ thống tự động hoá có khả năng tự học nhanh hơn hệ thống AI.",
+                "Hệ thống AI chỉ chạy bằng cơ năng, còn hệ thống tự động hoá chỉ chạy bằng điện năng."
             ],
-            "correct": 1,
-            "explanation": "Guồng nước quay hoàn toàn nhờ <b>động năng tự nhiên của dòng chảy</b>, chỉ là cơ cấu cơ học thuần tuý, không liên quan đến trí tuệ nhân tạo."
+            "correct": 0,
+            "explanation": "Sự kết hợp ở các mức độ khác nhau của các đặc trưng trí tuệ (học, suy luận, nhận thức...) giúp AI ra quyết định linh hoạt, khác hẳn tự động hoá thuần tuý vốn chỉ lặp lại thao tác cố định."
         },
         {
             "id": "1_6",
             "num": 6,
             "type": "single",
-            "topic": "concept",
-            "question": "Câu 6. Điểm khác biệt cốt lõi giữa hệ thống AI và hệ thống tự động hoá thuần tuý là gì?",
+            "topic": "ai_concept",
+            "question": "Câu 6. Vì sao cửa ra vào tự động mở khi có người tới gần ở siêu thị, văn phòng không phải là ứng dụng của AI?",
             "options": [
-                "Hệ thống AI kết hợp các đặc trưng trí tuệ để ra quyết định linh hoạt, còn tự động hoá lặp lại khuôn mẫu cố định.",
-                "Hệ thống AI luôn phải có hình dáng giống con người, còn hệ thống tự động hoá có dạng hình hộp.",
-                "Hệ thống AI chỉ chạy trên điện thoại thông minh, còn hệ thống tự động hoá chỉ dùng trong nhà máy.",
-                "Hệ thống AI không cần đến dữ liệu đầu vào, còn hệ thống tự động hoá phải thu thập dữ liệu khổng lồ."
+                "Vì cửa chỉ mở được vào ban ngày và không hoạt động ban đêm.",
+                "Vì cửa hoàn toàn sử dụng sức đẩy của dòng nước tự nhiên.",
+                "Vì cửa chỉ dùng cảm biến chuyển động (hồng ngoại, radar) nhận tín hiệu vật lí và thực thi lệnh đóng/mở cố định, không nhận dạng danh tính hay ra quyết định linh hoạt.",
+                "Vì cửa không có động cơ điện hỗ trợ."
             ],
-            "correct": 0,
-            "explanation": "Hệ thống tự động hoá thuần tuý hoạt động lặp đi lặp lại theo <b>khuôn mẫu cố định</b>, trong khi hệ thống AI vận dụng tri thức và các đặc trưng trí tuệ để <b>ra quyết định linh hoạt</b>."
+            "correct": 2,
+            "explanation": "Cửa tự động siêu thị chỉ dựa vào cảm biến chuyển động (hồng ngoại, radar) để thực hiện lệnh đóng/mở cố định khi nhận tín hiệu vật lí, không có năng lực trí tuệ như AI."
         },
         {
             "id": "1_7",
             "num": 7,
             "type": "single",
-            "topic": "features",
-            "question": "Câu 7. Đặc trưng \"Khả năng học\" của Trí tuệ nhân tạo được hiểu như thế nào?",
+            "topic": "ai_features",
+            "question": "Câu 7. Năm đặc trưng cơ bản của Trí tuệ nhân tạo (AI) bao gồm những khả năng nào sau đây?",
             "options": [
-                "Cảm nhận và nhận biết các vật cản trong môi trường xung quanh qua camera.",
-                "Chuyển đổi văn bản tiếng Việt sang tiếng nước ngoài theo đúng ngữ pháp.",
-                "Nắm bắt thông tin từ dữ liệu và tự điều chỉnh hành vi cho phù hợp hơn.",
-                "Thực hiện chính xác thao tác đóng ngắt mạch điện khi nhiệt độ tăng cao."
+                "Tính toán nhanh, lưu trữ lớn, truyền tin xa, in ấn đẹp và bảo mật cao.",
+                "Tự động bật tắt, chịu nhiệt tốt, tiết kiệm điện, chống nước và phát sáng.",
+                "Gõ văn bản, vẽ biểu đồ, tạo bảng tính, trình chiếu và gửi thư điện tử.",
+                "Khả năng học, khả năng suy luận, khả năng nhận thức, khả năng hiểu ngôn ngữ và khả năng giải quyết vấn đề."
             ],
-            "correct": 2,
-            "explanation": "<b>Khả năng học</b> của AI là khả năng <b>nắm bắt thông tin từ dữ liệu và điều chỉnh hành vi</b> dựa trên dữ liệu đã thu nhận."
+            "correct": 3,
+            "explanation": "Năm đặc trưng cơ bản của AI gồm: <b>khả năng học, khả năng suy luận, khả năng nhận thức, khả năng hiểu ngôn ngữ và khả năng giải quyết vấn đề</b>."
         },
         {
             "id": "1_8",
             "num": 8,
             "type": "single",
-            "topic": "features",
-            "question": "Câu 8. Hệ thống gợi ý video trên YouTube, TikTok tự động đề xuất nội dung dựa trên lịch sử xem của người dùng minh hoạ rõ nhất cho đặc trưng nào của AI?",
+            "topic": "ai_features",
+            "question": "Câu 8. Hệ thống gợi ý video trên YouTube tự động đề xuất nội dung mới dựa trên lịch sử xem của người dùng là ví dụ minh hoạ cho đặc trưng nào của AI?",
             "options": [
-                "Khả năng nhận thức môi trường.",
-                "Khả năng hiểu ngôn ngữ tự nhiên.",
-                "Khả năng di chuyển thăng bằng.",
-                "Khả năng học từ dữ liệu."
+                "Khả năng nhận thức môi trường vật lí.",
+                "Khả năng học (nắm bắt thông tin từ dữ liệu và điều chỉnh hành vi).",
+                "Khả năng tự động hoá cơ học.",
+                "Khả năng nhận dạng chữ viết tay."
             ],
-            "correct": 3,
-            "explanation": "Hệ thống gợi ý video phân tích lịch sử xem (dữ liệu tương tác) để điều chỉnh danh sách đề xuất phù hợp với từng người, thể hiện rõ <b>khả năng học</b> của AI."
+            "correct": 1,
+            "explanation": "Việc nắm bắt thông tin từ dữ liệu lịch sử xem để điều chỉnh đề xuất phù hợp với từng người dùng thể hiện đặc trưng <b>khả năng học</b> của AI."
         },
         {
             "id": "1_9",
             "num": 9,
             "type": "single",
-            "topic": "features",
-            "question": "Câu 9. Đặc trưng nào của AI cho phép hệ thống vận dụng logic và tri thức để đưa ra quyết định hoặc kết luận (như hệ thống chẩn đoán y tế)?",
+            "topic": "ai_features",
+            "question": "Câu 9. Đặc trưng <b>\"khả năng suy luận\"</b> của AI được mô tả chính xác nhất là gì?",
             "options": [
-                "Khả năng suy luận.",
-                "Khả năng nhận thức.",
-                "Khả năng học máy.",
-                "Khả năng hiểu ngôn ngữ."
+                "Vận dụng logic và tri thức để đưa ra quyết định hoặc kết luận (ví dụ: hệ thống chẩn đoán y tế).",
+                "Cảm nhận nhiệt độ và độ ẩm bằng cảm biến cơ học đơn thuần.",
+                "Chỉ ghi nhớ nguyên văn các đoạn văn bản mà không phân tích ý nghĩa.",
+                "Tự động phát lại các đoạn video theo thứ tự từ đầu đến cuối."
             ],
             "correct": 0,
-            "explanation": "<b>Khả năng suy luận</b> là khả năng vận dụng logic và tri thức để đưa ra quyết định, kết luận (ví dụ: hệ thống chẩn đoán y tế)."
+            "explanation": "<b>Khả năng suy luận</b> là việc hệ thống AI vận dụng logic và tri thức đã có để đưa ra các kết luận hoặc quyết định phù hợp (như hỗ trợ chẩn đoán y tế)."
         },
         {
             "id": "1_10",
             "num": 10,
             "type": "single",
-            "topic": "features",
-            "question": "Câu 10. Xe tự lái sử dụng radar và camera để cảm nhận môi trường xung quanh và kịp thời tránh vật cản thể hiện rõ nhất đặc trưng nào của AI?",
+            "topic": "ai_features",
+            "question": "Câu 10. Xe tự lái sử dụng hệ thống radar và camera để cảm nhận môi trường xung quanh và tự động tránh vật cản thể hiện rõ đặc trưng nào của AI?",
             "options": [
-                "Khả năng hiểu ngôn ngữ.",
-                "Khả năng nhận thức.",
-                "Khả năng suy luận logic.",
-                "Khả năng dịch thuật tự động."
+                "Khả năng dịch thuật ngôn ngữ.",
+                "Khả năng kiểm tra lỗi chính tả.",
+                "Khả năng nhận thức (cảm nhận và hiểu biết môi trường xung quanh).",
+                "Khả năng nhận dạng chữ kí điện tử."
             ],
-            "correct": 1,
-            "explanation": "<b>Khả năng nhận thức</b> giúp hệ thống AI cảm nhận và hiểu biết môi trường xung quanh (như xe tự lái dùng radar và camera để phát hiện và tránh vật cản)."
+            "correct": 2,
+            "explanation": "Sử dụng radar và camera để thu nhận, hiểu biết môi trường xung quanh nhằm tránh vật cản là ví dụ tiêu biểu cho đặc trưng <b>khả năng nhận thức</b> của AI."
         },
         {
             "id": "1_11",
             "num": 11,
             "type": "single",
-            "topic": "features",
-            "question": "Câu 11. Việc máy tìm kiếm tiếp nhận và xử lí chính xác câu truy vấn bằng giọng nói của người dùng thể hiện rõ nhất đặc trưng nào của AI?",
+            "topic": "ai_features",
+            "question": "Câu 11. Mô hình dự báo thời tiết phân tích lượng lớn thông tin khí tượng thu nhận được để đưa ra bản tin dự báo cho những ngày tới là ví dụ cho đặc trưng nào của AI?",
             "options": [
-                "Khả năng nhận thức vật cản.",
-                "Khả năng dự báo thời tiết.",
-                "Khả năng điều khiển cơ học.",
-                "Khả năng hiểu ngôn ngữ."
+                "Khả năng hiểu ngôn ngữ tự nhiên.",
+                "Khả năng nhận dạng khuôn mặt.",
+                "Khả năng tự động hoá cơ học.",
+                "Khả năng giải quyết vấn đề (tìm cách giải quyết tình huống phức tạp dựa trên thông tin thu nhận được)."
             ],
             "correct": 3,
-            "explanation": "Xử lí ngôn ngữ tự nhiên ở cả dạng văn bản và tiếng nói (như truy vấn tìm kiếm bằng giọng nói) là biểu hiện của <b>khả năng hiểu ngôn ngữ</b>."
+            "explanation": "Xử lí bài toán phức tạp từ dữ liệu thu nhận để đưa ra dự báo thời tiết cho những ngày tới minh hoạ cho đặc trưng <b>khả năng giải quyết vấn đề</b>."
         },
         {
             "id": "1_12",
             "num": 12,
             "type": "single",
-            "topic": "features",
-            "question": "Câu 12. Mô hình dự báo thời tiết xử lí lượng thông tin phức tạp thu nhận được để đưa ra bản tin cho những ngày tới minh hoạ cho đặc trưng nào của AI?",
+            "topic": "ai_features",
+            "question": "Câu 12. Máy tìm kiếm tiếp nhận và xử lí chính xác các truy vấn của người dùng bằng giọng nói hoặc văn bản thể hiện trực tiếp đặc trưng nào của AI?",
             "options": [
-                "Khả năng nhận dạng khuôn mặt.",
-                "Khả năng hiểu ngôn ngữ tự nhiên.",
-                "Khả năng giải quyết vấn đề.",
-                "Khả năng nhận dạng chữ viết tay."
+                "Khả năng giữ thăng bằng khi di chuyển.",
+                "Khả năng hiểu ngôn ngữ (xử lí ngôn ngữ tự nhiên dưới dạng văn bản và tiếng nói).",
+                "Khả năng kiểm tra chất lượng linh kiện cơ khí.",
+                "Khả năng điều khiển nhiệt độ bằng rơ-le."
             ],
-            "correct": 2,
-            "explanation": "<b>Khả năng giải quyết vấn đề</b> là việc tìm cách xử lí các tình huống phức tạp dựa trên thông tin thu nhận được, ví dụ như mô hình dự báo thời tiết."
+            "correct": 1,
+            "explanation": "Xử lí ngôn ngữ tự nhiên (gồm văn bản và tiếng nói) để hiểu truy vấn của người dùng là biểu hiện trực tiếp của đặc trưng <b>khả năng hiểu ngôn ngữ</b>."
         },
         {
             "id": "1_13",
             "num": 13,
             "type": "single",
-            "topic": "features",
-            "question": "Câu 13. Vì sao các phần mềm kiểm tra lỗi chính tả hiện đại được coi là ứng dụng của AI?",
+            "topic": "ai_features",
+            "question": "Câu 13. Xét về mặt chức năng, Trí tuệ nhân tạo (AI) thường được chia thành hai loại chính nào sau đây?",
             "options": [
-                "Vì phần mềm chỉ đếm số lượng kí tự trong từng đoạn văn bản.",
-                "Vì phần mềm phân tích cấu trúc câu, ngữ pháp và ngữ cảnh để phát hiện lỗi phức tạp.",
-                "Vì phần mềm tự động đổi phông chữ và căn lề đều hai bên cho tài liệu.",
-                "Vì phần mềm chỉ so sánh đơn thuần từng từ với bảng chữ cái có sẵn."
+                "AI hẹp (AI yếu) và AI tổng quát (AI mạnh).",
+                "AI cơ học và AI vật lí.",
+                "AI văn bản và AI hình ảnh.",
+                "AI trực tuyến và AI ngoại tuyến."
             ],
-            "correct": 1,
-            "explanation": "Phần mềm kiểm tra lỗi chính tả hiện đại không chỉ dò từ điển mà còn <b>phân tích cấu trúc câu, ngữ pháp, ngữ cảnh</b> (thể hiện khả năng suy luận và hiểu ngôn ngữ) để sửa lỗi chính xác."
+            "correct": 0,
+            "explanation": "Về mặt chức năng, AI được chia thành 2 loại chính là <b>AI hẹp (AI yếu)</b> và <b>AI tổng quát (AI mạnh)</b>."
         },
         {
             "id": "1_14",
             "num": 14,
             "type": "single",
-            "topic": "types",
-            "question": "Câu 14. Xét về mặt chức năng, Trí tuệ nhân tạo (AI) thường được chia thành hai loại chính nào?",
+            "topic": "ai_features",
+            "question": "Câu 14. Phát biểu nào sau đây là ĐÚNG khi phân biệt <b>AI hẹp (AI yếu)</b> và <b>AI tổng quát (AI mạnh)</b>?",
             "options": [
-                "AI hẹp (AI yếu) và AI tổng quát (AI mạnh).",
-                "AI cơ học (AI cứng) và AI cảm biến (AI mềm).",
-                "AI trực tuyến và AI ngoại tuyến.",
-                "AI văn bản và AI hình ảnh."
+                "AI tổng quát đã được triển khai phổ biến trên mọi điện thoại thông minh hiện nay.",
+                "AI hẹp có khả năng tự học và làm tốt mọi công việc khác nhau giống hệt con người.",
+                "AI hẹp được thiết kế để thực hiện một nhiệm vụ cụ thể (như chơi cờ, nhận dạng khuôn mặt); còn AI tổng quát có khả năng tự học, tự thích nghi làm nhiều việc như con người và vẫn là mục tiêu dài hạn.",
+                "AI hẹp không có bất kì đặc trưng nào của Trí tuệ nhân tạo."
             ],
-            "correct": 0,
-            "explanation": "Về chức năng, AI được chia thành hai loại chính là <b>AI hẹp (AI yếu)</b> và <b>AI tổng quát (AI mạnh)</b>."
+            "correct": 2,
+            "explanation": "Các ứng dụng thực tế hiện nay thuộc nhóm <b>AI hẹp (AI yếu)</b> giải quyết nhiệm vụ chuyên biệt; còn <b>AI tổng quát (AI mạnh)</b> vẫn là mục tiêu dài hạn của giới khoa học."
         },
         {
             "id": "1_15",
             "num": 15,
             "type": "single",
-            "topic": "types",
-            "question": "Câu 15. Phát biểu nào sau đây mô tả đúng về AI hẹp (AI yếu)?",
+            "topic": "ai_apps",
+            "question": "Câu 15. Hệ chuyên gia <code class=\"code-inline\">MYCIN</code> (phát triển tại Đại học Stanford, Mỹ từ năm 1972) được xây dựng nhằm phục vụ mục đích gì?",
             "options": [
-                "Có khả năng tự học, tự thích nghi và làm được mọi công việc như con người.",
-                "Là loại AI chưa từng được ứng dụng vào bất kì sản phẩm thực tế nào.",
-                "Được thiết kế để thực hiện tốt một nhiệm vụ cụ thể như chơi cờ hay nhận dạng khuôn mặt.",
-                "Chỉ hoạt động trên siêu máy tính và không thể cài đặt lên điện thoại."
+                "Điều khiển xe tự lái trên đường cao tốc.",
+                "Phiên dịch tức thời các trang web đa ngôn ngữ.",
+                "Phát hiện giao dịch gian lận trong ngân hàng.",
+                "Hỗ trợ y học bằng khoảng 600 luật suy diễn để chẩn đoán vi khuẩn gây nhiễm trùng máu và đề xuất kháng sinh."
             ],
-            "correct": 2,
-            "explanation": "<b>AI hẹp (AI yếu)</b> được thiết kế để thực hiện <b>một nhiệm vụ cụ thể</b> (ví dụ: chơi cờ, nhận dạng khuôn mặt, dịch thuật...)."
+            "correct": 3,
+            "explanation": "<b>MYCIN</b> là hệ chuyên gia y học tại Đại học Stanford (1972), dùng cơ sở tri thức khoảng <b>600 luật suy diễn</b> để chẩn đoán vi khuẩn nhiễm trùng máu và đề xuất loại kháng sinh phù hợp."
         },
         {
             "id": "1_16",
             "num": 16,
             "type": "single",
-            "topic": "types",
-            "question": "Câu 16. Nhận định nào sau đây là đúng khi nói về AI tổng quát (AI mạnh)?",
+            "topic": "ai_apps",
+            "question": "Câu 16. Nhận định nào sau đây là ĐÚNG về vai trò lịch sử của hệ chuyên gia <code class=\"code-inline\">MYCIN</code>?",
             "options": [
-                "Đã được tích hợp đầy đủ trong tất cả các trợ lí ảo trên điện thoại hiện nay.",
-                "Chỉ có thể giải quyết duy nhất một bài toán cố định đã được lập trình sẵn.",
-                "Chính là tên gọi khác của hệ chuyên gia MYCIN ra đời năm 1972.",
-                "Có khả năng tự học, tự thích nghi làm nhiều việc như người và vẫn là mục tiêu dài hạn."
+                "MYCIN là hệ thống đầu tiên ứng dụng mạng nơ-ron học sâu trên điện thoại.",
+                "Mặc dù không sử dụng kĩ thuật Học máy hiện đại, MYCIN vẫn được coi là một bước tiến quan trọng của Trí tuệ nhân tạo.",
+                "MYCIN là một robot hình người biết giữ thăng bằng khi leo cầu thang.",
+                "MYCIN không được xếp vào lĩnh vực AI vì chỉ dùng trong bệnh viện."
             ],
-            "correct": 3,
-            "explanation": "<b>AI tổng quát (AI mạnh)</b> có khả năng tự học, tự thích nghi và thực hiện nhiều công việc giống con người; hiện nay đây <b>vẫn là mục tiêu dài hạn</b> của giới khoa học."
+            "correct": 1,
+            "explanation": "Dù chưa sử dụng kĩ thuật Học máy (Machine Learning) hiện đại, MYCIN vẫn là <b>bước tiến quan trọng của AI</b> nhờ vận dụng cơ sở tri thức và luật suy diễn."
         },
         {
             "id": "1_17",
             "num": 17,
             "type": "single",
-            "topic": "apps",
-            "question": "Câu 17. Hệ chuyên gia MYCIN được phát triển tại Đại học Stanford (Mỹ) từ năm 1972 nhằm hỗ trợ lĩnh vực nào?",
+            "topic": "ai_apps",
+            "question": "Câu 17. Robot hình người <code class=\"code-inline\">Asimo</code> (ra mắt năm 2000 bởi hãng Honda) tích hợp những công nghệ AI nổi bật nào?",
             "options": [
-                "Y học, giúp chẩn đoán vi khuẩn gây nhiễm trùng máu và đề xuất kháng sinh.",
-                "Giao thông, giúp điều phối đèn tín hiệu và dẫn đường tránh kẹt xe.",
-                "Tài chính, giúp phát hiện các giao dịch thẻ tín dụng gian lận.",
-                "Giáo dục, giúp chấm bài tự luận và dịch giáo trình đa ngôn ngữ."
+                "Điều khiển di chuyển thăng bằng, nhận dạng hình ảnh, khuôn mặt và hiểu ngôn ngữ tự nhiên.",
+                "Chẩn đoán nhiễm trùng máu và kê đơn thuốc kháng sinh.",
+                "Dự báo thời tiết toàn cầu và phân tích ảnh chụp X-quang.",
+                "Tự động soát lỗi chính tả văn bản trong Microsoft Word."
             ],
             "correct": 0,
-            "explanation": "<b>MYCIN</b> là hệ chuyên gia hỗ trợ <b>y học</b> ra đời năm 1972 tại Đại học Stanford, giúp chẩn đoán vi khuẩn gây nhiễm trùng máu và đề xuất kháng sinh phù hợp."
+            "explanation": "<b>Robot Asimo</b> (Honda, 2000) là một trong những robot hình người đầu tiên tích hợp AI cho phép di chuyển thăng bằng, nhận dạng hình ảnh/khuôn mặt và hiểu ngôn ngữ tự nhiên."
         },
         {
             "id": "1_18",
             "num": 18,
             "type": "single",
-            "topic": "apps",
-            "question": "Câu 18. Đặc điểm nổi bật về cơ chế hoạt động của hệ chuyên gia MYCIN là gì?",
+            "topic": "ai_apps",
+            "question": "Câu 18. Công cụ dịch thuật <code class=\"code-inline\">Google Translator</code> có khả năng xử lí đa dạng những loại đầu vào nào sau đây?",
             "options": [
-                "Sử dụng camera 3D để chụp và phân tích hình ảnh MRI toàn thân.",
-                "Hoạt động hoàn toàn nhờ mô hình Học máy sâu trên dữ liệu mạng xã hội.",
-                "Sử dụng hệ thống cơ sở tri thức gồm khoảng 600 luật suy diễn dù chưa dùng Học máy hiện đại.",
-                "Chỉ có nhiệm vụ lưu trữ hồ sơ bệnh án mà không đưa ra gợi ý điều trị."
+                "Chỉ dịch được từng từ đơn lẻ gõ từ bàn phím.",
+                "Chỉ dịch được tệp văn bản <code class=\"code-inline\">.txt</code>, không dịch được ảnh chụp.",
+                "Văn bản, tệp tin, trang web và hình ảnh (nhận ra văn bản từ ảnh chụp, tự động phát hiện ngôn ngữ).",
+                "Chỉ chuyển đổi giữa hai ngôn ngữ duy nhất là tiếng Anh và tiếng Việt."
             ],
             "correct": 2,
-            "explanation": "MYCIN có hệ thống cơ sở tri thức với <b>khoảng 600 luật suy diễn</b>; dù không sử dụng kĩ thuật Học máy hiện đại, MYCIN vẫn là bước tiến quan trọng của AI."
+            "explanation": "<b>Google Translator</b> hỗ trợ đầu vào rất đa dạng: văn bản, tệp tin, trang web và hình ảnh (tự nhận diện văn bản trên ảnh chụp và tự phát hiện ngôn ngữ để dịch tức thời)."
         },
         {
             "id": "1_19",
             "num": 19,
             "type": "single",
-            "topic": "apps",
-            "question": "Câu 19. Robot hình người nổi tiếng Asimo ra mắt năm 2000 là sản phẩm của hãng nào?",
+            "topic": "ai_apps",
+            "question": "Câu 19. Công nghệ <b>nhận dạng chữ viết tay</b> (chuyển đổi hình ảnh chữ viết thành dữ liệu văn bản) thường được ứng dụng vào những công việc nào?",
             "options": [
-                "Samsung.",
-                "Honda.",
-                "Microsoft.",
-                "Apple."
+                "Điều khiển đèn và máy lạnh trong nhà thông minh.",
+                "Tự động gắn thẻ (tag) bạn bè trong ảnh trên mạng xã hội.",
+                "Tìm đường đi ngắn nhất tránh tắc đường trên bản đồ.",
+                "Tự động hoá nhập liệu, xử lí hoá đơn và xác minh chữ kí điện tử trong giao dịch thương mại."
             ],
-            "correct": 1,
-            "explanation": "<b>Robot Asimo</b> là một trong những robot hình người đầu tiên, ra mắt năm 2000 bởi hãng <b>Honda</b>."
+            "correct": 3,
+            "explanation": "<b>Nhận dạng chữ viết tay</b> giúp chuyển ảnh chữ viết sang văn bản số, ứng dụng mạnh trong tự động hoá nhập liệu, xử lí hoá đơn và xác minh chữ kí điện tử."
         },
         {
             "id": "1_20",
             "num": 20,
             "type": "single",
-            "topic": "apps",
-            "question": "Câu 20. Các công nghệ AI tích hợp trên robot Asimo giúp robot thực hiện được những khả năng nào sau đây?",
+            "topic": "ai_apps",
+            "question": "Câu 20. Nhóm nào sau đây kể tên ĐÚNG các phần mềm <b>trợ lí ảo</b> phổ biến cùng hãng phát triển tương ứng?",
             "options": [
-                "Chỉ phát nhạc giải trí và đặt hàng trực tuyến theo yêu cầu.",
-                "Chẩn đoán nhiễm trùng máu và kê đơn thuốc kháng sinh tự động.",
-                "Soạn thảo văn bản hành chính và kiểm tra lỗi chính tả tự động.",
-                "Di chuyển thăng bằng, nhận dạng hình ảnh, khuôn mặt và hiểu ngôn ngữ tự nhiên."
+                "Google Translator (Apple), MYCIN (Samsung), Asimo (Microsoft).",
+                "Google Assistant (Google), Siri (Apple), Bixby (Samsung), Cortana (Microsoft).",
+                "Notepad (Windows), Sublime Text (Apple), Chrome (Google).",
+                "Siri (Microsoft), Cortana (Apple), Bixby (Google)."
             ],
-            "correct": 3,
-            "explanation": "Asimo tích hợp nhiều công nghệ AI giúp <b>điều khiển di chuyển thăng bằng, nhận dạng hình ảnh, khuôn mặt và hiểu ngôn ngữ tự nhiên</b>."
+            "correct": 1,
+            "explanation": "Các trợ lí ảo phổ biến gồm: <b>Google Assistant</b> (Google), <b>Siri</b> (Apple), <b>Bixby</b> (Samsung), <b>Cortana</b> (Microsoft) và <b>Alexa</b> (Amazon)."
         },
         {
             "id": "1_21",
             "num": 21,
             "type": "single",
-            "topic": "apps",
-            "question": "Câu 21. Khả năng nào sau đây là tính năng nổi bật của công cụ dịch thuật Google Translator?",
+            "topic": "ai_apps",
+            "question": "Câu 21. Ứng dụng <b>nhận dạng khuôn mặt</b> thường được sử dụng trong những tình huống thực tế nào sau đây?",
             "options": [
-                "Xử lí đa dạng đầu vào (văn bản, tệp, trang web, ảnh), tự phát hiện ngôn ngữ và dịch tức thời.",
-                "Chỉ dịch được các đoạn văn bản ngắn được nhập thủ công từ bàn phím máy tính.",
-                "Chỉ hoạt động khi người dùng tự chọn chính xác tên ngôn ngữ nguồn trước khi dịch.",
-                "Không thể nhận diện chữ in hoặc văn bản nằm bên trong các tệp hình ảnh."
+                "Mở khoá thiết bị, xác minh danh tính, kiểm tra an ninh và tự động gắn thẻ (tag) người trong ảnh trên mạng xã hội.",
+                "Đun sôi nước tự động và dẫn nước từ khe suối về ruộng.",
+                "Phát hiện lỗi ngữ pháp và chính tả trong bài văn tiếng Việt.",
+                "Chỉ dùng để thiết kế bản vẽ cơ khí 3D."
             ],
             "correct": 0,
-            "explanation": "<b>Google Translator</b> xử lí đa dạng đầu vào (văn bản, tệp tin, trang web, hình ảnh), có khả năng <b>tự động phát hiện ngôn ngữ, nhận văn bản từ ảnh chụp và phiên dịch tức thời</b>."
+            "explanation": "<b>Nhận dạng khuôn mặt</b> được ứng dụng phổ biến để mở khoá thiết bị, xác minh danh tính, kiểm tra an ninh và tự động gắn thẻ người trên mạng xã hội."
         },
         {
             "id": "1_22",
             "num": 22,
             "type": "single",
-            "topic": "apps",
-            "question": "Câu 22. Ứng dụng nào sau đây thể hiện đúng vai trò của công nghệ nhận dạng chữ viết tay?",
+            "topic": "ai_practice",
+            "question": "Câu 22. Trong hai lĩnh vực <b>Y tế</b> và <b>Tài chính</b>, AI đang được ứng dụng rộng rãi vào những công việc tiêu biểu nào?",
             "options": [
-                "Tự động gắn thẻ (tag) khuôn mặt bạn bè trong ảnh trên mạng xã hội.",
-                "Điều khiển hệ thống đèn và máy lạnh trong nhà thông qua lệnh giọng nói.",
-                "Tự động hoá nhập liệu, xử lí hoá đơn và xác minh chữ kí điện tử trong giao dịch.",
-                "Tìm đường đi ngắn nhất trên bản đồ số để tránh các tuyến phố tắc nghẽn."
+                "Y tế: làm guồng dẫn nước; Tài chính: làm cửa tự động mở.",
+                "Y tế: gắn thẻ bạn bè trên mạng xã hội; Tài chính: chơi cờ vua.",
+                "Y tế: phân tích hình ảnh X-quang, MRI phát hiện sớm khối u; Tài chính: phát hiện giao dịch gian lận trong ngân hàng.",
+                "Y tế: soạn thảo tệp HTML; Tài chính: phát nhạc trực tuyến."
             ],
             "correct": 2,
-            "explanation": "<b>Nhận dạng chữ viết tay</b> chuyển hình ảnh chữ viết thành dữ liệu văn bản, hỗ trợ <b>tự động hoá nhập liệu, xử lí hoá đơn và xác minh chữ kí điện tử</b> trong thương mại."
+            "explanation": "Trong thực tế, AI hỗ trợ <b>Y tế</b> phân tích ảnh X-quang, MRI phát hiện sớm khối u và hỗ trợ <b>Tài chính</b> phát hiện các giao dịch gian lận ngân hàng."
         },
         {
             "id": "1_23",
             "num": 23,
             "type": "single",
-            "topic": "apps",
-            "question": "Câu 23. Nhóm nào sau đây gồm toàn các phần mềm trợ lí ảo phổ biến hiện nay?",
+            "topic": "ai_practice",
+            "question": "Câu 23. Quy trình hoạt động cơ bản của một <b>trợ lí ảo</b> (như Google Assistant) khi tiếp nhận yêu cầu bằng giọng nói diễn ra theo trình tự nào?",
             "options": [
-                "Google Translator, MYCIN, Asimo, YouTube.",
-                "Siri, Google Assistant, Bixby, Cortana.",
-                "Face ID, TikTok, Asimo, Google Maps.",
-                "MYCIN, Bixby, Facebook, Google Search."
+                "Tắt thiết bị → xoá dữ liệu → hiển thị ảnh chụp màn hình.",
+                "Chỉ ghi âm lại giọng nói và lưu vào thư mục mà không phân tích.",
+                "Tự động gọi điện cho mọi số trong danh bạ trước khi nghe lệnh.",
+                "Kích hoạt bằng giọng nói/thao tác → chuyển giọng nói thành văn bản và phân tích ngữ nghĩa → tìm kiếm hoặc thực thi lệnh → chuyển kết quả thành giọng nói hoặc hiển thị."
             ],
-            "correct": 1,
-            "explanation": "Các trợ lí ảo phổ biến gồm: <b>Siri (Apple), Google Assistant (Google), Bixby (Samsung), Cortana (Microsoft)</b> và Alexa (Amazon)."
+            "correct": 3,
+            "explanation": "Trợ lí ảo hoạt động theo quy trình khép kín: kích hoạt → chuyển giọng nói sang văn bản & phân tích ngữ nghĩa → truy vấn dữ liệu/gửi lệnh thực thi → phản hồi bằng giọng nói hoặc hiển thị."
         },
         {
             "id": "1_24",
             "num": 24,
             "type": "single",
-            "topic": "apps",
-            "question": "Câu 24. Trong hai lĩnh vực y tế và tài chính, Trí tuệ nhân tạo được ứng dụng tiêu biểu vào những công việc nào sau đây?",
+            "topic": "ai_practice",
+            "question": "Câu 24. Theo Kĩ năng số, khi tìm kiếm thông tin trên Internet về khả năng của các công nghệ hay phần mềm AI (như Siri, Alexa), em nên chọn cách nhập từ khoá nào để có nhiều kết quả chính xác từ các trang công nghệ uy tín?",
             "options": [
-                "Đun sôi nước tự động trong phòng bệnh và mở cửa kính ở sảnh ngân hàng.",
-                "Tạo guồng quay dẫn nước tưới tiêu và đóng gói linh kiện điện tử.",
-                "Gắn thẻ ảnh trên mạng xã hội và đọc sách nói giải trí trực tuyến.",
-                "Phân tích ảnh X-quang, MRI phát hiện sớm khối u và phát hiện giao dịch gian lận."
+                "Chỉ gõ một chữ cái duy nhất hoặc gõ câu hỏi mơ hồ không nhắc tên phần mềm.",
+                "Sử dụng từ khoá rõ ràng kết hợp tên tiếng Anh của phần mềm (ví dụ: \"tính năng nổi bật của Apple Siri\", \"Amazon Alexa features\").",
+                "Chỉ tìm kiếm trong thư mục ổ đĩa C của máy tính cá nhân.",
+                "Dịch tên riêng của phần mềm sang tiếng Việt rồi mới tìm kiếm."
             ],
-            "correct": 3,
-            "explanation": "AI hỗ trợ <b>y tế</b> trong phân tích ảnh X-quang, MRI để phát hiện sớm khối u và hỗ trợ <b>tài chính</b> trong việc phát hiện các giao dịch gian lận ngân hàng."
+            "correct": 1,
+            "explanation": "Kết hợp <b>từ khoá rõ ràng cùng tên tiếng Anh của phần mềm</b> (như \"Amazon Alexa features\") giúp thu thập được nhiều thông tin chính xác và cập nhật từ các nguồn công nghệ uy tín."
         },
         {
             "id": "1_II_1",
             "num": 1,
             "type": "tf_cluster",
-            "context": "Câu 1. Cuối tuần, gia đình bạn Minh đi mua sắm tại một siêu thị hiện đại rồi trở về nhà. Trong ngày hôm đó, Minh quan sát thấy 4 thiết bị và hệ thống hoạt động tự động:<br>(1) Cửa kính ở cổng siêu thị tự động trượt mở khi có người bước đến gần.<br>(2) Ấm siêu tốc ở nhà tự động ngắt điện ngay khi nước đun sôi.<br>(3) Điện thoại của mẹ tự động mở khoá màn hình khi nhận diện đúng khuôn mặt mẹ.<br>(4) Ứng dụng bản đồ trên ô tô của bố tự động đề xuất tuyến đường ngắn nhất để tránh đoạn đường đang kẹt xe.",
+            "context": "Câu 1. Trong một buổi thảo luận về phân biệt <b>hệ thống tự động hoá thuần tuý</b> và <b>ứng dụng của Trí tuệ nhân tạo (AI)</b>, học sinh nêu ra 4 ví dụ quen thuộc trong đời sống: <i>(1) Ấm đun nước tự ngắt điện khi nước sôi; (2) Cửa ra vào siêu thị tự động mở khi có người tới gần; (3) Guồng nước tự động quay dẫn nước từ khe suối; (4) Máy tìm kiếm thông tin trên Internet (như Google)</i>.",
             "items": [
                 {
                     "id": "a",
-                    "topic": "concept",
-                    "text": "a) Cửa kính tự động ở siêu thị và ấm siêu tốc tự ngắt điện đều không phải là ứng dụng của AI vì chúng chỉ hoạt động dựa trên cảm biến chuyển động và rơ-le nhiệt vật lí theo cơ chế cố định.",
+                    "topic": "ai_concept",
+                    "text": "a) Ấm đun nước tự ngắt điện không phải là ứng dụng AI vì rơ-le nhiệt chỉ hoạt động dựa trên tính chất vật lí (sự giãn nở vì nhiệt của kim loại), không liên quan đến xử lí thông tin.",
                     "correct": true,
-                    "expl": "<b>ĐÚNG.</b> Cửa tự động chỉ nhận tín hiệu từ cảm biến chuyển động để đóng/mở cố định, còn ấm đun nước dùng rơ-le nhiệt vật lí; cả hai không có khả năng học, suy luận hay ra quyết định linh hoạt."
+                    "expl": "<b>ĐÚNG.</b> Rơ-le nhiệt hoạt động thuần tuý theo nguyên lí vật lí, không có khả năng học, suy luận hay xử lí thông tin nên không phải AI."
                 },
                 {
                     "id": "b",
-                    "topic": "features",
-                    "text": "b) Hệ thống bản đồ tìm đường tránh tắc xe trên ô tô chỉ là một thiết bị tự động hoá cơ học thuần tuý, không thể hiện khả năng nhận thức hay giải quyết vấn đề.",
+                    "topic": "ai_concept",
+                    "text": "b) Cửa ra vào tự động mở nhờ cảm biến chuyển động (hồng ngoại, radar) được coi là một ứng dụng AI hẹp vì cửa biết tự động mở ra mỗi khi có người tới gần.",
                     "correct": false,
-                    "expl": "<b>SAI.</b> Hệ thống điều hướng bản đồ phân tích dữ liệu giao thông thời gian thực để tìm tuyến đường tối ưu tránh tắc đường là ứng dụng tiêu biểu của AI trong giao thông."
+                    "expl": "<b>SAI.</b> Cửa tự động chỉ nhận tín hiệu vật lí từ cảm biến chuyển động và thực thi lệnh đóng/mở cố định, không nhận dạng danh tính hay ra quyết định linh hoạt nên <b>không phải ứng dụng AI</b>."
                 },
                 {
                     "id": "c",
-                    "topic": "apps",
-                    "text": "c) Tính năng mở khoá điện thoại bằng khuôn mặt (Face ID) là ứng dụng của AI vì hệ thống có khả năng nhận dạng danh tính người dùng chứ không chỉ phát hiện chuyển động đơn thuần.",
+                    "topic": "ai_concept",
+                    "text": "c) Guồng nước (bánh xe nước) tự động dẫn nước đi xa hoàn toàn nhờ động năng tự nhiên của dòng chảy nên thuộc cơ cấu cơ học tự nhiên, không phải ứng dụng AI.",
                     "correct": true,
-                    "expl": "<b>ĐÚNG.</b> Nhận dạng khuôn mặt dùng công nghệ AI để phân tích đặc điểm khuôn mặt, xác minh đúng danh tính mới mở khoá thiết bị."
+                    "expl": "<b>ĐÚNG.</b> Guồng nước quay thuần tuý nhờ động năng dòng chảy tự nhiên, không có yếu tố trí tuệ hay xử lí thông tin."
                 },
                 {
                     "id": "d",
-                    "topic": "types",
-                    "text": "d) Cả bốn thiết bị và hệ thống mà bạn Minh quan sát trong ngày đều thuộc nhóm AI tổng quát (AI mạnh) vì chúng thay con người thực hiện công việc một cách tự động.",
-                    "correct": false,
-                    "expl": "<b>SAI.</b> Thiết bị (1), (2) không phải AI; còn (3), (4) là <b>AI hẹp (AI yếu)</b> thực hiện từng nhiệm vụ cụ thể. AI tổng quát hiện vẫn là mục tiêu dài hạn."
+                    "topic": "ai_concept",
+                    "text": "d) Máy tìm kiếm trên Internet (như Google) là một ứng dụng của AI vì sử dụng kĩ thuật xử lí ngôn ngữ tự nhiên và học máy để phân tích từ khoá, hiểu ý định người dùng và đề xuất kết quả liên quan nhất.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Máy tìm kiếm vận dụng xử lí ngôn ngữ tự nhiên và học máy để hiểu ngữ nghĩa truy vấn và cá nhân hoá kết quả tìm kiếm."
                 }
             ]
         },
@@ -893,35 +937,35 @@
             "id": "1_II_2",
             "num": 2,
             "type": "tf_cluster",
-            "context": "Câu 2. Sau giờ học buổi chiều, bạn Lan trở về phòng và nói: \"Ok Google, bật đèn bàn học và cho mình biết thời tiết ngày mai\". Loa thông minh tích hợp trợ lí ảo Google Assistant lập tức nhận diện giọng nói của Lan, bật sáng đèn bàn học và đọc bản tin dự báo thời tiết kèm lời nhắc mang theo áo mưa. Sau đó, khi Lan mở ứng dụng YouTube để thư giãn, hệ thống tự động đề xuất nhiều video hướng dẫn chơi đàn guitar đúng với các clip bạn thường xem trong tuần qua.",
+            "context": "Câu 2. Một nhóm học sinh tìm hiểu về các đặc trưng cơ bản và phân loại chức năng của AI thông qua phần mềm dịch máy, phần mềm kiểm tra lỗi chính tả và các chương trình chơi cờ, nhận dạng khuôn mặt hiện nay:",
             "items": [
                 {
                     "id": "a",
-                    "topic": "apps",
-                    "text": "a) Trợ lí ảo Google Assistant chỉ có thể nhận yêu cầu duy nhất qua giọng nói, không thể xử lí yêu cầu bằng văn bản hay hiển thị kết quả trực quan trên màn hình.",
-                    "correct": false,
-                    "expl": "<b>SAI.</b> Trợ lí ảo hỗ trợ người dùng bằng cách xử lí yêu cầu qua cả <b>văn bản và tiếng nói</b>, đồng thời trả lời bằng giọng nói hoặc hiển thị trực quan trên màn hình."
+                    "topic": "ai_features",
+                    "text": "a) Phần mềm kiểm tra lỗi chính tả được coi là ứng dụng AI vì ngoài so sánh từ điển, nó còn phải phân tích cấu trúc câu, ngữ pháp và ngữ cảnh (thể hiện đặc trưng suy luận và hiểu ngôn ngữ).",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Để phát hiện và sửa đúng các lỗi phức tạp theo văn cảnh, phần mềm kiểm tra chính tả phải vận dụng khả năng hiểu ngôn ngữ và suy luận."
                 },
                 {
                     "id": "b",
-                    "topic": "features",
-                    "text": "b) Quá trình Google Assistant tiếp nhận âm thanh, chuyển đổi giọng nói thành văn bản rồi phân tích ngữ nghĩa để hiểu yêu cầu của Lan thể hiện rõ đặc trưng \"Khả năng hiểu ngôn ngữ\" của AI.",
+                    "topic": "ai_features",
+                    "text": "b) Ứng dụng dịch máy thể hiện nhiều năng lực trí tuệ như khả năng hiểu ngôn ngữ, khả năng học từ dữ liệu song ngữ, khả năng suy luận chọn từ theo ngữ cảnh và giải quyết vấn đề với cấu trúc câu mới.",
                     "correct": true,
-                    "expl": "<b>ĐÚNG.</b> Chuyển giọng nói thành văn bản và phân tích ngữ nghĩa câu lệnh là biểu hiện điển hình của đặc trưng xử lí và hiểu ngôn ngữ tự nhiên."
+                    "expl": "<b>ĐÚNG.</b> Dịch máy hiện đại kết hợp đồng thời các năng lực học, hiểu ngôn ngữ, suy luận và giải quyết vấn đề để nâng cao độ chính xác bản dịch."
                 },
                 {
                     "id": "c",
-                    "topic": "apps",
-                    "text": "c) Việc loa thông minh kết nối và bật đèn bàn theo lệnh giọng nói cho thấy các trợ lí ảo hiện đại có khả năng quản lí thiết bị trong nhà thông minh (Smart Home).",
-                    "correct": true,
-                    "expl": "<b>ĐÚNG.</b> Các trợ lí ảo hiện đại (như Google Assistant, Alexa, Siri) có thể kết nối và điều khiển đèn, máy lạnh, camera an ninh trong hệ sinh thái Smart Home."
+                    "topic": "ai_features",
+                    "text": "c) Các phần mềm chơi cờ và hệ thống nhận dạng khuôn mặt hiện nay đều thuộc loại <b>AI tổng quát (AI mạnh)</b> vì chúng có thể đánh bại con người ở các tác vụ đó.",
+                    "correct": false,
+                    "expl": "<b>SAI.</b> Các hệ thống chơi cờ hay nhận dạng khuôn mặt chỉ được thiết kế cho một nhiệm vụ chuyên biệt nên thuộc <b>AI hẹp (AI yếu)</b>; AI tổng quát vẫn là mục tiêu dài hạn của giới khoa học."
                 },
                 {
                     "id": "d",
-                    "topic": "features",
-                    "text": "d) Hệ thống gợi ý video trên YouTube đề xuất đúng các clip hướng dẫn đàn guitar dựa trên lịch sử xem của Lan là ví dụ tiêu biểu cho đặc trưng \"Khả năng học\" của AI.",
+                    "topic": "ai_features",
+                    "text": "d) Bất kì ứng dụng AI nào cũng là sự kết hợp ở các mức độ khác nhau của những đặc trưng cơ bản như khả năng học, suy luận, nhận thức, hiểu ngôn ngữ và giải quyết vấn đề.",
                     "correct": true,
-                    "expl": "<b>ĐÚNG.</b> YouTube nắm bắt thông tin từ dữ liệu lịch sử xem của người dùng để điều chỉnh nội dung đề xuất phù hợp, minh hoạ rõ cho khả năng học của AI."
+                    "expl": "<b>ĐÚNG.</b> Chính sự kết hợp ở các mức độ khác nhau của 5 đặc trưng trí tuệ này tạo nên bản chất của các ứng dụng AI."
                 }
             ]
         },
@@ -929,35 +973,35 @@
             "id": "1_II_3",
             "num": 3,
             "type": "tf_cluster",
-            "context": "Câu 3. Trong chuyến du lịch nước ngoài cùng gia đình, chị Mai vào một quán ăn địa phương có thực đơn in hoàn toàn bằng tiếng Nhật. Chị mở ứng dụng Google Translator trên điện thoại, đưa camera quét trực tiếp trang thực đơn thì ứng dụng tự động nhận diện ngôn ngữ và dịch ngay tên các món ăn sang tiếng Việt. Đến lúc thanh toán, máy quét tại quầy thu ngân chụp lại tờ hoá đơn viết tay của nhân viên để tự động chuyển thành dữ liệu văn bản lưu trên máy tính và xác minh chữ kí điện tử của khách hàng.",
+            "context": "Câu 3. Khi làm bài thuyết trình về <b>các ứng dụng tiêu biểu của AI</b> (MYCIN, Robot Asimo, Google Translator, Nhận dạng chữ viết tay), học sinh tổng hợp các nhận định sau:",
             "items": [
                 {
                     "id": "a",
-                    "topic": "apps",
-                    "text": "a) Công cụ Google Translator không chỉ dịch văn bản gõ từ bàn phím mà còn xử lí được đa dạng đầu vào như tệp tin, trang web và nhận diện văn bản từ hình ảnh chụp trực tiếp.",
+                    "topic": "ai_apps",
+                    "text": "a) Hệ chuyên gia MYCIN ra đời năm 1972 tại Đại học Stanford sử dụng cơ sở tri thức gồm khoảng 600 luật suy diễn để hỗ trợ chẩn đoán vi khuẩn nhiễm trùng máu và đề xuất kháng sinh.",
                     "correct": true,
-                    "expl": "<b>ĐÚNG.</b> Google Translator hỗ trợ đầu vào đa dạng (văn bản, tệp tin, trang web, hình ảnh), tự động phát hiện ngôn ngữ và phiên dịch tức thời."
+                    "expl": "<b>ĐÚNG.</b> Đây là mô tả chính xác về hệ chuyên gia y học MYCIN."
                 },
                 {
                     "id": "b",
-                    "topic": "features",
-                    "text": "b) Để dịch chính xác tên món ăn và mô tả nguyên liệu theo đúng ngữ cảnh, ứng dụng dịch máy cần kết hợp các năng lực trí tuệ như khả năng hiểu ngôn ngữ và khả năng suy luận.",
-                    "correct": true,
-                    "expl": "<b>ĐÚNG.</b> Dịch máy phải phân tích cấu trúc, ngữ nghĩa (hiểu ngôn ngữ) và chọn từ vựng phù hợp nhất với văn cảnh trong nhiều nghĩa khác nhau (suy luận)."
+                    "topic": "ai_apps",
+                    "text": "b) Do MYCIN không sử dụng kĩ thuật Học máy hiện đại nên hệ thống này không được giới khoa học coi là một bước tiến của Trí tuệ nhân tạo.",
+                    "correct": false,
+                    "expl": "<b>SAI.</b> Mặc dù không dùng kĩ thuật Học máy hiện đại, MYCIN vẫn được ghi nhận là một <b>bước tiến quan trọng của AI</b> trong việc ứng dụng cơ sở tri thức và suy diễn logic."
                 },
                 {
                     "id": "c",
-                    "topic": "types",
-                    "text": "c) Vì Google Translator có thể dịch được hàng trăm thứ tiếng khác nhau nên phần mềm này đã đạt tới trình độ AI tổng quát (AI mạnh) có thể tự thích nghi làm mọi việc như con người.",
-                    "correct": false,
-                    "expl": "<b>SAI.</b> Google Translator vẫn là <b>AI hẹp (AI yếu)</b> vì chỉ chuyên biệt thực hiện nhiệm vụ dịch thuật, chưa có khả năng tự thích nghi làm nhiều loại công việc như con người."
+                    "topic": "ai_apps",
+                    "text": "c) Robot Asimo (Honda, 2000) là một trong những robot hình người đầu tiên tích hợp nhiều công nghệ AI giúp di chuyển thăng bằng, nhận dạng hình ảnh/khuôn mặt và hiểu ngôn ngữ tự nhiên.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Asimo là cột mốc nổi bật về robot hình người tích hợp nhiều công nghệ AI."
                 },
                 {
                     "id": "d",
-                    "topic": "apps",
-                    "text": "d) Hệ thống quét hoá đơn viết tay thành dữ liệu văn bản và xác minh chữ kí điện tử tại quầy thanh toán là ứng dụng thực tế của công nghệ nhận dạng chữ viết tay.",
+                    "topic": "ai_apps",
+                    "text": "d) Công nghệ nhận dạng chữ viết tay có thể chuyển hình ảnh chữ viết thành dữ liệu văn bản, hỗ trợ tự động hoá nhập liệu, xử lí hoá đơn và xác minh chữ kí điện tử.",
                     "correct": true,
-                    "expl": "<b>ĐÚNG.</b> Công nghệ nhận dạng chữ viết tay chuyển hình ảnh chữ viết thành văn bản số, hỗ trợ tự động hoá nhập liệu, xử lí hoá đơn và xác minh chữ kí điện tử."
+                    "expl": "<b>ĐÚNG.</b> Đây là chức năng và các ứng dụng thực tế tiêu biểu của công nghệ nhận dạng chữ viết tay."
                 }
             ]
         },
@@ -965,35 +1009,35 @@
             "id": "1_II_4",
             "num": 4,
             "type": "tf_cluster",
-            "context": "Câu 4. Chuẩn bị cho buổi sinh hoạt câu lạc bộ Tin học về chủ đề \"AI quanh ta\", nhóm của bạn Hùng thu thập 4 tư liệu thực tế:<br>• Tại bệnh viện: phần mềm AI phân tích ảnh chụp X-quang, MRI giúp bác sĩ phát hiện sớm khối u, đồng thời nhóm tìm hiểu thêm về hệ chuyên gia MYCIN ra đời năm 1972.<br>• Tại ngân hàng: hệ thống tự động cảnh báo khi phát hiện giao dịch thẻ có dấu hiệu gian lận.<br>• Tại nhà máy điện tử: robot công nghiệp tự động kiểm tra chất lượng linh kiện.<br>• Trên kênh khoa học: video giới thiệu robot hình người Asimo ra mắt năm 2000 của hãng Honda.",
+            "context": "Câu 4. Gia đình bạn Minh tìm hiểu về các <b>trợ lí ảo hiện đại</b> (Google Assistant, Siri, Cortana, Alexa) và sự hiện diện của AI trong các ngành giao thông, sản xuất, đời sống:",
             "items": [
                 {
                     "id": "a",
-                    "topic": "apps",
-                    "text": "a) Robot hình người Asimo ra mắt năm 2000 chỉ có chức năng di chuyển lặp lại theo đường ray cố định trong nhà máy, không có khả năng nhận dạng khuôn mặt hay hiểu ngôn ngữ tự nhiên.",
-                    "correct": false,
-                    "expl": "<b>SAI.</b> Asimo tích hợp nhiều công nghệ AI giúp điều khiển di chuyển thăng bằng linh hoạt, nhận dạng hình ảnh, khuôn mặt và hiểu ngôn ngữ tự nhiên."
+                    "topic": "ai_practice",
+                    "text": "a) Các trợ lí ảo như Alexa và Siri có thể quản lí thiết bị nhà thông minh (đèn, máy lạnh, camera) bằng lệnh giọng nói và nhận diện giọng từng thành viên để cá nhân hoá gợi ý.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Quản lí Smart Home bằng giọng nói và cá nhân hoá trải nghiệm theo nhận diện giọng nói là các khả năng nổi bật của trợ lí ảo hiện đại."
                 },
                 {
                     "id": "b",
-                    "topic": "apps",
-                    "text": "b) Hệ chuyên gia MYCIN được phát triển tại Đại học Stanford (Mỹ) với khoảng 600 luật suy diễn nhằm chẩn đoán vi khuẩn gây nhiễm trùng máu và đề xuất kháng sinh, dù chưa sử dụng kĩ thuật Học máy hiện đại.",
+                    "topic": "ai_practice",
+                    "text": "b) Trong giao thông và sản xuất, AI được ứng dụng vào hệ thống điều hướng tìm đường ngắn nhất tránh tắc đường, vận hành phương tiện tự lái và robot công nghiệp kiểm tra chất lượng linh kiện tự động.",
                     "correct": true,
-                    "expl": "<b>ĐÚNG.</b> MYCIN (1972 – Đại học Stanford) dùng cơ sở tri thức khoảng 600 luật suy diễn trong y học và vẫn được coi là bước tiến quan trọng của AI dù chưa dùng Học máy hiện đại."
+                    "expl": "<b>ĐÚNG.</b> Đây là các ứng dụng rộng rãi và thiết thực của AI trong giao thông và sản xuất công nghiệp."
                 },
                 {
                     "id": "c",
-                    "topic": "concept",
-                    "text": "c) Mỗi hệ thống AI trong bệnh viện, ngân hàng hay nhà máy chỉ có thể chứa duy nhất một đặc trưng trí tuệ độc lập, không bao giờ kết hợp nhiều đặc trưng cùng lúc.",
+                    "topic": "ai_practice",
+                    "text": "c) Các trợ lí ảo hiện nay chỉ tiếp nhận yêu cầu bằng văn bản gõ tay, không thể xử lí tiếng nói hay gửi lệnh thực thi các tác vụ như gọi điện, đặt báo thức, tra cứu thời tiết.",
                     "correct": false,
-                    "expl": "<b>SAI.</b> Bất kì ứng dụng AI nào cũng là sự <b>kết hợp ở các mức độ khác nhau</b> của các đặc trưng (học, suy luận, nhận thức, hiểu ngôn ngữ, giải quyết vấn đề)."
+                    "expl": "<b>SAI.</b> Trợ lí ảo xử lí yêu cầu qua <b>cả văn bản lẫn tiếng nói</b> và thực thi trực tiếp nhiều lệnh tiện ích như gọi điện, đặt báo thức, tra cứu thời tiết..."
                 },
                 {
                     "id": "d",
-                    "topic": "features",
-                    "text": "d) Hệ thống hỗ trợ chẩn đoán y tế vận dụng logic và tri thức chuyên môn để đưa ra kết luận bệnh lí là ví dụ minh hoạ cho đặc trưng \"Khả năng suy luận\" của AI.",
+                    "topic": "ai_practice",
+                    "text": "d) Khi tra cứu Internet về tính năng của các trợ lí ảo như Cortana hay Alexa, sử dụng từ khoá rõ ràng kết hợp tên tiếng Anh của phần mềm giúp thu thập kết quả chính xác từ các trang công nghệ uy tín.",
                     "correct": true,
-                    "expl": "<b>ĐÚNG.</b> Vận dụng logic và tri thức để đưa ra quyết định, kết luận như trong chẩn đoán y tế là ví dụ điển hình của đặc trưng <b>khả năng suy luận</b>."
+                    "expl": "<b>ĐÚNG.</b> Đây là khuyến nghị chuẩn xác về Kĩ năng số khi tìm kiếm thông tin công nghệ."
                 }
             ]
         }
@@ -1097,7 +1141,7 @@
     }
 
     /*================================================================================================
-      ĐỒNG BỘ DỮ LIỆU SIÊU TỐC (REST API + CACHE HIỂN THỊ TỨC THÌ 0ms + TẢI TRƯỚC NỀN)
+      ĐỒNG BỘ DỮ LIỆU AN TOÀN VỚI CLOUDFLARE D1 QUA WORKER (+ CACHE HIỂN THỊ TỨC THÌ 0ms)
     =================================================================================================*/
     function getLocalScores() {
         try {
@@ -1135,20 +1179,45 @@
         return Array.from(map.values());
     }
 
-    async function fetchRemoteScoresFast(timeoutMs = 3000) {
+    async function fetchRemoteScoresFast(timeoutMs = 5000) {
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), timeoutMs);
         try {
-            const res = await fetch(`${DB_NODE_URL}.json`, {
+            const res = await fetch(`${WORKER_D1_URL}?maDe=${encodeURIComponent(D1_QUIZ_KEY)}`, {
                 method: 'GET',
                 cache: 'no-store',
                 signal: controller.signal
             });
             clearTimeout(timer);
             if (!res.ok) throw new Error('HTTP_' + res.status);
-            const data = await res.json();
-            const remoteList = data
-                ? Object.keys(data).map(key => ({ ...data[key], id: key }))
+            const rows = await res.json();
+            const remoteList = Array.isArray(rows)
+                ? rows.map(row => {
+                    let extra = {};
+                    try {
+                        extra = typeof row.BAI_LAM === 'string'
+                            ? JSON.parse(row.BAI_LAM || '{}')
+                            : (row.BAI_LAM || {});
+                    } catch (e) { extra = {}; }
+
+                    return {
+                        id: extra.recordId || ('d1_' + row.ID),
+                        d1Id: row.ID,
+                        hoTen: row.HO_TEN,
+                        lop: row.LOP,
+                        maDe: extra.maDe || 'bai1',
+                        tenDe: extra.tenDe || 'Bài 1: Làm quen với Trí tuệ nhân tạo',
+                        diem: Number(row.DIEM),
+                        diemP1: extra.diemP1,
+                        diemP2: extra.diemP2,
+                        soCauDungP1: extra.soCauDungP1,
+                        soYDungP2: extra.soYDungP2,
+                        thoiGian: extra.thoiGian || null,
+                        ngayThiText: row.NGAY_THI || '--/--/----',
+                        deviceId: extra.deviceId || '',
+                        answers: extra.answers || {}
+                    };
+                })
                 : [];
             saveCachedRemoteScores(remoteList);
             return remoteList;
@@ -1158,18 +1227,37 @@
         }
     }
 
-    async function pushRemoteScoreFast(recordId, payload, timeoutMs = 4000) {
+    async function pushRemoteScoreFast(recordId, payload, timeoutMs = 6000) {
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), timeoutMs);
         try {
-            const res = await fetch(`${DB_NODE_URL}/${encodeURIComponent(recordId)}.json`, {
-                method: 'PUT',
+            const res = await fetch(WORKER_D1_URL, {
+                method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload),
+                body: JSON.stringify({
+                    maDe: D1_QUIZ_KEY,
+                    hoTen: payload.hoTen,
+                    lop: payload.lop,
+                    diem: payload.diem,
+                    baiLam: {
+                        recordId: recordId,
+                        maDe: payload.maDe,
+                        tenDe: payload.tenDe,
+                        diemP1: payload.diemP1,
+                        diemP2: payload.diemP2,
+                        soCauDungP1: payload.soCauDungP1,
+                        soYDungP2: payload.soYDungP2,
+                        thoiGian: payload.thoiGian,
+                        deviceId: payload.deviceId,
+                        answers: payload.answers
+                    }
+                }),
                 signal: controller.signal
             });
             clearTimeout(timer);
             if (!res.ok) throw new Error('HTTP_' + res.status);
+            const data = await res.json();
+            if (!data.success) throw new Error(data.error || 'D1_SAVE_FAILED');
             return true;
         } catch (err) {
             clearTimeout(timer);
@@ -1179,7 +1267,7 @@
 
     function prefetchScoresInBackground() {
         allScores = mergeScoreLists(getCachedRemoteScores(), getLocalScores());
-        fetchRemoteScoresFast(3500)
+        fetchRemoteScoresFast(5000)
             .then(remoteList => {
                 allScores = mergeScoreLists(remoteList, getLocalScores());
                 const scoresSection = document.getElementById('scores-section');
@@ -1307,7 +1395,7 @@
         mapEl.innerHTML = html;
     }
 
-    // MỞ BẢNG XẾP HẠNG TỨC THÌ (0ms) + TỰ ĐỘNG CẬP NHẬT DỮ LIỆU MỚI NHẤT TRONG NỀN
+    // MỞ BẢNG XẾP HẠNG TỨC THÌ (0ms) + TỰ ĐỘNG CẬP NHẬT DỮ LIỆU MỚI NHẤT TỪ CLOUDFLARE D1
     window.viewScoresAction = function() {
         allScores = mergeScoreLists(allScores.length ? allScores : getCachedRemoteScores(), getLocalScores());
         window.renderScores();
@@ -1316,7 +1404,7 @@
         const syncIndicator = document.getElementById('scores-sync-indicator');
         if (syncIndicator) syncIndicator.classList.remove('hidden');
 
-        fetchRemoteScoresFast(3500)
+        fetchRemoteScoresFast(5000)
             .then(remoteList => {
                 allScores = mergeScoreLists(remoteList, getLocalScores());
                 window.renderScores();
@@ -1676,7 +1764,7 @@
 
         questionsList.forEach(q => {
             if (q.type === 'single') {
-                const tKey = q.topic || 'concept';
+                const tKey = q.topic || 'ai_concept';
                 topicStats[tKey].total++;
                 const uAns = answersMap ? answersMap[q.id] : undefined;
                 if (uAns === undefined) {
@@ -1693,7 +1781,7 @@
             } else if (q.type === 'tf_cluster') {
                 let c = 0;
                 q.items.forEach(item => {
-                    const tKey = item.topic || 'concept';
+                    const tKey = item.topic || 'ai_concept';
                     topicStats[tKey].total++;
                     const uAns = answersMap ? answersMap[q.id + '_' + item.id] : undefined;
                     if (uAns === undefined) {
@@ -1782,29 +1870,29 @@
         const strongestTopic = sortedTopics[0];
         const weakestTopic = sortedTopics[sortedTopics.length - 1];
 
-        // 1. CHẨN ĐOÁN TƯ DUY RÕ RÀNG (KHÔNG NÓI CÂN BẰNG/ĐỒNG ĐỀU KHI ĐANG YẾU)
+        // 1. CHẨN ĐOÁN TƯ DUY RÕ RÀNG
         let diagnosticNote = "";
         let diagnosticBoxClass = "bg-blue-50/80 border-blue-200";
 
         if (p1Level.code === 'yeu' && p2Level.code === 'yeu') {
             diagnosticBoxClass = "bg-red-50/90 border-red-200";
-            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Mức Yếu cả 2 phần):</b> Hiện tại cả phần lí thuyết nền tảng (Phần 1: <b class="text-red-600">${p1Acc}% — Yếu</b>) lẫn kĩ năng phân tích tình huống ứng dụng AI thực tế (Phần 2: <b class="text-red-600">${p2Acc}% — Yếu</b>) của em đều đang ở mức <b>Yếu</b>. Em chưa nắm chắc khái niệm AI, 5 đặc trưng trí tuệ và phân loại AI hẹp/tổng quát, vì vậy cần ôn lại chậm từng phần từ gốc thay vì làm vội.`;
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Mức Yếu cả 2 phần):</b> Hiện tại cả phần lí thuyết cơ bản về Trí tuệ nhân tạo (Phần 1: <b class="text-red-600">${p1Acc}% — Yếu</b>) lẫn kĩ năng phân tích tình huống thực tế về AI (Phần 2: <b class="text-red-600">${p2Acc}% — Yếu</b>) của em đều đang ở mức <b>Yếu</b>. Em cần ôn lại chậm từng phần: phân biệt AI với tự động hoá thuần tuý, 5 đặc trưng của AI và các ứng dụng tiêu biểu như MYCIN, Asimo, Google Translator, trợ lí ảo.`;
         } else if (p1Level.code !== 'yeu' && p2Level.code === 'yeu') {
             diagnosticBoxClass = "bg-amber-50/90 border-amber-200";
-            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Hổng kĩ năng phân tích tình huống thực tế):</b> Phần lí thuyết đơn lẻ của em đạt mức <b>${p1Level.label}</b> (Phần 1: <b>${p1Acc}%</b>), nhưng khi vận dụng vào các tình huống thực tế ở Phần 2 lại đang ở mức <b class="text-red-600">Yếu (${p2Acc}%)</b>. Em cần rèn cách đối chiếu từng chi tiết tình huống với 5 đặc trưng AI và ranh giới giữa AI hẹp – AI tổng quát – tự động hoá.`;
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Hổng kĩ năng phân tích tình huống AI):</b> Phần lí thuyết đơn lẻ của em đạt mức <b>${p1Level.label}</b> (Phần 1: <b>${p1Acc}%</b>), nhưng kĩ năng phân tích tình huống thực tế ở Phần 2 đang ở mức <b class="text-red-600">Yếu (${p2Acc}%)</b>. Em cần luyện xét bản chất hoạt động của từng hệ thống (cảm biến vật lí cố định so với học/suy luận linh hoạt) và phân biệt rõ AI hẹp với AI tổng quát.`;
         } else if (p1Level.code === 'yeu' && p2Level.code !== 'yeu') {
             diagnosticBoxClass = "bg-amber-50/90 border-amber-200";
-            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Hổng kiến thức lí thuyết nền):</b> Em phân tích tình huống thực tế ở Phần 2 đạt mức <b>${p2Level.label} (${p2Acc}%)</b>, nhưng Phần 1 lại đang ở mức <b class="text-red-600">Yếu (${p1Acc}%)</b>. Em cần hệ thống lại các khái niệm, mốc lịch sử (MYCIN, Asimo) và tên đặc trưng chuẩn trong SGK để không mất điểm ở các câu trắc nghiệm ngắn.`;
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Hổng kiến thức lí thuyết nền):</b> Em phân tích tình huống thực tế ở Phần 2 đạt mức <b>${p2Level.label} (${p2Acc}%)</b>, nhưng Phần 1 lại đang ở mức <b class="text-red-600">Yếu (${p1Acc}%)</b>. Em cần hệ thống lại tên 5 đặc trưng của AI, các mốc ứng dụng tiêu biểu (MYCIN, Asimo...) và tên các trợ lí ảo trong SGK để không mất điểm ở câu trắc nghiệm ngắn.`;
         } else if (p1Level.code === 'xuat_sac' && p2Level.code === 'xuat_sac') {
             diagnosticBoxClass = "bg-emerald-50/90 border-emerald-200";
-            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Xuất sắc đồng đều):</b> Em đạt mức <b class="text-emerald-700">Xuất sắc</b> ở cả lí thuyết (Phần 1: <b>${p1Acc}%</b>) lẫn phân tích tình huống ứng dụng AI thực tế (Phần 2: <b>${p2Acc}%</b>). Tư duy khái niệm và khả năng nhận diện AI trong đời sống của em đều rất vững vàng!`;
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Xuất sắc đồng đều):</b> Em đạt mức <b class="text-emerald-700">Xuất sắc</b> ở cả lí thuyết (Phần 1: <b>${p1Acc}%</b>) lẫn phân tích tình huống ứng dụng Trí tuệ nhân tạo (Phần 2: <b>${p2Acc}%</b>). Tư duy nhận diện và hiểu bản chất AI của em rất vững vàng!`;
         } else if (p1Acc - p2Acc >= 15) {
-            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Lí thuyết tốt hơn vận dụng tình huống):</b> Em nắm lí thuyết khá tốt (Phần 1: <b>${p1Acc}% — ${p1Level.label}</b>), cao hơn rõ rệt so với phân tích tình huống Đúng/Sai thực tế (Phần 2: <b>${p2Acc}% — ${p2Level.label}</b>). Hãy đọc kĩ các từ khoá tuyệt đối ("chỉ", "không bao giờ", "tất cả") trong câu hỏi Phần 2 để tránh mất điểm đáng tiếc.`;
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Lí thuyết tốt hơn phân tích tình huống):</b> Em nắm lí thuyết khá tốt (Phần 1: <b>${p1Acc}% — ${p1Level.label}</b>), cao hơn rõ rệt so với phân tích tình huống thực tế (Phần 2: <b>${p2Acc}% — ${p2Level.label}</b>). Hãy đọc thật kĩ các bẫy ở Phần 2 về cửa tự động cảm biến, AI hẹp vs AI tổng quát và vai trò lịch sử của MYCIN.`;
         } else if (p2Acc - p1Acc >= 15) {
-            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Phân tích tình huống tốt hơn lí thuyết):</b> Khả năng suy luận tình huống thực tế của em nổi trội (Phần 2: <b>${p2Acc}% — ${p2Level.label}</b>), vượt trội hơn Phần 1 (<b>${p1Acc}% — ${p1Level.label}</b>). Rà lại nhanh phần tóm tắt SGK bên dưới sẽ giúp em kéo điểm Phần 1 lên rất nhanh.`;
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Phân tích tình huống tốt hơn lí thuyết):</b> Khả năng đánh giá tình huống thực tế của em nổi trội (Phần 2: <b>${p2Acc}% — ${p2Level.label}</b>), vượt trội hơn Phần 1 (<b>${p1Acc}% — ${p1Level.label}</b>). Xem nhanh phần tóm tắt SGK bên dưới sẽ giúp em kéo điểm Phần 1 lên rất nhanh.`;
         } else if (p1Level.code === 'trung_binh' && p2Level.code === 'trung_binh') {
             diagnosticBoxClass = "bg-amber-50/80 border-amber-200";
-            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Mức Trung bình ở cả 2 phần):</b> Cả Phần 1 (<b>${p1Acc}% — Trung bình</b>) và Phần 2 (<b>${p2Acc}% — Trung bình</b>) đều dừng ở mức cơ bản. Em đã nhận biết được một số ứng dụng AI quen thuộc nhưng còn nhầm giữa các đặc trưng AI và mốc lịch sử — hãy củng cố các chuyên đề dưới 71% để bứt lên mức Khá giỏi.`;
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Mức Trung bình ở cả 2 phần):</b> Cả Phần 1 (<b>${p1Acc}% — Trung bình</b>) và Phần 2 (<b>${p2Acc}% — Trung bình</b>) đều dừng ở mức cơ bản. Em đã nhận diện được một số ứng dụng AI quen thuộc nhưng còn nhầm giữa các đặc trưng hoặc giữa AI với tự động hoá — hãy củng cố các chuyên đề dưới 71% để lên mức Khá giỏi.`;
         } else {
             diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Tốt và cân đối):</b> Em nắm vững kiến thức ở mức tốt và khá đồng đều giữa lí thuyết (Phần 1: <b>${p1Acc}% — ${p1Level.label}</b>) và phân tích tình huống thực tế (Phần 2: <b>${p2Acc}% — ${p2Level.label}</b>). Chỉ cần hoàn thiện thêm các chuyên đề dưới 90% để chạm mốc Xuất sắc.`;
         }
@@ -1822,13 +1910,13 @@
             adviceTitle = `❤️ Lời nhắn chân thành & Động lực dành cho ${studentName} (Mức Yếu — ${score.toFixed(2)}đ):`;
             adviceBoxClass = "bg-gradient-to-br from-rose-50 via-amber-50 to-orange-50 border-red-200";
             adviceBodyHtml = `
-                <p class="mb-3">Kết quả <b>${score.toFixed(2)} điểm (Xếp loại Yếu)</b> lần này cho thấy em chưa nắm chắc nội dung Bài 1 — nhưng <b>đừng nản lòng hay tự ti nhé ${studentName}!</b> Trí tuệ nhân tạo có nhiều khái niệm thoạt nghe khá gần nhau (tự động hoá với AI, khả năng học với suy luận, AI hẹp với AI tổng quát), nên mới làm quen bị nhầm là điều rất dễ hiểu. Điều đáng quý nhất là em đã làm bài để thấy chính xác phần mình còn yếu để ôn đúng chỗ!</p>
+                <p class="mb-3">Kết quả <b>${score.toFixed(2)} điểm (Xếp loại Yếu)</b> lần này chỉ giúp em nhận diện đúng phần mình đang nhầm lẫn — <b>đừng nản lòng nhé ${studentName}!</b> Bài 1 rất gần gũi với công nghệ hằng ngày, chỉ cần nắm đúng 3 trục kiến thức chính là em sẽ kéo điểm lên rất nhanh.</p>
                 <div class="bg-white/90 border border-red-200 rounded-xl p-3.5 sm:p-4 space-y-2">
-                    <div class="font-black text-red-700 text-sm sm:text-base uppercase">🌱 3 bước nhỏ giúp em nắm chắc Bài 1 ngay hôm nay:</div>
+                    <div class="font-black text-red-700 text-sm sm:text-base uppercase">🌱 3 bước nhỏ giúp em lấy lại gốc Bài 1 ngay hôm nay:</div>
                     <ul class="list-disc pl-5 space-y-1.5 text-slate-800">
-                        <li><b>Bước 1 — Phân biệt rạch ròi AI với tự động hoá:</b> Ấm đun nước tự ngắt, cửa tự động siêu thị, guồng nước chỉ chạy theo cơ chế vật lí cố định nên <b>không phải AI</b>; còn Face ID, Google Maps, Google Translator, YouTube đề xuất video đều là <b>AI hẹp</b>.</li>
-                        <li><b>Bước 2 — Gắn 5 đặc trưng AI với 5 ví dụ đời sống:</b> <i>Học</i> (YouTube gợi ý video), <i>Suy luận</i> (chẩn đoán y tế), <i>Nhận thức</i> (xe tự lái tránh vật cản), <i>Hiểu ngôn ngữ</i> (tìm kiếm giọng nói, trợ lí ảo), <i>Giải quyết vấn đề</i> (dự báo thời tiết).</li>
-                        <li><b>Bước 3 — Xem lại bài &amp; thử lại lần 2:</b> Bấm <b>"Xem lại bài &amp; Giải thích"</b> để đọc chậm từng câu sai ở mảng yếu nhất (<b>${weakestTopic.name} — ${weakestTopic.pct}%</b>), nhớ thêm 2 mốc <b>MYCIN (1972 – y học, 600 luật)</b> và <b>Asimo (2000 – Honda)</b> rồi tự tin làm lại. Chỉ cần 15 phút tập trung, lần tới điểm của em sẽ tăng lên rõ rệt!</li>
+                        <li><b>Bước 1 — Phân biệt AI với tự động hoá:</b> Ấm đun nước (rơ-le nhiệt), cửa tự động (cảm biến chuyển động), guồng nước (dòng chảy) đều hoạt động cố định nên <b>không phải AI</b>; máy tìm kiếm, dịch máy, trợ lí ảo mới là AI.</li>
+                        <li><b>Bước 2 — Nhớ nhanh 5 đặc trưng gắn 5 ví dụ:</b> <b>Học</b> (gợi ý YouTube) – <b>Suy luận</b> (chẩn đoán y tế) – <b>Nhận thức</b> (xe tự lái) – <b>Hiểu ngôn ngữ</b> (tìm kiếm giọng nói) – <b>Giải quyết vấn đề</b> (dự báo thời tiết).</li>
+                        <li><b>Bước 3 — Xem lại bài &amp; làm lại lần 2:</b> Bấm <b>"Xem lại bài &amp; Giải thích"</b> để đọc kĩ các câu sai ở mảng yếu nhất (<b>${weakestTopic.name} — ${weakestTopic.pct}%</b>), rồi thử làm lại 1 lượt để nâng điểm ngay nhé!</li>
                     </ul>
                 </div>
             `;
@@ -1836,13 +1924,13 @@
             adviceTitle = `📘 Lời khuyên củng cố dành cho ${studentName} (Mức Trung bình — ${score.toFixed(2)}đ):`;
             adviceBoxClass = "bg-gradient-to-br from-amber-50 to-orange-50 border-amber-300";
             adviceBodyHtml = `
-                <p class="mb-3"><b>${studentName}</b> đạt <b>${score.toFixed(2)} điểm (Xếp loại Trung bình)</b> — em đã nắm được khung kiến thức cơ bản của Bài 1 về Trí tuệ nhân tạo! Đây là bước đệm tốt để em tiếp tục nâng điểm lên mức <b>Khá giỏi (trên 7.0)</b>.</p>
+                <p class="mb-3"><b>${studentName}</b> đạt <b>${score.toFixed(2)} điểm (Xếp loại Trung bình)</b> — em đã nhận diện được các khái niệm mở đầu về AI trong Bài 1! Đây là nền tảng tốt để em bứt phá lên mức <b>Khá giỏi (trên 7.0)</b>.</p>
                 <div class="bg-white/90 border border-amber-200 rounded-xl p-3.5 sm:p-4 space-y-1.5">
                     <div class="font-black text-amber-800 text-sm sm:text-base uppercase">🎯 Điểm cần tập trung để vượt mốc 7.0:</div>
                     <ul class="list-disc pl-5 space-y-1.5 text-slate-800">
-                        <li>Ưu tiên ôn kĩ chuyên đề còn thấp nhất: <b>${weakestTopic.name} (${weakestTopic.pct}%)</b>.</li>
-                        <li>Nhớ chắc 2 mốc lịch sử hay ra thi: <b>MYCIN (1972 – ĐH Stanford, ~600 luật suy diễn, chưa dùng Học máy hiện đại)</b> và <b>Robot Asimo (2000 – Honda)</b>; đồng thời nhớ mọi ứng dụng AI hiện đại (kể cả Google Translator hay trợ lí ảo) vẫn thuộc nhóm <b>AI hẹp</b>.</li>
-                        <li>Mở <b>"Xem lại bài &amp; Giải thích"</b>, đọc kĩ 4 tình huống thực tế ở Phần 2 để rút kinh nghiệm rồi làm lại 1 lượt để chắc điểm Khá giỏi nhé!</li>
+                        <li>Ưu tiên củng cố chuyên đề còn thấp nhất: <b>${weakestTopic.name} (${weakestTopic.pct}%)</b>.</li>
+                        <li>Chú ý 3 điểm dễ bị bẫy: mọi ứng dụng AI thực tế hiện nay (chơi cờ, nhận dạng khuôn mặt...) thuộc <b>AI hẹp (AI yếu)</b>; hệ chuyên gia <b>MYCIN</b> tuy không dùng Học máy hiện đại nhưng vẫn là bước tiến quan trọng của AI; phần mềm kiểm tra chính tả cũng là ứng dụng AI.</li>
+                        <li>Mở <b>"Xem lại bài &amp; Giải thích"</b>, rà lại 4 câu tình huống ở Phần 2 rồi thử làm lại để chắc điểm Khá giỏi nhé!</li>
                     </ul>
                 </div>
             `;
@@ -1850,13 +1938,13 @@
             adviceTitle = `🎯 Lời khuyên bứt phá dành cho ${studentName} (Mức Khá giỏi — ${score.toFixed(2)}đ):`;
             adviceBoxClass = "bg-gradient-to-br from-blue-50 to-indigo-50 border-blue-300";
             adviceBodyHtml = `
-                <p class="mb-3">Làm rất tốt, <b>${studentName}</b>! Với <b>${score.toFixed(2)} điểm (Xếp loại Khá giỏi)</b>, em đã hiểu khá vững bản chất AI, 5 đặc trưng trí tuệ và các ứng dụng thực tiễn, nổi bật nhất là chuyên đề <b>"${strongestTopic.name}" (${strongestTopic.pct}%)</b>.</p>
+                <p class="mb-3">Làm rất tốt, <b>${studentName}</b>! Với <b>${score.toFixed(2)} điểm (Xếp loại Khá giỏi)</b>, em đã làm chủ phần lớn kiến thức nền tảng về Trí tuệ nhân tạo, nổi bật nhất là chuyên đề <b>"${strongestTopic.name}" (${strongestTopic.pct}%)</b>.</p>
                 <div class="bg-white/90 border border-blue-200 rounded-xl p-3.5 sm:p-4 space-y-1.5">
                     <div class="font-black text-blue-800 text-sm sm:text-base uppercase">⚡ Bí quyết chạm mốc Xuất sắc (9.0 – 10):</div>
                     <ul class="list-disc pl-5 space-y-1.5 text-slate-800">
                         <li>Rà soát nhanh các lỗi nhỏ ở chuyên đề thấp điểm nhất: <b>${weakestTopic.name} (${weakestTopic.pct}%)</b>.</li>
-                        <li>Khi làm câu Đúng/Sai tình huống thực tế, luôn kiểm tra 3 "bẫy" hay gặp: (1) ứng dụng AI rất giỏi như Google Translator hay Face ID vẫn là <b>AI hẹp</b> chứ chưa phải AI tổng quát; (2) trợ lí ảo xử lí được cả <b>văn bản và tiếng nói</b>; (3) một hệ thống AI thường <b>kết hợp nhiều đặc trưng</b> cùng lúc chứ không chỉ 1 đặc trưng đơn lẻ.</li>
-                        <li>Thử tự lấy thêm 2–3 ví dụ AI ngay trên điện thoại của em và chỉ rõ chúng thể hiện những đặc trưng nào trong 5 đặc trưng SGK!</li>
+                        <li>Khi gặp các bài tập tình huống về ứng dụng AI mới, hãy luôn đặt câu hỏi kiểm chứng: <i>"Hệ thống này có học từ dữ liệu, suy luận hay hiểu ngôn ngữ không, hay chỉ phản ứng vật lí cố định?"</i></li>
+                        <li>Ghi nhớ chính xác các ví dụ gắn với từng lĩnh vực (Y tế: X-quang/MRI; Tài chính: gian lận ngân hàng; Giao thông: điều hướng/xe tự lái; Sản xuất: kiểm tra linh kiện) để đạt trọn điểm 10!</li>
                     </ul>
                 </div>
             `;
@@ -1864,19 +1952,19 @@
             adviceTitle = `🌟 Chúc mừng & Định hướng phát triển cho ${studentName} (Mức Xuất sắc — ${score.toFixed(2)}đ):`;
             adviceBoxClass = "bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 border-emerald-300";
             adviceBodyHtml = `
-                <p class="mb-3">Tuyệt vời, <b>${studentName}</b>! Em đạt <b>${score.toFixed(2)} điểm (Xếp loại Xuất sắc)</b> — nắm cực kì chắc chắn kiến thức Bài 1 ở cả lí thuyết lẫn phân tích tình huống ứng dụng AI thực tế (nổi bật nhất là <b>"${strongestTopic.name}" — ${strongestTopic.pct}%</b>). Từ nền tảng vững vàng này, em có thể phát triển tư duy công nghệ AI theo lộ trình nâng cao sau:</p>
+                <p class="mb-3">Tuyệt vời, <b>${studentName}</b>! Em đạt <b>${score.toFixed(2)} điểm (Xếp loại Xuất sắc)</b> — nắm cực kì chắc chắn bản chất của Trí tuệ nhân tạo, 5 đặc trưng cốt lõi, phân loại AI và các ứng dụng tiêu biểu trong thực tế (nổi bật nhất là <b>"${strongestTopic.name}" — ${strongestTopic.pct}%</b>).</p>
                 <div class="bg-white/90 border border-emerald-200 rounded-xl p-3.5 sm:p-4 space-y-2">
-                    <div class="font-black text-emerald-800 text-sm sm:text-base uppercase">🚀 Hướng phát triển nâng cao từ Bài 1 (Trí tuệ nhân tạo):</div>
+                    <div class="font-black text-emerald-800 text-sm sm:text-base uppercase">🚀 Hướng phát triển nâng cao từ Bài 1:</div>
                     <ul class="list-disc pl-5 space-y-1.5 text-slate-800">
-                        <li><b>Khám phá sâu hơn về AI hiện đại &amp; AI tạo sinh:</b> Tìm hiểu sự chuyển dịch từ hệ chuyên gia dựa trên luật (như MYCIN) sang <b>Học máy (Machine Learning)</b>, <b>Học sâu (Deep Learning)</b> và các mô hình ngôn ngữ lớn (LLM) đang tạo ra trợ lí học tập thông minh ngày nay.</li>
-                        <li><b>Rèn kĩ năng sử dụng AI hiệu quả &amp; có trách nhiệm:</b> Thực hành kĩ thuật đặt câu lệnh (<i>Prompt Engineering</i>) rõ ngữ cảnh để biến AI thành gia sư hỗ trợ ôn tập, đồng thời luôn rèn tư duy phản biện, kiểm chứng nguồn thông tin và đón đầu Bài 2 về các cảnh báo, đạo đức khi ứng dụng AI trong đời sống.</li>
-                        <li><b>Thử sức dự án mini thực tế:</b> Trải nghiệm tự huấn luyện một mô hình nhận dạng hình ảnh hoặc âm thanh đơn giản (như phân loại rác thải hoặc cử chỉ tay trên <i>Teachable Machine</i>) để tận mắt thấy cách AI "học từ dữ liệu" và ra quyết định!</li>
+                        <li><b>Khám phá sâu hơn về AI tạo sinh (Generative AI):</b> Tìm hiểu cách các mô hình ngôn ngữ lớn (LLM) kết hợp cả 5 đặc trưng của AI để soạn thảo văn bản, lập trình, giải toán và hỗ trợ học tập cá nhân hoá.</li>
+                        <li><b>Rèn luyện kĩ năng tìm kiếm học thuật:</b> Áp dụng kĩ năng số với từ khoá tiếng Anh (như <code class="code-inline">AI in healthcare</code>, <code class="code-inline">Apple Siri features</code>, <code class="code-inline">Narrow AI vs General AI</code>) để cập nhật những xu hướng công nghệ mới nhất.</li>
+                        <li><b>Sẵn sàng cho Bài 2 (Trí tuệ nhân tạo trong khoa học và đời sống):</b> Với nền tảng vững vàng này, em có thể phân tích sâu hơn cả cơ hội lẫn cảnh báo rủi ro, đạo đức khi ứng dụng AI trong xã hội hiện đại!</li>
                     </ul>
                 </div>
             `;
         }
 
-        // 3. THANH MỨC ĐỘ TỪNG CHUYÊN ĐỀ (CHỈ HIỂN THỊ SỐ CÂU ĐÚNG & %, KHÔNG GHI NHÃN YẾU/TB...)
+        // 3. THANH MỨC ĐỘ TỪNG CHUYÊN ĐỀ
         const topicBarsHtml = breakdown.topicStats.map(t => {
             const pct = t.total > 0 ? Math.round((t.correct / t.total) * 100) : 0;
             const lv = classifyPercentLevel(pct);
@@ -1896,7 +1984,7 @@
             `;
         }).join('');
 
-        // 4. Ý CHÍNH CẦN ÔN TẬP (ƯU TIÊN CÁC CHUYÊN ĐỀ CHƯA ĐẠT >= 90%, SẮP XẾP TỪ THẤP NHẤT LÊN)
+        // 4. Ý CHÍNH CẦN ÔN TẬP
         const needReviewTopics = [...breakdown.topicStats]
             .map(t => ({ ...t, pct: t.total > 0 ? Math.round((t.correct / t.total) * 100) : 0 }))
             .filter(t => t.pct < 90)
@@ -1908,8 +1996,8 @@
                 <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4">
                     <div class="font-black text-emerald-800 text-base sm:text-lg mb-2">🌟 Em đạt từ 90% trở lên ở tất cả 4 chuyên đề Bài 1!</div>
                     <ul class="space-y-2 text-base sm:text-lg text-slate-800 font-medium leading-relaxed list-disc pl-5">
-                        <li>Em đã làm chủ hoàn toàn kiến thức nền SGK Bài 1: khái niệm AI, phân biệt AI với tự động hoá, 5 đặc trưng trí tuệ, phân loại AI hẹp/tổng quát và các ứng dụng điển hình.</li>
-                        <li>Hãy áp dụng ngay <b>Hướng phát triển nâng cao</b> ở khung phía dưới và sẵn sàng chinh phục Bài 2: Trí tuệ nhân tạo trong khoa học và đời sống nhé!</li>
+                        <li>Em đã làm chủ hoàn toàn kiến thức nền SGK Bài 1: khái niệm AI, sự khác biệt với tự động hoá thuần tuý, 5 đặc trưng cốt lõi, 2 loại hình AI và các ứng dụng tiêu biểu trong thực tế.</li>
+                        <li>Hãy áp dụng ngay <b>Hướng phát triển nâng cao</b> ở khung phía dưới để mở rộng hiểu biết về Trí tuệ nhân tạo hiện đại nhé!</li>
                     </ul>
                 </div>
             `;
@@ -1991,7 +2079,7 @@
 
                 <!-- Chi tiết Phần 2 -->
                 <div class="mb-5 bg-white p-4 rounded-2xl border border-indigo-100">
-                    <div class="text-base sm:text-lg font-extrabold text-indigo-700 uppercase mb-2.5">📌 Chi tiết Phần 2 (Đúng / Sai tình huống thực tế):</div>
+                    <div class="text-base sm:text-lg font-extrabold text-indigo-700 uppercase mb-2.5">📌 Chi tiết Phần 2 (Đúng / Sai tình huống AI):</div>
                     <div class="flex flex-wrap gap-2">${p2MiniBadges}</div>
                 </div>
 
@@ -2043,7 +2131,7 @@
         window.submitQuiz();
     };
 
-    // NỘP BÀI SIÊU NHANH (ĐỒNG BỘ NGẦM LÊN FIREBASE)
+    // NỘP BÀI SIÊU NHANH (ĐỒNG BỘ NGẦM LÊN CLOUDFLARE D1 QUA WORKER)
     window.submitQuiz = function() {
         if (!isQuizStarted) return;
         isQuizStarted = false;
@@ -2078,14 +2166,14 @@
 
         window.showModalResult(scoreStr, result);
 
-        pushRemoteScoreFast(recordId, recordPayload, 4500)
+        pushRemoteScoreFast(recordId, recordPayload, 6000)
             .then(() => {
-                fetchRemoteScoresFast(3000)
+                fetchRemoteScoresFast(5000)
                     .then(remoteList => { allScores = mergeScoreLists(remoteList, getLocalScores()); })
                     .catch(() => {});
             })
             .catch((err) => {
-                console.warn("Đồng bộ Firebase chưa thành công:", err);
+                console.warn("Đồng bộ Cloudflare D1 chưa thành công:", err);
             });
     };
 
@@ -2160,7 +2248,8 @@
             diem: rec.diem,
             diemP1: rec.diemP1 !== undefined ? rec.diemP1 : breakdown.part1Score,
             diemP2: rec.diemP2 !== undefined ? rec.diemP2 : breakdown.part2Score,
-            thoiGian: rec.thoiGian
+            thoiGian: rec.thoiGian,
+            ngayThiText: rec.ngayThiText
         }, qBank, ansMap);
     };
 
@@ -2179,7 +2268,9 @@
 
         const banner = document.getElementById('review-summary-banner');
         if (banner) {
-            const dateStr = studentMeta.thoiGian ? new Date(studentMeta.thoiGian).toLocaleDateString('vi-VN') : '--/--/----';
+            const dateStr = studentMeta.thoiGian
+                ? new Date(studentMeta.thoiGian).toLocaleDateString('vi-VN')
+                : (studentMeta.ngayThiText || '--/--/----');
             banner.innerHTML = `
                 <div class="bg-gradient-to-r from-indigo-50 via-blue-50 to-purple-50 border-2 border-indigo-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 shadow-sm">
                     <div>
@@ -2281,7 +2372,7 @@
                     <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center font-black text-xl flex-shrink-0">II</div>
                     <div>
                         <h3 class="text-base sm:text-xl font-black uppercase tracking-wide">PHẦN 2. PHẦN TRẢ LỜI ĐÚNG SAI</h3>
-                        <p class="text-xs sm:text-sm text-indigo-100 font-semibold">4 câu tình huống thực tế — 1 ý: 0.1đ | 2 ý: 0.25đ | 3 ý: 0.5đ | 4 ý: 1.0đ</p>
+                        <p class="text-xs sm:text-sm text-indigo-100 font-semibold">4 câu tình huống thực tế về Trí tuệ nhân tạo — 1 ý: 0.1đ | 2 ý: 0.25đ | 3 ý: 0.5đ | 4 ý: 1.0đ</p>
                     </div>
                 </div>
             </div>
@@ -2423,7 +2514,9 @@
 
         tbody.innerHTML = sortedList.map((s, idx) => {
             const isMine = (s.id === lastSubmittedId) || (s.deviceId === deviceId);
-            const dateDisplay = s.thoiGian ? new Date(s.thoiGian).toLocaleDateString('vi-VN') : '--/--/----';
+            const dateDisplay = s.thoiGian
+                ? new Date(s.thoiGian).toLocaleDateString('vi-VN')
+                : (s.ngayThiText || '--/--/----');
 
             return `
             <tr class="${isMine ? 'my-score-row' : 'hover:bg-slate-50'} transition-colors border-b border-slate-100">
@@ -2483,5 +2576,9 @@
 
     prefetchScoresInBackground();
   </script>
+  <script src="/ictspark-ai-helper.js"></script>
  </body>
+
+
+
 </html>
