@@ -5,7 +5,7 @@
   // 1. CẤU HÌNH DÙNG CHUNG CHO CẢ 28 BÀI HỌC (bai1.html -> bai28.html)
   // =========================================================================
   const CONFIG = {
-    WORKER_URL: "[https://ictspark-ia.thithpttin12.workers.dev/](https://ictspark-ia.thithpttin12.workers.dev/)",
+    WORKER_URL: "https://" + "ictspark-ia.thithpttin12.workers.dev/",
     FIXED_QUESTION_COUNT: 3, // Luôn sinh đúng 3 câu hỏi mỗi lần
     REQUEST_TIMEOUT_MS: 45000,
     HISTORY_PREFIX: "ictspark_ai_seen_v7_",
@@ -433,7 +433,6 @@
     return cleanText(document.title.split("|")[0].replace(/\s*-\s*Tin học 12\s*$/i, "")) || "Tin học 12";
   }
 
-  // Luôn tạo đúng 3 mục từ các lĩnh vực sai và xoay vòng theo từng lượt
   function buildThreeTargetsForRound(topicsWithErrors, roundIndex) {
     if (!topicsWithErrors.length) return [];
 
@@ -721,7 +720,7 @@
       if (window.location.protocol === "file:" || (host && host !== "ictspark.io.vn" && host !== "www.ictspark.io.vn")) {
         renderError(
           cardEl,
-          `Cloudflare Worker chỉ cho phép kết nối từ tên miền chính <strong>[https://ictspark.io.vn](https://ictspark.io.vn)</strong>. Bạn hãy mở trang qua <strong>[https://ictspark.io.vn](https://ictspark.io.vn)</strong> để dùng Gia sư AI nhé!`
+          `Cloudflare Worker chỉ cho phép kết nối từ tên miền chính <strong>ictspark.io.vn</strong>. Bạn hãy mở trang trên tên miền chính để dùng Gia sư AI nhé!`
         );
         cardEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
         return;
