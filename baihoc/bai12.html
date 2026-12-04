@@ -7,13 +7,13 @@
   <meta name="theme-color" content="#2563eb">
   <title>Bài 12: Tạo biểu mẫu - Tin học 12 | ICT Spark</title>
   <meta name="robots" content="index, follow">
-  <meta name="description" content="Lý thuyết tóm tắt và bài tập trắc nghiệm ôn thi Tin học 12 Bài 12: Tạo biểu mẫu (thẻ form, input, label, select, textarea, fieldset, legend) có chấm điểm tự động.">
+  <meta name="description" content="Lý thuyết tóm tắt và bài tập trắc nghiệm ôn thi Tin học 12 Bài 12: Tạo biểu mẫu (biểu mẫu web form, thẻ input, label, select, option, textarea, button, fieldset, legend và thực hành) có chấm điểm tự động.">
   <link rel="canonical" href="https://ictspark.io.vn/baihoc/bai12.html">
 
   <!-- Hiển thị đẹp khi gửi link qua Zalo, Facebook cho học sinh -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Bài 12: Tạo biểu mẫu - Tin học 12 | ICT Spark">
-  <meta property="og:description" content="Lý thuyết tóm tắt và bài tập trắc nghiệm ôn thi Tin học 12 Bài 12: Tạo biểu mẫu HTML có giải thích chi tiết và AI phân tích.">
+  <meta property="og:description" content="Lý thuyết tóm tắt và bài tập trắc nghiệm ôn thi Tin học 12 Bài 12: Tạo biểu mẫu có giải thích chi tiết và AI phân tích.">
   <meta property="og:url" content="https://ictspark.io.vn/baihoc/bai12.html">
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -38,25 +38,6 @@
         });
       }
     }, 30000);
-  </script>
-
-  <!-- Firebase App & Analytics (Giữ nguyên mã cấu hình dự án ictspark-f5c65) -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyDn-_Cl2AbYSVk-5ry5zzhLQJp2LEtv8bY",
-      authDomain: "ictspark-f5c65.firebaseapp.com",
-      projectId: "ictspark-f5c65",
-      storageBucket: "ictspark-f5c65.firebasestorage.app",
-      messagingSenderId: "786837056051",
-      appId: "1:786837056051:web:416cbaed847f5814dc9146",
-      measurementId: "G-CXMQ1SFHQS"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const analytics = getAnalytics(app);
   </script>
 
   <style>
@@ -221,7 +202,7 @@
       word-wrap: break-word;
     }
 
-    /* TẤT CẢ MÃ CSS / HTML: NỀN XANH NHẠT & CHỮ BLUE — GỌN GÀNG TRÊN ĐIỆN THOẠI */
+    /* TẤT CẢ MÃ HTML: NỀN XANH NHẠT & CHỮ BLUE — GỌN GÀNG TRÊN ĐIỆN THOẠI */
     .code-inline {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       background-color: #e0f2fe;
@@ -292,6 +273,10 @@
     }
   </style>
  </head>
+
+
+
+
  <body>
  <div id="app" class="p-0 sm:p-4 md:p-8 pb-12 sm:pb-10">
 
@@ -305,15 +290,17 @@
       <h1 class="text-2xl sm:text-3xl font-black text-red-600 mb-1.5 leading-tight">BÀI 12: TẠO BIỂU MẪU</h1>
      </div>
 
-     <div id="login-form" class="space-y-4">
+     <form id="login-form" autocomplete="off" onsubmit="event.preventDefault(); window.startQuizAction();" class="space-y-4">
+      <input type="text" name="fake_user_trap" tabindex="-1" aria-hidden="true" autocomplete="username" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;">
+
       <div class="flex flex-col sm:flex-row gap-3.5">
           <div class="w-full sm:flex-1">
                <label for="hoTen" class="block text-sm font-bold text-gray-700 mb-1.5">Họ và tên học sinh</label>
-               <input type="text" id="hoTen" maxlength="50" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all font-semibold" placeholder="VD: Nguyễn Văn An">
+               <input type="text" id="hoTen" name="hs_hoten_nocache" maxlength="50" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all font-semibold" placeholder="VD: Nguyễn Văn An">
           </div>
           <div class="w-full sm:w-1/3">
                <label for="lop" class="block text-sm font-bold text-gray-700 mb-1.5">Lớp</label>
-               <input type="text" id="lop" maxlength="10" class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all font-semibold uppercase" placeholder="12A6">
+               <input type="text" id="lop" name="hs_lop_nocache" maxlength="10" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all font-semibold uppercase" placeholder="12A6">
           </div>
       </div>
 
@@ -332,8 +319,8 @@
 
       <div id="login-error" class="hidden bg-red-100 border-2 border-red-300 text-red-700 font-bold text-sm p-3.5 rounded-xl text-center shadow-sm leading-snug"></div>
 
-      <button type="button" onclick="window.startQuizAction()" id="start-btn" class="w-full py-4 mt-2 bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-extrabold rounded-2xl shadow-xl text-lg sm:text-xl tracking-wide"> 🚀 BẮT ĐẦU LÀM BÀI </button>
-     </div>
+      <button type="submit" id="start-btn" class="w-full py-4 mt-2 bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-extrabold rounded-2xl shadow-xl text-lg sm:text-xl tracking-wide"> 🚀 BẮT ĐẦU LÀM BÀI </button>
+     </form>
 
      <div class="mt-5 text-center pb-4 sm:pb-0">
          <button onclick="window.viewScoresAction()" id="view-scores-btn" type="button" class="text-red-600 font-extrabold hover:text-red-800 py-2 px-4 rounded-xl text-base sm:text-lg">🏆 Xem bảng xếp hạng</button>
@@ -454,7 +441,7 @@
           <button type="button" onclick="window.goHome()" class="px-3.5 py-2.5 bg-gray-100 text-gray-700 rounded-xl font-bold shadow-sm border border-gray-200 flex items-center gap-1.5 text-sm sm:text-base">🏠 Trang chủ</button>
           <span id="scores-sync-indicator" class="hidden text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1.5 rounded-full border border-blue-200">🔄 Đang đồng bộ...</span>
       </div>
-      <h2 class="text-xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-red-600">🏆 BẢNG XẾP HẠNG</h2>
+      <h2 class="text-xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-red-600">🏆 Bảng xếp hạng</h2>
      </div>
 
      <div id="leaderboard-student-card" class="mb-4 sm:mb-5"></div>
@@ -483,10 +470,19 @@
  </div>
 
   <script>
-    // CẤU HÌNH KẾT NỐI FIREBASE REST API SIÊU NHANH (DỰ ÁN ictspark-f5c65)
-    const DB_NODE_URL = "https://ictspark-f5c65-default-rtdb.asia-southeast1.firebasedatabase.app/bxh_tin12_bai12_form";
-    const LOCAL_STORAGE_KEY = "local_bxh_tin12_bai12";
-    const CACHE_STORAGE_KEY = "cached_bxh_tin12_bai12";
+    // CẤU HÌNH KẾT NỐI CLOUDFLARE D1 QUA WORKER (BẢO MẬT, TỰ ĐỘNG TÁCH DỮ LIỆU THEO TỪNG FILE BÀI HỌC)
+    const WORKER_D1_URL = "https://api-diem-thi.thithpttin12.workers.dev";
+    function getAutoD1QuizKey() {
+        let path = decodeURIComponent(window.location.pathname || "");
+        path = path.replace(/^\/+|\/+$/g, "").replace(/\.html?$/i, "");
+        if (path && path !== "index") {
+            return path.replace(/[^a-zA-Z0-9_-]+/g, "_");
+        }
+        return "baihoc_bai12";
+    }
+    const D1_QUIZ_KEY = getAutoD1QuizKey();
+    const LOCAL_STORAGE_KEY = "local_bxh_" + D1_QUIZ_KEY;
+    const CACHE_STORAGE_KEY = "cached_bxh_" + D1_QUIZ_KEY;
 
     let currentIdx = 0;
     let reviewReturnTarget = 'result';
@@ -497,441 +493,442 @@
       Ý CHÍNH KHOA HỌC THEO SGK TIN HỌC 12 (KẾT NỐI TRI THỨC) — PHỤC VỤ AI PHÂN TÍCH ÔN TẬP
     =================================================================================================*/
     const TOPIC_META = {
-        "form_overview": {
-            "name": "Khái niệm biểu mẫu web & Các thẻ cơ bản",
-            "focus": "Hiểu cấu trúc 2 thành phần của biểu mẫu HTML và nhận diện thẻ đơn/thẻ đôi cơ bản.",
+        "form_basic": {
+            "name": "Biểu mẫu web (&lt;form&gt;) và liên kết nhãn &lt;label&gt; – &lt;input&gt;",
+            "focus": "Hiểu vai trò, 2 thành phần của biểu mẫu web, thẻ &lt;form&gt;, thẻ đơn &lt;input&gt; và cách gắn &lt;label&gt; qua for/id.",
             "bullets": [
-                "<b>Biểu mẫu web (Form)</b> là công cụ trên trang web dùng để thu thập dữ liệu từ người dùng (đăng kí tài khoản, đặt hàng, tìm kiếm...), gồm <b>2 thành phần</b>: giao diện hiển thị tạo bởi mã HTML và ứng dụng/script xử lí dữ liệu (thường ở máy chủ).",
-                "Cặp thẻ <code class=\"code-inline\">&lt;form&gt;...&lt;/form&gt;</code> bao bọc toàn bộ các phần tử của biểu mẫu.",
-                "Các thẻ cơ bản: <code class=\"code-inline\">&lt;input&gt;</code> (thẻ đơn nhập liệu), <code class=\"code-inline\">&lt;label&gt;</code> (gán nhãn), <code class=\"code-inline\">&lt;select&gt;</code> &amp; <code class=\"code-inline\">&lt;option&gt;</code> (menu thả xuống), <code class=\"code-inline\">&lt;textarea&gt;</code> (vùng nhập nhiều dòng), <code class=\"code-inline\">&lt;button&gt;</code> (nút bấm)."
+                "<b>Biểu mẫu web (<code class=\"code-inline\">&lt;form&gt;</code>):</b> Công cụ thu thập dữ liệu từ người dùng (đăng kí tài khoản, mua hàng, tìm kiếm...) để xử lí tại chỗ hoặc gửi về máy chủ.",
+                "<b>Hai thành phần của biểu mẫu đầy đủ:</b> (1) Giao diện biểu mẫu hiển thị trên web tạo bằng mã HTML; (2) Ứng dụng hoặc script xử lí dữ liệu (thường nằm trên máy chủ).",
+                "<b>Thẻ <code class=\"code-inline\">&lt;input&gt;</code> và <code class=\"code-inline\">&lt;label&gt;</code>:</b> <code class=\"code-inline\">&lt;input&gt;</code> là <b>thẻ đơn</b> xác định vùng nhập liệu; thuộc tính <code class=\"code-inline\">name</code> dùng khi xử lí dữ liệu; thuộc tính <code class=\"code-inline\">id</code> liên kết với thuộc tính <code class=\"code-inline\">for</code> của <code class=\"code-inline\">&lt;label&gt;</code> giúp nhấp vào nhãn là chọn ngay ô nhập và hỗ trợ trình đọc màn hình cho người khiếm thị."
             ]
         },
-        "input_attrs": {
-            "name": "Thẻ input & Các thuộc tính (type, name, id, value, for)",
-            "focus": "Phân biệt chuẩn xác vai trò từng thuộc tính khi hiển thị, liên kết nhãn và gửi dữ liệu.",
+        "input_types": {
+            "name": "Thuộc tính type của &lt;input&gt; (text, password, radio, checkbox, file, button, submit)",
+            "focus": "Chọn đúng giá trị thuộc tính type cho từng loại dữ liệu và nút điều khiển trong biểu mẫu.",
             "bullets": [
-                "<code class=\"code-inline\">type</code> xác định loại dữ liệu của <code class=\"code-inline\">&lt;input&gt;</code>: <code class=\"code-inline\">text</code> (văn bản 1 dòng), <code class=\"code-inline\">password</code> (che kí tự mật khẩu), <code class=\"code-inline\">number</code> (số), <code class=\"code-inline\">date</code> (ngày tháng), <code class=\"code-inline\">file</code> (tải tệp lên), <code class=\"code-inline\">button</code> (nút bấm), <code class=\"code-inline\">submit</code> (gửi biểu mẫu tới đường dẫn ở thuộc tính <code class=\"code-inline\">action</code>).",
-                "<code class=\"code-inline\">name</code> dùng để đặt tên định danh dữ liệu khi gửi đi/xử lí (dạng cặp <code class=\"code-inline\">name=giá trị</code>) và gom nhóm các nút <code class=\"code-inline\">radio</code>.",
-                "<code class=\"code-inline\">id</code> liên kết với thuộc tính <code class=\"code-inline\">for</code> của thẻ <code class=\"code-inline\">&lt;label&gt;</code> (<code class=\"code-inline\">&lt;label for=\"ht\"&gt;...&lt;input id=\"ht\"&gt;</code>), giúp bấm vào chữ nhãn sẽ tự chọn ô nhập và hỗ trợ phần mềm đọc màn hình."
+                "<b>Ô nhập dữ liệu:</b> <code class=\"code-inline\">type=\"text\"</code> (văn bản một dòng), <code class=\"code-inline\">type=\"password\"</code> (mật khẩu, che kí tự bằng dấu chấm/sao), <code class=\"code-inline\">type=\"number\"</code> (nhập số), <code class=\"code-inline\">type=\"date\"</code> (chọn ngày tháng), <code class=\"code-inline\">type=\"file\"</code> (chọn tệp tải lên máy chủ).",
+                "<b>Ô lựa chọn:</b> <code class=\"code-inline\">type=\"radio\"</code> tạo ô chọn <b>1 giá trị duy nhất</b> trong nhóm các phần tử có <b>cùng thuộc tính <code class=\"code-inline\">name</code></b>; <code class=\"code-inline\">type=\"checkbox\"</code> tạo ô lựa chọn <b>nhiều giá trị độc lập</b> dạng có/không.",
+                "<b>Nút bấm:</b> <code class=\"code-inline\">type=\"button\"</code> tạo nút bấm thường (cần thuộc tính <code class=\"code-inline\">value</code> hiện tên nút); <code class=\"code-inline\">type=\"submit\"</code> tạo nút gửi thông tin biểu mẫu tới đường dẫn ở thuộc tính <code class=\"code-inline\">action</code> của thẻ <code class=\"code-inline\">&lt;form&gt;</code>."
             ]
         },
-        "choices": {
-            "name": "Phân biệt radio, checkbox và danh sách thả xuống select",
-            "focus": "Chọn đúng điều khiển cho bài toán chọn 1 phương án, nhiều phương án hay danh sách dài.",
+        "form_controls": {
+            "name": "Các phần tử mở rộng (&lt;select&gt;, &lt;option&gt;, &lt;textarea&gt;, &lt;button&gt;, &lt;fieldset&gt;, &lt;legend&gt;)",
+            "focus": "Sử dụng đúng danh sách thả xuống, vùng văn bản nhiều dòng, nút bấm và khung gom nhóm có tiêu đề.",
             "bullets": [
-                "<code class=\"code-inline\">radio</code> (<code class=\"code-inline\">&lt;input type=\"radio\"&gt;</code>): Hiển thị trực tiếp các lựa chọn; chỉ cho phép chọn <b>MỘT giá trị duy nhất</b> trong nhóm các nút có <b>cùng thuộc tính <code class=\"code-inline\">name</code></b> (VD: Giới tính Nam/Nữ).",
-                "<code class=\"code-inline\">checkbox</code> (<code class=\"code-inline\">&lt;input type=\"checkbox\"&gt;</code>): Hiển thị trực tiếp các ô kiểm; cho phép chọn <b>NHIỀU giá trị độc lập</b> (dạng có/không) cùng lúc (VD: Chọn nhiều môn thi hoặc sở thích).",
-                "<code class=\"code-inline\">&lt;select&gt;</code> kết hợp <code class=\"code-inline\">&lt;option&gt;</code>: Phần tử riêng tạo <b>danh sách thả xuống</b> (ẩn các lựa chọn, bấm vào mới xổ ra), mặc định cho chọn <b>MỘT giá trị</b> và tiết kiệm diện tích khi danh sách dài."
+                "<b>Danh sách thả xuống:</b> Thẻ <code class=\"code-inline\">&lt;select&gt;</code> tạo menu thả xuống (drop-down menu); thẻ <code class=\"code-inline\">&lt;option&gt;</code> tạo từng lựa chọn nằm bên trong <code class=\"code-inline\">&lt;select&gt;</code> (hoặc <code class=\"code-inline\">&lt;datalist&gt;</code>).",
+                "<b>Văn bản nhiều dòng và nút bấm:</b> <code class=\"code-inline\">&lt;textarea&gt;</code> tạo ô nhập văn bản nhiều dòng, nhiều cột (ví dụ <code class=\"code-inline\">rows=\"4\"</code>); <code class=\"code-inline\">&lt;button&gt;</code> tạo các nút bấm trong biểu mẫu.",
+                "<b>Gom nhóm phần tử:</b> <code class=\"code-inline\">&lt;fieldset&gt;</code> nhóm các dữ liệu có liên quan thành một cụm kèm viền bao quanh; <code class=\"code-inline\">&lt;legend&gt;</code> tạo tiêu đề (caption) hiển thị cho khối <code class=\"code-inline\">&lt;fieldset&gt;</code> đó."
             ]
         },
-        "design_group": {
-            "name": "Thiết kế biểu mẫu & Nhóm phần tử (fieldset, legend)",
-            "focus": "Tổ chức bố cục biểu mẫu khoa học, gom nhóm dữ liệu và viết đúng cú pháp nút điều khiển.",
+        "form_practice": {
+            "name": "Phân biệt radio / checkbox / select và thực hành thiết kế biểu mẫu",
+            "focus": "So sánh cơ chế hiển thị & lựa chọn giữa radio, checkbox, select và áp dụng vào biểu mẫu thực tế.",
             "bullets": [
-                "Thẻ <code class=\"code-inline\">&lt;fieldset&gt;</code> dùng để <b>nhóm các phần tử có liên quan</b> thành một cụm và tạo đường viền khung bao quanh.",
-                "Thẻ <code class=\"code-inline\">&lt;legend&gt;</code> đặt bên trong <code class=\"code-inline\">&lt;fieldset&gt;</code> để tạo <b>tiêu đề (caption)</b> nằm trên đường viền của nhóm đó.",
-                "Tạo nút bấm thường có 2 cách: <code class=\"code-inline\">&lt;input type=\"button\" value=\"Tên nút\"&gt;</code> hoặc <code class=\"code-inline\">&lt;button&gt;Tên nút&lt;/button&gt;</code>; tạo nút gửi dữ liệu dùng <code class=\"code-inline\">&lt;input type=\"submit\" value=\"Gửi\"&gt;</code>."
+                "<b>Khác biệt giữa <code class=\"code-inline\">radio</code>, <code class=\"code-inline\">checkbox</code> và <code class=\"code-inline\">select</code>:</b> <code class=\"code-inline\">radio</code> và <code class=\"code-inline\">checkbox</code> thuộc thẻ <code class=\"code-inline\">&lt;input&gt;</code> hiển thị trực tiếp các lựa chọn ra màn hình; <code class=\"code-inline\">&lt;select&gt;</code> là phần tử riêng dạng danh sách thả xuống (bấm vào mới hiện).",
+                "<b>Số lượng lựa chọn:</b> <code class=\"code-inline\">radio</code> và <code class=\"code-inline\">&lt;select&gt;</code> chỉ cho chọn <b>MỘT</b> giá trị; <code class=\"code-inline\">checkbox</code> cho chọn <b>NHIỀU</b> giá trị độc lập.",
+                "<b>Tạo nút bấm theo 2 cách:</b> Dùng <code class=\"code-inline\">&lt;input type=\"button\" value=\"Quên mật khẩu\"&gt;</code> hoặc dùng thẻ đôi <code class=\"code-inline\">&lt;button&gt;Quên mật khẩu&lt;/button&gt;</code>."
             ]
         }
     };
 
     /*================================================================================================
-      NGÂN HÀNG CÂU HỎI: TIN HỌC 12 - BÀI 12: TẠO BIỂU MẪU (CHUẨN CHƯƠNG TRÌNH THPT)
+      NGÂN HÀNG CÂU HỎI: TIN HỌC 12 - BÀI 12: TẠO BIỂU MẪU
+      (ĐÁP ÁN PHÂN BỐ NGẪU NHIÊN ĐỀU 6A - 6B - 6C - 6D, KHÔNG TRỘN ĐỀ)
     =================================================================================================*/
     const bai12_data = [
         {
             "id": "12_1",
             "num": 1,
             "type": "single",
-            "topic": "form_overview",
-            "question": "Câu 1. Biểu mẫu web (form) trong HTML được sử dụng với mục đích chính nào sau đây?",
+            "topic": "form_basic",
+            "question": "Câu 1. Biểu mẫu web (phần tử <code class=\"code-inline\">&lt;form&gt;</code> của HTML) có công dụng chính là gì?",
             "options": [
-                "Tạo hiệu ứng chuyển động cho hình ảnh trên trang web.",
-                "Thu thập dữ liệu từ người dùng để xử lí tại chỗ hoặc gửi về máy chủ.",
-                "Định dạng màu sắc, phông chữ và bố cục cho toàn bộ website.",
-                "Chèn âm thanh và video trực tuyến vào trang web."
+                "Chỉ dùng để chèn hình ảnh và video vào trang web.",
+                "Chỉ dùng để định dạng phông chữ và màu nền trang web.",
+                "Là công cụ thu thập dữ liệu người dùng nhập vào để xử lí tại chỗ hoặc gửi về máy chủ (như đăng kí tài khoản, mua hàng, tìm kiếm...).",
+                "Dùng để kẻ bảng tính toán tự động trên trình duyệt."
             ],
-            "correct": 1,
-            "explanation": "<b>Biểu mẫu web (form)</b> là công cụ dùng để <b>thu thập dữ liệu từ người dùng</b> (đăng kí tài khoản, đặt hàng, tìm kiếm...) để xử lí tại chỗ hoặc gửi về máy chủ."
+            "correct": 2,
+            "explanation": "<b>Biểu mẫu web (<code class=\"code-inline\">&lt;form&gt;</code>)</b> là công cụ dùng để <b>thu thập dữ liệu</b> do người dùng nhập vào và xử lí tại chỗ hoặc gửi về máy chủ."
         },
         {
             "id": "12_2",
             "num": 2,
             "type": "single",
-            "topic": "form_overview",
-            "question": "Câu 2. Một biểu mẫu web đầy đủ bao gồm hai thành phần chính nào?",
+            "topic": "form_basic",
+            "question": "Câu 2. Một biểu mẫu web đầy đủ thường bao gồm hai thành phần nào sau đây?",
             "options": [
-                "Biểu mẫu hiển thị trên web (mã HTML) và ứng dụng/script xử lí dữ liệu (thường ở máy chủ).",
-                "Thẻ tiêu đề văn bản và tệp ảnh nền của trang web.",
-                "Trình duyệt web và hệ quản trị cơ sở dữ liệu trên máy người dùng.",
-                "Mã CSS định dạng giao diện và siêu liên kết điều hướng trang."
+                "Biểu mẫu hiển thị trên web tạo bởi mã HTML và các ứng dụng hoặc script xử lí dữ liệu (thường nằm trên máy chủ).",
+                "Tệp âm thanh định dạng MP3 và khung nội tuyến <code class=\"code-inline\">&lt;iframe&gt;</code>.",
+                "Danh sách có thứ tự <code class=\"code-inline\">&lt;ol&gt;</code> và bảng dữ liệu <code class=\"code-inline\">&lt;table&gt;</code>.",
+                "Tệp ảnh đồ hoạ vector SVG và đường dẫn tuyệt đối."
             ],
             "correct": 0,
-            "explanation": "Biểu mẫu web đầy đủ gồm 2 thành phần: <b>biểu mẫu hiển thị trên web</b> tạo bởi mã HTML và <b>ứng dụng/script xử lí dữ liệu</b> (thường nằm trên máy chủ)."
+            "explanation": "Biểu mẫu web đầy đủ gồm 2 thành phần: <b>giao diện biểu mẫu hiển thị tạo bằng HTML</b> và <b>ứng dụng/script xử lí dữ liệu</b> (thường đặt trên máy chủ)."
         },
         {
             "id": "12_3",
             "num": 3,
             "type": "single",
-            "topic": "form_overview",
-            "question": "Câu 3. Thẻ HTML nào sau đây dùng để khai báo và bao bọc toàn bộ các phần tử của một biểu mẫu?",
+            "topic": "form_basic",
+            "question": "Câu 3. Thẻ HTML nào được dùng để bao bọc và tạo nên một biểu mẫu web?",
             "options": [
                 "<code class=\"code-inline\">&lt;table&gt;...&lt;/table&gt;</code>",
                 "<code class=\"code-inline\">&lt;input&gt;...&lt;/input&gt;</code>",
-                "<code class=\"code-inline\">&lt;form&gt;...&lt;/form&gt;</code>",
-                "<code class=\"code-inline\">&lt;section&gt;...&lt;/section&gt;</code>"
+                "<code class=\"code-inline\">&lt;list&gt;...&lt;/list&gt;</code>",
+                "<code class=\"code-inline\">&lt;form&gt;...&lt;/form&gt;</code>"
             ],
-            "correct": 2,
-            "explanation": "Biểu mẫu web được tạo bởi cặp thẻ <code class=\"code-inline\">&lt;form&gt;...&lt;/form&gt;</code> chứa các phần tử nhập liệu và điều khiển bên trong."
+            "correct": 3,
+            "explanation": "Biểu mẫu web được tạo bởi cặp thẻ đôi <code class=\"code-inline\">&lt;form&gt;...&lt;/form&gt;</code>, bên trong chứa tất cả các phần tử của biểu mẫu."
         },
         {
             "id": "12_4",
             "num": 4,
             "type": "single",
-            "topic": "form_overview",
-            "question": "Câu 4. Trong biểu mẫu HTML, thẻ nào sau đây là <b>thẻ đơn</b> (không có thẻ đóng) dùng để tạo các ô nhập liệu như văn bản, mật khẩu, nút chọn?",
+            "topic": "form_basic",
+            "question": "Câu 4. Trong thẻ <code class=\"code-inline\">&lt;label&gt;</code>, thuộc tính nào được dùng để liên kết nhãn mô tả với thuộc tính <code class=\"code-inline\">id</code> của phần tử nhập liệu tương ứng?",
             "options": [
-                "<code class=\"code-inline\">&lt;textarea&gt;</code>",
-                "<code class=\"code-inline\">&lt;select&gt;</code>",
-                "<code class=\"code-inline\">&lt;button&gt;</code>",
-                "<code class=\"code-inline\">&lt;input&gt;</code>"
+                "Thuộc tính <code class=\"code-inline\">src</code>.",
+                "Thuộc tính <code class=\"code-inline\">for</code>.",
+                "Thuộc tính <code class=\"code-inline\">type</code>.",
+                "Thuộc tính <code class=\"code-inline\">action</code>."
             ],
-            "correct": 3,
-            "explanation": "Phần tử <code class=\"code-inline\">&lt;input&gt;</code> xác định vùng nhập dữ liệu và được viết bằng <b>thẻ đơn</b>; các thẻ <code class=\"code-inline\">&lt;textarea&gt;</code>, <code class=\"code-inline\">&lt;select&gt;</code>, <code class=\"code-inline\">&lt;button&gt;</code> đều là thẻ đôi."
+            "correct": 1,
+            "explanation": "Thẻ <code class=\"code-inline\">&lt;label&gt;</code> dùng thuộc tính <b><code class=\"code-inline\">for</code></b> có giá trị trùng khớp với thuộc tính <b><code class=\"code-inline\">id</code></b> của phần tử <code class=\"code-inline\">&lt;input&gt;</code> / <code class=\"code-inline\">&lt;select&gt;</code> tương ứng."
         },
         {
             "id": "12_5",
             "num": 5,
             "type": "single",
-            "topic": "form_overview",
-            "question": "Câu 5. Để tạo một vùng nhập văn bản cho phép người dùng gõ nhiều dòng và nhiều cột (như ô nhập địa chỉ hoặc góp ý), ta dùng thẻ nào?",
+            "topic": "form_basic",
+            "question": "Câu 5. Trong phần tử <code class=\"code-inline\">&lt;input id=\"hoten\" type=\"text\" name=\"hoten\"&gt;</code>, vai trò của thuộc tính <code class=\"code-inline\">name</code> và thuộc tính <code class=\"code-inline\">id</code> lần lượt là gì?",
             "options": [
-                "<code class=\"code-inline\">&lt;textarea&gt;</code>",
-                "<code class=\"code-inline\">&lt;input type=\"text\"&gt;</code>",
-                "<code class=\"code-inline\">&lt;label&gt;</code>",
-                "<code class=\"code-inline\">&lt;option&gt;</code>"
+                "<code class=\"code-inline\">name</code> được sử dụng khi thực hiện xử lí dữ liệu; <code class=\"code-inline\">id</code> dùng để liên kết với thẻ <code class=\"code-inline\">&lt;label&gt;</code>.",
+                "<code class=\"code-inline\">name</code> để ẩn mật khẩu; <code class=\"code-inline\">id</code> để gửi biểu mẫu về máy chủ.",
+                "<code class=\"code-inline\">name</code> quy định chiều rộng ô nhập; <code class=\"code-inline\">id</code> quy định màu chữ.",
+                "<code class=\"code-inline\">name</code> tạo đường viền khung; <code class=\"code-inline\">id</code> tạo tiêu đề cho khung."
             ],
             "correct": 0,
-            "explanation": "Thẻ <code class=\"code-inline\">&lt;textarea&gt;</code> tạo vùng nhập văn bản <b>nhiều dòng, nhiều cột</b> (có thể quy định số dòng bằng thuộc tính <code class=\"code-inline\">rows</code>), còn <code class=\"code-inline\">&lt;input type=\"text\"&gt;</code> chỉ nhập văn bản 1 dòng."
+            "explanation": "Thuộc tính <code class=\"code-inline\">name</code> của <code class=\"code-inline\">&lt;input&gt;</code> dùng để định danh dữ liệu khi gửi/xử lí, còn thuộc tính <code class=\"code-inline\">id</code> dùng để liên kết với <code class=\"code-inline\">&lt;label for=\"...\"&gt;</code>."
         },
         {
             "id": "12_6",
             "num": 6,
             "type": "single",
-            "topic": "input_attrs",
-            "question": "Câu 6. Trong thẻ <code class=\"code-inline\">&lt;input&gt;</code>, thuộc tính nào quyết định loại thành phần nhập liệu sẽ hiển thị (văn bản, mật khẩu, ô chọn, nút gửi...)?",
+            "topic": "form_basic",
+            "question": "Câu 6. Theo Kĩ năng số khi thiết kế biểu mẫu web, vì sao nên liên kết thẻ <code class=\"code-inline\">&lt;label&gt;</code> với <code class=\"code-inline\">&lt;input&gt;</code> thông qua thuộc tính <code class=\"code-inline\">for</code> và <code class=\"code-inline\">id</code>?",
             "options": [
-                "<code class=\"code-inline\">id</code>",
-                "<code class=\"code-inline\">type</code>",
-                "<code class=\"code-inline\">for</code>",
-                "<code class=\"code-inline\">action</code>"
+                "Để tự động mã hóa mật khẩu người dùng thành mã màu RGB.",
+                "Để biến ô nhập liệu một dòng thành danh sách thả xuống.",
+                "Giúp người dùng dễ thao tác hơn (nhấn vào chữ của nhãn thì ô nhập tự động được chọn) và hỗ trợ tốt cho người khiếm thị dùng phần mềm đọc màn hình.",
+                "Để trình duyệt bỏ qua việc kiểm tra dữ liệu đầu vào."
             ],
-            "correct": 1,
-            "explanation": "Thuộc tính <code class=\"code-inline\">type</code> của thẻ <code class=\"code-inline\">&lt;input&gt;</code> xác định loại dữ liệu và kiểu hiển thị của phần tử nhập liệu (<code class=\"code-inline\">text</code>, <code class=\"code-inline\">password</code>, <code class=\"code-inline\">radio</code>, <code class=\"code-inline\">checkbox</code>, <code class=\"code-inline\">submit</code>...)."
+            "correct": 2,
+            "explanation": "Liên kết <code class=\"code-inline\">&lt;label&gt;</code> với <code class=\"code-inline\">&lt;input&gt;</code> qua <code class=\"code-inline\">for</code>/<code class=\"code-inline\">id</code> giúp nhấp chuột vào chữ nhãn sẽ chọn ngay ô nhập tương ứng, đồng thời hỗ trợ phần mềm đọc màn hình cho người khiếm thị."
         },
         {
             "id": "12_7",
             "num": 7,
             "type": "single",
-            "topic": "input_attrs",
-            "question": "Câu 7. Giá trị nào của thuộc tính <code class=\"code-inline\">type</code> trong thẻ <code class=\"code-inline\">&lt;input&gt;</code> giúp che giấu các kí tự người dùng gõ vào bằng dấu chấm tròn hoặc dấu sao?",
+            "topic": "input_types",
+            "question": "Câu 7. Phát biểu nào sau đây là ĐÚNG về phần tử <code class=\"code-inline\">&lt;input&gt;</code> trong HTML?",
             "options": [
-                "<code class=\"code-inline\">type=\"text\"</code>",
-                "<code class=\"code-inline\">type=\"hidden\"</code>",
-                "<code class=\"code-inline\">type=\"password\"</code>",
-                "<code class=\"code-inline\">type=\"file\"</code>"
+                "Là thẻ đôi bắt buộc phải có thẻ đóng <code class=\"code-inline\">&lt;/input&gt;</code>.",
+                "Chỉ dùng để tạo ô nhập mật khẩu, không tạo được nút bấm.",
+                "Chỉ được phép đặt bên trong phần tử <code class=\"code-inline\">&lt;head&gt;</code>.",
+                "Được xác định bởi thẻ đơn; thuộc tính <code class=\"code-inline\">type</code> quyết định loại thành phần nhập liệu hoặc điều khiển."
             ],
-            "correct": 2,
-            "explanation": "<code class=\"code-inline\">&lt;input type=\"password\"&gt;</code> tạo trường nhập mật khẩu, tự động che giấu kí tự người dùng nhập bằng dấu chấm hoặc dấu sao."
+            "correct": 3,
+            "explanation": "Phần tử <code class=\"code-inline\">&lt;input&gt;</code> là <b>thẻ đơn</b> xác định vùng nhập dữ liệu hoặc nút điều khiển, với thuộc tính <code class=\"code-inline\">type</code> xác định cụ thể loại thành phần."
         },
         {
             "id": "12_8",
             "num": 8,
             "type": "single",
-            "topic": "input_attrs",
-            "question": "Câu 8. Để tạo nút cho phép người dùng chọn một tệp tin từ máy tính (ví dụ ảnh chân dung hoặc bài tập) để tải lên máy chủ, ta dùng cú pháp nào?",
+            "topic": "input_types",
+            "question": "Câu 8. Để tạo trường nhập mật khẩu sao cho các kí tự người dùng gõ vào được che đi bằng dấu chấm hoặc dấu sao, ta dùng cú pháp nào?",
             "options": [
-                "<code class=\"code-inline\">&lt;input type=\"upload\"&gt;</code>",
-                "<code class=\"code-inline\">&lt;input type=\"submit\"&gt;</code>",
                 "<code class=\"code-inline\">&lt;input type=\"text\"&gt;</code>",
+                "<code class=\"code-inline\">&lt;input type=\"password\"&gt;</code>",
+                "<code class=\"code-inline\">&lt;input type=\"hidden\"&gt;</code>",
                 "<code class=\"code-inline\">&lt;input type=\"file\"&gt;</code>"
             ],
-            "correct": 3,
-            "explanation": "Thuộc tính <code class=\"code-inline\">type=\"file\"</code> của thẻ <code class=\"code-inline\">&lt;input&gt;</code> tạo nút chọn tệp tin từ thiết bị người dùng để tải lên máy chủ."
+            "correct": 1,
+            "explanation": "Giá trị <code class=\"code-inline\">type=\"password\"</code> của thẻ <code class=\"code-inline\">&lt;input&gt;</code> tạo trường nhập mật khẩu tự động che kí tự bằng dấu chấm hoặc dấu sao."
         },
         {
             "id": "12_9",
             "num": 9,
             "type": "single",
-            "topic": "input_attrs",
-            "question": "Câu 9. Nút tạo bởi <code class=\"code-inline\">&lt;input type=\"submit\" value=\"Gửi\"&gt;</code> có chức năng gì trong biểu mẫu HTML?",
+            "topic": "input_types",
+            "question": "Câu 9. Để các ô chọn kiểu <code class=\"code-inline\">radio</code> (ví dụ chọn Giới tính: Nam / Nữ) chỉ cho phép người dùng chọn <b>duy nhất một</b> giá trị trong nhóm, các thẻ <code class=\"code-inline\">&lt;input type=\"radio\"&gt;</code> đó cần có chung đặc điểm nào?",
             "options": [
-                "Gửi thông tin người dùng đã nhập trong biểu mẫu tới đường dẫn khai báo ở thuộc tính <code class=\"code-inline\">action</code> của thẻ <code class=\"code-inline\">&lt;form&gt;</code>.",
-                "Xóa toàn bộ dữ liệu người dùng vừa nhập trong biểu mẫu về trạng thái trống.",
-                "Chỉ hiển thị dòng chữ \"Gửi\" như một nhãn văn bản và không thực hiện hành động nào.",
-                "Mở hộp thoại chọn tệp tin từ ổ đĩa của người dùng."
+                "Có cùng giá trị ở thuộc tính <code class=\"code-inline\">name</code> (ví dụ cùng <code class=\"code-inline\">name=\"gt\"</code>).",
+                "Có cùng giá trị ở thuộc tính <code class=\"code-inline\">id</code>.",
+                "Có cùng giá trị ở thuộc tính <code class=\"code-inline\">value</code>.",
+                "Phải đặt trong hai thẻ <code class=\"code-inline\">&lt;form&gt;</code> tách biệt nhau."
             ],
             "correct": 0,
-            "explanation": "<code class=\"code-inline\">type=\"submit\"</code> tạo nút gửi toàn bộ dữ liệu hợp lệ của biểu mẫu đến địa chỉ xử lí ghi trong thuộc tính <code class=\"code-inline\">action</code> của thẻ <code class=\"code-inline\">&lt;form&gt;</code>."
+            "explanation": "Các phần tử <code class=\"code-inline\">&lt;input type=\"radio\"&gt;</code> muốn hoạt động theo nhóm chọn duy nhất 1 giá trị bắt buộc phải có <b>cùng tên thuộc tính <code class=\"code-inline\">name</code></b>."
         },
         {
             "id": "12_10",
             "num": 10,
             "type": "single",
-            "topic": "input_attrs",
-            "question": "Câu 10. Để liên kết thẻ <code class=\"code-inline\">&lt;label&gt;</code> với một ô <code class=\"code-inline\">&lt;input&gt;</code> tương ứng (khi bấm vào chữ nhãn thì ô nhập tự động được chọn), ta cần thiết lập cặp thuộc tính nào trùng giá trị với nhau?",
+            "topic": "input_types",
+            "question": "Câu 10. Giá trị <code class=\"code-inline\">type=\"checkbox\"</code> trong thẻ <code class=\"code-inline\">&lt;input&gt;</code> có ý nghĩa gì?",
             "options": [
-                "Thuộc tính <code class=\"code-inline\">name</code> của <code class=\"code-inline\">&lt;label&gt;</code> trùng với <code class=\"code-inline\">type</code> của <code class=\"code-inline\">&lt;input&gt;</code>.",
-                "Thuộc tính <code class=\"code-inline\">for</code> của <code class=\"code-inline\">&lt;label&gt;</code> trùng với <code class=\"code-inline\">id</code> của <code class=\"code-inline\">&lt;input&gt;</code>.",
-                "Thuộc tính <code class=\"code-inline\">value</code> của <code class=\"code-inline\">&lt;label&gt;</code> trùng với <code class=\"code-inline\">name</code> của <code class=\"code-inline\">&lt;input&gt;</code>.",
-                "Thuộc tính <code class=\"code-inline\">id</code> của <code class=\"code-inline\">&lt;label&gt;</code> trùng với <code class=\"code-inline\">value</code> của <code class=\"code-inline\">&lt;input&gt;</code>."
+                "Tạo nút gửi toàn bộ biểu mẫu về máy chủ.",
+                "Tạo ô chọn tệp tin từ máy tính cá nhân.",
+                "Tạo ô lựa chọn giá trị có hoặc không; mỗi ô ghi nhận một giá trị độc lập (cho phép chọn nhiều mục).",
+                "Tạo danh sách thả xuống chỉ cho chọn một mục duy nhất."
             ],
-            "correct": 1,
-            "explanation": "Thuộc tính <code class=\"code-inline\">for</code> của <code class=\"code-inline\">&lt;label&gt;</code> liên kết trực tiếp với thuộc tính <code class=\"code-inline\">id</code> của <code class=\"code-inline\">&lt;input&gt;</code> (VD: <code class=\"code-inline\">&lt;label for=\"ht\"&gt;Họ tên&lt;/label&gt;&lt;input id=\"ht\" type=\"text\"&gt;</code>)."
+            "correct": 2,
+            "explanation": "<code class=\"code-inline\">type=\"checkbox\"</code> tạo ô đánh dấu lựa chọn dạng có/không, mỗi ô ghi nhận 1 giá trị độc lập nên người dùng có thể chọn cùng lúc nhiều lựa chọn."
         },
         {
             "id": "12_11",
             "num": 11,
             "type": "single",
-            "topic": "input_attrs",
-            "question": "Câu 11. Vai trò chính của thuộc tính <code class=\"code-inline\">name</code> trong các phần tử nhập liệu (<code class=\"code-inline\">&lt;input&gt;</code>, <code class=\"code-inline\">&lt;select&gt;</code>, <code class=\"code-inline\">&lt;textarea&gt;</code>) là gì?",
+            "topic": "input_types",
+            "question": "Câu 11. Nút được tạo bằng <code class=\"code-inline\">&lt;input type=\"submit\" value=\"Gửi\"&gt;</code> có chức năng gì khi người dùng nhấp vào?",
             "options": [
-                "Hiển thị dòng chữ gợi ý mờ bên trong ô nhập liệu.",
-                "Quy định chiều rộng của ô nhập liệu theo đơn vị pixel.",
-                "Định danh tên trường dữ liệu khi thực hiện xử lí hoặc gửi dữ liệu về máy chủ (và gom nhóm các nút radio).",
-                "Thay thế hoàn toàn cho thẻ <code class=\"code-inline\">&lt;label&gt;</code> trên giao diện trình duyệt."
+                "Xóa sạch toàn bộ dữ liệu vừa nhập trong biểu mẫu.",
+                "Mở hộp thoại chọn tệp ảnh từ ổ đĩa máy tính.",
+                "Đóng trình duyệt web ngay lập tức.",
+                "Gửi thông tin đã nhập trong biểu mẫu tới đường dẫn được khai báo ở thuộc tính <code class=\"code-inline\">action</code> của thẻ <code class=\"code-inline\">&lt;form&gt;</code>."
             ],
-            "correct": 2,
-            "explanation": "Thuộc tính <code class=\"code-inline\">name</code> dùng để nhận diện tên trường dữ liệu khi gửi đi xử lí (dạng cặp <code class=\"code-inline\">name=giá trị</code>) và gom các nút <code class=\"code-inline\">radio</code> vào cùng một nhóm chọn."
+            "correct": 3,
+            "explanation": "<code class=\"code-inline\">type=\"submit\"</code> tạo nút gửi toàn bộ dữ liệu biểu mẫu tới địa chỉ xử lí khai báo trong thuộc tính <code class=\"code-inline\">action</code> của thẻ <code class=\"code-inline\">&lt;form&gt;</code>."
         },
         {
             "id": "12_12",
             "num": 12,
             "type": "single",
-            "topic": "input_attrs",
-            "question": "Câu 12. Khi tạo một nút bấm bằng cú pháp <code class=\"code-inline\">&lt;input type=\"button\"&gt;</code>, để hiển thị tên nút (ví dụ chữ \"Kiểm tra\") trên bề mặt nút, ta cần bổ sung thuộc tính nào?",
+            "topic": "input_types",
+            "question": "Câu 12. Khi muốn cho phép người dùng chọn một tệp tin từ máy tính để tải lên máy chủ trong biểu mẫu, ta dùng khai báo <code class=\"code-inline\">&lt;input&gt;</code> nào?",
             "options": [
-                "<code class=\"code-inline\">for=\"Kiểm tra\"</code>",
-                "<code class=\"code-inline\">id=\"Kiểm tra\"</code>",
-                "<code class=\"code-inline\">rows=\"Kiểm tra\"</code>",
-                "<code class=\"code-inline\">value=\"Kiểm tra\"</code>"
+                "<code class=\"code-inline\">&lt;input type=\"upload\"&gt;</code>",
+                "<code class=\"code-inline\">&lt;input type=\"file\"&gt;</code>",
+                "<code class=\"code-inline\">&lt;input type=\"submit\"&gt;</code>",
+                "<code class=\"code-inline\">&lt;input type=\"text\"&gt;</code>"
             ],
-            "correct": 3,
-            "explanation": "Với <code class=\"code-inline\">&lt;input type=\"button\"&gt;</code> (và <code class=\"code-inline\">type=\"submit\"</code>), cần thêm thuộc tính <code class=\"code-inline\">value</code> để hiển thị tên chữ trên bề mặt nút bấm."
+            "correct": 1,
+            "explanation": "Giá trị <code class=\"code-inline\">type=\"file\"</code> của thẻ <code class=\"code-inline\">&lt;input&gt;</code> tạo nút giúp người dùng duyệt và chọn một tệp tin tải lên máy chủ."
         },
         {
             "id": "12_13",
             "num": 13,
             "type": "single",
-            "topic": "choices",
-            "question": "Câu 13. Cặp thẻ nào được sử dụng để tạo ra một danh sách lựa chọn dạng thả xuống (drop-down menu) trong biểu mẫu HTML?",
+            "topic": "input_types",
+            "question": "Câu 13. Trong biểu mẫu đăng kí thi tốt nghiệp, để tạo ô nhập <i>Số căn cước công dân</i> (kiểu số) và ô chọn <i>Ngày sinh</i> (kiểu ngày tháng), ta lần lượt dùng hai giá trị <code class=\"code-inline\">type</code> nào của thẻ <code class=\"code-inline\">&lt;input&gt;</code>?",
             "options": [
-                "<code class=\"code-inline\">&lt;select&gt;</code> và <code class=\"code-inline\">&lt;option&gt;</code>",
-                "<code class=\"code-inline\">&lt;ul&gt;</code> và <code class=\"code-inline\">&lt;li&gt;</code>",
-                "<code class=\"code-inline\">&lt;fieldset&gt;</code> và <code class=\"code-inline\">&lt;legend&gt;</code>",
-                "<code class=\"code-inline\">&lt;label&gt;</code> và <code class=\"code-inline\">&lt;input&gt;</code>"
+                "<code class=\"code-inline\">type=\"number\"</code> và <code class=\"code-inline\">type=\"date\"</code>.",
+                "<code class=\"code-inline\">type=\"password\"</code> và <code class=\"code-inline\">type=\"file\"</code>.",
+                "<code class=\"code-inline\">type=\"radio\"</code> và <code class=\"code-inline\">type=\"checkbox\"</code>.",
+                "<code class=\"code-inline\">type=\"button\"</code> và <code class=\"code-inline\">type=\"submit\"</code>."
             ],
             "correct": 0,
-            "explanation": "Thẻ <code class=\"code-inline\">&lt;select&gt;</code> tạo khung menu thả xuống, còn mỗi mục lựa chọn bên trong được khai báo bằng thẻ <code class=\"code-inline\">&lt;option&gt;</code>."
+            "explanation": "Theo hướng dẫn thực hành SGK Bài 12: số căn cước công dân dùng <code class=\"code-inline\">type=\"number\"</code> và ngày sinh dùng <code class=\"code-inline\">type=\"date\"</code>."
         },
         {
             "id": "12_14",
             "num": 14,
             "type": "single",
-            "topic": "choices",
-            "question": "Câu 14. Để người dùng chỉ có thể chọn <b>duy nhất một</b> trong hai lựa chọn \"Nam\" hoặc \"Nữ\" bằng các nút <code class=\"code-inline\">radio</code>, điều kiện bắt buộc khi viết mã HTML là gì?",
+            "topic": "form_controls",
+            "question": "Câu 14. Để tạo một menu thả xuống (drop-down menu) kèm danh sách các lựa chọn bên trong, ta sử dụng cặp thẻ nào?",
             "options": [
-                "Hai thẻ <code class=\"code-inline\">&lt;input type=\"radio\"&gt;</code> phải có giá trị thuộc tính <code class=\"code-inline\">id</code> giống nhau.",
-                "Hai thẻ <code class=\"code-inline\">&lt;input type=\"radio\"&gt;</code> phải có giá trị thuộc tính <code class=\"code-inline\">name</code> giống nhau.",
-                "Hai thẻ <code class=\"code-inline\">&lt;input type=\"radio\"&gt;</code> phải có giá trị thuộc tính <code class=\"code-inline\">value</code> giống nhau.",
-                "Hai thẻ <code class=\"code-inline\">&lt;input type=\"radio\"&gt;</code> phải đặt bên trong thẻ <code class=\"code-inline\">&lt;select&gt;</code>."
+                "<code class=\"code-inline\">&lt;ul&gt;</code> và <code class=\"code-inline\">&lt;li&gt;</code>.",
+                "<code class=\"code-inline\">&lt;table&gt;</code> và <code class=\"code-inline\">&lt;tr&gt;</code>.",
+                "<code class=\"code-inline\">&lt;fieldset&gt;</code> và <code class=\"code-inline\">&lt;legend&gt;</code>.",
+                "<code class=\"code-inline\">&lt;select&gt;</code> và <code class=\"code-inline\">&lt;option&gt;</code>."
             ],
-            "correct": 1,
-            "explanation": "Các nút <code class=\"code-inline\">radio</code> chỉ loại trừ lẫn nhau (chọn duy nhất 1 giá trị) khi chúng có <b>cùng giá trị thuộc tính <code class=\"code-inline\">name</code></b> (VD: <code class=\"code-inline\">name=\"gt\"</code>)."
+            "correct": 3,
+            "explanation": "Thẻ <code class=\"code-inline\">&lt;select&gt;</code> tạo menu thả xuống (drop-down menu), bên trong chứa các thẻ <code class=\"code-inline\">&lt;option&gt;</code> biểu diễn từng mục lựa chọn."
         },
         {
             "id": "12_15",
             "num": 15,
             "type": "single",
-            "topic": "choices",
-            "question": "Câu 15. Khi thiết kế mục \"Chọn các môn thi tốt nghiệp\" cho phép thí sinh tích chọn đồng thời nhiều môn học (Toán, Ngữ văn, Ngoại ngữ...), loại điều khiển nào phù hợp nhất?",
+            "topic": "form_controls",
+            "question": "Câu 15. Để tạo một vùng nhập văn bản có <b>nhiều dòng, nhiều cột</b> (ví dụ khung viết nhận xét hoặc góp ý dài), ta sử dụng thẻ HTML nào?",
             "options": [
-                "<code class=\"code-inline\">&lt;input type=\"radio\"&gt;</code>",
-                "<code class=\"code-inline\">&lt;select&gt;</code> với các <code class=\"code-inline\">&lt;option&gt;</code>",
-                "<code class=\"code-inline\">&lt;input type=\"checkbox\"&gt;</code>",
-                "<code class=\"code-inline\">&lt;input type=\"password\"&gt;</code>"
+                "<code class=\"code-inline\">&lt;input type=\"text\"&gt;</code>",
+                "<code class=\"code-inline\">&lt;label&gt;</code>",
+                "<code class=\"code-inline\">&lt;textarea&gt;</code>",
+                "<code class=\"code-inline\">&lt;select&gt;</code>"
             ],
             "correct": 2,
-            "explanation": "<code class=\"code-inline\">checkbox</code> dùng cho các lựa chọn có/không độc lập, cho phép người dùng <b>chọn nhiều giá trị cùng lúc</b>."
+            "explanation": "<code class=\"code-inline\">&lt;input type=\"text\"&gt;</code> chỉ nhập văn bản một dòng; muốn tạo ô nhập văn bản nhiều dòng, cột cần dùng thẻ <code class=\"code-inline\">&lt;textarea&gt;</code> (ví dụ <code class=\"code-inline\">&lt;textarea rows=\"4\"&gt;&lt;/textarea&gt;</code>)."
         },
         {
             "id": "12_16",
             "num": 16,
             "type": "single",
-            "topic": "choices",
-            "question": "Câu 16. Phát biểu nào sau đây nêu <b>đúng</b> điểm khác biệt giữa <code class=\"code-inline\">radio</code>, <code class=\"code-inline\">checkbox</code> và <code class=\"code-inline\">select</code>?",
+            "topic": "form_controls",
+            "question": "Câu 16. Cặp thẻ <code class=\"code-inline\">&lt;fieldset&gt;</code> và <code class=\"code-inline\">&lt;legend&gt;</code> trong biểu mẫu HTML có chức năng lần lượt là gì?",
             "options": [
-                "<code class=\"code-inline\">radio</code> và <code class=\"code-inline\">checkbox</code> đều chỉ cho chọn 1 giá trị, còn <code class=\"code-inline\">select</code> cho chọn nhiều giá trị.",
-                "<code class=\"code-inline\">select</code> là một giá trị thuộc tính <code class=\"code-inline\">type</code> của thẻ <code class=\"code-inline\">&lt;input&gt;</code> giống như <code class=\"code-inline\">radio</code>.",
-                "<code class=\"code-inline\">checkbox</code> ẩn danh sách lựa chọn cho đến khi bấm vào, còn <code class=\"code-inline\">select</code> luôn hiện toàn bộ lựa chọn ra màn hình.",
-                "<code class=\"code-inline\">radio</code> và <code class=\"code-inline\">select</code> chỉ cho chọn một giá trị trong danh sách; <code class=\"code-inline\">checkbox</code> cho chọn nhiều giá trị độc lập."
+                "Tạo menu thả xuống và tạo từng mục chọn.",
+                "Nhóm các dữ liệu có liên quan thành một cụm (kèm viền bao quanh) và tạo tiêu đề (caption) cho cụm đó.",
+                "Tạo ô nhập mật khẩu và tạo nút gửi dữ liệu.",
+                "Tạo vùng văn bản nhiều dòng và gán nhãn cho vùng đó."
             ],
-            "correct": 3,
-            "explanation": "Theo SGK: <code class=\"code-inline\">radio</code> và <code class=\"code-inline\">select</code> cho chọn <b>một</b> giá trị (radio hiện trực tiếp còn select dạng danh sách thả xuống), trong khi <code class=\"code-inline\">checkbox</code> cho chọn <b>nhiều</b> giá trị độc lập."
+            "correct": 1,
+            "explanation": "<code class=\"code-inline\">&lt;fieldset&gt;</code> nhóm các phần tử biểu mẫu liên quan thành một cụm có đường viền bao quanh, còn <code class=\"code-inline\">&lt;legend&gt;</code> tạo tiêu đề (caption) cho thẻ <code class=\"code-inline\">&lt;fieldset&gt;</code> đó."
         },
         {
             "id": "12_17",
             "num": 17,
             "type": "single",
-            "topic": "choices",
-            "question": "Câu 17. Trong biểu mẫu đăng kí thi THPT, khi yêu cầu học sinh chọn 1 tỉnh/thành phố trong danh sách có 63 địa phương, vì sao nên dùng thẻ <code class=\"code-inline\">&lt;select&gt;</code> thay vì <code class=\"code-inline\">&lt;input type=\"radio\"&gt;</code>?",
+            "topic": "form_controls",
+            "question": "Câu 17. Trong biểu mẫu HTML, thẻ <code class=\"code-inline\">&lt;option&gt;</code> thường được đặt bên trong cặp thẻ nào?",
             "options": [
-                "Vì danh sách thả xuống ẩn các mục chưa chọn, giúp tiết kiệm không gian hiển thị và giao diện gọn gàng hơn.",
-                "Vì thẻ <code class=\"code-inline\">&lt;select&gt;</code> có thể nhập mật khẩu an toàn hơn nút <code class=\"code-inline\">radio</code>.",
-                "Vì nút <code class=\"code-inline\">radio</code> chỉ cho phép tạo tối đa 2 lựa chọn trong một biểu mẫu HTML.",
-                "Vì thẻ <code class=\"code-inline\">&lt;select&gt;</code> không cần dùng thuộc tính <code class=\"code-inline\">name</code> khi gửi dữ liệu."
+                "Cặp thẻ <code class=\"code-inline\">&lt;select&gt;</code> hoặc <code class=\"code-inline\">&lt;datalist&gt;</code>.",
+                "Cặp thẻ <code class=\"code-inline\">&lt;textarea&gt;</code> hoặc <code class=\"code-inline\">&lt;legend&gt;</code>.",
+                "Cặp thẻ <code class=\"code-inline\">&lt;button&gt;</code> hoặc <code class=\"code-inline\">&lt;label&gt;</code>.",
+                "Cặp thẻ <code class=\"code-inline\">&lt;table&gt;</code> hoặc <code class=\"code-inline\">&lt;tr&gt;</code>."
             ],
             "correct": 0,
-            "explanation": "Khi số lượng phương án lớn (như 63 tỉnh/thành), <code class=\"code-inline\">&lt;select&gt;</code> ẩn các lựa chọn trong menu thả xuống nên giao diện gọn gàng hơn nhiều so với việc liệt kê trực tiếp hàng chục nút <code class=\"code-inline\">radio</code>."
+            "explanation": "Thẻ <code class=\"code-inline\">&lt;option&gt;</code> tạo danh sách các lựa chọn và luôn nằm bên trong cặp thẻ <code class=\"code-inline\">&lt;select&gt;</code> hoặc <code class=\"code-inline\">&lt;datalist&gt;</code>."
         },
         {
             "id": "12_18",
             "num": 18,
             "type": "single",
-            "topic": "design_group",
-            "question": "Câu 18. Trong biểu mẫu HTML, cặp thẻ <code class=\"code-inline\">&lt;fieldset&gt;...&lt;/fieldset&gt;</code> có tác dụng gì?",
+            "topic": "form_controls",
+            "question": "Câu 18. Khi sử dụng <code class=\"code-inline\">&lt;input type=\"button\"&gt;</code> để tạo một nút bấm, cần bổ sung thuộc tính nào để hiển thị tên (chữ) trên nút?",
             "options": [
-                "Tạo nút gửi dữ liệu của biểu mẫu về máy chủ.",
-                "Nhóm các phần tử có liên quan trong biểu mẫu thành một cụm và tạo khung viền bao quanh.",
-                "Tạo một ô nhập ngày tháng năm có lịch bật lên.",
-                "Tự động kiểm tra lỗi chính tả của văn bản người dùng nhập."
+                "Thuộc tính <code class=\"code-inline\">for</code>.",
+                "Thuộc tính <code class=\"code-inline\">rows</code>.",
+                "Thuộc tính <code class=\"code-inline\">src</code>.",
+                "Thuộc tính <code class=\"code-inline\">value</code>."
             ],
-            "correct": 1,
-            "explanation": "Thẻ <code class=\"code-inline\">&lt;fieldset&gt;</code> dùng để <b>nhóm các dữ liệu/phần tử có liên quan</b> trong biểu mẫu thành một cụm và vẽ khung viền bao quanh cụm đó."
+            "correct": 3,
+            "explanation": "Với <code class=\"code-inline\">&lt;input type=\"button\"&gt;</code> (và cả <code class=\"code-inline\">type=\"submit\"</code>), cần thêm thuộc tính <code class=\"code-inline\">value</code> để hiển thị tên của nút bấm (ví dụ <code class=\"code-inline\">value=\"Nút\"</code>)."
         },
         {
             "id": "12_19",
             "num": 19,
             "type": "single",
-            "topic": "design_group",
-            "question": "Câu 19. Để tạo tiêu đề (caption) cho một nhóm phần tử đã được bọc bởi thẻ <code class=\"code-inline\">&lt;fieldset&gt;</code>, ta sử dụng thẻ nào đặt bên trong nó?",
+            "topic": "form_controls",
+            "question": "Câu 19. Đoạn mã HTML nào sau đây tạo đúng một danh sách thả xuống chọn khối lớp gồm 3 giá trị 10, 11, 12?",
             "options": [
-                "<code class=\"code-inline\">&lt;caption&gt;</code>",
-                "<code class=\"code-inline\">&lt;label&gt;</code>",
-                "<code class=\"code-inline\">&lt;legend&gt;</code>",
-                "<code class=\"code-inline\">&lt;title&gt;</code>"
+                "<code class=\"code-inline\">&lt;select name=\"class\"&gt;&lt;li&gt;10&lt;/li&gt;&lt;li&gt;11&lt;/li&gt;&lt;li&gt;12&lt;/li&gt;&lt;/select&gt;</code>",
+                "<code class=\"code-inline\">&lt;option name=\"class\"&gt;&lt;select&gt;10&lt;/select&gt;&lt;select&gt;11&lt;/select&gt;&lt;select&gt;12&lt;/select&gt;&lt;/option&gt;</code>",
+                "<code class=\"code-inline\">&lt;select id=\"class\" name=\"class\"&gt;&lt;option value=\"10\"&gt;10&lt;/option&gt;&lt;option value=\"11\"&gt;11&lt;/option&gt;&lt;option value=\"12\"&gt;12&lt;/option&gt;&lt;/select&gt;</code>",
+                "<code class=\"code-inline\">&lt;textarea name=\"class\"&gt;&lt;option&gt;10&lt;/option&gt;&lt;option&gt;11&lt;/option&gt;&lt;option&gt;12&lt;/option&gt;&lt;/textarea&gt;</code>"
             ],
             "correct": 2,
-            "explanation": "Thẻ <code class=\"code-inline\">&lt;legend&gt;</code> đặt bên trong <code class=\"code-inline\">&lt;fieldset&gt;</code> dùng để tạo tiêu đề (caption) cho nhóm phần tử đó."
+            "explanation": "Menu thả xuống chuẩn gồm cặp thẻ <code class=\"code-inline\">&lt;select&gt;...&lt;/select&gt;</code> bao ngoài các phần tử con <code class=\"code-inline\">&lt;option value=\"...\"&gt;...&lt;/option&gt;</code>."
         },
         {
             "id": "12_20",
             "num": 20,
             "type": "single",
-            "topic": "design_group",
-            "question": "Câu 20. Khi thiết kế biểu mẫu đăng kí thi tốt nghiệp, để tạo ô nhập <b>Ngày sinh</b> và ô nhập <b>Số CCCD</b> đúng định dạng nhất theo hướng dẫn thực hành SGK, ta chọn cặp giá trị <code class=\"code-inline\">type</code> nào cho thẻ <code class=\"code-inline\">&lt;input&gt;</code>?",
+            "topic": "form_practice",
+            "question": "Câu 20. Nhận xét nào sau đây nêu ĐÚNG sự khác nhau về cách chọn giá trị giữa <code class=\"code-inline\">radio</code>, <code class=\"code-inline\">checkbox</code> và <code class=\"code-inline\">&lt;select&gt;</code>?",
             "options": [
-                "<code class=\"code-inline\">type=\"text\"</code> và <code class=\"code-inline\">type=\"password\"</code>",
-                "<code class=\"code-inline\">type=\"time\"</code> và <code class=\"code-inline\">type=\"radio\"</code>",
-                "<code class=\"code-inline\">type=\"calendar\"</code> và <code class=\"code-inline\">type=\"int\"</code>",
-                "<code class=\"code-inline\">type=\"date\"</code> và <code class=\"code-inline\">type=\"number\"</code>"
+                "Cả ba đều cho phép chọn đồng thời nhiều giá trị mặc định.",
+                "<code class=\"code-inline\">radio</code> và <code class=\"code-inline\">&lt;select&gt;</code> chỉ cho chọn một giá trị; còn <code class=\"code-inline\">checkbox</code> dùng để chọn nhiều giá trị độc lập (mỗi ô dạng có/không).",
+                "<code class=\"code-inline\">checkbox</code> chỉ chọn được một giá trị, còn <code class=\"code-inline\">radio</code> chọn được nhiều giá trị.",
+                "Chỉ có <code class=\"code-inline\">&lt;select&gt;</code> mới nằm được trong thẻ <code class=\"code-inline\">&lt;form&gt;</code>."
             ],
-            "correct": 3,
-            "explanation": "Theo Nhiệm vụ 2 SGK Tin học 12: Ngày sinh sử dụng <code class=\"code-inline\">type=\"date\"</code> và Số căn cước công dân sử dụng <code class=\"code-inline\">type=\"number\"</code>."
+            "correct": 1,
+            "explanation": "Điểm cốt lõi: <code class=\"code-inline\">radio</code> và <code class=\"code-inline\">&lt;select&gt;</code> chỉ cho chọn <b>MỘT</b> giá trị, còn <code class=\"code-inline\">checkbox</code> cho phép chọn <b>NHIỀU</b> giá trị độc lập."
         },
         {
             "id": "12_21",
             "num": 21,
             "type": "single",
-            "topic": "design_group",
-            "question": "Câu 21. Câu lệnh HTML nào sau đây tạo <b>đúng</b> một nút bấm có tên hiển thị là \"Quên mật khẩu\" trong biểu mẫu?",
+            "topic": "form_practice",
+            "question": "Câu 21. Điểm khác nhau về cách hiển thị trên màn hình giữa <code class=\"code-inline\">radio</code>/<code class=\"code-inline\">checkbox</code> với <code class=\"code-inline\">&lt;select&gt;</code> là gì?",
             "options": [
-                "<code class=\"code-inline\">&lt;input type=\"button\" value=\"Quên mật khẩu\"&gt;</code>",
-                "<code class=\"code-inline\">&lt;input type=\"button\"&gt;Quên mật khẩu&lt;/input&gt;</code>",
-                "<code class=\"code-inline\">&lt;button value=\"Quên mật khẩu\"&gt;&lt;/button&gt;</code>",
-                "<code class=\"code-inline\">&lt;label type=\"button\"&gt;Quên mật khẩu&lt;/label&gt;</code>"
+                "<code class=\"code-inline\">radio</code> và <code class=\"code-inline\">checkbox</code> thuộc phần tử <code class=\"code-inline\">&lt;input&gt;</code> nên hiển thị trực tiếp các lựa chọn ra màn hình, còn <code class=\"code-inline\">&lt;select&gt;</code> là phần tử riêng tạo danh sách thả xuống (ẩn các lựa chọn, bấm vào mới hiện ra).",
+                "<code class=\"code-inline\">&lt;select&gt;</code> luôn hiển thị toàn bộ các lựa chọn trải dài khắp màn hình.",
+                "<code class=\"code-inline\">radio</code> và <code class=\"code-inline\">checkbox</code> bị ẩn đi, phải nhấn phím Enter mới xuất hiện.",
+                "Cả <code class=\"code-inline\">radio</code>, <code class=\"code-inline\">checkbox</code> và <code class=\"code-inline\">&lt;select&gt;</code> đều là các giá trị thuộc tính <code class=\"code-inline\">type</code> của <code class=\"code-inline\">&lt;input&gt;</code>."
             ],
             "correct": 0,
-            "explanation": "Có 2 cách đúng tạo nút bấm: <code class=\"code-inline\">&lt;input type=\"button\" value=\"Quên mật khẩu\"&gt;</code> hoặc <code class=\"code-inline\">&lt;button&gt;Quên mật khẩu&lt;/button&gt;</code>. Thẻ <code class=\"code-inline\">&lt;input&gt;</code> là thẻ đơn không có thẻ đóng."
+            "explanation": "<code class=\"code-inline\">radio</code> và <code class=\"code-inline\">checkbox</code> là hai kiểu của <code class=\"code-inline\">&lt;input&gt;</code> hiển thị trực tiếp các lựa chọn; còn <code class=\"code-inline\">&lt;select&gt;</code> là phần tử độc lập tạo menu thả xuống gọn gàng (bấm vào mới xổ ra)."
         },
         {
             "id": "12_22",
             "num": 22,
             "type": "single",
-            "topic": "input_attrs",
-            "question": "Câu 22. Vì sao trong kĩ năng thiết kế web hiện đại, người lập trình được khuyên luôn liên kết thẻ <code class=\"code-inline\">&lt;label&gt;</code> với <code class=\"code-inline\">&lt;input&gt;</code> thông qua <code class=\"code-inline\">for</code> và <code class=\"code-inline\">id</code>?",
+            "topic": "form_practice",
+            "question": "Câu 22. Hai cách viết mã HTML hợp lệ để thêm một nút bấm có tên <b>\"Quên mật khẩu\"</b> vào biểu mẫu là gì?",
             "options": [
-                "Vì nếu không có thẻ <code class=\"code-inline\">&lt;label&gt;</code> thì trình duyệt sẽ báo lỗi và không hiển thị biểu mẫu.",
-                "Giúp người dùng thao tác thuận tiện hơn (bấm vào chữ nhãn cũng chọn được ô nhập) và hỗ trợ tốt cho phần mềm đọc màn hình của người khiếm thị.",
-                "Giúp tự động mã hóa toàn bộ dữ liệu trong biểu mẫu trước khi gửi về máy chủ.",
-                "Giúp tự động căn giữa toàn bộ biểu mẫu mà không cần sử dụng CSS."
+                "<code class=\"code-inline\">&lt;label&gt;Quên mật khẩu&lt;/label&gt;</code> hoặc <code class=\"code-inline\">&lt;legend&gt;Quên mật khẩu&lt;/legend&gt;</code>.",
+                "<code class=\"code-inline\">&lt;input type=\"text\" value=\"Quên mật khẩu\"&gt;</code> hoặc <code class=\"code-inline\">&lt;textarea&gt;Quên mật khẩu&lt;/textarea&gt;</code>.",
+                "<code class=\"code-inline\">&lt;select&gt;Quên mật khẩu&lt;/select&gt;</code> hoặc <code class=\"code-inline\">&lt;option&gt;Quên mật khẩu&lt;/option&gt;</code>.",
+                "<code class=\"code-inline\">&lt;input type=\"button\" value=\"Quên mật khẩu\"&gt;</code> hoặc <code class=\"code-inline\">&lt;button&gt;Quên mật khẩu&lt;/button&gt;</code>."
             ],
-            "correct": 1,
-            "explanation": "Liên kết <code class=\"code-inline\">&lt;label for=\"...\"&gt;</code> với <code class=\"code-inline\">&lt;input id=\"...\"&gt;</code> giúp bấm vào chữ nhãn sẽ chọn ngay ô nhập tương ứng và tăng khả năng tiếp cận cho người dùng phần mềm đọc màn hình."
+            "correct": 3,
+            "explanation": "Có 2 cách tạo nút \"Quên mật khẩu\": dùng thẻ đơn <code class=\"code-inline\">&lt;input type=\"button\" value=\"Quên mật khẩu\"&gt;</code> hoặc dùng thẻ đôi <code class=\"code-inline\">&lt;button&gt;Quên mật khẩu&lt;/button&gt;</code>."
         },
         {
             "id": "12_23",
             "num": 23,
             "type": "single",
-            "topic": "form_overview",
-            "question": "Câu 23. Để tạo một đơn đặt hàng thu thập thông tin khách mua (Họ tên, Món ăn muốn đặt, Ghi chú thêm và Nút đặt hàng) cho website hội chợ ẩm thực của lớp, cần sử dụng tổ hợp thẻ HTML nào sau đây?",
+            "topic": "form_practice",
+            "question": "Câu 23. Trong biểu mẫu đăng kí môn thi tốt nghiệp, mục <i>\"Môn thi\"</i> cho phép thí sinh đánh dấu chọn nhiều môn (Toán, Ngữ Văn, Ngoại ngữ...) và mục <i>\"Giới tính\"</i> chỉ chọn 1 trong 2 giá trị (Nam / Nữ). Kiểu nhập liệu phù hợp nhất lần lượt là gì?",
             "options": [
-                "<code class=\"code-inline\">&lt;ol&gt;</code>, <code class=\"code-inline\">&lt;li&gt;</code>, <code class=\"code-inline\">&lt;img&gt;</code>, <code class=\"code-inline\">&lt;a&gt;</code>",
-                "<code class=\"code-inline\">&lt;table&gt;</code>, <code class=\"code-inline\">&lt;tr&gt;</code>, <code class=\"code-inline\">&lt;td&gt;</code>, <code class=\"code-inline\">&lt;th&gt;</code>",
-                "<code class=\"code-inline\">&lt;form&gt;</code>, <code class=\"code-inline\">&lt;input&gt;</code>, <code class=\"code-inline\">&lt;select&gt;</code>, <code class=\"code-inline\">&lt;textarea&gt;</code>, <code class=\"code-inline\">&lt;button&gt;</code>",
-                "<code class=\"code-inline\">&lt;audio&gt;</code>, <code class=\"code-inline\">&lt;video&gt;</code>, <code class=\"code-inline\">&lt;iframe&gt;</code>, <code class=\"code-inline\">&lt;source&gt;</code>"
+                "Môn thi: <code class=\"code-inline\">type=\"radio\"</code>; Giới tính: <code class=\"code-inline\">type=\"checkbox\"</code>.",
+                "Môn thi: <code class=\"code-inline\">type=\"password\"</code>; Giới tính: <code class=\"code-inline\">type=\"file\"</code>.",
+                "Môn thi: <code class=\"code-inline\">type=\"checkbox\"</code>; Giới tính: <code class=\"code-inline\">type=\"radio\"</code>.",
+                "Cả hai mục đều nên dùng <code class=\"code-inline\">type=\"date\"</code>."
             ],
             "correct": 2,
-            "explanation": "Để tạo đơn đặt hàng thu thập dữ liệu người mua, ta dùng thẻ <code class=\"code-inline\">&lt;form&gt;</code> kết hợp với <code class=\"code-inline\">&lt;input&gt;</code>, <code class=\"code-inline\">&lt;select&gt;</code>, <code class=\"code-inline\">&lt;textarea&gt;</code> và <code class=\"code-inline\">&lt;button&gt;</code>."
+            "explanation": "Chọn nhiều môn thi dùng <code class=\"code-inline\">type=\"checkbox\"</code>; chọn duy nhất một giới tính dùng <code class=\"code-inline\">type=\"radio\"</code> (cùng thuộc tính <code class=\"code-inline\">name</code>)."
         },
         {
             "id": "12_24",
             "num": 24,
             "type": "single",
-            "topic": "design_group",
-            "question": "Câu 24. Đoạn mã HTML nào sau đây tạo đúng danh sách thả xuống chọn khối lớp (10, 11, 12) có liên kết với nhãn \"Khối lớp:\"?",
+            "topic": "form_practice",
+            "question": "Câu 24. Khi thiết kế biểu mẫu nhập thông tin món ăn gồm 3 dòng: <i>Tên món ăn, Đơn giá, Số lượng</i> (mỗi dòng có nhãn và ô nhập văn bản một dòng, xuống dòng bằng <code class=\"code-inline\">&lt;br&gt;</code>), cách tổ chức cặp thẻ nào sau đây là chuẩn xác?",
             "options": [
-                "<code class=\"code-inline\">&lt;label for=\"khoi\"&gt;Khối lớp:&lt;/label&gt;&lt;input id=\"khoi\" type=\"select\"&gt;&lt;option&gt;10&lt;/option&gt;</code>",
-                "<code class=\"code-inline\">&lt;label id=\"khoi\"&gt;Khối lớp:&lt;/label&gt;&lt;select for=\"khoi\"&gt;&lt;option&gt;10&lt;/option&gt;&lt;/select&gt;</code>",
-                "<code class=\"code-inline\">&lt;label for=\"khoi\"&gt;Khối lớp:&lt;/label&gt;&lt;option id=\"khoi\"&gt;&lt;select&gt;10&lt;/select&gt;&lt;/option&gt;</code>",
-                "<code class=\"code-inline\">&lt;label for=\"khoi\"&gt;Khối lớp:&lt;/label&gt;&lt;select id=\"khoi\" name=\"khoi\"&gt;&lt;option value=\"10\"&gt;10&lt;/option&gt;&lt;option value=\"11\"&gt;11&lt;/option&gt;&lt;option value=\"12\"&gt;12&lt;/option&gt;&lt;/select&gt;</code>"
+                "Đặt 3 thẻ <code class=\"code-inline\">&lt;option&gt;</code> trực tiếp bên ngoài thẻ <code class=\"code-inline\">&lt;form&gt;</code>.",
+                "Đặt 3 cặp <code class=\"code-inline\">&lt;label for=\"...\"&gt;</code> liên kết với <code class=\"code-inline\">&lt;input id=\"...\" type=\"text\"&gt;</code> bên trong <code class=\"code-inline\">&lt;form&gt;...&lt;/form&gt;</code>.",
+                "Đặt 3 thẻ <code class=\"code-inline\">&lt;legend&gt;</code> nối tiếp nhau không cần thẻ <code class=\"code-inline\">&lt;input&gt;</code>.",
+                "Đặt 3 thẻ <code class=\"code-inline\">&lt;input type=\"submit\"&gt;</code> để nhập tên món ăn và đơn giá."
             ],
-            "correct": 3,
-            "explanation": "Danh sách thả xuống dùng <code class=\"code-inline\">&lt;select id=\"khoi\" name=\"khoi\"&gt;</code> bọc các thẻ <code class=\"code-inline\">&lt;option value=\"...\"&gt;</code> và liên kết với <code class=\"code-inline\">&lt;label for=\"khoi\"&gt;</code>."
+            "correct": 1,
+            "explanation": "Theo Nhiệm vụ 1 (SGK Bài 12), biểu mẫu nhập thông tin món ăn đặt 3 cặp <code class=\"code-inline\">&lt;label&gt;</code> và <code class=\"code-inline\">&lt;input type=\"text\"&gt;</code> liên kết qua <code class=\"code-inline\">for</code>/<code class=\"code-inline\">id</code> bên trong <code class=\"code-inline\">&lt;form&gt;...&lt;/form&gt;</code>."
         },
         {
             "id": "12_II_1",
             "num": 1,
             "type": "tf_cluster",
-            "context": "Câu 1. Cho đoạn mã HTML thiết kế biểu mẫu đăng nhập tài khoản học trực tuyến của một trường THPT:<pre class=\"code-block\"><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">!DOCTYPE</span> <span class=\"hl-attr\">html</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">html</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">body</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">h2</span><span class=\"hl-punc\">&gt;</span>Đăng nhập hệ thống<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">h2</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">form</span> <span class=\"hl-attr\">action</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;xuly_dangnhap.php&quot;</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">label</span> <span class=\"hl-attr\">for</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;user&quot;</span><span class=\"hl-punc\">&gt;</span>Tên đăng nhập:<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">label</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">input</span> <span class=\"hl-attr\">id</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;user&quot;</span> <span class=\"hl-attr\">type</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;text&quot;</span> <span class=\"hl-attr\">name</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;username&quot;</span><span class=\"hl-punc\">&gt;</span><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">br</span><span class=\"hl-punc\">&gt;</span><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">br</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">label</span> <span class=\"hl-attr\">for</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;mk&quot;</span><span class=\"hl-punc\">&gt;</span>Mật khẩu:<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">label</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">input</span> <span class=\"hl-attr\">id</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;mk&quot;</span> <span class=\"hl-attr\">type</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;password&quot;</span> <span class=\"hl-attr\">name</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;password&quot;</span><span class=\"hl-punc\">&gt;</span><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">br</span><span class=\"hl-punc\">&gt;</span><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">br</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">input</span> <span class=\"hl-attr\">type</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;submit&quot;</span> <span class=\"hl-attr\">value</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;Đăng nhập&quot;</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">input</span> <span class=\"hl-attr\">type</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;button&quot;</span> <span class=\"hl-attr\">value</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;Quên mật khẩu&quot;</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">form</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">body</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">html</span><span class=\"hl-punc\">&gt;</span></pre>",
+            "context": "Câu 1. Quan sát đoạn mã HTML tạo biểu mẫu nhập thông tin món ăn sau đây:<pre class=\"code-block\"><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">h2</span><span class=\"hl-punc\">&gt;</span>Thông tin món ăn<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">h2</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">form</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">label</span> <span class=\"hl-attr\">for</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;monan&quot;</span><span class=\"hl-punc\">&gt;</span>Tên món ăn<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">label</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">input</span> <span class=\"hl-attr\">id</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;monan&quot;</span> <span class=\"hl-attr\">type</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;text&quot;</span> <span class=\"hl-attr\">name</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;monan&quot;</span><span class=\"hl-punc\">&gt;&lt;</span><span class=\"hl-tag\">br</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">label</span> <span class=\"hl-attr\">for</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;dongia&quot;</span><span class=\"hl-punc\">&gt;</span>Đơn giá<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">label</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">input</span> <span class=\"hl-attr\">id</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;dongia&quot;</span> <span class=\"hl-attr\">type</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;text&quot;</span> <span class=\"hl-attr\">name</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;dongia&quot;</span><span class=\"hl-punc\">&gt;&lt;</span><span class=\"hl-tag\">br</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">label</span> <span class=\"hl-attr\">for</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;soluong&quot;</span><span class=\"hl-punc\">&gt;</span>Số lượng<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">label</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">input</span> <span class=\"hl-attr\">id</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;soluong&quot;</span> <span class=\"hl-attr\">type</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;text&quot;</span> <span class=\"hl-attr\">name</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;soluong&quot;</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">form</span><span class=\"hl-punc\">&gt;</span></pre>",
             "items": [
                 {
                     "id": "a",
-                    "topic": "input_attrs",
-                    "text": "a) Khi người dùng nhấp chuột vào dòng chữ \"Tên đăng nhập:\", con trỏ soạn thảo tự động chuyển vào ô nhập văn bản tương ứng nhờ liên kết <code class=\"code-inline\">for=\"user\"</code> và <code class=\"code-inline\">id=\"user\"</code>.",
+                    "topic": "form_basic",
+                    "text": "a) Khi người dùng nhấp chuột vào chữ \"Tên món ăn\", con trỏ nhập liệu tự động nhảy vào ô nhập tương ứng nhờ thuộc tính <code class=\"code-inline\">for=\"monan\"</code> khớp với <code class=\"code-inline\">id=\"monan\"</code>.",
                     "correct": true,
-                    "expl": "<b>ĐÚNG.</b> Thuộc tính <code class=\"code-inline\">for</code> của <code class=\"code-inline\">&lt;label&gt;</code> trùng khớp với <code class=\"code-inline\">id</code> của <code class=\"code-inline\">&lt;input&gt;</code> nên bấm vào chữ nhãn sẽ tự động chọn ô nhập."
+                    "expl": "<b>ĐÚNG.</b> Thuộc tính <code class=\"code-inline\">for</code> của <code class=\"code-inline\">&lt;label&gt;</code> liên kết chặt với <code class=\"code-inline\">id</code> của <code class=\"code-inline\">&lt;input&gt;</code> giúp bấm vào nhãn là chọn ngay ô nhập."
                 },
                 {
                     "id": "b",
-                    "topic": "input_attrs",
-                    "text": "b) Kí tự nhập vào ô \"Mật khẩu\" sẽ được che giấu bằng dấu chấm hoặc dấu sao nhờ khai báo <code class=\"code-inline\">type=\"password\"</code>.",
+                    "topic": "form_basic",
+                    "text": "b) Ba thẻ <code class=\"code-inline\">&lt;input&gt;</code> trong đoạn mã trên đều là thẻ đơn nên không cần viết thẻ đóng <code class=\"code-inline\">&lt;/input&gt;</code>.",
                     "correct": true,
-                    "expl": "<b>ĐÚNG.</b> Phần tử <code class=\"code-inline\">&lt;input type=\"password\"&gt;</code> tạo trường nhập mật khẩu che giấu các kí tự trên màn hình."
+                    "expl": "<b>ĐÚNG.</b> Phần tử <code class=\"code-inline\">&lt;input&gt;</code> trong HTML được xác định bởi <b>thẻ đơn</b>."
                 },
                 {
                     "id": "c",
-                    "topic": "input_attrs",
-                    "text": "c) Khi nhấn vào nút \"Quên mật khẩu\" (<code class=\"code-inline\">type=\"button\"</code>), trình duyệt sẽ tự động gửi ngay tên đăng nhập và mật khẩu tới tệp <code class=\"code-inline\">xuly_dangnhap.php</code> giống như nút \"Đăng nhập\".",
+                    "topic": "form_basic",
+                    "text": "c) Đoạn mã HTML trên đã tự động bao gồm đầy đủ cả ứng dụng xử lí và lưu trữ dữ liệu món ăn trên máy chủ.",
                     "correct": false,
-                    "expl": "<b>SAI.</b> Chỉ nút <code class=\"code-inline\">type=\"submit\"</code> mới tự động gửi dữ liệu biểu mẫu tới đường dẫn ở thuộc tính <code class=\"code-inline\">action</code>; nút <code class=\"code-inline\">type=\"button\"</code> là nút bấm thường, không tự gửi biểu mẫu."
+                    "expl": "<b>SAI.</b> Mã HTML chỉ tạo nên <b>thành phần thứ nhất</b> (giao diện hiển thị biểu mẫu); việc xử lí dữ liệu cần có thành phần thứ hai là các ứng dụng hoặc script xử lí (thường đặt trên máy chủ)."
                 },
                 {
                     "id": "d",
-                    "topic": "form_overview",
-                    "text": "d) Khi nhấn nút \"Đăng nhập\", dữ liệu gửi về đường dẫn <code class=\"code-inline\">xuly_dangnhap.php</code> sẽ được nhận diện theo hai tên trường là <code class=\"code-inline\">username</code> và <code class=\"code-inline\">password</code> (giá trị của thuộc tính <code class=\"code-inline\">name</code>).",
+                    "topic": "form_basic",
+                    "text": "d) Thuộc tính <code class=\"code-inline\">name</code> trong các thẻ <code class=\"code-inline\">&lt;input&gt;</code> giúp xác định tên từng trường dữ liệu khi thực hiện xử lí biểu mẫu.",
                     "correct": true,
-                    "expl": "<b>ĐÚNG.</b> Thuộc tính <code class=\"code-inline\">name</code> quy định tên trường dữ liệu gửi về máy chủ xử lí (dạng cặp <code class=\"code-inline\">name=giá trị</code>), không dùng thuộc tính <code class=\"code-inline\">id</code>."
+                    "expl": "<b>ĐÚNG.</b> Khi gửi hoặc xử lí dữ liệu biểu mẫu, thuộc tính <code class=\"code-inline\">name</code> được dùng để định danh từng cặp dữ liệu <code class=\"code-inline\">name=giá trị</code>."
                 }
             ]
         },
@@ -939,35 +936,35 @@
             "id": "12_II_2",
             "num": 2,
             "type": "tf_cluster",
-            "context": "Câu 2. Để phục vụ gian hàng hội chợ ẩm thực ở trường, lớp 12A thiết kế đoạn mã HTML tạo đơn đặt món ăn như sau:<pre class=\"code-block\"><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">!DOCTYPE</span> <span class=\"hl-attr\">html</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">html</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">body</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">h2</span><span class=\"hl-punc\">&gt;</span>Đặt món ăn hội chợ<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">h2</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">form</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">label</span> <span class=\"hl-attr\">for</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;mon&quot;</span><span class=\"hl-punc\">&gt;</span>Chọn món:<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">label</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">select</span> <span class=\"hl-attr\">id</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;mon&quot;</span> <span class=\"hl-attr\">name</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;monan&quot;</span><span class=\"hl-punc\">&gt;</span>\n      <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">option</span> <span class=\"hl-attr\">value</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;bm&quot;</span><span class=\"hl-punc\">&gt;</span>Bánh mì kẹp<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">option</span><span class=\"hl-punc\">&gt;</span>\n      <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">option</span> <span class=\"hl-attr\">value</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;ts&quot;</span><span class=\"hl-punc\">&gt;</span>Trà sữa trân châu<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">option</span><span class=\"hl-punc\">&gt;</span>\n      <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">option</span> <span class=\"hl-attr\">value</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;gt&quot;</span><span class=\"hl-punc\">&gt;</span>Gà rán giòn<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">option</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">select</span><span class=\"hl-punc\">&gt;</span><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">br</span><span class=\"hl-punc\">&gt;</span><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">br</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">label</span> <span class=\"hl-attr\">for</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;sl&quot;</span><span class=\"hl-punc\">&gt;</span>Số lượng:<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">label</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">input</span> <span class=\"hl-attr\">id</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;sl&quot;</span> <span class=\"hl-attr\">type</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;number&quot;</span> <span class=\"hl-attr\">name</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;soluong&quot;</span><span class=\"hl-punc\">&gt;</span><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">br</span><span class=\"hl-punc\">&gt;</span><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">br</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">label</span> <span class=\"hl-attr\">for</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;gc&quot;</span><span class=\"hl-punc\">&gt;</span>Ghi chú thêm:<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">label</span><span class=\"hl-punc\">&gt;</span><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">br</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">textarea</span> <span class=\"hl-attr\">id</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;gc&quot;</span> <span class=\"hl-attr\">name</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;ghichu&quot;</span> <span class=\"hl-attr\">rows</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;4&quot;</span> <span class=\"hl-attr\">cols</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;35&quot;</span><span class=\"hl-punc\">&gt;</span><span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">textarea</span><span class=\"hl-punc\">&gt;</span><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">br</span><span class=\"hl-punc\">&gt;</span><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">br</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">button</span> <span class=\"hl-attr\">type</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;submit&quot;</span><span class=\"hl-punc\">&gt;</span>Đặt hàng ngay<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">button</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">form</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">body</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">html</span><span class=\"hl-punc\">&gt;</span></pre>",
+            "context": "Câu 2. Cho đoạn mã HTML của một biểu mẫu đăng nhập và nộp hồ sơ trực tuyến:<pre class=\"code-block\"><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">form</span> <span class=\"hl-attr\">action</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;xuly.php&quot;</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">label</span> <span class=\"hl-attr\">for</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;user&quot;</span><span class=\"hl-punc\">&gt;</span>Tên đăng nhập:<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">label</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">input</span> <span class=\"hl-attr\">id</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;user&quot;</span> <span class=\"hl-attr\">type</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;text&quot;</span> <span class=\"hl-attr\">name</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;user&quot;</span><span class=\"hl-punc\">&gt;&lt;</span><span class=\"hl-tag\">br</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">label</span> <span class=\"hl-attr\">for</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;pw&quot;</span><span class=\"hl-punc\">&gt;</span>Mật khẩu:<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">label</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">input</span> <span class=\"hl-attr\">id</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;pw&quot;</span> <span class=\"hl-attr\">type</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;password&quot;</span> <span class=\"hl-attr\">name</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;pw&quot;</span><span class=\"hl-punc\">&gt;&lt;</span><span class=\"hl-tag\">br</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">label</span> <span class=\"hl-attr\">for</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;hs&quot;</span><span class=\"hl-punc\">&gt;</span>Tệp hồ sơ:<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">label</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">input</span> <span class=\"hl-attr\">id</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;hs&quot;</span> <span class=\"hl-attr\">type</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;file&quot;</span> <span class=\"hl-attr\">name</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;hoso&quot;</span><span class=\"hl-punc\">&gt;&lt;</span><span class=\"hl-tag\">br</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">input</span> <span class=\"hl-attr\">type</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;button&quot;</span> <span class=\"hl-attr\">value</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;Quên mật khẩu&quot;</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">input</span> <span class=\"hl-attr\">type</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;submit&quot;</span> <span class=\"hl-attr\">value</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;Gửi hồ sơ&quot;</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">form</span><span class=\"hl-punc\">&gt;</span></pre>",
             "items": [
                 {
                     "id": "a",
-                    "topic": "choices",
-                    "text": "a) Danh sách \"Chọn món\" hiển thị dạng menu thả xuống (drop-down menu) gồm 3 lựa chọn và mặc định cho phép người mua chọn 1 món trong danh sách.",
+                    "topic": "input_types",
+                    "text": "a) Khi nhập vào ô \"Mật khẩu\" (<code class=\"code-inline\">type=\"password\"</code>), các kí tự gõ vào sẽ được che đi bằng dấu chấm hoặc dấu sao để bảo mật.",
                     "correct": true,
-                    "expl": "<b>ĐÚNG.</b> Phần tử <code class=\"code-inline\">&lt;select&gt;</code> chứa 3 thẻ <code class=\"code-inline\">&lt;option&gt;</code> tạo danh sách thả xuống, mặc định cho phép chọn một giá trị."
+                    "expl": "<b>ĐÚNG.</b> <code class=\"code-inline\">type=\"password\"</code> tự động ẩn kí tự hiển thị bằng dấu chấm hoặc dấu sao."
                 },
                 {
                     "id": "b",
-                    "topic": "form_overview",
-                    "text": "b) Ô \"Ghi chú thêm\" tạo bởi thẻ <code class=\"code-inline\">&lt;textarea&gt;</code> chỉ cho phép nhập tối đa một dòng văn bản duy nhất và không thể xuống dòng.",
-                    "correct": false,
-                    "expl": "<b>SAI.</b> Thẻ <code class=\"code-inline\">&lt;textarea&gt;</code> được thiết kế riêng để tạo <b>vùng nhập văn bản nhiều dòng, nhiều cột</b> (ở đây hiển thị 4 dòng, 35 cột)."
+                    "topic": "input_types",
+                    "text": "b) Phần tử <code class=\"code-inline\">&lt;input id=\"hs\" type=\"file\" name=\"hoso\"&gt;</code> tạo ra nút bấm cho phép người dùng chọn tệp tin tải lên máy chủ.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> <code class=\"code-inline\">type=\"file\"</code> tạo điều khiển chọn tệp từ thiết bị để gửi lên máy chủ."
                 },
                 {
                     "id": "c",
-                    "topic": "design_group",
-                    "text": "c) Thẻ <code class=\"code-inline\">&lt;button type=\"submit\"&gt;Đặt hàng ngay&lt;/button&gt;</code> tạo một nút bấm có nhãn \"Đặt hàng ngay\" dùng để gửi thông tin đơn hàng trong biểu mẫu.",
-                    "correct": true,
-                    "expl": "<b>ĐÚNG.</b> Thẻ đôi <code class=\"code-inline\">&lt;button type=\"submit\"&gt;...&lt;/button&gt;</code> hiển thị nội dung chữ nằm giữa hai thẻ làm tên nút và gửi biểu mẫu khi bấm."
+                    "topic": "input_types",
+                    "text": "c) Nhấp vào nút \"Quên mật khẩu\" (<code class=\"code-inline\">type=\"button\"</code>) sẽ mặc định gửi ngay toàn bộ dữ liệu biểu mẫu tới tệp <code class=\"code-inline\">xuly.php</code>.",
+                    "correct": false,
+                    "expl": "<b>SAI.</b> <code class=\"code-inline\">type=\"button\"</code> chỉ là nút bấm thông thường không tự gửi biểu mẫu; chỉ nút <code class=\"code-inline\">type=\"submit\"</code> (\"Gửi hồ sơ\") mới gửi dữ liệu tới đường dẫn ở thuộc tính <code class=\"code-inline\">action=\"xuly.php\"</code>."
                 },
                 {
                     "id": "d",
-                    "topic": "choices",
-                    "text": "d) Nếu muốn khách hàng có thể tích chọn đồng thời cả 3 món ăn trong cùng một lần đặt mà vẫn hiển thị sẵn từng ô tích trên màn hình, cần đổi thẻ <code class=\"code-inline\">&lt;select&gt;</code> thành các thẻ <code class=\"code-inline\">&lt;input type=\"radio\"&gt;</code> có cùng thuộc tính <code class=\"code-inline\">name=\"monan\"</code>.",
-                    "correct": false,
-                    "expl": "<b>SAI.</b> Các nút <code class=\"code-inline\">radio</code> cùng <code class=\"code-inline\">name</code> chỉ cho chọn <b>1 giá trị duy nhất</b>; muốn tích chọn nhiều món cùng lúc phải dùng <code class=\"code-inline\">&lt;input type=\"checkbox\"&gt;</code>."
+                    "topic": "input_types",
+                    "text": "d) Nút \"Quên mật khẩu\" có thể được viết lại bằng thẻ đôi <code class=\"code-inline\">&lt;button&gt;Quên mật khẩu&lt;/button&gt;</code>.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> HTML cho phép tạo nút bấm bằng <code class=\"code-inline\">&lt;input type=\"button\" value=\"...\"&gt;</code> hoặc bằng thẻ đôi <code class=\"code-inline\">&lt;button&gt;...&lt;/button&gt;</code>."
                 }
             ]
         },
@@ -975,35 +972,35 @@
             "id": "12_II_3",
             "num": 3,
             "type": "tf_cluster",
-            "context": "Câu 3. Quan sát đoạn mã HTML tạo biểu mẫu đăng kí môn thi tốt nghiệp THPT theo mẫu thực hành SGK Tin học 12:<pre class=\"code-block\"><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">!DOCTYPE</span> <span class=\"hl-attr\">html</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">html</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">body</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">form</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">fieldset</span><span class=\"hl-punc\">&gt;</span>\n      <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">legend</span><span class=\"hl-punc\">&gt;</span>Đăng kí môn thi tốt nghiệp<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">legend</span><span class=\"hl-punc\">&gt;</span>\n      <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">label</span> <span class=\"hl-attr\">for</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;ns&quot;</span><span class=\"hl-punc\">&gt;</span>Ngày sinh:<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">label</span><span class=\"hl-punc\">&gt;</span>\n      <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">input</span> <span class=\"hl-attr\">id</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;ns&quot;</span> <span class=\"hl-attr\">type</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;date&quot;</span> <span class=\"hl-attr\">name</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;ngaysinh&quot;</span><span class=\"hl-punc\">&gt;</span><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">br</span><span class=\"hl-punc\">&gt;</span><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">br</span><span class=\"hl-punc\">&gt;</span>\n      <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">label</span><span class=\"hl-punc\">&gt;</span>Giới tính:<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">label</span><span class=\"hl-punc\">&gt;</span>\n      <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">input</span> <span class=\"hl-attr\">type</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;radio&quot;</span> <span class=\"hl-attr\">name</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;gt&quot;</span> <span class=\"hl-attr\">value</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;Nam&quot;</span><span class=\"hl-punc\">&gt;</span> Nam\n      <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">input</span> <span class=\"hl-attr\">type</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;radio&quot;</span> <span class=\"hl-attr\">name</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;gt&quot;</span> <span class=\"hl-attr\">value</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;Nu&quot;</span><span class=\"hl-punc\">&gt;</span> Nữ<span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">br</span><span class=\"hl-punc\">&gt;</span><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">br</span><span class=\"hl-punc\">&gt;</span>\n      <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">label</span><span class=\"hl-punc\">&gt;</span>Môn thi:<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">label</span><span class=\"hl-punc\">&gt;</span><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">br</span><span class=\"hl-punc\">&gt;</span>\n      <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">input</span> <span class=\"hl-attr\">type</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;checkbox&quot;</span> <span class=\"hl-attr\">name</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;mon&quot;</span> <span class=\"hl-attr\">value</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;Toan&quot;</span><span class=\"hl-punc\">&gt;</span> Toán\n      <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">input</span> <span class=\"hl-attr\">type</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;checkbox&quot;</span> <span class=\"hl-attr\">name</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;mon&quot;</span> <span class=\"hl-attr\">value</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;Van&quot;</span><span class=\"hl-punc\">&gt;</span> Ngữ văn\n      <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">input</span> <span class=\"hl-attr\">type</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;checkbox&quot;</span> <span class=\"hl-attr\">name</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;mon&quot;</span> <span class=\"hl-attr\">value</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;Anh&quot;</span><span class=\"hl-punc\">&gt;</span> Ngoại ngữ<span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">br</span><span class=\"hl-punc\">&gt;</span><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">br</span><span class=\"hl-punc\">&gt;</span>\n      <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">input</span> <span class=\"hl-attr\">type</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;submit&quot;</span> <span class=\"hl-attr\">value</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;Gửi thông tin&quot;</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">fieldset</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">form</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">body</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">html</span><span class=\"hl-punc\">&gt;</span></pre>",
+            "context": "Câu 3. Quan sát đoạn mã HTML sử dụng các phần tử gom nhóm, danh sách thả xuống và vùng văn bản nhiều dòng:<pre class=\"code-block\"><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">form</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">fieldset</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">legend</span><span class=\"hl-punc\">&gt;</span>Thông tin góp ý<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">legend</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">label</span> <span class=\"hl-attr\">for</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;class&quot;</span><span class=\"hl-punc\">&gt;</span>Khối lớp:<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">label</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">select</span> <span class=\"hl-attr\">id</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;class&quot;</span> <span class=\"hl-attr\">name</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;class&quot;</span><span class=\"hl-punc\">&gt;</span>\n      <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">option</span> <span class=\"hl-attr\">value</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;10&quot;</span><span class=\"hl-punc\">&gt;</span>10<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">option</span><span class=\"hl-punc\">&gt;</span>\n      <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">option</span> <span class=\"hl-attr\">value</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;11&quot;</span><span class=\"hl-punc\">&gt;</span>11<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">option</span><span class=\"hl-punc\">&gt;</span>\n      <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">option</span> <span class=\"hl-attr\">value</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;12&quot;</span><span class=\"hl-punc\">&gt;</span>12<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">option</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">select</span><span class=\"hl-punc\">&gt;&lt;</span><span class=\"hl-tag\">br</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">label</span> <span class=\"hl-attr\">for</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;ykien&quot;</span><span class=\"hl-punc\">&gt;</span>Nội dung:<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">label</span><span class=\"hl-punc\">&gt;&lt;</span><span class=\"hl-tag\">br</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">textarea</span> <span class=\"hl-attr\">id</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;ykien&quot;</span> <span class=\"hl-attr\">rows</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;4&quot;</span><span class=\"hl-punc\">&gt;&lt;/</span><span class=\"hl-tag\">textarea</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">fieldset</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">form</span><span class=\"hl-punc\">&gt;</span></pre>",
             "items": [
                 {
                     "id": "a",
-                    "topic": "design_group",
-                    "text": "a) Toàn bộ các mục nhập liệu của biểu mẫu được gom nhóm trong một khung viền nhờ thẻ <code class=\"code-inline\">&lt;fieldset&gt;</code>, với tiêu đề khung là \"Đăng kí môn thi tốt nghiệp\" tạo bởi thẻ <code class=\"code-inline\">&lt;legend&gt;</code>.",
+                    "topic": "form_controls",
+                    "text": "a) Thẻ <code class=\"code-inline\">&lt;fieldset&gt;</code> tạo đường viền bao quanh để nhóm các phần tử bên trong, còn thẻ <code class=\"code-inline\">&lt;legend&gt;</code> tạo dòng tiêu đề \"Thông tin góp ý\" cho nhóm đó.",
                     "correct": true,
-                    "expl": "<b>ĐÚNG.</b> <code class=\"code-inline\">&lt;fieldset&gt;</code> tạo khung nhóm các phần tử liên quan và <code class=\"code-inline\">&lt;legend&gt;</code> hiển thị tiêu đề của nhóm ngay trên viền khung."
+                    "expl": "<b>ĐÚNG.</b> <code class=\"code-inline\">&lt;fieldset&gt;</code> gom nhóm các trường có liên quan và vẽ viền khung, còn <code class=\"code-inline\">&lt;legend&gt;</code> đặt tiêu đề cho khung."
                 },
                 {
                     "id": "b",
-                    "topic": "choices",
-                    "text": "b) Ở mục \"Môn thi\", do cả ba ô <code class=\"code-inline\">checkbox</code> đều có chung <code class=\"code-inline\">name=\"mon\"</code> nên thí sinh chỉ được phép tích chọn duy nhất một môn thi.",
-                    "correct": false,
-                    "expl": "<b>SAI.</b> Khác với <code class=\"code-inline\">radio</code>, các ô <code class=\"code-inline\">checkbox</code> hoạt động độc lập (có/không) nên dù dùng chung <code class=\"code-inline\">name=\"mon\"</code>, thí sinh vẫn <b>chọn được nhiều môn cùng lúc</b>."
+                    "topic": "form_controls",
+                    "text": "b) Phần tử <code class=\"code-inline\">&lt;select&gt;</code> tạo danh sách thả xuống gồm 3 lựa chọn 10, 11, 12 và chỉ cho phép người dùng chọn một giá trị.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Thẻ <code class=\"code-inline\">&lt;select&gt;</code> kết hợp <code class=\"code-inline\">&lt;option&gt;</code> tạo menu thả xuống cho phép chọn 1 giá trị trong danh sách."
                 },
                 {
                     "id": "c",
-                    "topic": "choices",
-                    "text": "c) Ở mục \"Giới tính\", hai nút chọn \"Nam\" và \"Nữ\" có cùng <code class=\"code-inline\">name=\"gt\"</code> và kiểu <code class=\"code-inline\">radio</code> nên tại một thời điểm thí sinh chỉ chọn được 1 giới tính.",
+                    "topic": "form_controls",
+                    "text": "c) Thẻ <code class=\"code-inline\">&lt;textarea id=\"ykien\" rows=\"4\"&gt;&lt;/textarea&gt;</code> tạo ra ô nhập văn bản nhiều dòng (cao 4 dòng) thay vì chỉ một dòng như <code class=\"code-inline\">&lt;input type=\"text\"&gt;</code>.",
                     "correct": true,
-                    "expl": "<b>ĐÚNG.</b> Các thẻ <code class=\"code-inline\">&lt;input type=\"radio\"&gt;</code> cùng giá trị thuộc tính <code class=\"code-inline\">name</code> tạo thành một nhóm chọn duy nhất 1 phương án."
+                    "expl": "<b>ĐÚNG.</b> <code class=\"code-inline\">&lt;textarea&gt;</code> dùng cho văn bản dài nhiều dòng, nhiều cột; thuộc tính <code class=\"code-inline\">rows=\"4\"</code> đặt chiều cao hiển thị 4 dòng."
                 },
                 {
                     "id": "d",
-                    "topic": "input_attrs",
-                    "text": "d) Ô nhập \"Ngày sinh\" sử dụng <code class=\"code-inline\">type=\"date\"</code> giúp trình duyệt hiển thị bộ chọn ngày/tháng/năm trực quan thay vì ô gõ văn bản tự do.",
-                    "correct": true,
-                    "expl": "<b>ĐÚNG.</b> Giá trị <code class=\"code-inline\">type=\"date\"</code> tạo điều khiển chọn ngày tháng năm chuẩn, hạn chế sai sót định dạng khi nhập liệu."
+                    "topic": "form_controls",
+                    "text": "d) Muốn thêm một lựa chọn khối lớp nữa vào danh sách thả xuống, ta phải đặt thẻ <code class=\"code-inline\">&lt;option&gt;</code> nằm bên ngoài thẻ đóng <code class=\"code-inline\">&lt;/select&gt;</code>.",
+                    "correct": false,
+                    "expl": "<b>SAI.</b> Các thẻ <code class=\"code-inline\">&lt;option&gt;</code> bắt buộc phải đặt <b>bên trong</b> cặp thẻ <code class=\"code-inline\">&lt;select&gt;...&lt;/select&gt;</code> (hoặc <code class=\"code-inline\">&lt;datalist&gt;</code>)."
                 }
             ]
         },
@@ -1011,35 +1008,35 @@
             "id": "12_II_4",
             "num": 4,
             "type": "tf_cluster",
-            "context": "Câu 4. Một học sinh viết đoạn mã HTML làm biểu mẫu đăng kí câu lạc bộ Tin học, tuy nhiên vẫn còn một số chi tiết cần rà soát kĩ thuật:<pre class=\"code-block\"><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">!DOCTYPE</span> <span class=\"hl-attr\">html</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">html</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">body</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">form</span> <span class=\"hl-attr\">action</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;nop_hoso.php&quot;</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">fieldset</span><span class=\"hl-punc\">&gt;</span>\n      <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">legend</span><span class=\"hl-punc\">&gt;</span>Hồ sơ đăng kí CLB<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">legend</span><span class=\"hl-punc\">&gt;</span>\n      <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">label</span> <span class=\"hl-attr\">for</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;ten_hs&quot;</span><span class=\"hl-punc\">&gt;</span>Họ và tên:<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">label</span><span class=\"hl-punc\">&gt;</span>\n      <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">input</span> <span class=\"hl-attr\">id</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;hoten&quot;</span> <span class=\"hl-attr\">type</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;text&quot;</span> <span class=\"hl-attr\">name</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;hoten&quot;</span><span class=\"hl-punc\">&gt;</span><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">br</span><span class=\"hl-punc\">&gt;</span><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">br</span><span class=\"hl-punc\">&gt;</span>\n      <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">label</span><span class=\"hl-punc\">&gt;</span>Ban chuyên môn (chọn 1):<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">label</span><span class=\"hl-punc\">&gt;</span>\n      <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">input</span> <span class=\"hl-attr\">type</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;radio&quot;</span> <span class=\"hl-attr\">name</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;ban1&quot;</span> <span class=\"hl-attr\">value</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;Web&quot;</span><span class=\"hl-punc\">&gt;</span> Thiết kế Web\n      <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">input</span> <span class=\"hl-attr\">type</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;radio&quot;</span> <span class=\"hl-attr\">name</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;ban2&quot;</span> <span class=\"hl-attr\">value</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;AI&quot;</span><span class=\"hl-punc\">&gt;</span> Trí tuệ nhân tạo<span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">br</span><span class=\"hl-punc\">&gt;</span><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">br</span><span class=\"hl-punc\">&gt;</span>\n      <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">label</span> <span class=\"hl-attr\">for</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;cv&quot;</span><span class=\"hl-punc\">&gt;</span>Đính kèm bài giới thiệu:<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">label</span><span class=\"hl-punc\">&gt;</span>\n      <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">input</span> <span class=\"hl-attr\">id</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;cv&quot;</span> <span class=\"hl-attr\">type</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;file&quot;</span> <span class=\"hl-attr\">name</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;tailieu&quot;</span><span class=\"hl-punc\">&gt;</span><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">br</span><span class=\"hl-punc\">&gt;</span><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">br</span><span class=\"hl-punc\">&gt;</span>\n      <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">input</span> <span class=\"hl-attr\">type</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;submit&quot;</span> <span class=\"hl-attr\">value</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;Nộp hồ sơ&quot;</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">fieldset</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">form</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">body</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">html</span><span class=\"hl-punc\">&gt;</span></pre>",
+            "context": "Câu 4. Cho đoạn mã HTML thực hành tạo biểu mẫu đăng kí môn thi tốt nghiệp THPT:<pre class=\"code-block\"><span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">form</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">fieldset</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">legend</span><span class=\"hl-punc\">&gt;&lt;</span><span class=\"hl-tag\">h2</span><span class=\"hl-punc\">&gt;</span>Đăng kí môn thi tốt nghiệp<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">h2</span><span class=\"hl-punc\">&gt;&lt;/</span><span class=\"hl-tag\">legend</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">label</span><span class=\"hl-punc\">&gt;</span>Họ và tên:<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">label</span><span class=\"hl-punc\">&gt;</span> <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">input</span> <span class=\"hl-attr\">type</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;text&quot;</span><span class=\"hl-punc\">&gt;&lt;</span><span class=\"hl-tag\">br</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">label</span><span class=\"hl-punc\">&gt;</span>CCCD:<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">label</span><span class=\"hl-punc\">&gt;</span> <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">input</span> <span class=\"hl-attr\">type</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;number&quot;</span><span class=\"hl-punc\">&gt;&lt;</span><span class=\"hl-tag\">br</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">label</span><span class=\"hl-punc\">&gt;</span>Ngày sinh:<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">label</span><span class=\"hl-punc\">&gt;</span> <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">input</span> <span class=\"hl-attr\">type</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;date&quot;</span><span class=\"hl-punc\">&gt;&lt;</span><span class=\"hl-tag\">br</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">label</span><span class=\"hl-punc\">&gt;</span>Giới tính:<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">label</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">input</span> <span class=\"hl-attr\">type</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;radio&quot;</span> <span class=\"hl-attr\">name</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;gt&quot;</span><span class=\"hl-punc\">&gt;</span>Nam <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">input</span> <span class=\"hl-attr\">type</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;radio&quot;</span> <span class=\"hl-attr\">name</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;gt&quot;</span><span class=\"hl-punc\">&gt;</span>Nữ<span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">br</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">label</span><span class=\"hl-punc\">&gt;</span>Môn thi:<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">label</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">input</span> <span class=\"hl-attr\">type</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;checkbox&quot;</span><span class=\"hl-punc\">&gt;</span>Toán <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">input</span> <span class=\"hl-attr\">type</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;checkbox&quot;</span><span class=\"hl-punc\">&gt;</span>Ngữ Văn <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">input</span> <span class=\"hl-attr\">type</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;checkbox&quot;</span><span class=\"hl-punc\">&gt;</span>Ngoại ngữ<span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">br</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">label</span><span class=\"hl-punc\">&gt;</span>Tổ hợp:<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">label</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">select</span> <span class=\"hl-attr\">name</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;tohop&quot;</span><span class=\"hl-punc\">&gt;</span>\n      <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">option</span> <span class=\"hl-attr\">value</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;khtn&quot;</span><span class=\"hl-punc\">&gt;</span>Khoa học tự nhiên<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">option</span><span class=\"hl-punc\">&gt;</span>\n      <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">option</span> <span class=\"hl-attr\">value</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;khxh&quot;</span><span class=\"hl-punc\">&gt;</span>Khoa học xã hội<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">option</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">select</span><span class=\"hl-punc\">&gt;&lt;</span><span class=\"hl-tag\">br</span><span class=\"hl-punc\">&gt;</span>\n    <span class=\"hl-punc\">&lt;</span><span class=\"hl-tag\">input</span> <span class=\"hl-attr\">type</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;submit&quot;</span> <span class=\"hl-attr\">value</span><span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot;Gửi thông tin&quot;</span><span class=\"hl-punc\">&gt;</span>\n  <span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">fieldset</span><span class=\"hl-punc\">&gt;</span>\n<span class=\"hl-punc\">&lt;/</span><span class=\"hl-tag\">form</span><span class=\"hl-punc\">&gt;</span></pre>",
             "items": [
                 {
                     "id": "a",
-                    "topic": "input_attrs",
-                    "text": "a) Khi bấm chuột vào nhãn \"Họ và tên:\", con trỏ sẽ tự động nhảy vào ô nhập liệu bên cạnh vì thẻ <code class=\"code-inline\">&lt;label&gt;</code> và <code class=\"code-inline\">&lt;input&gt;</code> được viết liền kề nhau.",
-                    "correct": false,
-                    "expl": "<b>SAI.</b> Giá trị <code class=\"code-inline\">for=\"ten_hs\"</code> của nhãn <b>không trùng</b> với <code class=\"code-inline\">id=\"hoten\"</code> của ô nhập liệu nên liên kết không hoạt động; cần sửa để hai giá trị giống nhau."
+                    "topic": "form_practice",
+                    "text": "a) Hai nút chọn Giới tính \"Nam\" và \"Nữ\" đều có <code class=\"code-inline\">type=\"radio\"</code> và cùng <code class=\"code-inline\">name=\"gt\"</code> nên thí sinh chỉ chọn được duy nhất một giới tính.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Cùng <code class=\"code-inline\">type=\"radio\"</code> và chung thuộc tính <code class=\"code-inline\">name=\"gt\"</code> đảm bảo chỉ chọn được 1 trong 2 giá trị Nam hoặc Nữ."
                 },
                 {
                     "id": "b",
-                    "topic": "choices",
-                    "text": "b) Ở mục \"Ban chuyên môn\", do hai nút <code class=\"code-inline\">radio</code> đặt khác thuộc tính <code class=\"code-inline\">name</code> (<code class=\"code-inline\">ban1</code> và <code class=\"code-inline\">ban2</code>) nên người dùng có thể chọn cùng lúc cả hai ban; cần sửa cả hai thành cùng một <code class=\"code-inline\">name</code> (ví dụ <code class=\"code-inline\">name=\"ban\"</code>).",
+                    "topic": "form_practice",
+                    "text": "b) Nhờ sử dụng <code class=\"code-inline\">type=\"checkbox\"</code> cho mục Môn thi, thí sinh có thể đánh dấu chọn đồng thời cả Toán, Ngữ Văn và Ngoại ngữ.",
                     "correct": true,
-                    "expl": "<b>ĐÚNG.</b> Hai nút <code class=\"code-inline\">radio</code> khác <code class=\"code-inline\">name</code> sẽ không loại trừ nhau. Muốn chỉ chọn 1 ban duy nhất phải đặt cùng thuộc tính <code class=\"code-inline\">name</code>."
+                    "expl": "<b>ĐÚNG.</b> Các ô <code class=\"code-inline\">checkbox</code> hoạt động độc lập theo dạng có/không nên cho phép chọn nhiều môn thi cùng lúc."
                 },
                 {
                     "id": "c",
-                    "topic": "input_attrs",
-                    "text": "c) Phần tử <code class=\"code-inline\">&lt;input id=\"cv\" type=\"file\" name=\"tailieu\"&gt;</code> tạo nút cho phép học sinh chọn một tệp tin từ máy tính để đính kèm vào hồ sơ.",
+                    "topic": "form_practice",
+                    "text": "c) Nếu xóa thuộc tính <code class=\"code-inline\">name=\"gt\"</code> ở cả hai nút Giới tính, người dùng có thể vô tình tích chọn cùng lúc cả \"Nam\" lẫn \"Nữ\".",
                     "correct": true,
-                    "expl": "<b>ĐÚNG.</b> Thuộc tính <code class=\"code-inline\">type=\"file\"</code> tạo điều khiển chọn tệp tin tải lên máy chủ, đồng thời liên kết đúng với <code class=\"code-inline\">&lt;label for=\"cv\"&gt;</code>."
+                    "expl": "<b>ĐÚNG.</b> Khi không có chung thuộc tính <code class=\"code-inline\">name</code>, trình duyệt coi hai ô <code class=\"code-inline\">radio</code> là hai nhóm độc lập nên đều có thể được chọn cùng lúc."
                 },
                 {
                     "id": "d",
-                    "topic": "design_group",
-                    "text": "d) Trong đoạn mã trên, nếu xóa cặp thẻ <code class=\"code-inline\">&lt;form&gt;...&lt;/form&gt;</code> và chỉ giữ lại <code class=\"code-inline\">&lt;fieldset&gt;...&lt;/fieldset&gt;</code> thì nút <code class=\"code-inline\">type=\"submit\"</code> vẫn gửi được dữ liệu tới <code class=\"code-inline\">nop_hoso.php</code>.",
+                    "topic": "form_practice",
+                    "text": "d) Trong đoạn mã trên, mục Tổ hợp chỉ có thể viết bằng thẻ <code class=\"code-inline\">&lt;select&gt;</code>, hoàn toàn không thể thay thế bằng cặp <code class=\"code-inline\">&lt;input type=\"radio\"&gt;</code> cùng tên.",
                     "correct": false,
-                    "expl": "<b>SAI.</b> Thẻ <code class=\"code-inline\">&lt;fieldset&gt;</code> chỉ dùng để gom nhóm và vẽ khung viền hiển thị, không thay thế được <code class=\"code-inline\">&lt;form action=\"nop_hoso.php\"&gt;</code> trong việc đóng gói và gửi dữ liệu biểu mẫu."
+                    "expl": "<b>SAI.</b> Vì Tổ hợp cũng chỉ chọn 1 trong 2 giá trị (KHTN hoặc KHXH), ta hoàn toàn có thể dùng <code class=\"code-inline\">type=\"radio\"</code> cùng <code class=\"code-inline\">name</code> hoặc dùng thẻ <code class=\"code-inline\">&lt;select&gt;</code> đều phù hợp."
                 }
             ]
         }
@@ -1143,7 +1140,7 @@
     }
 
     /*================================================================================================
-      ĐỒNG BỘ DỮ LIỆU SIÊU TỐC (REST API + CACHE HIỂN THỊ TỨC THÌ 0ms + TẢI TRƯỚC NỀN)
+      ĐỒNG BỘ DỮ LIỆU AN TOÀN VỚI CLOUDFLARE D1 QUA WORKER (+ CACHE HIỂN THỊ TỨC THÌ 0ms)
     =================================================================================================*/
     function getLocalScores() {
         try {
@@ -1181,20 +1178,45 @@
         return Array.from(map.values());
     }
 
-    async function fetchRemoteScoresFast(timeoutMs = 3000) {
+    async function fetchRemoteScoresFast(timeoutMs = 5000) {
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), timeoutMs);
         try {
-            const res = await fetch(`${DB_NODE_URL}.json`, {
+            const res = await fetch(`${WORKER_D1_URL}?maDe=${encodeURIComponent(D1_QUIZ_KEY)}`, {
                 method: 'GET',
                 cache: 'no-store',
                 signal: controller.signal
             });
             clearTimeout(timer);
             if (!res.ok) throw new Error('HTTP_' + res.status);
-            const data = await res.json();
-            const remoteList = data
-                ? Object.keys(data).map(key => ({ ...data[key], id: key }))
+            const rows = await res.json();
+            const remoteList = Array.isArray(rows)
+                ? rows.map(row => {
+                    let extra = {};
+                    try {
+                        extra = typeof row.BAI_LAM === 'string'
+                            ? JSON.parse(row.BAI_LAM || '{}')
+                            : (row.BAI_LAM || {});
+                    } catch (e) { extra = {}; }
+
+                    return {
+                        id: extra.recordId || ('d1_' + row.ID),
+                        d1Id: row.ID,
+                        hoTen: row.HO_TEN,
+                        lop: row.LOP,
+                        maDe: extra.maDe || 'bai12',
+                        tenDe: extra.tenDe || 'Bài 12: Tạo biểu mẫu',
+                        diem: Number(row.DIEM),
+                        diemP1: extra.diemP1,
+                        diemP2: extra.diemP2,
+                        soCauDungP1: extra.soCauDungP1,
+                        soYDungP2: extra.soYDungP2,
+                        thoiGian: extra.thoiGian || null,
+                        ngayThiText: row.NGAY_THI || '--/--/----',
+                        deviceId: extra.deviceId || '',
+                        answers: extra.answers || {}
+                    };
+                })
                 : [];
             saveCachedRemoteScores(remoteList);
             return remoteList;
@@ -1204,18 +1226,37 @@
         }
     }
 
-    async function pushRemoteScoreFast(recordId, payload, timeoutMs = 4000) {
+    async function pushRemoteScoreFast(recordId, payload, timeoutMs = 6000) {
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), timeoutMs);
         try {
-            const res = await fetch(`${DB_NODE_URL}/${encodeURIComponent(recordId)}.json`, {
-                method: 'PUT',
+            const res = await fetch(WORKER_D1_URL, {
+                method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload),
+                body: JSON.stringify({
+                    maDe: D1_QUIZ_KEY,
+                    hoTen: payload.hoTen,
+                    lop: payload.lop,
+                    diem: payload.diem,
+                    baiLam: {
+                        recordId: recordId,
+                        maDe: payload.maDe,
+                        tenDe: payload.tenDe,
+                        diemP1: payload.diemP1,
+                        diemP2: payload.diemP2,
+                        soCauDungP1: payload.soCauDungP1,
+                        soYDungP2: payload.soYDungP2,
+                        thoiGian: payload.thoiGian,
+                        deviceId: payload.deviceId,
+                        answers: payload.answers
+                    }
+                }),
                 signal: controller.signal
             });
             clearTimeout(timer);
             if (!res.ok) throw new Error('HTTP_' + res.status);
+            const data = await res.json();
+            if (!data.success) throw new Error(data.error || 'D1_SAVE_FAILED');
             return true;
         } catch (err) {
             clearTimeout(timer);
@@ -1225,7 +1266,7 @@
 
     function prefetchScoresInBackground() {
         allScores = mergeScoreLists(getCachedRemoteScores(), getLocalScores());
-        fetchRemoteScoresFast(3500)
+        fetchRemoteScoresFast(5000)
             .then(remoteList => {
                 allScores = mergeScoreLists(remoteList, getLocalScores());
                 const scoresSection = document.getElementById('scores-section');
@@ -1353,7 +1394,7 @@
         mapEl.innerHTML = html;
     }
 
-    // MỞ BẢNG XẾP HẠNG TỨC THÌ (0ms) + TỰ ĐỘNG CẬP NHẬT DỮ LIỆU MỚI NHẤT TRONG NỀN
+    // MỞ BẢNG XẾP HẠNG TỨC THÌ (0ms) + TỰ ĐỘNG CẬP NHẬT DỮ LIỆU MỚI NHẤT TỪ CLOUDFLARE D1
     window.viewScoresAction = function() {
         allScores = mergeScoreLists(allScores.length ? allScores : getCachedRemoteScores(), getLocalScores());
         window.renderScores();
@@ -1362,7 +1403,7 @@
         const syncIndicator = document.getElementById('scores-sync-indicator');
         if (syncIndicator) syncIndicator.classList.remove('hidden');
 
-        fetchRemoteScoresFast(3500)
+        fetchRemoteScoresFast(5000)
             .then(remoteList => {
                 allScores = mergeScoreLists(remoteList, getLocalScores());
                 window.renderScores();
@@ -1722,7 +1763,7 @@
 
         questionsList.forEach(q => {
             if (q.type === 'single') {
-                const tKey = q.topic || 'form_overview';
+                const tKey = q.topic || 'form_basic';
                 topicStats[tKey].total++;
                 const uAns = answersMap ? answersMap[q.id] : undefined;
                 if (uAns === undefined) {
@@ -1739,7 +1780,7 @@
             } else if (q.type === 'tf_cluster') {
                 let c = 0;
                 q.items.forEach(item => {
-                    const tKey = item.topic || 'form_overview';
+                    const tKey = item.topic || 'form_basic';
                     topicStats[tKey].total++;
                     const uAns = answersMap ? answersMap[q.id + '_' + item.id] : undefined;
                     if (uAns === undefined) {
@@ -1828,29 +1869,29 @@
         const strongestTopic = sortedTopics[0];
         const weakestTopic = sortedTopics[sortedTopics.length - 1];
 
-        // 1. CHẨN ĐOÁN TƯ DUY RÕ RÀNG (KHÔNG NÓI CÂN BẰNG/ĐỒNG ĐỀU KHI ĐANG YẾU)
+        // 1. CHẨN ĐOÁN TƯ DUY RÕ RÀNG
         let diagnosticNote = "";
         let diagnosticBoxClass = "bg-blue-50/80 border-blue-200";
 
         if (p1Level.code === 'yeu' && p2Level.code === 'yeu') {
             diagnosticBoxClass = "bg-red-50/90 border-red-200";
-            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Mức Yếu cả 2 phần):</b> Hiện tại cả phần lí thuyết cơ bản (Phần 1: <b class="text-red-600">${p1Acc}% — Yếu</b>) lẫn kĩ năng đọc hiểu mã HTML biểu mẫu (Phần 2: <b class="text-red-600">${p2Acc}% — Yếu</b>) của em đều đang ở mức <b>Yếu</b>. Em chưa nắm chắc vai trò các thẻ biểu mẫu cốt lõi, vì vậy cần học lại chậm từng phần từ gốc thay vì làm nhanh.`;
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Mức Yếu cả 2 phần):</b> Hiện tại cả phần lí thuyết về biểu mẫu web (Phần 1: <b class="text-red-600">${p1Acc}% — Yếu</b>) lẫn kĩ năng đọc hiểu mã HTML biểu mẫu thực tế (Phần 2: <b class="text-red-600">${p2Acc}% — Yếu</b>) của em đều đang ở mức <b>Yếu</b>. Em nên ôn chậm từng nhóm: thẻ <code class="code-inline">&lt;form&gt;</code>/<code class="code-inline">&lt;label&gt;</code>, các kiểu <code class="code-inline">type</code> của <code class="code-inline">&lt;input&gt;</code> và nhóm thẻ mở rộng (<code class="code-inline">&lt;select&gt;</code>, <code class="code-inline">&lt;textarea&gt;</code>, <code class="code-inline">&lt;fieldset&gt;</code>).`;
         } else if (p1Level.code !== 'yeu' && p2Level.code === 'yeu') {
             diagnosticBoxClass = "bg-amber-50/90 border-amber-200";
-            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Hổng kĩ năng đọc mã HTML):</b> Phần lí thuyết đơn lẻ của em đạt mức <b>${p1Level.label}</b> (Phần 1: <b>${p1Acc}%</b>), nhưng kĩ năng phân tích đoạn mã HTML thực tế ở Phần 2 đang ở mức <b class="text-red-600">Yếu (${p2Acc}%)</b>. Em cần rèn thói quen dò từng cặp thuộc tính (<code class="code-inline">for</code>/<code class="code-inline">id</code>, trùng <code class="code-inline">name</code> của <code class="code-inline">radio</code>, phân biệt <code class="code-inline">submit</code> và <code class="code-inline">button</code>) trực tiếp trên đoạn code.`;
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Hổng kĩ năng đọc mã biểu mẫu):</b> Phần lí thuyết đơn lẻ của em đạt mức <b>${p1Level.label}</b> (Phần 1: <b>${p1Acc}%</b>), nhưng kĩ năng phân tích tình huống mã HTML biểu mẫu ở Phần 2 đang ở mức <b class="text-red-600">Yếu (${p2Acc}%)</b>. Em cần luyện truy vết mối liên kết <code class="code-inline">for</code>/<code class="code-inline">id</code>, kiểm tra thuộc tính <code class="code-inline">name</code> trên nhóm <code class="code-inline">radio</code> và phân biệt nút <code class="code-inline">button</code> với <code class="code-inline">submit</code>.`;
         } else if (p1Level.code === 'yeu' && p2Level.code !== 'yeu') {
             diagnosticBoxClass = "bg-amber-50/90 border-amber-200";
-            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Hổng kiến thức lí thuyết nền):</b> Em đọc tình huống mã HTML ở Phần 2 đạt mức <b>${p2Level.label} (${p2Acc}%)</b>, nhưng Phần 1 lại đang ở mức <b class="text-red-600">Yếu (${p1Acc}%)</b>. Điều này cho thấy em cần ôn chắc lại các khái niệm, tên thẻ và giá trị thuộc tính chuẩn trong SGK để không mất điểm ở câu trắc nghiệm ngắn.`;
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Hổng kiến thức lí thuyết nền):</b> Em đọc tình huống mã HTML ở Phần 2 đạt mức <b>${p2Level.label} (${p2Acc}%)</b>, nhưng Phần 1 lại đang ở mức <b class="text-red-600">Yếu (${p1Acc}%)</b>. Em cần hệ thống lại tên các thẻ tạo biểu mẫu và bảng giá trị thuộc tính <code class="code-inline">type</code> trong SGK để không mất điểm ở câu trắc nghiệm ngắn.`;
         } else if (p1Level.code === 'xuat_sac' && p2Level.code === 'xuat_sac') {
             diagnosticBoxClass = "bg-emerald-50/90 border-emerald-200";
-            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Xuất sắc đồng đều):</b> Em đạt mức <b class="text-emerald-700">Xuất sắc</b> ở cả lí thuyết (Phần 1: <b>${p1Acc}%</b>) lẫn đọc hiểu &amp; bắt lỗi mã HTML (Phần 2: <b>${p2Acc}%</b>). Tư duy khái niệm và khả năng đọc code của em đều rất chắc chắn!`;
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Xuất sắc đồng đều):</b> Em đạt mức <b class="text-emerald-700">Xuất sắc</b> ở cả lí thuyết (Phần 1: <b>${p1Acc}%</b>) lẫn phân tích mã nguồn biểu mẫu web HTML (Phần 2: <b>${p2Acc}%</b>). Tư duy thiết kế giao diện thu thập dữ liệu của em rất chắc chắn!`;
         } else if (p1Acc - p2Acc >= 15) {
-            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Lí thuyết tốt hơn đọc code):</b> Em nắm lí thuyết khá tốt (Phần 1: <b>${p1Acc}% — ${p1Level.label}</b>), cao hơn rõ rệt so với đọc hiểu đoạn mã HTML thực tế (Phần 2: <b>${p2Acc}% — ${p2Level.label}</b>). Hãy tập soi kĩ từng dòng thẻ trong Phần 2 để không bỏ sót lỗi nhỏ.`;
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Lí thuyết tốt hơn đọc code):</b> Em nắm lí thuyết khá tốt (Phần 1: <b>${p1Acc}% — ${p1Level.label}</b>), cao hơn rõ rệt so với phân tích mã HTML thực tế (Phần 2: <b>${p2Acc}% — ${p2Level.label}</b>). Hãy rà kĩ các bẫy về thành phần xử lí máy chủ, thuộc tính <code class="code-inline">name</code> của <code class="code-inline">radio</code> và vị trí thẻ <code class="code-inline">&lt;option&gt;</code> ở Phần 2.`;
         } else if (p2Acc - p1Acc >= 15) {
-            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Đọc code tốt hơn lí thuyết):</b> Khả năng phân tích mã HTML của em nổi trội (Phần 2: <b>${p2Acc}% — ${p2Level.label}</b>), vượt trội hơn Phần 1 (<b>${p1Acc}% — ${p1Level.label}</b>). Rà lại nhanh phần tóm tắt SGK bên dưới sẽ giúp em kéo điểm Phần 1 lên rất nhanh.`;
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Đọc code tốt hơn lí thuyết):</b> Khả năng phân tích mã HTML của em nổi trội (Phần 2: <b>${p2Acc}% — ${p2Level.label}</b>), vượt trội hơn Phần 1 (<b>${p1Acc}% — ${p1Level.label}</b>). Xem nhanh phần tóm tắt SGK bên dưới sẽ giúp em kéo điểm Phần 1 lên rất nhanh.`;
         } else if (p1Level.code === 'trung_binh' && p2Level.code === 'trung_binh') {
             diagnosticBoxClass = "bg-amber-50/80 border-amber-200";
-            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Mức Trung bình ở cả 2 phần):</b> Cả Phần 1 (<b>${p1Acc}% — Trung bình</b>) và Phần 2 (<b>${p2Acc}% — Trung bình</b>) đều dừng ở mức cơ bản. Em đã nhận diện được biểu mẫu nhưng còn hay nhầm ở các câu phân biệt chi tiết thuộc tính — hãy củng cố các chuyên đề dưới 71% để bứt lên mức Khá giỏi.`;
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Mức Trung bình ở cả 2 phần):</b> Cả Phần 1 (<b>${p1Acc}% — Trung bình</b>) và Phần 2 (<b>${p2Acc}% — Trung bình</b>) đều dừng ở mức cơ bản. Em đã nhận diện được các thẻ chính nhưng còn dễ nhầm giữa <code class="code-inline">radio</code>/<code class="code-inline">checkbox</code>/<code class="code-inline">&lt;select&gt;</code> hoặc vai trò của <code class="code-inline">for</code>/<code class="code-inline">id</code>/<code class="code-inline">name</code> — hãy củng cố các chuyên đề dưới 71% để lên mức Khá giỏi.`;
         } else {
             diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Tốt và cân đối):</b> Em nắm vững kiến thức ở mức tốt và khá đồng đều giữa lí thuyết (Phần 1: <b>${p1Acc}% — ${p1Level.label}</b>) và đọc hiểu mã HTML (Phần 2: <b>${p2Acc}% — ${p2Level.label}</b>). Chỉ cần hoàn thiện thêm các chuyên đề dưới 90% để chạm mốc Xuất sắc.`;
         }
@@ -1868,13 +1909,13 @@
             adviceTitle = `❤️ Lời nhắn chân thành & Động lực dành cho ${studentName} (Mức Yếu — ${score.toFixed(2)}đ):`;
             adviceBoxClass = "bg-gradient-to-br from-rose-50 via-amber-50 to-orange-50 border-red-200";
             adviceBodyHtml = `
-                <p class="mb-3">Kết quả <b>${score.toFixed(2)} điểm (Xếp loại Yếu)</b> lần này phản ánh đúng rằng em chưa nắm chắc kiến thức Bài 12 — nhưng <b>đừng nản lòng hay tự ti nhé ${studentName}!</b> Khi mới làm quen với HTML, việc nhầm lẫn hàng loạt tên thẻ tiếng Anh (<code class="code-inline">form</code>, <code class="code-inline">input</code>, <code class="code-inline">label</code>, <code class="code-inline">select</code>, <code class="code-inline">fieldset</code>...) là điều rất nhiều bạn gặp phải. Điều đáng quý nhất là em đã làm bài để biết chính xác mình đang hổng ở đâu để kịp thời bù đắp!</p>
+                <p class="mb-3">Kết quả <b>${score.toFixed(2)} điểm (Xếp loại Yếu)</b> lần này chỉ giúp em nhận diện đúng phần mình đang nhầm — <b>đừng nản lòng nhé ${studentName}!</b> Bài 12 có khá nhiều tên thẻ biểu mẫu mới, nhưng chỉ cần nhớ theo công dụng thực tế (điền đơn đăng kí) là em sẽ làm bài cực kì nhanh.</p>
                 <div class="bg-white/90 border border-red-200 rounded-xl p-3.5 sm:p-4 space-y-2">
-                    <div class="font-black text-red-700 text-sm sm:text-base uppercase">🌱 3 bước nhỏ giúp em bứt phá ngay hôm nay:</div>
+                    <div class="font-black text-red-700 text-sm sm:text-base uppercase">🌱 3 bước nhỏ giúp em lấy lại gốc Bài 12 ngay hôm nay:</div>
                     <ul class="list-disc pl-5 space-y-1.5 text-slate-800">
-                        <li><b>Bước 1 — Học chắc 5 thẻ cốt lõi:</b> Chỉ cần nhớ trước 5 thẻ xương sống: <code class="code-inline">&lt;form&gt;</code> (khung biểu mẫu), <code class="code-inline">&lt;input&gt;</code> (ô nhập liệu), <code class="code-inline">&lt;label&gt;</code> (nhãn), <code class="code-inline">&lt;select&gt;</code> (danh sách thả xuống) và <code class="code-inline">&lt;textarea&gt;</code> (nhập nhiều dòng).</li>
-                        <li><b>Bước 2 — Ghi nhớ 3 quy tắc "ăn điểm" chắc chắn:</b> (1) <code class="code-inline">for</code> của nhãn phải trùng <code class="code-inline">id</code> của ô nhập; (2) nút <code class="code-inline">radio</code> cùng <code class="code-inline">name</code> chỉ chọn 1, còn <code class="code-inline">checkbox</code> chọn được nhiều; (3) <code class="code-inline">type="submit"</code> mới gửi được biểu mẫu.</li>
-                        <li><b>Bước 3 — Xem lại bài &amp; thử lại lần 2:</b> Bấm nút <b>"Xem lại bài &amp; Giải thích"</b> để đọc chậm từng câu sai ở mảng yếu nhất (<b>${weakestTopic.name} — ${weakestTopic.pct}%</b>), rồi tự tin làm lại bài. Cô tin chỉ cần kiên trì 15 phút ôn tập, lần tới em sẽ tiến bộ vượt bậc!</li>
+                        <li><b>Bước 1 — Nhớ nhanh bộ thẻ biểu mẫu:</b> Khung ngoài là <code class="code-inline">&lt;form&gt;</code>; gom nhóm có viền là <code class="code-inline">&lt;fieldset&gt;</code> + tiêu đề <code class="code-inline">&lt;legend&gt;</code>; nhãn là <code class="code-inline">&lt;label for="..."&gt;</code> nối vào <code class="code-inline">id="..."</code>; nhiều dòng là <code class="code-inline">&lt;textarea&gt;</code>; menu thả xuống là <code class="code-inline">&lt;select&gt;</code> + <code class="code-inline">&lt;option&gt;</code>.</li>
+                        <li><b>Bước 2 — Phân biệt 3 kiểu chọn dễ nhầm:</b> <code class="code-inline">radio</code> (cùng <code class="code-inline">name</code>) và <code class="code-inline">&lt;select&gt;</code> chọn <b>1</b>; <code class="code-inline">checkbox</code> chọn <b>nhiều</b>.</li>
+                        <li><b>Bước 3 — Xem lại bài &amp; làm lại lần 2:</b> Bấm <b>"Xem lại bài &amp; Giải thích"</b> để đọc kĩ các câu sai ở mảng yếu nhất (<b>${weakestTopic.name} — ${weakestTopic.pct}%</b>), rồi làm lại 1 lượt để nâng điểm ngay nhé!</li>
                     </ul>
                 </div>
             `;
@@ -1882,13 +1923,13 @@
             adviceTitle = `📘 Lời khuyên củng cố dành cho ${studentName} (Mức Trung bình — ${score.toFixed(2)}đ):`;
             adviceBoxClass = "bg-gradient-to-br from-amber-50 to-orange-50 border-amber-300";
             adviceBodyHtml = `
-                <p class="mb-3"><b>${studentName}</b> đạt <b>${score.toFixed(2)} điểm (Xếp loại Trung bình)</b> — em đã nắm được khung kiến thức cơ bản của Bài 12 về Tạo biểu mẫu HTML! Đây là nền tảng tốt để em tiếp tục nâng điểm lên mức <b>Khá giỏi (trên 7.0)</b>.</p>
+                <p class="mb-3"><b>${studentName}</b> đạt <b>${score.toFixed(2)} điểm (Xếp loại Trung bình)</b> — em đã nhận diện được các phần tử cơ bản của biểu mẫu web! Đây là bước đệm tốt để em bứt phá lên mức <b>Khá giỏi (trên 7.0)</b>.</p>
                 <div class="bg-white/90 border border-amber-200 rounded-xl p-3.5 sm:p-4 space-y-1.5">
                     <div class="font-black text-amber-800 text-sm sm:text-base uppercase">🎯 Điểm cần tập trung để vượt mốc 7.0:</div>
                     <ul class="list-disc pl-5 space-y-1.5 text-slate-800">
-                        <li>Ưu tiên ôn kĩ chuyên đề còn thấp nhất: <b>${weakestTopic.name} (${weakestTopic.pct}%)</b>.</li>
-                        <li>Phân biệt thật rạch ròi vai trò của <code class="code-inline">name</code> (đặt tên trường dữ liệu gửi đi &amp; gom nhóm <code class="code-inline">radio</code>) với <code class="code-inline">id</code>/<code class="code-inline">for</code> (liên kết nhãn <code class="code-inline">&lt;label&gt;</code>).</li>
-                        <li>Mở <b>"Xem lại bài &amp; Giải thích"</b>, đối chiếu từng đoạn mã HTML ở Phần 2 để sửa triệt để những câu nhầm lẫn rồi làm lại 1 lượt để chắc điểm Khá giỏi nhé!</li>
+                        <li>Ưu tiên củng cố chuyên đề còn thấp nhất: <b>${weakestTopic.name} (${weakestTopic.pct}%)</b>.</li>
+                        <li>Chú ý 3 điểm dễ bị bẫy: <code class="code-inline">&lt;input&gt;</code> là thẻ đơn; <code class="code-inline">type="submit"</code> mới gửi biểu mẫu tới <code class="code-inline">action</code> còn <code class="code-inline">type="button"</code> là nút thường; và 2 cách tạo nút bấm (<code class="code-inline">&lt;input type="button" value="..."&gt;</code> hoặc <code class="code-inline">&lt;button&gt;...&lt;/button&gt;</code>).</li>
+                        <li>Mở <b>"Xem lại bài &amp; Giải thích"</b>, rà lại 4 câu đọc mã ở Phần 2 rồi thử làm lại để chắc điểm Khá giỏi nhé!</li>
                     </ul>
                 </div>
             `;
@@ -1896,13 +1937,13 @@
             adviceTitle = `🎯 Lời khuyên bứt phá dành cho ${studentName} (Mức Khá giỏi — ${score.toFixed(2)}đ):`;
             adviceBoxClass = "bg-gradient-to-br from-blue-50 to-indigo-50 border-blue-300";
             adviceBodyHtml = `
-                <p class="mb-3">Làm rất tốt, <b>${studentName}</b>! Với <b>${score.toFixed(2)} điểm (Xếp loại Khá giỏi)</b>, em đã hiểu khá vững cấu trúc biểu mẫu HTML và vận dụng tốt vào các tình huống thực tế, đặc biệt là chuyên đề <b>"${strongestTopic.name}" (${strongestTopic.pct}%)</b>.</p>
+                <p class="mb-3">Làm rất tốt, <b>${studentName}</b>! Với <b>${score.toFixed(2)} điểm (Xếp loại Khá giỏi)</b>, em đã làm chủ phần lớn các phần tử tạo biểu mẫu HTML, nổi bật nhất là chuyên đề <b>"${strongestTopic.name}" (${strongestTopic.pct}%)</b>.</p>
                 <div class="bg-white/90 border border-blue-200 rounded-xl p-3.5 sm:p-4 space-y-1.5">
                     <div class="font-black text-blue-800 text-sm sm:text-base uppercase">⚡ Bí quyết chạm mốc Xuất sắc (9.0 – 10):</div>
                     <ul class="list-disc pl-5 space-y-1.5 text-slate-800">
                         <li>Rà soát nhanh các lỗi nhỏ ở chuyên đề thấp điểm nhất: <b>${weakestTopic.name} (${weakestTopic.pct}%)</b>.</li>
-                        <li>Khi làm câu Đúng/Sai có mã HTML, luôn kiểm tra 3 "bẫy" kinh điển: <code class="code-inline">for</code> có khớp <code class="code-inline">id</code> không, các nút <code class="code-inline">radio</code> có chung <code class="code-inline">name</code> không, và có bị thiếu thẻ bao <code class="code-inline">&lt;form&gt;</code> hay không.</li>
-                        <li>Thử tự tay gõ lại hoàn chỉnh biểu mẫu đăng kí môn thi tốt nghiệp THPT trong SGK và chạy trên trình duyệt để biến kiến thức thành phản xạ thực chiến!</li>
+                        <li>Ghi nhớ kĩ sự khác nhau giữa vai trò 3 thuộc tính của <code class="code-inline">&lt;input&gt;</code>: <code class="code-inline">type</code> (loại dữ liệu/nút), <code class="code-inline">name</code> (tên biến khi gửi/xử lí và gom nhóm <code class="code-inline">radio</code>), và <code class="code-inline">id</code> (liên kết với <code class="code-inline">for</code> của <code class="code-inline">&lt;label&gt;</code>).</li>
+                        <li>Tự gõ lại biểu mẫu <i>Đăng kí môn thi tốt nghiệp</i> (Nhiệm vụ 2) trên Sublime Text và thử bấm trực tiếp từng ô chọn để kiểm chứng hành vi thực tế!</li>
                     </ul>
                 </div>
             `;
@@ -1910,19 +1951,19 @@
             adviceTitle = `🌟 Chúc mừng & Định hướng phát triển cho ${studentName} (Mức Xuất sắc — ${score.toFixed(2)}đ):`;
             adviceBoxClass = "bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 border-emerald-300";
             adviceBodyHtml = `
-                <p class="mb-3">Tuyệt vời, <b>${studentName}</b>! Em đạt <b>${score.toFixed(2)} điểm (Xếp loại Xuất sắc)</b> — nắm cực kì chắc chắn kiến thức Bài 12 ở cả lí thuyết lẫn đọc hiểu, bắt lỗi mã nguồn HTML (nổi bật nhất là <b>"${strongestTopic.name}" — ${strongestTopic.pct}%</b>). Đừng dừng lại ở khung cơ bản SGK, em hoàn toàn đủ sức phát triển nâng cao theo lộ trình sau:</p>
+                <p class="mb-3">Tuyệt vời, <b>${studentName}</b>! Em đạt <b>${score.toFixed(2)} điểm (Xếp loại Xuất sắc)</b> — nắm cực kì chắc chắn kiến thức Bài 12 từ cấu trúc biểu mẫu web, liên kết <code class="code-inline">&lt;label&gt;</code>, các kiểu <code class="code-inline">input</code> đến các phần tử gom nhóm và thiết kế biểu mẫu hoàn chỉnh (nổi bật nhất là <b>"${strongestTopic.name}" — ${strongestTopic.pct}%</b>).</p>
                 <div class="bg-white/90 border border-emerald-200 rounded-xl p-3.5 sm:p-4 space-y-2">
-                    <div class="font-black text-emerald-800 text-sm sm:text-base uppercase">🚀 Hướng phát triển nâng cao từ Bài 12 (Tạo biểu mẫu):</div>
+                    <div class="font-black text-emerald-800 text-sm sm:text-base uppercase">🚀 Hướng phát triển nâng cao từ Bài 12:</div>
                     <ul class="list-disc pl-5 space-y-1.5 text-slate-800">
-                        <li><b>Nâng cấp chuẩn HTML5 thực tế:</b> Thực hành thêm các thuộc tính kiểm tra hợp lệ dữ liệu ngay trên trình duyệt như <code class="code-inline">required</code> (bắt buộc điền), <code class="code-inline">placeholder</code> (chữ gợi ý), <code class="code-inline">min</code>/<code class="code-inline">max</code>/<code class="code-inline">maxlength</code> và các kiểu nhập hiện đại như <code class="code-inline">type="email"</code>, <code class="code-inline">type="tel"</code>, <code class="code-inline">type="range"</code>.</li>
-                        <li><b>Kết hợp với CSS (đón đầu các bài học tiếp theo):</b> Tự thiết kế giao diện biểu mẫu đẹp như website thật — canh hàng gọn gàng bằng Flexbox/Grid, bo góc ô nhập, tạo hiệu ứng đổi viền khi nhập liệu (<code class="code-inline">:focus</code>) và nút bấm nổi bật (<code class="code-inline">:hover</code>).</li>
-                        <li><b>Thử sức dự án mini thực tế:</b> Tự xây dựng một <i>Phiếu đăng kí Câu lạc bộ Tin học</i> hoặc <i>Đơn đặt hàng hội chợ lớp</i> có chia khu vực bằng <code class="code-inline">&lt;fieldset&gt;</code>/<code class="code-inline">&lt;legend&gt;</code>, sau đó tìm hiểu thêm JavaScript cơ bản để lấy dữ liệu người dùng nhập và hiển thị xác nhận ngay trên trang web!</li>
+                        <li><b>Kiểm tra dữ liệu trực tiếp bằng HTML5 (Form Validation):</b> Tìm hiểu thêm các thuộc tính hữu ích như <code class="code-inline">required</code> (bắt buộc nhập), <code class="code-inline">placeholder</code> (chữ gợi ý mờ), <code class="code-inline">maxlength</code>, <code class="code-inline">min</code>/<code class="code-inline">max</code> và <code class="code-inline">type="email"</code>.</li>
+                        <li><b>Tìm hiểu phương thức gửi biểu mẫu:</b> Khám phá sự khác biệt giữa <code class="code-inline">method="GET"</code> và <code class="code-inline">method="POST"</code> trên thẻ <code class="code-inline">&lt;form&gt;</code> để hiểu cách dữ liệu an toàn khi gửi về máy chủ.</li>
+                        <li><b>Thử sức dự án mini:</b> Thiết kế biểu mẫu <i>Đăng kí tham gia Câu lạc bộ trường THPT</i> có chia cụm <code class="code-inline">&lt;fieldset&gt;</code>, gắn đủ <code class="code-inline">for</code>/<code class="code-inline">id</code>/<code class="code-inline">name</code>, chọn lớp bằng <code class="code-inline">&lt;select&gt;</code>, chọn nhiều kĩ năng bằng <code class="code-inline">checkbox</code> và ô giới thiệu bản thân bằng <code class="code-inline">&lt;textarea&gt;</code>!</li>
                     </ul>
                 </div>
             `;
         }
 
-        // 3. THANH MỨC ĐỘ TỪNG CHUYÊN ĐỀ (CHỈ HIỂN THỊ SỐ CÂU ĐÚNG & %, KHÔNG GHI NHÃN YẾU/TB...)
+        // 3. THANH MỨC ĐỘ TỪNG CHUYÊN ĐỀ
         const topicBarsHtml = breakdown.topicStats.map(t => {
             const pct = t.total > 0 ? Math.round((t.correct / t.total) * 100) : 0;
             const lv = classifyPercentLevel(pct);
@@ -1942,7 +1983,7 @@
             `;
         }).join('');
 
-        // 4. Ý CHÍNH CẦN ÔN TẬP (ƯU TIÊN CÁC CHUYÊN ĐỀ CHƯA ĐẠT >= 90%, SẮP XẾP TỪ THẤP NHẤT LÊN)
+        // 4. Ý CHÍNH CẦN ÔN TẬP
         const needReviewTopics = [...breakdown.topicStats]
             .map(t => ({ ...t, pct: t.total > 0 ? Math.round((t.correct / t.total) * 100) : 0 }))
             .filter(t => t.pct < 90)
@@ -1954,8 +1995,8 @@
                 <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4">
                     <div class="font-black text-emerald-800 text-base sm:text-lg mb-2">🌟 Em đạt từ 90% trở lên ở tất cả 4 chuyên đề Bài 12!</div>
                     <ul class="space-y-2 text-base sm:text-lg text-slate-800 font-medium leading-relaxed list-disc pl-5">
-                        <li>Em đã làm chủ hoàn toàn kiến thức nền SGK Bài 12: cấu trúc <code class="code-inline">&lt;form&gt;</code>, thuộc tính <code class="code-inline">input</code>/<code class="code-inline">label</code>, phân biệt <code class="code-inline">radio</code> – <code class="code-inline">checkbox</code> – <code class="code-inline">select</code> và gom nhóm <code class="code-inline">&lt;fieldset&gt;</code>/<code class="code-inline">&lt;legend&gt;</code>.</li>
-                        <li>Hãy áp dụng ngay <b>Hướng phát triển nâng cao</b> ở khung phía dưới để thiết kế một biểu mẫu web thực tế đẹp và hiện đại hơn nhé!</li>
+                        <li>Em đã làm chủ hoàn toàn kiến thức nền SGK Bài 12: biểu mẫu <code class="code-inline">&lt;form&gt;</code>, thẻ <code class="code-inline">&lt;input&gt;</code> với các kiểu <code class="code-inline">type</code>, liên kết <code class="code-inline">&lt;label&gt;</code>, các phần tử <code class="code-inline">&lt;select&gt;</code>, <code class="code-inline">&lt;textarea&gt;</code>, <code class="code-inline">&lt;fieldset&gt;</code>, <code class="code-inline">&lt;legend&gt;</code> và phân biệt <code class="code-inline">radio</code>/<code class="code-inline">checkbox</code>/<code class="code-inline">select</code>.</li>
+                        <li>Hãy áp dụng ngay <b>Hướng phát triển nâng cao</b> ở khung phía dưới để thiết kế một biểu mẫu đăng kí hoàn chỉnh chuẩn HTML5 nhé!</li>
                     </ul>
                 </div>
             `;
@@ -2089,7 +2130,7 @@
         window.submitQuiz();
     };
 
-    // NỘP BÀI SIÊU NHANH (ĐỒNG BỘ NGẦM LÊN FIREBASE)
+    // NỘP BÀI SIÊU NHANH (ĐỒNG BỘ NGẦM LÊN CLOUDFLARE D1 QUA WORKER)
     window.submitQuiz = function() {
         if (!isQuizStarted) return;
         isQuizStarted = false;
@@ -2124,14 +2165,14 @@
 
         window.showModalResult(scoreStr, result);
 
-        pushRemoteScoreFast(recordId, recordPayload, 4500)
+        pushRemoteScoreFast(recordId, recordPayload, 6000)
             .then(() => {
-                fetchRemoteScoresFast(3000)
+                fetchRemoteScoresFast(5000)
                     .then(remoteList => { allScores = mergeScoreLists(remoteList, getLocalScores()); })
                     .catch(() => {});
             })
             .catch((err) => {
-                console.warn("Đồng bộ Firebase chưa thành công:", err);
+                console.warn("Đồng bộ Cloudflare D1 chưa thành công:", err);
             });
     };
 
@@ -2206,7 +2247,8 @@
             diem: rec.diem,
             diemP1: rec.diemP1 !== undefined ? rec.diemP1 : breakdown.part1Score,
             diemP2: rec.diemP2 !== undefined ? rec.diemP2 : breakdown.part2Score,
-            thoiGian: rec.thoiGian
+            thoiGian: rec.thoiGian,
+            ngayThiText: rec.ngayThiText
         }, qBank, ansMap);
     };
 
@@ -2225,7 +2267,9 @@
 
         const banner = document.getElementById('review-summary-banner');
         if (banner) {
-            const dateStr = studentMeta.thoiGian ? new Date(studentMeta.thoiGian).toLocaleDateString('vi-VN') : '--/--/----';
+            const dateStr = studentMeta.thoiGian
+                ? new Date(studentMeta.thoiGian).toLocaleDateString('vi-VN')
+                : (studentMeta.ngayThiText || '--/--/----');
             banner.innerHTML = `
                 <div class="bg-gradient-to-r from-indigo-50 via-blue-50 to-purple-50 border-2 border-indigo-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 shadow-sm">
                     <div>
@@ -2469,7 +2513,9 @@
 
         tbody.innerHTML = sortedList.map((s, idx) => {
             const isMine = (s.id === lastSubmittedId) || (s.deviceId === deviceId);
-            const dateDisplay = s.thoiGian ? new Date(s.thoiGian).toLocaleDateString('vi-VN') : '--/--/----';
+            const dateDisplay = s.thoiGian
+                ? new Date(s.thoiGian).toLocaleDateString('vi-VN')
+                : (s.ngayThiText || '--/--/----');
 
             return `
             <tr class="${isMine ? 'my-score-row' : 'hover:bg-slate-50'} transition-colors border-b border-slate-100">
@@ -2517,7 +2563,21 @@
         deviceId = localStorage.getItem('deviceId');
     } catch (e) { deviceId = 'dev_temp_' + Math.random().toString(36).substr(2); }
 
+    function clearLoginFields() {
+        const h = document.getElementById('hoTen');
+        const l = document.getElementById('lop');
+        if (h) h.value = '';
+        if (l) l.value = '';
+    }
+    window.addEventListener('DOMContentLoaded', clearLoginFields);
+    window.addEventListener('pageshow', clearLoginFields);
+    setTimeout(clearLoginFields, 150);
+
     prefetchScoresInBackground();
   </script>
+  <script src="/ictspark-ai-helper.js"></script>
  </body>
+
+
+
 </html>
