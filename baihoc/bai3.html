@@ -1,0 +1,2583 @@
+<!doctype html>
+<html lang="vi">
+ <head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#2563eb">
+  <title>Bài 3: Một số thiết bị mạng thông dụng - Tin học 12 | ICT Spark</title>
+  <meta name="robots" content="index, follow">
+  <meta name="description" content="Lý thuyết tóm tắt và bài tập trắc nghiệm ôn thi Tin học 12 Bài 3: Một số thiết bị mạng thông dụng (Hub, Switch, WAP, Router, Modem và thực hành kết nối mạng) có chấm điểm tự động.">
+  <link rel="canonical" href="https://ictspark.io.vn/baihoc/bai3.html">
+
+  <!-- Hiển thị đẹp khi gửi link qua Zalo, Facebook cho học sinh -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Bài 3: Một số thiết bị mạng thông dụng - Tin học 12 | ICT Spark">
+  <meta property="og:description" content="Lý thuyết tóm tắt và bài tập trắc nghiệm ôn thi Tin học 12 Bài 3: Một số thiết bị mạng thông dụng có giải thích chi tiết và AI phân tích.">
+  <meta property="og:url" content="https://ictspark.io.vn/baihoc/bai3.html">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CXMQ1SFHQS"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-CXMQ1SFHQS');
+    gtag('config', 'G-NSJCVSL9RM');
+    gtag('config', 'G-HE4GXY8B53');
+
+    setInterval(function() {
+      if (!document.hidden) {
+        gtag('event', 'keep_alive', {
+          'event_category': 'Engagement',
+          'event_label': 'Học sinh đang thực hành Bài 3 Thiết bị mạng',
+          'non_interaction': false
+        });
+      }
+    }, 30000);
+  </script>
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      -webkit-overflow-scrolling: touch;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background: #eef2ff;
+    }
+
+    @media (min-width: 640px) {
+      body {
+        background: linear-gradient(135deg, #3b82f6 0%, #6366f1 50%, #ec4899 100%);
+        background-attachment: fixed;
+      }
+    }
+
+    /* Chống tự động phóng to trên Safari iOS khi bấm ô nhập liệu */
+    input, select, textarea {
+      font-size: 16px !important;
+    }
+
+    #app {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: clip;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .glass-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+    }
+    @media (min-width: 640px) {
+      .glass-card {
+        background: rgba(255, 255, 255, 0.98);
+        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+      }
+    }
+
+    .option-label {
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+      border-color: #e2e8f0;
+      min-height: 56px;
+      user-select: none;
+    }
+    @media (hover: hover) {
+      .option-label:not(.disabled-option):hover {
+        background-color: #f0fdfa;
+        border-color: #38bdf8;
+      }
+      .btn-tf:not(:disabled):hover {
+        background-color: #f3f4f6;
+      }
+    }
+
+    input[type="radio"].de-radio:checked + .de-label {
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      border-color: #0ea5e9;
+      box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.25);
+    }
+    input[type="radio"].de-radio:checked + .de-label .de-icon {
+      background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+      color: white;
+    }
+
+    input[type="radio"].single-radio:checked + .option-label {
+      background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
+      color: white;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+    input[type="radio"].single-radio:checked + .option-label div:first-child {
+      background-color: rgba(255,255,255,0.25);
+      border-color: transparent;
+      color: white;
+    }
+    input[type="radio"].single-radio:checked + .option-label div:last-child {
+      color: white;
+    }
+    input[type="radio"].single-radio:checked + .option-label .code-inline {
+      background-color: rgba(255,255,255,0.22);
+      color: #ffffff;
+      border-color: rgba(255,255,255,0.55);
+    }
+
+    .soft-appear {
+      animation: softAppear 0.16s ease-out;
+    }
+    @keyframes softAppear {
+      from { opacity: 0.45; }
+      to { opacity: 1; }
+    }
+
+    .my-score-row {
+      background: linear-gradient(to right, #fdf4ff, #ffffff) !important;
+      border-left: 4px solid #db2777 !important;
+      font-weight: 700 !important;
+      color: #9d174d !important;
+    }
+    .my-score-row td { padding-top: 14px; padding-bottom: 14px; }
+
+    button:active {
+      opacity: 0.9;
+    }
+
+    .disabled-option {
+      opacity: 0.92;
+      pointer-events: none !important;
+    }
+
+    #feedback-modal, #confirm-submit-modal { z-index: 9999; }
+    #feedback-modal-content { transition: opacity 0.16s ease, transform 0.16s ease; }
+
+    .btn-tf {
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+      border-width: 2px;
+      min-height: 48px;
+      user-select: none;
+    }
+    .btn-tf.selected {
+      background-color: #2563eb;
+      color: white;
+      border-color: #1d4ed8;
+    }
+    .btn-tf:not(.selected) {
+      background-color: white;
+      color: #4b5563;
+      border-color: #cbd5e1;
+    }
+    .btn-tf:disabled {
+      opacity: 0.9;
+      cursor: not-allowed;
+    }
+
+    .safe-text {
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    /* TỪ KHÓA / THUẬT NGỮ NỔI BẬT: NỀN XANH NHẠT & CHỮ BLUE — GỌN GÀNG TRÊN ĐIỆN THOẠI */
+    .code-inline {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background-color: #e0f2fe;
+      color: #1d4ed8;
+      border: 1.5px solid #93c5fd;
+      border-radius: 7px;
+      padding: 1px 6px;
+      font-size: 0.92em;
+      font-weight: 700;
+      display: inline;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      line-height: 1.6;
+    }
+    .code-block {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background-color: #e0f2fe;
+      color: #0f172a;
+      border: 2px solid #93c5fd;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-top: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.7;
+      text-align: left;
+      max-width: 100%;
+      overflow-x: auto;
+      touch-action: pan-x pan-y;
+      white-space: pre-wrap;
+      word-break: break-word;
+      box-shadow: inset 0 1px 3px rgba(29, 78, 216, 0.08);
+    }
+    .code-block .hl-punc { color: #0369a1; font-weight: 700; }
+    .code-block .hl-tag { color: #be123c; font-weight: 800; }
+    .code-block .hl-attr { color: #6d28d9; font-weight: 700; }
+    .code-block .hl-val { color: #166534; font-weight: 700; }
+    .code-block .hl-prop { color: #1d4ed8; font-weight: 700; }
+    .code-block .hl-cval { color: #c2410c; font-weight: 700; }
+    .code-block .hl-imp { color: #b45309; background-color: #fef3c7; padding: 0 4px; border-radius: 4px; font-weight: 800; }
+    .code-block .hl-comment { color: #475569; font-style: italic; }
+
+    .q-pill {
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+    .q-pill-current {
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.45);
+    }
+
+    /* Thanh trên ghim gọn, không chiếm chỗ nội dung */
+    .sticky-quiz-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: #ffffff;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .modal-bottom-safe {
+      padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .table-scroll-touch {
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y;
+    }
+  </style>
+ </head>
+
+
+
+
+ <body>
+ <div id="app" class="p-0 sm:p-4 md:p-8 pb-12 sm:pb-10">
+
+   <!-- TRANG ĐĂNG NHẬP -->
+   <div id="login-section" class="w-full max-w-md mx-auto flex flex-col justify-center flex-grow">
+    <div class="glass-card rounded-none sm:rounded-3xl p-5 sm:p-8 flex flex-col justify-center min-h-screen sm:min-h-0 border-t-8 border-blue-600 bg-white relative">
+     <div class="text-center mb-6">
+      <div class="flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-3.5 rounded-full border-4 border-yellow-400 bg-red-600 shadow-lg">
+          <span class="text-white font-black text-3xl sm:text-4xl tracking-tighter">HS</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-black text-red-600 mb-1.5 leading-tight">BÀI 3: MỘT SỐ THIẾT BỊ MẠNG THÔNG DỤNG</h1>
+     </div>
+
+     <form id="login-form" autocomplete="off" onsubmit="event.preventDefault(); window.startQuizAction();" class="space-y-4">
+      <input type="text" name="fake_user_trap" tabindex="-1" aria-hidden="true" autocomplete="username" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;">
+
+      <div class="flex flex-col sm:flex-row gap-3.5">
+          <div class="w-full sm:flex-1">
+               <label for="hoTen" class="block text-sm font-bold text-gray-700 mb-1.5">Họ và tên học sinh</label>
+               <input type="text" id="hoTen" name="hs_hoten_nocache" maxlength="50" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all font-semibold" placeholder="VD: Nguyễn Văn An">
+          </div>
+          <div class="w-full sm:w-1/3">
+               <label for="lop" class="block text-sm font-bold text-gray-700 mb-1.5">Lớp</label>
+               <input type="text" id="lop" name="hs_lop_nocache" maxlength="10" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all font-semibold uppercase" placeholder="12A6">
+          </div>
+      </div>
+
+      <div class="pt-1 pb-1">
+        <label class="block text-sm font-bold text-red-600 mb-2">📚 Đề kiểm tra áp dụng:</label>
+        <div class="grid grid-cols-1 gap-3">
+            <label class="cursor-pointer">
+                <input type="radio" name="chonDe" value="bai3" class="hidden de-radio" checked>
+                <div class="de-label flex items-center p-3.5 sm:p-4 border-2 border-gray-200 rounded-2xl transition-all w-full bg-white shadow-sm">
+                    <div class="de-icon w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 text-white flex items-center justify-center font-black text-lg mr-3.5 shadow flex-shrink-0">3</div>
+                    <div class="de-text text-gray-800 font-extrabold text-base sm:text-xl tracking-wide leading-snug">BÀI 3: MỘT SỐ THIẾT BỊ MẠNG THÔNG DỤNG<br><span class="text-xs font-semibold text-gray-500">Phần I (24 câu) &amp; Phần II (4 câu Đ/S tình huống mạng)</span></div>
+                </div>
+            </label>
+        </div>
+      </div>
+
+      <div id="login-error" class="hidden bg-red-100 border-2 border-red-300 text-red-700 font-bold text-sm p-3.5 rounded-xl text-center shadow-sm leading-snug"></div>
+
+      <button type="submit" id="start-btn" class="w-full py-4 mt-2 bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-extrabold rounded-2xl shadow-xl text-lg sm:text-xl tracking-wide"> 🚀 BẮT ĐẦU LÀM BÀI </button>
+     </form>
+
+     <div class="mt-5 text-center pb-4 sm:pb-0">
+         <button onclick="window.viewScoresAction()" id="view-scores-btn" type="button" class="text-red-600 font-extrabold hover:text-red-800 py-2 px-4 rounded-xl text-base sm:text-lg">🏆 Xem bảng xếp hạng</button>
+     </div>
+    </div>
+   </div>
+
+   <!-- PHẦN LÀM BÀI THI (CÂU HỎI VÀ NÚT ĐIỀU HƯỚNG GẮN LIỀN THÀNH MỘT KHỐI, CUỘN TỰ NHIÊN 100%) -->
+   <div id="quiz-section" class="w-full max-w-4xl mx-auto hidden">
+    <div class="glass-card rounded-none sm:rounded-3xl border-t-4 sm:border-t-8 border-blue-600 bg-white">
+
+     <!-- THANH TRÊN -->
+     <div class="sticky-quiz-header px-3.5 py-2.5 sm:px-8 sm:pt-6 sm:pb-4 sm:rounded-t-3xl">
+      <div class="flex items-center justify-between gap-2">
+       <div class="flex items-center gap-2.5 min-w-0">
+        <div class="flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-yellow-400 bg-red-600 shadow-sm flex-shrink-0">
+            <span class="text-white font-black text-base sm:text-xl tracking-tighter">HS</span>
+        </div>
+        <div class="min-w-0">
+         <h2 id="quiz-title" class="text-sm sm:text-2xl font-extrabold text-blue-700 truncate">Bài 3: Một số thiết bị mạng thông dụng</h2>
+         <p id="student-info" class="text-xs sm:text-sm font-bold text-gray-500 uppercase truncate"></p>
+        </div>
+       </div>
+
+       <div class="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
+        <div class="bg-red-50 border border-red-200 px-2.5 py-1.5 rounded-xl flex items-center gap-1">
+            <span class="text-sm sm:text-base">⏰</span>
+            <span id="timer" class="text-sm sm:text-xl font-black text-red-600 font-mono">45:00</span>
+        </div>
+        <button type="button" onclick="window.requestSubmitQuiz()" class="px-3 sm:px-4 py-2 bg-gradient-to-r from-emerald-500 to-green-600 text-white font-black text-xs sm:text-sm rounded-xl shadow">✅ NỘP</button>
+       </div>
+      </div>
+
+      <!-- Thanh tiến độ + Nút chọn câu -->
+      <div class="mt-2.5 flex items-center justify-between gap-2">
+        <div class="flex-1 bg-slate-100 h-2.5 rounded-full overflow-hidden">
+            <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-blue-500 to-emerald-500 rounded-full transition-all duration-200" style="width: 0%"></div>
+        </div>
+        <span id="progress-text" class="text-xs sm:text-sm font-black text-blue-700 whitespace-nowrap">0/40 ý</span>
+        <button type="button" onclick="window.toggleQuestionMap()" id="toggle-map-btn" class="px-2.5 py-1 rounded-lg bg-blue-50 border border-blue-200 text-xs font-extrabold text-blue-700 whitespace-nowrap">📌 Chọn câu ▾</button>
+      </div>
+
+      <!-- Bảng chuyển câu nhanh -->
+      <div id="question-map-wrapper" class="hidden mt-2.5 pt-2.5 border-t border-slate-100 max-h-40 overflow-y-auto">
+        <div id="question-map" class="flex flex-wrap gap-1.5"></div>
+      </div>
+     </div>
+
+     <!-- NỘI DUNG CÂU HỎI + NÚT CÂU TRƯỚC / TIẾP THEO GẮN CHẶT NGAY BÊN DƯỚI -->
+     <div class="p-4 sm:p-8 pb-8 sm:pb-8">
+      <div id="question-container" class="w-full max-w-full"></div>
+      <div id="network-error" class="hidden bg-red-100 text-red-700 p-4 rounded-xl mt-4 text-center font-bold text-sm border-2 border-red-300 shadow-sm"></div>
+
+      <!-- THANH ĐIỀU HƯỚNG GẮN LIỀN NGAY DƯỚI ĐÁP ÁN CUỐI -->
+      <div id="nav-buttons" class="mt-6 pt-5 border-t-2 border-slate-100 flex gap-2.5 sm:gap-4">
+        <button type="button" id="prev-btn" onclick="window.prevQuestion()" class="flex-1 py-3.5 sm:py-4 bg-slate-500 text-white font-extrabold text-base sm:text-xl rounded-2xl shadow hidden">⬅ Câu trước</button>
+        <button type="button" id="next-btn" onclick="window.nextQuestion()" class="flex-1 py-3.5 sm:py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-extrabold text-base sm:text-xl rounded-2xl shadow">Tiếp theo ➔</button>
+        <button type="button" id="submit-btn" onclick="window.requestSubmitQuiz()" class="flex-1 py-3.5 sm:py-4 bg-gradient-to-r from-green-500 to-emerald-600 text-white font-extrabold text-base sm:text-xl rounded-2xl shadow hidden">✅ NỘP BÀI NGAY</button>
+      </div>
+     </div>
+
+    </div>
+   </div>
+
+   <!-- POPUP XÁC NHẬN NỘP BÀI -->
+   <div id="confirm-submit-modal" class="fixed inset-0 hidden flex items-center justify-center bg-black/65 p-4">
+       <div class="bg-white border-4 border-emerald-400 rounded-3xl w-full max-w-md shadow-2xl p-6 text-center">
+           <div class="text-5xl mb-3">📝</div>
+           <h3 class="text-xl sm:text-2xl font-black text-slate-800 mb-2">Xác nhận nộp bài</h3>
+           <p id="confirm-submit-text" class="text-slate-600 font-semibold text-base sm:text-lg mb-6 leading-relaxed"></p>
+           <div class="flex gap-3">
+               <button type="button" onclick="window.closeConfirmSubmitModal()" class="flex-1 py-3.5 bg-gray-100 text-gray-700 font-extrabold rounded-xl border border-gray-300 text-sm sm:text-base">Làm tiếp</button>
+               <button type="button" onclick="window.confirmAndSubmitQuiz()" class="flex-1 py-3.5 bg-gradient-to-r from-emerald-500 to-green-600 text-white font-extrabold rounded-xl shadow-md text-sm sm:text-base">✅ Nộp ngay</button>
+           </div>
+       </div>
+   </div>
+
+   <!-- POPUP GIẢI THÍCH TỨC THÌ (GẮN CHẶT NÚT ĐÃ HIỂU & TIẾP TỤC VÀO CÙNG MỘT KHỐI LIỀN MẠCH) -->
+   <div id="feedback-modal" class="fixed inset-0 hidden overflow-y-auto overscroll-contain bg-black/65 p-3 sm:p-5 z-50" style="-webkit-overflow-scrolling: touch;">
+       <div class="min-h-full flex items-center justify-center py-2">
+           <div class="bg-blue-50 border-4 border-blue-400 rounded-3xl w-full max-w-3xl shadow-2xl transform translate-y-4 opacity-0 p-4 sm:p-7 modal-bottom-safe" id="feedback-modal-content">
+               <div id="feedback-header" class="text-center mb-4"></div>
+               <div id="feedback-body" class="text-black font-extrabold text-base sm:text-lg leading-relaxed text-left"></div>
+               <div class="mt-5 pt-4 border-t-2 border-blue-200/80">
+                   <button type="button" onclick="window.closeFeedbackModal()" class="w-full py-3.5 sm:py-4 bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-black text-base sm:text-xl rounded-2xl shadow-lg uppercase tracking-wider">Đã hiểu &amp; Tiếp tục ➔</button>
+               </div>
+           </div>
+       </div>
+   </div>
+
+   <!-- TRANG KẾT QUẢ + AI PHÂN TÍCH -->
+   <div id="result-section" class="w-full max-w-4xl mx-auto hidden">
+    <div class="glass-card rounded-none sm:rounded-3xl p-4 sm:p-8 border-t-8 border-green-500 bg-white relative" id="result-content"></div>
+   </div>
+
+   <!-- TRANG XEM LẠI BÀI LÀM -->
+   <div id="review-section" class="w-full max-w-4xl mx-auto hidden">
+    <div class="glass-card rounded-none sm:rounded-3xl p-4 sm:p-8 border-t-8 border-indigo-600 bg-white relative">
+     <div class="flex flex-wrap items-center justify-between mb-5 pb-4 border-b-2 border-gray-100 gap-2.5">
+      <div class="flex gap-2">
+          <button type="button" onclick="window.goHome()" class="px-3.5 py-2.5 bg-gray-100 text-gray-700 rounded-xl font-bold shadow-sm border border-gray-200 flex items-center gap-1.5 text-sm">🏠 Trang chủ</button>
+          <button type="button" onclick="window.backFromReview()" id="review-back-btn" class="px-3.5 py-2.5 bg-indigo-50 text-indigo-700 rounded-xl font-bold shadow-sm border border-indigo-200 text-sm">🔙 Quay lại</button>
+      </div>
+      <h2 class="text-lg sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">👀 Xem Lại Bài Làm</h2>
+     </div>
+
+     <div id="review-summary-banner" class="mb-5"></div>
+     <div id="review-content" class="space-y-5 w-full max-w-full pb-6"></div>
+    </div>
+   </div>
+
+   <!-- TRANG BẢNG XẾP HẠNG (1 DÒNG CHUẨN NHƯ MÁY TÍNH, VUỐT NGANG MƯỢT TRÊN ĐIỆN THOẠI) -->
+   <div id="scores-section" class="w-full max-w-5xl mx-auto hidden">
+    <div class="glass-card rounded-none sm:rounded-3xl p-4 sm:p-8 border-t-8 border-orange-500 bg-white w-full max-w-full relative">
+
+     <div class="mb-4 sm:mb-5 flex flex-wrap items-center justify-between gap-3 border-b-2 border-gray-100 pb-4">
+      <div class="flex items-center gap-2">
+          <button type="button" onclick="window.goHome()" class="px-3.5 py-2.5 bg-gray-100 text-gray-700 rounded-xl font-bold shadow-sm border border-gray-200 flex items-center gap-1.5 text-sm sm:text-base">🏠 Trang chủ</button>
+          <span id="scores-sync-indicator" class="hidden text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1.5 rounded-full border border-blue-200">🔄 Đang đồng bộ...</span>
+      </div>
+      <h2 class="text-xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-red-600">🏆 Bảng xếp hạng</h2>
+     </div>
+
+     <div id="leaderboard-student-card" class="mb-4 sm:mb-5"></div>
+
+     <div class="sm:hidden text-xs font-bold text-slate-400 text-right mb-1.5">← Vuốt ngang bảng để xem đầy đủ →</div>
+     <div class="overflow-x-auto table-scroll-touch rounded-xl border border-slate-200 shadow-inner bg-white/60 w-full">
+      <table class="w-full text-sm sm:text-base whitespace-nowrap min-w-max">
+       <thead class="bg-gradient-to-r from-orange-500 to-red-500 text-white">
+        <tr>
+         <th class="px-3 sm:px-4 py-3.5 sm:py-4 text-center font-extrabold">STT</th>
+         <th class="px-3 sm:px-4 py-3.5 sm:py-4 text-center font-extrabold">Lớp</th>
+         <th class="px-3 sm:px-4 py-3.5 sm:py-4 text-left font-extrabold">Họ và tên</th>
+         <th class="px-3 sm:px-4 py-3.5 sm:py-4 text-center font-extrabold">Điểm</th>
+         <th class="px-3 sm:px-4 py-3.5 sm:py-4 text-center font-extrabold">Ngày thi</th>
+         <th class="px-3 sm:px-4 py-3.5 sm:py-4 text-center font-extrabold">Xem lại bài</th>
+        </tr>
+       </thead>
+       <tbody id="scores-tbody" class="bg-white/90 divide-y divide-gray-100"></tbody>
+      </table>
+     </div>
+
+     <div id="no-scores" class="text-center py-12 hidden text-gray-500 font-bold text-lg">Chưa có dữ liệu nộp bài 🥲</div>
+    </div>
+   </div>
+
+ </div>
+
+  <script>
+    // CẤU HÌNH KẾT NỐI CLOUDFLARE D1 QUA WORKER (BẢO MẬT, TỰ ĐỘNG TÁCH DỮ LIỆU THEO TỪNG FILE BÀI HỌC)
+    const WORKER_D1_URL = "https://api-diem-thi.thithpttin12.workers.dev";
+    function getAutoD1QuizKey() {
+        let path = decodeURIComponent(window.location.pathname || "");
+        path = path.replace(/^\/+|\/+$/g, "").replace(/\.html?$/i, "");
+        if (path && path !== "index") {
+            return path.replace(/[^a-zA-Z0-9_-]+/g, "_");
+        }
+        return "baihoc_bai3";
+    }
+    const D1_QUIZ_KEY = getAutoD1QuizKey();
+    const LOCAL_STORAGE_KEY = "local_bxh_" + D1_QUIZ_KEY;
+    const CACHE_STORAGE_KEY = "cached_bxh_" + D1_QUIZ_KEY;
+
+    let currentIdx = 0;
+    let reviewReturnTarget = 'result';
+    let isMapOpen = false;
+    let isQuizStarted = false;
+
+    /*================================================================================================
+      Ý CHÍNH KHOA HỌC THEO SGK TIN HỌC 12 (KẾT NỐI TRI THỨC) — PHỤC VỤ AI PHÂN TÍCH ÔN TẬP
+    =================================================================================================*/
+    const TOPIC_META = {
+        "hub_switch_wap": {
+            "name": "Thiết bị kết nối trong mạng LAN (Hub, Switch, WAP)",
+            "focus": "Phân biệt cơ chế hoạt động, xung đột tín hiệu giữa Hub và Switch; nắm vai trò điểm truy cập không dây WAP.",
+            "bullets": [
+                "<b>Hub:</b> Khi nhận dữ liệu qua một cổng sẽ <b>phát tán tín hiệu tới tất cả các cổng còn lại</b>, dễ gây <b>xung đột tín hiệu</b> khi nhiều máy gửi cùng lúc; chỉ phù hợp mạng cục bộ quy mô rất nhỏ để tiết kiệm chi phí.",
+                "<b>Switch:</b> Xác định đúng cổng thiết bị nhận, <b>thiết lập tạm thời kênh truyền riêng biệt giữa hai cổng</b> rồi huỷ khi xong; giúp <b>tránh xung đột tín hiệu</b>, phù hợp phần lớn mạng LAN hiện đại có nhiều máy tính cần hiệu suất cao.",
+                "<b>WAP (Wireless Access Point – Điểm truy cập không dây):</b> Dùng sóng vô tuyến (Wi-Fi) làm cầu nối giúp thiết bị di động truy cập vào mạng LAN có dây, mở rộng phạm vi địa lí của mạng mà không cần cáp vật lí."
+            ]
+        },
+        "router_modem": {
+            "name": "Thiết bị kết nối liên mạng và chuyển đổi tín hiệu (Router, Modem)",
+            "focus": "Hiểu vai trò định tuyến qua cổng WAN của Router và chức năng điều chế/giải điều chế tín hiệu của Modem.",
+            "bullets": [
+                "<b>Router (Bộ định tuyến):</b> Dùng để kết nối các mạng LAN khác nhau hoặc kết nối mạng LAN với Internet thông qua <b>cổng WAN</b>. Router đọc địa chỉ mạng (IP) và thực hiện <b>định tuyến</b> (chọn con đường truyền tải thích hợp, tối ưu nhất). Hub và Switch không thể thay thế Router để nối 2 mạng LAN qua Internet.",
+                "<b>Modem (Modulation and Demodulation):</b> Làm nhiệm vụ <b>chuyển đổi qua lại giữa tín hiệu số (digital) và tín hiệu tương tự (analog)</b> (hoặc tín hiệu quang, sóng vô tuyến) để kết nối mạng LAN với mạng của nhà cung cấp dịch vụ Internet.",
+                "<b>Các loại Modem phổ biến:</b> Modem ADSL, Modem quang, Modem GSM (3G/4G/5G). Máy tính dùng tín hiệu số (0 và 1) nên không thể xử lí trực tiếp tín hiệu tương tự trên đường dây điện thoại nếu thiếu Modem."
+            ]
+        },
+        "connect_practice": {
+            "name": "Thực hành kết nối cáp tín hiệu (RJ45) và kết nối Wi-Fi",
+            "focus": "Thực hiện đúng thao tác cắm cáp UTP/RJ45, các bước kết nối Wi-Fi và giải thích lí do chọn kết nối có dây hay không dây.",
+            "bullets": [
+                "<b>Kết nối bằng cáp tín hiệu:</b> Dùng cáp mạng <b>UTP</b> bấm sẵn đầu <b>RJ45</b>, cắm một đầu vào cổng RJ45 trên máy tính và đầu còn lại vào cổng trên thiết bị mạng (Switch, Router).",
+                "<b>4 bước kết nối Wi-Fi cơ bản:</b> (1) Bật Wi-Fi để dò danh sách trạm phát → (2) Chọn tên mạng (<code class=\"code-inline\">SSID</code>) → (3) Nhập đúng mật khẩu nếu có biểu tượng ổ khoá → (4) Chọn kết nối (có thể tích <code class=\"code-inline\">Connect automatically</code>).",
+                "<b>Lí do phòng thực hành dùng cáp mạng &amp; Kĩ năng số:</b> Cáp mạng (qua Switch) đảm bảo băng thông lớn, tốc độ ổn định, không nhiễu sóng, đáp ứng mật độ hàng chục máy tính cố định cùng lúc. Thiết bị cố định tải dữ liệu nặng ưu tiên dùng cáp; thiết bị di động ưu tiên dùng Wi-Fi."
+            ]
+        },
+        "network_apply": {
+            "name": "Lựa chọn thiết bị và ứng dụng mô hình mạng thực tế",
+            "focus": "Áp dụng kiến thức thiết kế mạng gia đình, chia sẻ Internet di động cho laptop, mạng trường học và Wi-Fi trên xe khách.",
+            "bullets": [
+                "<b>Mạng gia đình:</b> Nên dùng <b>Router Wi-Fi</b> (vừa nối LAN ra Internet, vừa có cổng LAN cho máy để bàn, vừa phát Wi-Fi cho thiết bị di động — gọn gàng, tiết kiệm).",
+                "<b>Kết nối laptop qua mạng di động (không có khe SIM):</b> Cách 1 dùng điện thoại có 3G/4G/5G bật <b>Mobile Hotspot</b> (điện thoại đóng vai trò như WAP); Cách 2 dùng <b>Modem GSM chuyên dụng</b> (USB 4G, bộ phát Wi-Fi 4G cầm tay gắn SIM).",
+                "<b>Mô hình trường học &amp; xe khách:</b> Trường học đặt <b>Router</b> tại phòng máy chủ nối cáp quang, nối xuống <b>Switch</b> tổng và Switch phòng máy, lắp <b>WAP</b> ở hành lang/thư viện/văn phòng; trên xe khách đường dài dùng <b>Modem GSM tích hợp Router Wi-Fi</b> có gắn SIM 3G/4G/5G."
+            ]
+        }
+    };
+
+    /*================================================================================================
+      NGÂN HÀNG CÂU HỎI: TIN HỌC 12 - BÀI 3: MỘT SỐ THIẾT BỊ MẠNG THÔNG DỤNG
+      (ĐÁP ÁN PHÂN BỐ NGẪU NHIÊN ĐỀU 6A - 6B - 6C - 6D, KHÔNG TRỘN ĐỀ)
+    =================================================================================================*/
+    const bai3_data = [
+        {
+            "id": "3_1",
+            "num": 1,
+            "type": "single",
+            "topic": "hub_switch_wap",
+            "question": "Câu 1. Khi một máy tính gửi dữ liệu qua một cổng của thiết bị <code class=\"code-inline\">Hub</code>, Hub sẽ xử lí tín hiệu đó như thế nào?",
+            "options": [
+                "Thiết lập kênh truyền riêng biệt chỉ đến đúng cổng của máy nhận.",
+                "Lưu giữ dữ liệu lại và chờ người quản trị mạng cho phép chuyển tiếp.",
+                "Phát tán tín hiệu đó đến tất cả các cổng còn lại.",
+                "Chuyển đổi tín hiệu số thành sóng vô tuyến 5G."
+            ],
+            "correct": 2,
+            "explanation": "Khi một máy tính gửi dữ liệu qua một cổng, <b>Hub sẽ phát tán tín hiệu đó đến tất cả các cổng còn lại</b> trên thiết bị."
+        },
+        {
+            "id": "3_2",
+            "num": 2,
+            "type": "single",
+            "topic": "hub_switch_wap",
+            "question": "Câu 2. Cơ chế truyền dữ liệu đặc trưng giúp thiết bị <code class=\"code-inline\">Switch</code> hoạt động hiệu quả hơn <code class=\"code-inline\">Hub</code> là gì?",
+            "options": [
+                "Xác định cổng kết nối với thiết bị nhận, thiết lập tạm thời một kênh truyền riêng biệt giữa hai cổng rồi huỷ kênh truyền khi hoàn thành.",
+                "Phát tán tín hiệu ra tất cả các cổng cùng lúc với cường độ mạnh gấp đôi.",
+                "Tự động định tuyến gói tin qua cổng WAN ra ngoài Internet.",
+                "Chỉ cho phép duy nhất một máy tính kết nối vào mạng tại một thời điểm."
+            ],
+            "correct": 0,
+            "explanation": "<b>Switch</b> xác định đúng cổng của thiết bị nhận và <b>thiết lập tạm thời một kênh truyền riêng biệt</b> giữa hai cổng, sau đó huỷ kênh truyền khi truyền xong."
+        },
+        {
+            "id": "3_3",
+            "num": 3,
+            "type": "single",
+            "topic": "hub_switch_wap",
+            "question": "Câu 3. Khi nhiều máy tính trong mạng LAN đồng thời gửi dữ liệu lên đường truyền chung, thiết bị nào dễ gây ra <b>xung đột tín hiệu</b> hơn và vì sao?",
+            "options": [
+                "Switch dễ gây xung đột hơn vì Switch tạo quá nhiều kênh truyền riêng.",
+                "Cả Hub và Switch đều gây xung đột tín hiệu hoàn toàn như nhau.",
+                "Router dễ gây xung đột nhất trong nội bộ mạng LAN.",
+                "Hub dễ gây xung đột hơn vì Hub phát tán tín hiệu ra tất cả các cổng khiến tín hiệu từ nhiều máy gửi cùng lúc va chạm nhau trên đường truyền chung."
+            ],
+            "correct": 3,
+            "explanation": "<b>Hub dễ gây xung đột tín hiệu hơn Switch</b> vì phát tán tín hiệu tới tất cả các cổng trên đường truyền chung, còn Switch tạo kênh truyền riêng nên tránh được xung đột."
+        },
+        {
+            "id": "3_4",
+            "num": 4,
+            "type": "single",
+            "topic": "hub_switch_wap",
+            "question": "Câu 4. Trong trường hợp nào nên dùng <code class=\"code-inline\">Hub</code> và trong trường hợp nào nên dùng <code class=\"code-inline\">Switch</code>?",
+            "options": [
+                "Dùng Hub cho hệ thống hàng trăm máy tính; dùng Switch cho mạng chỉ có 2 máy.",
+                "Dùng Hub cho mạng cục bộ quy mô rất nhỏ, nhu cầu truyền tải thấp để tiết kiệm chi phí; dùng Switch cho phần lớn mạng LAN hiện nay có nhiều máy tính cần truyền tải liên tục, hiệu suất cao.",
+                "Chỉ dùng Hub khi cần kết nối Internet cáp quang; chỉ dùng Switch khi phát Wi-Fi.",
+                "Không thể dùng Switch trong mạng cục bộ có dây."
+            ],
+            "correct": 1,
+            "explanation": "Hub chỉ phù hợp mạng quy mô rất nhỏ, nhu cầu thấp để tiết kiệm chi phí; <b>Switch</b> được dùng cho phần lớn mạng LAN hiện nay (từ vài chục đến hàng trăm máy) cần hiệu suất cao và tránh tắc nghẽn."
+        },
+        {
+            "id": "3_5",
+            "num": 5,
+            "type": "single",
+            "topic": "hub_switch_wap",
+            "question": "Câu 5. Thiết bị <code class=\"code-inline\">WAP</code> (Wireless Access Point – điểm truy cập không dây) đóng vai trò gì trong hệ thống mạng?",
+            "options": [
+                "Chuyển đổi tín hiệu quang của nhà mạng thành tín hiệu điện thoại.",
+                "Định tuyến gói tin giữa các quốc gia trên mạng Internet.",
+                "Nhận sóng vô tuyến từ các thiết bị không dây và chuyển tiếp vào mạng LAN có dây, mở rộng phạm vi địa lí của mạng mà không cần cáp vật lí.",
+                "Bấm đầu dây cáp mạng UTP vào cổng RJ45 của máy tính."
+            ],
+            "correct": 2,
+            "explanation": "<b>WAP (Wireless Access Point)</b> hoạt động như một cầu nối/trạm gốc dùng sóng vô tuyến (Wi-Fi) kết nối các thiết bị di động vào mạng LAN có dây, mở rộng vùng phủ sóng của mạng."
+        },
+        {
+            "id": "3_6",
+            "num": 6,
+            "type": "single",
+            "topic": "hub_switch_wap",
+            "question": "Câu 6. Điểm giống nhau cơ bản giữa ba thiết bị <code class=\"code-inline\">Hub</code>, <code class=\"code-inline\">Switch</code> và <code class=\"code-inline\">WAP</code> là gì?",
+            "options": [
+                "Đều là thiết bị dùng để kết nối nhiều thiết bị đầu cuối tạo thành mạng cục bộ (LAN).",
+                "Đều sử dụng sóng vô tuyến Wi-Fi để kết nối không cần dây cáp.",
+                "Đều có chức năng định tuyến qua cổng WAN để nối nhiều mạng LAN qua Internet.",
+                "Đều làm nhiệm vụ điều chế tín hiệu số sang tín hiệu tương tự."
+            ],
+            "correct": 0,
+            "explanation": "Cả <b>Hub, Switch và WAP</b> đều là các thiết bị kết nối các máy tính/thiết bị đầu cuối trong cùng một mạng cục bộ (LAN); khác nhau ở phương tiện truyền (cáp vật lí hay sóng vô tuyến) và cơ chế xử lí tín hiệu."
+        },
+        {
+            "id": "3_7",
+            "num": 7,
+            "type": "single",
+            "topic": "router_modem",
+            "question": "Câu 7. Để kết nối các mạng LAN khác nhau hoặc kết nối mạng LAN với Internet, ta sử dụng thiết bị nào và chuyển tiếp dữ liệu giữa các mạng thông qua cổng nào?",
+            "options": [
+                "Hub; thông qua cổng USB.",
+                "Router (bộ định tuyến); thông qua cổng WAN.",
+                "Switch; thông qua cổng VGA.",
+                "WAP; thông qua khe cắm thẻ nhớ."
+            ],
+            "correct": 1,
+            "explanation": "<b>Router (bộ định tuyến)</b> có chức năng kết nối các mạng LAN khác nhau hoặc kết nối mạng LAN với Internet, chuyển tiếp dữ liệu giữa các mạng qua <b>cổng WAN</b>."
+        },
+        {
+            "id": "3_8",
+            "num": 8,
+            "type": "single",
+            "topic": "router_modem",
+            "question": "Câu 8. Thuật ngữ <b>\"định tuyến\"</b> trong hoạt động của bộ định tuyến (<code class=\"code-inline\">Router</code>) có nghĩa là gì?",
+            "options": [
+                "Phát tán cùng một gói dữ liệu ra tất cả các cổng kết nối có sẵn.",
+                "Chuyển đổi mật khẩu Wi-Fi thành tín hiệu quang học.",
+                "Thay đổi địa chỉ vật lí của máy tính gửi dữ liệu.",
+                "Phân tích địa chỉ đích, tính toán và chọn con đường truyền tải thích hợp, tối ưu nhất để chuyển tiếp gói dữ liệu đến máy nhận."
+            ],
+            "correct": 3,
+            "explanation": "<b>Định tuyến</b> là quá trình Router đọc địa chỉ đích (IP), tính toán và chọn con đường truyền tải thích hợp, tối ưu nhất để chuyển tiếp dữ liệu xuyên qua các mạng tới đích."
+        },
+        {
+            "id": "3_9",
+            "num": 9,
+            "type": "single",
+            "topic": "router_modem",
+            "question": "Câu 9. Có thể sử dụng <code class=\"code-inline\">Hub</code> hay <code class=\"code-inline\">Switch</code> để trực tiếp kết nối hai máy tính thuộc hai mạng LAN khác nhau qua Internet được không? Vì sao?",
+            "options": [
+                "Không thể, vì Hub và Switch chỉ kết nối thiết bị trong cùng một mạng LAN qua địa chỉ vật lí; để truyền qua Internet tới LAN khác bắt buộc cần Router có khả năng đọc địa chỉ mạng (IP) và định tuyến.",
+                "Có thể, chỉ cần dùng cáp mạng UTP đủ dài nối trực tiếp hai cổng của Hub.",
+                "Có thể dùng Switch nhưng không thể dùng Hub vì Switch có nhiều cổng hơn.",
+                "Không thể, vì Hub và Switch chỉ truyền được tín hiệu tương tự (analog)."
+            ],
+            "correct": 0,
+            "explanation": "<b>Không thể.</b> Hub và Switch chỉ hoạt động trong phạm vi nội bộ một mạng LAN dựa trên địa chỉ vật lí; truyền dữ liệu qua Internet giữa hai LAN khác nhau bắt buộc cần <b>Router</b> đọc địa chỉ IP và định tuyến."
+        },
+        {
+            "id": "3_10",
+            "num": 10,
+            "type": "single",
+            "topic": "router_modem",
+            "question": "Câu 10. Tên gọi <code class=\"code-inline\">Modem</code> bắt nguồn từ cụm từ tiếng Anh nào và thể hiện chức năng chính gì?",
+            "options": [
+                "Mobile Device Memory — dùng để lưu trữ bộ nhớ di động.",
+                "Modular Network Meter — dùng để đo tốc độ đường truyền cáp quang.",
+                "Modulation and Demodulation — chuyển đổi tín hiệu số thành tín hiệu tương tự và ngược lại.",
+                "Multi Domain Management — dùng để quản lí tên miền website."
+            ],
+            "correct": 2,
+            "explanation": "<b>Modem</b> là viết tắt ghép của <i>Modulation and Demodulation</i> (điều chế và giải điều chế), làm nhiệm vụ chuyển đổi qua lại giữa tín hiệu số và tín hiệu tương tự (hoặc tín hiệu viễn thông tương ứng)."
+        },
+        {
+            "id": "3_11",
+            "num": 11,
+            "type": "single",
+            "topic": "router_modem",
+            "question": "Câu 11. Vì sao máy tính KHÔNG thể sử dụng trực tiếp tín hiệu truyền trên đường dây điện thoại truyền thống?",
+            "options": [
+                "Vì đường dây điện thoại chỉ truyền được dữ liệu hình ảnh mà không truyền được văn bản.",
+                "Vì máy tính hoạt động dựa trên tín hiệu số (0 và 1), còn đường dây điện thoại truyền tín hiệu tương tự (dạng sóng liên tục) nên bắt buộc phải qua Modem để chuyển đổi.",
+                "Vì máy tính không có loa để phát âm thanh từ đường dây điện thoại.",
+                "Vì tín hiệu trên đường dây điện thoại không có mật khẩu bảo vệ."
+            ],
+            "correct": 1,
+            "explanation": "Máy tính xử lí <b>tín hiệu số (digital)</b> gồm 0 và 1, còn đường dây điện thoại truyền <b>tín hiệu tương tự (analog)</b> dạng sóng liên tục nên bắt buộc phải qua <b>Modem</b> điều chế và giải điều chế."
+        },
+        {
+            "id": "3_12",
+            "num": 12,
+            "type": "single",
+            "topic": "router_modem",
+            "question": "Câu 12. Nhóm nào sau đây kể tên ĐÚNG một số loại <code class=\"code-inline\">Modem</code> phổ biến hiện nay?",
+            "options": [
+                "Modem Hub, Modem Switch và Modem RJ45.",
+                "Modem HDMI, Modem VGA và Modem Bluetooth.",
+                "Modem HTML, Modem CSS và Modem SQL.",
+                "Modem ADSL, Modem quang và Modem GSM (3G/4G/5G)."
+            ],
+            "correct": 3,
+            "explanation": "Hiện nay có các loại Modem phổ biến tương ứng với hạ tầng viễn thông gồm: <b>Modem ADSL, Modem quang và Modem GSM (3G/4G/5G)</b>."
+        },
+        {
+            "id": "3_13",
+            "num": 13,
+            "type": "single",
+            "topic": "connect_practice",
+            "question": "Câu 13. Khi thực hành kết nối máy tính với Switch hoặc Router bằng cáp tín hiệu vật lí, ta sử dụng loại cáp và đầu cắm tiêu chuẩn nào?",
+            "options": [
+                "Cáp âm thanh 3.5mm bấm đầu HDMI.",
+                "Cáp mạng UTP bấm sẵn đầu cắm RJ45 cắm vào cổng RJ45 trên máy tính và thiết bị mạng.",
+                "Cáp nguồn điện xoay chiều cắm vào cổng USB.",
+                "Cáp màn hình VGA nối thẳng vào ổ điện."
+            ],
+            "correct": 1,
+            "explanation": "Kết nối mạng có dây sử dụng <b>cáp mạng UTP</b> bấm sẵn đầu <b>RJ45</b>, cắm một đầu vào cổng RJ45 trên máy tính và đầu còn lại vào cổng trên Switch/Router."
+        },
+        {
+            "id": "3_14",
+            "num": 14,
+            "type": "single",
+            "topic": "connect_practice",
+            "question": "Câu 14. Trình tự các bước cơ bản để kết nối máy tính xách tay hoặc điện thoại thông minh vào một mạng Wi-Fi có mật khẩu là gì?",
+            "options": [
+                "Bật Wi-Fi để hiện danh sách trạm phát → Chọn tên mạng (SSID) → Nhập đúng mật khẩu → Chọn lệnh kết nối (có thể đánh dấu tự động kết nối).",
+                "Nhập mật khẩu trước → Tắt Wi-Fi → Khởi động lại máy tính → Cắm dây mạng RJ45.",
+                "Chọn lệnh ngắt kết nối → Xoá danh sách SSID → Bật chế độ máy bay.",
+                "Gắn thẻ SIM vào cổng RJ45 → Đổi tên mạng thành WAN → Bật Bluetooth."
+            ],
+            "correct": 0,
+            "explanation": "4 bước chuẩn để kết nối Wi-Fi: <b>Bật Wi-Fi → Chọn tên mạng (SSID) → Nhập đúng mật khẩu (nếu có ổ khoá) → Chọn kết nối</b> (và đánh dấu <i>Connect automatically</i> nếu muốn tự nối lần sau)."
+        },
+        {
+            "id": "3_15",
+            "num": 15,
+            "type": "single",
+            "topic": "connect_practice",
+            "question": "Câu 15. Khi dò tìm danh sách các mạng Wi-Fi xung quanh, biểu tượng <b>ổ khoá</b> bên cạnh tên mạng (<code class=\"code-inline\">SSID</code>) cho biết điều gì?",
+            "options": [
+                "Mạng Wi-Fi đó đang bị hỏng không thể truy cập được.",
+                "Mạng Wi-Fi đó chỉ cho phép cắm dây cáp mạng UTP.",
+                "Mạng Wi-Fi đó có thiết lập bảo mật, cần nhập đúng mật khẩu mới kết nối được.",
+                "Mạng Wi-Fi đó là mạng miễn phí không cần mật khẩu."
+            ],
+            "correct": 2,
+            "explanation": "Biểu tượng <b>ổ khoá</b> báo hiệu mạng Wi-Fi có bảo mật, người dùng phải nhập chính xác mật khẩu truy cập mới có thể kết nối."
+        },
+        {
+            "id": "3_16",
+            "num": 16,
+            "type": "single",
+            "topic": "connect_practice",
+            "question": "Câu 16. Mặc dù kết nối không dây Wi-Fi rất tiện lợi, vì sao các máy tính để bàn ở phòng thực hành Tin học vẫn ưu tiên dùng <b>cáp mạng có dây</b>?",
+            "options": [
+                "Vì máy tính để bàn hoàn toàn không có khả năng cài đặt trình duyệt web khi dùng Wi-Fi.",
+                "Vì cáp mạng không cần dùng đến Switch hay Router.",
+                "Vì kết nối Wi-Fi không thể truyền tải các tệp văn bản HTML.",
+                "Vì cáp mạng (qua Switch) cho băng thông lớn, tốc độ ổn định, không nhiễu sóng, tránh quá tải khi hàng chục máy cố định hoạt động cùng lúc và tối ưu chi phí – hiệu năng."
+            ],
+            "correct": 3,
+            "explanation": "Phòng thực hành có hàng chục máy để bàn đặt cố định hoạt động đồng thời; dùng cáp mạng qua Switch bảo đảm <b>tốc độ ổn định, băng thông lớn, không nhiễu sóng và tránh nghẽn mạng</b>."
+        },
+        {
+            "id": "3_17",
+            "num": 17,
+            "type": "single",
+            "topic": "connect_practice",
+            "question": "Câu 17. Theo Kĩ năng số, tiêu chí quan trọng để lựa chọn giữa kết nối mạng có dây và kết nối Wi-Fi cho phù hợp với nhu cầu sử dụng là gì?",
+            "options": [
+                "Xét yếu tố cố định hay di động: thiết bị đặt cố định cần tải dữ liệu nặng ưu tiên dùng cáp mạng; thiết bị cần di chuyển liên tục ưu tiên dùng Wi-Fi.",
+                "Luôn dùng Wi-Fi cho mọi thiết bị kể cả máy chủ và phòng máy cố định.",
+                "Luôn dùng cáp mạng cho điện thoại thông minh khi đi trên đường.",
+                "Chỉ chọn cách kết nối dựa trên màu sắc vỏ của thiết bị mạng."
+            ],
+            "correct": 0,
+            "explanation": "Lựa chọn kết nối dựa vào nhu cầu cố định hay di động: <b>cố định + tải nặng → ưu tiên cáp mạng</b> cắm vào Switch/Router; <b>di chuyển liên tục → ưu tiên Wi-Fi</b>."
+        },
+        {
+            "id": "3_18",
+            "num": 18,
+            "type": "single",
+            "topic": "network_apply",
+            "question": "Câu 18. Muốn kết nối các máy tính để bàn và thiết bị di động trong phạm vi gia đình thành một mạng có thể truy cập Internet một cách gọn gàng, tiết kiệm chi phí, nên chọn thiết bị nào?",
+            "options": [
+                "Một bộ Hub 48 cổng chuyên dùng cho phòng máy lớn.",
+                "Chỉ mua dây cáp mạng UTP mà không cần thiết bị trung tâm.",
+                "Router Wi-Fi (bộ định tuyến có tích hợp phát sóng không dây và các cổng LAN).",
+                "Chỉ dùng máy in kết nối qua cổng USB."
+            ],
+            "correct": 2,
+            "explanation": "<b>Router Wi-Fi</b> tích hợp đa chức năng: vừa kết nối mạng LAN ra Internet, vừa có các cổng LAN cắm cáp cho máy để bàn, vừa phát sóng Wi-Fi cho điện thoại, laptop rất gọn gàng và tiết kiệm."
+        },
+        {
+            "id": "3_19",
+            "num": 19,
+            "type": "single",
+            "topic": "network_apply",
+            "question": "Câu 19. Máy tính xách tay hỗ trợ Wi-Fi nhưng không có khe gắn thẻ SIM. Hai cách đơn giản nhất để kết nối máy tính xách tay đó với Internet qua mạng điện thoại di động là gì?",
+            "options": [
+                "Dán thẻ SIM lên màn hình laptop hoặc cắm cáp mạng trực tiếp vào ổ điện.",
+                "Bật tính năng chia sẻ kết nối (Mobile Hotspot) trên điện thoại có 3G/4G/5G, hoặc dùng Modem GSM chuyên dụng (USB 4G, bộ phát Wi-Fi 4G cầm tay gắn SIM).",
+                "Dùng một chiếc Hub cơ bản nối trực tiếp vào máy tính xách tay.",
+                "Cài đặt thêm trình duyệt web mới mà không cần mạng di động."
+            ],
+            "correct": 1,
+            "explanation": "Có 2 cách đơn giản: (1) bật <b>Mobile Hotspot</b> trên điện thoại có 3G/4G/5G để phát Wi-Fi; hoặc (2) dùng <b>Modem GSM chuyên dụng</b> (USB 4G / bộ phát Wi-Fi 4G gắn SIM)."
+        },
+        {
+            "id": "3_20",
+            "num": 20,
+            "type": "single",
+            "topic": "network_apply",
+            "question": "Câu 20. Khi bật tính năng <b>Điểm truy cập cá nhân (Mobile Hotspot)</b> trên điện thoại thông minh đang có 4G/5G để máy tính xách tay bắt sóng vào mạng, chiếc điện thoại lúc này đóng vai trò tương tự thiết bị nào?",
+            "options": [
+                "Cáp mạng UTP.",
+                "Cổng cắm RJ45.",
+                "Bàn phím không dây.",
+                "Điểm truy cập không dây (WAP) phát sóng Wi-Fi cục bộ."
+            ],
+            "correct": 3,
+            "explanation": "Khi bật Mobile Hotspot, điện thoại phát sóng Wi-Fi để các thiết bị khác kết nối vào, đóng vai trò tương tự một <b>điểm truy cập không dây (WAP)</b>."
+        },
+        {
+            "id": "3_21",
+            "num": 21,
+            "type": "single",
+            "topic": "network_apply",
+            "question": "Câu 21. Trong một mô hình mạng trường học điển hình, thiết bị <code class=\"code-inline\">Router</code> thường được lắp đặt ở đâu và đảm nhiệm nhiệm vụ gì?",
+            "options": [
+                "Đặt tại phòng máy chủ hoặc phòng quản trị mạng, kết nối trực tiếp với đường truyền cáp quang của nhà mạng để đưa Internet vào trường.",
+                "Lắp đặt riêng lẻ bên cạnh từng chiếc chuột máy tính của học sinh.",
+                "Gắn lên trần nhà ở sân trường để thay thế hoàn toàn hệ thống dây cáp.",
+                "Đặt trong kho thiết bị và không kết nối với nhà cung cấp dịch vụ Internet."
+            ],
+            "correct": 0,
+            "explanation": "Trong mạng trường học, <b>Router</b> thường đặt tại phòng máy chủ/quản trị mạng để nối trực tiếp với đường truyền cáp quang nhà mạng và đưa Internet vào toàn hệ thống."
+        },
+        {
+            "id": "3_22",
+            "num": 22,
+            "type": "single",
+            "topic": "network_apply",
+            "question": "Câu 22. Trong hệ thống mạng của trường học hiện nay, thiết bị nào thường được dùng từ phòng máy chủ chia cáp xuống các phòng thực hành Tin học và các phòng ban để cung cấp cổng kết nối có dây cho máy tính để bàn?",
+            "options": [
+                "Chỉ sử dụng Hub cũ để giảm băng thông.",
+                "Hệ thống Switch tổng và các Switch nhỏ đặt tại từng phòng thực hành, phòng ban.",
+                "Modem ADSL dùng đường dây điện thoại cố định cho từng máy.",
+                "Chỉ dùng điện thoại bật Mobile Hotspot cho toàn trường."
+            ],
+            "correct": 1,
+            "explanation": "Từ Router, cáp mạng nối đến <b>Switch tổng</b> rồi chia xuống các <b>Switch nhỏ hơn</b> ở từng phòng máy/phòng ban để cấp cổng có dây ổn định (rất hiếm khi còn dùng Hub)."
+        },
+        {
+            "id": "3_23",
+            "num": 23,
+            "type": "single",
+            "topic": "network_apply",
+            "question": "Câu 23. Tại các khu vực công cộng trong trường học như thư viện, sảnh hay văn phòng giáo viên, để cung cấp sóng Wi-Fi cho thiết bị di động, nhà trường thường lắp đặt thiết bị nào trên trần nhà và nối cáp về Switch?",
+            "options": [
+                "Modem ADSL.",
+                "Cáp đồng trục truyền hình.",
+                "Các bộ phát điểm truy cập không dây (WAP).",
+                "Chỉ dùng đầu cắm RJ45 rời."
+            ],
+            "correct": 2,
+            "explanation": "Các bộ phát <b>WAP</b> được gắn trên trần nhà ở sảnh, thư viện, văn phòng và nối cáp về Switch giúp phủ sóng Wi-Fi rộng khắp cho thiết bị di động."
+        },
+        {
+            "id": "3_24",
+            "num": 24,
+            "type": "single",
+            "topic": "network_apply",
+            "question": "Câu 24. Trên các xe khách đường dài hiện nay, hành khách có thể truy cập Internet qua Wi-Fi nhờ nhà xe lắp đặt thiết bị nào sau đây?",
+            "options": [
+                "Một đường dây cáp quang kéo dài suốt dọc tuyến quốc lộ theo xe.",
+                "Một thiết bị Hub không có thẻ SIM và không có ăng-ten.",
+                "Một bộ Switch 24 cổng cắm trực tiếp vào ghế ngồi hành khách.",
+                "Thiết bị Modem GSM tích hợp Router Wi-Fi gắn thẻ SIM 3G/4G/5G để thu sóng di động rồi phát lại Wi-Fi trong xe."
+            ],
+            "correct": 3,
+            "explanation": "Xe khách đường dài lắp đặt <b>Modem GSM tích hợp Router Wi-Fi</b> gắn thẻ SIM 3G/4G/5G để nhận tín hiệu Internet di động và phát sóng Wi-Fi cục bộ trong khoang xe."
+        },
+        {
+            "id": "3_II_1",
+            "num": 1,
+            "type": "tf_cluster",
+            "context": "Câu 1. Một công ty nhỏ đang thiết kế mạng cục bộ (LAN) cho văn phòng gồm 30 máy tính để bàn và một khu vực tiếp khách có nhiều điện thoại, máy tính xách tay cần truy cập mạng không dây. Đội kĩ thuật đưa ra 4 nhận định sau:",
+            "items": [
+                {
+                    "id": "a",
+                    "topic": "hub_switch_wap",
+                    "text": "a) Để nối 30 máy tính để bàn hoạt động liên tục mà không bị xung đột tín hiệu, nên chọn <b>Switch</b> thay vì <b>Hub</b> vì Switch thiết lập kênh truyền riêng biệt giữa hai cổng gửi và nhận.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Switch tạo kênh truyền riêng biệt tạm thời nên tránh xung đột tín hiệu và đảm bảo hiệu suất cao cho mạng có hàng chục máy tính."
+                },
+                {
+                    "id": "b",
+                    "topic": "hub_switch_wap",
+                    "text": "b) Nếu thay Switch bằng Hub cho 30 máy tính trên, khi nhiều máy gửi dữ liệu cùng lúc sẽ rất dễ xảy ra xung đột tín hiệu do Hub phát tán tín hiệu ra tất cả các cổng còn lại.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Hub phát tán tín hiệu tới mọi cổng khiến dữ liệu từ nhiều máy va chạm nhau trên đường truyền chung."
+                },
+                {
+                    "id": "c",
+                    "topic": "hub_switch_wap",
+                    "text": "c) Để các điện thoại và laptop ở khu vực tiếp khách truy cập được vào chung mạng LAN có dây của văn phòng, cần lắp thêm điểm truy cập không dây <b>WAP</b> nối cáp với Switch.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> WAP đóng vai trò cầu nối thu phát sóng vô tuyến (Wi-Fi) đưa các thiết bị không dây vào chung mạng LAN có dây và mở rộng vùng phủ sóng."
+                },
+                {
+                    "id": "d",
+                    "topic": "hub_switch_wap",
+                    "text": "d) Thiết bị Hub chỉ có thể truyền sóng vô tuyến Wi-Fi, không có các cổng cắm cáp mạng vật lí như Switch.",
+                    "correct": false,
+                    "expl": "<b>SAI.</b> Về hình dáng bên ngoài, <b>Hub và Switch khá giống nhau</b> và cả hai đều dùng <b>cáp mạng vật lí</b>; chỉ WAP mới dùng sóng vô tuyến Wi-Fi."
+                }
+            ]
+        },
+        {
+            "id": "3_II_2",
+            "num": 2,
+            "type": "tf_cluster",
+            "context": "Câu 2. Trong giờ học về kết nối mạng LAN với mạng Internet toàn cầu, cô giáo yêu cầu học sinh phân tích vai trò của <b>Router</b> và <b>Modem</b> qua tình huống kết nối hai mạng LAN ở hai tỉnh khác nhau:",
+            "items": [
+                {
+                    "id": "a",
+                    "topic": "router_modem",
+                    "text": "a) Để hai máy tính ở hai mạng LAN khác nhau truyền dữ liệu qua Internet, bắt buộc phải có <b>Router</b> vì Router có khả năng đọc địa chỉ mạng (IP) và chọn đường đi tối ưu (định tuyến) thông qua cổng WAN.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Router kết nối các mạng LAN qua Internet nhờ cổng WAN, đọc địa chỉ IP và thực hiện định tuyến chuyển tiếp gói dữ liệu."
+                },
+                {
+                    "id": "b",
+                    "topic": "router_modem",
+                    "text": "b) Có thể dùng trực tiếp một thiết bị Switch thông thường thay thế hoàn toàn Router để định tuyến gói tin giữa hai mạng LAN qua Internet.",
+                    "correct": false,
+                    "expl": "<b>SAI.</b> Hub và Switch chỉ kết nối thiết bị trong cùng một mạng LAN theo địa chỉ vật lí, <b>không thể</b> tự kết nối hai LAN khác nhau qua Internet thay cho Router."
+                },
+                {
+                    "id": "c",
+                    "topic": "router_modem",
+                    "text": "c) <b>Modem</b> thực hiện điều chế và giải điều chế (chuyển đổi qua lại giữa tín hiệu số trong mạng LAN với tín hiệu tương tự, tín hiệu quang hoặc sóng vô tuyến trên mạng viễn thông).",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Đó là chức năng cốt lõi (Modulation and Demodulation) của Modem nhằm kết nối mạng LAN với hạ tầng nhà cung cấp dịch vụ Internet."
+                },
+                {
+                    "id": "d",
+                    "topic": "router_modem",
+                    "text": "d) Máy tính hoạt động dựa trên tín hiệu số (0 và 1) nên không thể đọc và xử lí trực tiếp tín hiệu tương tự dạng sóng liên tục trên đường dây điện thoại nếu không qua Modem.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Do khác biệt giữa tín hiệu số và tín hiệu tương tự, máy tính bắt buộc phải có Modem chuyển đổi trung gian."
+                }
+            ]
+        },
+        {
+            "id": "3_II_3",
+            "num": 3,
+            "type": "tf_cluster",
+            "context": "Câu 3. Lớp 12A tổ chức buổi thực hành <b>kết nối máy tính với các thiết bị mạng</b> tại phòng thực hành Tin học (40 máy tính để bàn nối cáp tới Switch) và trải nghiệm kết nối Wi-Fi trên máy tính xách tay:",
+            "items": [
+                {
+                    "id": "a",
+                    "topic": "connect_practice",
+                    "text": "a) Khi nối máy tính để bàn vào Switch, học sinh sử dụng cáp mạng <code class=\"code-inline\">UTP</code> bấm sẵn đầu <code class=\"code-inline\">RJ45</code> cắm chắc vào cổng <code class=\"code-inline\">RJ45</code> ở cả hai đầu.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Đây là thao tác chuẩn trong Nhiệm vụ 1 thực hành kết nối bằng cáp tín hiệu."
+                },
+                {
+                    "id": "b",
+                    "topic": "connect_practice",
+                    "text": "b) Phòng thực hành ưu tiên dùng cáp mạng thay vì Wi-Fi vì cáp mạng cho băng thông lớn, tốc độ ổn định, không bị nhiễu sóng và tránh nghẽn mạng khi 40 máy cố định truy cập đồng thời.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Với mật độ cao và các máy đặt cố định, cáp mạng qua Switch tối ưu cả về hiệu năng, độ ổn định lẫn chi phí."
+                },
+                {
+                    "id": "c",
+                    "topic": "connect_practice",
+                    "text": "c) Khi kết nối máy tính xách tay vào mạng Wi-Fi có biểu tượng ổ khoá, người dùng chỉ cần chọn tên mạng (<code class=\"code-inline\">SSID</code>) là vào mạng ngay mà không cần nhập mật khẩu.",
+                    "correct": false,
+                    "expl": "<b>SAI.</b> Biểu tượng ổ khoá cho biết mạng Wi-Fi có bảo mật, bắt buộc phải <b>nhập đúng mật khẩu</b> mới kết nối thành công."
+                },
+                {
+                    "id": "d",
+                    "topic": "connect_practice",
+                    "text": "d) Việc đánh dấu tuỳ chọn <code class=\"code-inline\">Connect automatically</code> khi kết nối Wi-Fi giúp thiết bị tự động kết nối lại vào mạng đó ở những lần sử dụng sau.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Tuỳ chọn <i>Connect automatically</i> lưu lại cấu hình kết nối để thiết bị tự động vào mạng trong phạm vi phủ sóng ở các lần sau."
+                }
+            ]
+        },
+        {
+            "id": "3_II_4",
+            "num": 4,
+            "type": "tf_cluster",
+            "context": "Câu 4. Vận dụng kiến thức về các thiết bị mạng vào 4 tình huống thực tế hằng ngày: <i>mạng gia đình, kết nối laptop khi đi công tác không có Wi-Fi, mạng trường học và Wi-Fi trên xe khách đường dài</i>:",
+            "items": [
+                {
+                    "id": "a",
+                    "topic": "network_apply",
+                    "text": "a) Trong phạm vi gia đình, lựa chọn gọn gàng và tiết kiệm nhất là dùng <b>Router Wi-Fi</b> vì vừa kết nối Internet, vừa có cổng LAN cho máy để bàn, vừa phát Wi-Fi cho điện thoại và laptop.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Router Wi-Fi đáp ứng trọn vẹn cả nhu cầu kết nối có dây lẫn không dây trong gia đình với chi phí hợp lí."
+                },
+                {
+                    "id": "b",
+                    "topic": "network_apply",
+                    "text": "b) Khi đi công tác không có Wi-Fi cố định, người dùng laptop (không có khe SIM) có thể bật <b>Mobile Hotspot</b> trên điện thoại 4G/5G hoặc dùng <b>Modem GSM chuyên dụng</b> (USB 4G / bộ phát Wi-Fi 4G gắn SIM) để vào Internet.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Đây là hai phương pháp đơn giản và phổ biến nhất để laptop kết nối Internet qua mạng điện thoại di động."
+                },
+                {
+                    "id": "c",
+                    "topic": "network_apply",
+                    "text": "c) Hành khách trên xe khách đường dài có thể truy cập Wi-Fi nhờ nhà xe lắp đặt thiết bị <b>Modem GSM tích hợp Router Wi-Fi</b> sử dụng thẻ SIM 3G/4G/5G để thu sóng di động và phát Wi-Fi trong xe.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Modem GSM tích hợp Router Wi-Fi nhận Internet từ mạng di động qua SIM rồi phát sóng Wi-Fi cục bộ cho hành khách."
+                },
+                {
+                    "id": "d",
+                    "topic": "network_apply",
+                    "text": "d) Trong hệ thống mạng trường học hiện đại, mỗi phòng học đều phải kéo riêng một đường cáp quang trực tiếp từ nhà mạng và ưu tiên lắp Hub thay cho Switch.",
+                    "correct": false,
+                    "expl": "<b>SAI.</b> Mạng trường học chỉ cần nối cáp quang vào <b>Router</b> đặt tại phòng máy chủ, sau đó chia qua <b>Switch</b> tổng xuống Switch từng phòng máy/phòng ban và <b>WAP</b> ở khu vực công cộng (rất hiếm khi dùng Hub)."
+                }
+            ]
+        }
+    ];
+
+    const testBanks = { bai3: bai3_data };
+    let currentQuestions = [];
+    let deviceId = '';
+    let allScores = [];
+    let currentStudent = {};
+    let userAnswers = {};
+    let timerInterval;
+    let quizStartTime, quizEndTime;
+    let lastSubmittedId = null;
+
+    /*================================================================================================
+      KIỂM SOÁT TÊN HỌC SINH (CHẶN TÊN BẬY, TÊN GIẢ, KÝ TỰ RÁC)
+    =================================================================================================*/
+    function removeVietnameseTones(str) {
+        return str
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/đ/g, "d")
+            .replace(/Đ/g, "D")
+            .toLowerCase();
+    }
+
+    function validateStudentInput(rawName, rawClass) {
+        const name = rawName.trim().replace(/\s+/g, ' ');
+        const lop = rawClass.trim().replace(/\s+/g, '').toUpperCase();
+
+        if (!name || !lop) {
+            return { ok: false, msg: "⚠️ Vui lòng nhập đầy đủ Họ và tên và Lớp trước khi bắt đầu!" };
+        }
+
+        const validVietnameseNameRegex = /^[a-zA-ZÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠàáâãèéêìíòóôõùúăđĩũơƯĂẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼỀỀỂưăạảấầẩẫậắằẳẵặẹẻẽềềểỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪễệỉịọỏốồổỗộớờởỡợụủứừỬỮỰỲỴÝỶỸửữựỳỵỷỹ\s]+$/;
+        if (!validVietnameseNameRegex.test(name)) {
+            return { ok: false, msg: "⚠️ Họ và tên chỉ được chứa chữ cái tiếng Việt, không nhập số hoặc ký tự đặc biệt!" };
+        }
+
+        const words = name.split(' ');
+        if (words.length < 2 || name.length < 5) {
+            return { ok: false, msg: "⚠️ Vui lòng nhập đầy đủ cả Họ và Tên thật (ít nhất 2 từ)!" };
+        }
+
+        if (/(.)\1{2,}/i.test(name)) {
+            return { ok: false, msg: "⚠️ Họ và tên không hợp lệ! Vui lòng nhập tên thật của em." };
+        }
+
+        const exactBadWordsWithTones = [
+            "địt", "đụ", "đéo", "đệch", "lồn", "cặc", "buồi", "dái", "đĩ", "điếm", "phò",
+            "chó", "ngu", "đần", "khùng", "điên", "rác", "cứt", "ỉa", "đái", "mẹ", "má", "cha", "bố"
+        ];
+        const safeSingleBadNoTones = [
+            "dm", "dkm", "dcm", "dit", "ditme", "duma", "dume", "vcl", "vl", "cl", "cc", "ccc",
+            "lon", "cac", "buoi", "dai", "deo", "dech", "loz", "l0n", "c4c", "dmm", "vkl", "ml",
+            "fuck", "shit", "bitch", "dick", "pussy", "asshole", "wtf", "ngu", "cho", "cut",
+            "admin", "test", "testing", "abc", "xyz", "asdf", "qwerty", "haha", "hihi", "hehe",
+            "huhu", "kkk", "kkkk", "lol", "lmao", "noob", "hacker", "bot", "guest", "user"
+        ];
+        const badPhrasesNoTones = [
+            "khong ten", "an danh", "hoc sinh", "nguoi la", "vo danh", "con cho", "do ngu",
+            "suc vat", "mat day", "bo lao", "tao lao", "du ma", "dit me", "con di", "thang ngu",
+            "con ngu", "cu cai", "cai lon", "con cac", "thang cho", "do khung", "do dien",
+            "khong biet", "chua biet", "test thu", "lam thu", "ten gi", "ai biet", "bo may", "me may", "cha may"
+        ];
+
+        const lowerOriginal = name.toLowerCase();
+        const lowerNoTone = removeVietnameseTones(name);
+        const origTokens = lowerOriginal.split(' ');
+        const noToneTokens = lowerNoTone.split(' ');
+
+        for (const phrase of badPhrasesNoTones) {
+            if (lowerNoTone.includes(phrase)) {
+                return { ok: false, msg: "🚫 Hệ thống phát hiện tên không phù hợp! Vui lòng nhập đúng Họ và Tên thật của em." };
+            }
+        }
+        for (const tok of origTokens) {
+            if (exactBadWordsWithTones.includes(tok)) {
+                return { ok: false, msg: "🚫 Nghiêm cấm nhập từ ngữ thiếu văn hóa! Vui lòng nhập đúng Họ và Tên thật." };
+            }
+        }
+        for (const tok of noToneTokens) {
+            if (safeSingleBadNoTones.includes(tok)) {
+                return { ok: false, msg: "🚫 Tên không hợp lệ hoặc chứa từ ngữ bị cấm! Vui lòng nhập đúng Họ và Tên thật." };
+            }
+        }
+
+        if (lop.length < 2 || lop.length > 10 || !/^[0-9A-Z]+$/.test(lop)) {
+            return { ok: false, msg: "⚠️ Tên lớp không hợp lệ! Ví dụ hợp lệ: 12A1, 12A6, 12A8." };
+        }
+        if (safeSingleBadNoTones.includes(lop.toLowerCase())) {
+            return { ok: false, msg: "🚫 Tên lớp không phù hợp! Vui lòng nhập đúng lớp của em." };
+        }
+
+        const formattedName = words
+            .map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+            .join(' ');
+
+        return { ok: true, hoTen: formattedName, lop: lop };
+    }
+
+    /*================================================================================================
+      ĐỒNG BỘ DỮ LIỆU AN TOÀN VỚI CLOUDFLARE D1 QUA WORKER (+ CACHE HIỂN THỊ TỨC THÌ 0ms)
+    =================================================================================================*/
+    function getLocalScores() {
+        try {
+            return JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) || '[]');
+        } catch(e) { return []; }
+    }
+    function saveLocalScore(rec) {
+        try {
+            const list = getLocalScores();
+            const existsIdx = list.findIndex(x => x.id === rec.id);
+            if (existsIdx >= 0) list[existsIdx] = rec;
+            else list.push(rec);
+            localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(list));
+        } catch(e) {}
+    }
+    function getCachedRemoteScores() {
+        try {
+            return JSON.parse(localStorage.getItem(CACHE_STORAGE_KEY) || '[]');
+        } catch(e) { return []; }
+    }
+    function saveCachedRemoteScores(list) {
+        try {
+            localStorage.setItem(CACHE_STORAGE_KEY, JSON.stringify(list));
+        } catch(e) {}
+    }
+
+    function mergeScoreLists(remoteList, localList) {
+        const map = new Map();
+        (remoteList || []).forEach(item => {
+            if (item && item.id) map.set(item.id, item);
+        });
+        (localList || []).forEach(item => {
+            if (item && item.id && !map.has(item.id)) map.set(item.id, item);
+        });
+        return Array.from(map.values());
+    }
+
+    async function fetchRemoteScoresFast(timeoutMs = 5000) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+            const res = await fetch(`${WORKER_D1_URL}?maDe=${encodeURIComponent(D1_QUIZ_KEY)}`, {
+                method: 'GET',
+                cache: 'no-store',
+                signal: controller.signal
+            });
+            clearTimeout(timer);
+            if (!res.ok) throw new Error('HTTP_' + res.status);
+            const rows = await res.json();
+            const remoteList = Array.isArray(rows)
+                ? rows.map(row => {
+                    let extra = {};
+                    try {
+                        extra = typeof row.BAI_LAM === 'string'
+                            ? JSON.parse(row.BAI_LAM || '{}')
+                            : (row.BAI_LAM || {});
+                    } catch (e) { extra = {}; }
+
+                    return {
+                        id: extra.recordId || ('d1_' + row.ID),
+                        d1Id: row.ID,
+                        hoTen: row.HO_TEN,
+                        lop: row.LOP,
+                        maDe: extra.maDe || 'bai3',
+                        tenDe: extra.tenDe || 'Bài 3: Một số thiết bị mạng thông dụng',
+                        diem: Number(row.DIEM),
+                        diemP1: extra.diemP1,
+                        diemP2: extra.diemP2,
+                        soCauDungP1: extra.soCauDungP1,
+                        soYDungP2: extra.soYDungP2,
+                        thoiGian: extra.thoiGian || null,
+                        ngayThiText: row.NGAY_THI || '--/--/----',
+                        deviceId: extra.deviceId || '',
+                        answers: extra.answers || {}
+                    };
+                })
+                : [];
+            saveCachedRemoteScores(remoteList);
+            return remoteList;
+        } catch (err) {
+            clearTimeout(timer);
+            throw err;
+        }
+    }
+
+    async function pushRemoteScoreFast(recordId, payload, timeoutMs = 6000) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+            const res = await fetch(WORKER_D1_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    maDe: D1_QUIZ_KEY,
+                    hoTen: payload.hoTen,
+                    lop: payload.lop,
+                    diem: payload.diem,
+                    baiLam: {
+                        recordId: recordId,
+                        maDe: payload.maDe,
+                        tenDe: payload.tenDe,
+                        diemP1: payload.diemP1,
+                        diemP2: payload.diemP2,
+                        soCauDungP1: payload.soCauDungP1,
+                        soYDungP2: payload.soYDungP2,
+                        thoiGian: payload.thoiGian,
+                        deviceId: payload.deviceId,
+                        answers: payload.answers
+                    }
+                }),
+                signal: controller.signal
+            });
+            clearTimeout(timer);
+            if (!res.ok) throw new Error('HTTP_' + res.status);
+            const data = await res.json();
+            if (!data.success) throw new Error(data.error || 'D1_SAVE_FAILED');
+            return true;
+        } catch (err) {
+            clearTimeout(timer);
+            throw err;
+        }
+    }
+
+    function prefetchScoresInBackground() {
+        allScores = mergeScoreLists(getCachedRemoteScores(), getLocalScores());
+        fetchRemoteScoresFast(5000)
+            .then(remoteList => {
+                allScores = mergeScoreLists(remoteList, getLocalScores());
+                const scoresSection = document.getElementById('scores-section');
+                if (scoresSection && !scoresSection.classList.contains('hidden')) {
+                    window.renderScores();
+                }
+            })
+            .catch(() => {});
+    }
+
+    // BẮT ĐẦU BÀI THI
+    window.startQuizAction = function() {
+        try {
+            const errDiv = document.getElementById('login-error');
+            if(errDiv) errDiv.classList.add('hidden');
+
+            const nameEl = document.getElementById('hoTen');
+            const lopEl = document.getElementById('lop');
+
+            const check = validateStudentInput(nameEl.value, lopEl.value);
+            if (!check.ok) {
+                if(errDiv) {
+                    errDiv.innerText = check.msg;
+                    errDiv.classList.remove('hidden');
+                }
+                return;
+            }
+
+            if (document.activeElement && document.activeElement.blur) {
+                document.activeElement.blur();
+            }
+
+            const checkedRadio = document.querySelector('input[name="chonDe"]:checked');
+            if (checkedRadio) {
+                const maDe = checkedRadio.value;
+                const tenDe = "Bài 3: Một số thiết bị mạng thông dụng";
+                currentStudent = { hoTen: check.hoTen, lop: check.lop, maDe: maDe, tenDe: tenDe };
+                currentQuestions = JSON.parse(JSON.stringify(testBanks[maDe]));
+                quizStartTime = new Date();
+                isQuizStarted = true;
+
+                isMapOpen = window.innerWidth >= 640;
+                applyQuestionMapState();
+
+                showSection('quiz');
+
+                const titleEl = document.getElementById('quiz-title');
+                const infoEl = document.getElementById('student-info');
+                if (titleEl) titleEl.innerText = currentStudent.tenDe;
+                if (infoEl) infoEl.innerText = `${currentStudent.hoTen} • Lớp ${currentStudent.lop}`;
+
+                currentIdx = 0;
+                userAnswers = {};
+                window.renderQuestion(true);
+                startTimer(45 * 60);
+            }
+        } catch (error) {
+            console.error(error);
+        }
+    };
+
+    window.prevQuestion = function() {
+        if (currentIdx > 0) {
+            currentIdx--;
+            window.renderQuestion(true);
+            window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+    };
+
+    window.nextQuestion = function() {
+        if (currentIdx < currentQuestions.length - 1) {
+            currentIdx++;
+            window.renderQuestion(true);
+            window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+    };
+
+    window.jumpToQuestion = function(idx) {
+        if (idx >= 0 && idx < currentQuestions.length) {
+            currentIdx = idx;
+            if (window.innerWidth < 640) {
+                isMapOpen = false;
+                applyQuestionMapState();
+            }
+            window.renderQuestion(true);
+            window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+    };
+
+    function applyQuestionMapState() {
+        const wrap = document.getElementById('question-map-wrapper');
+        const btn = document.getElementById('toggle-map-btn');
+        if (wrap) wrap.classList.toggle('hidden', !isMapOpen);
+        if (btn) btn.innerText = isMapOpen ? "📌 Đóng ▴" : "📌 Chọn câu ▾";
+    }
+
+    window.toggleQuestionMap = function() {
+        isMapOpen = !isMapOpen;
+        applyQuestionMapState();
+    };
+
+    function renderQuestionMap() {
+        const mapEl = document.getElementById('question-map');
+        if (!mapEl) return;
+        let html = '';
+        currentQuestions.forEach((q, idx) => {
+            let isDone = false;
+            let isPartial = false;
+            let label = '';
+            if (q.type === 'single') {
+                isDone = userAnswers[q.id] !== undefined;
+                label = `${q.num}`;
+            } else {
+                const answeredSub = q.items.filter(it => userAnswers[q.id + '_' + it.id] !== undefined).length;
+                isDone = (answeredSub === q.items.length);
+                isPartial = (answeredSub > 0 && answeredSub < q.items.length);
+                label = `II.${q.num}`;
+            }
+            let colorClass = 'bg-white text-slate-600 border-slate-300';
+            if (isDone) colorClass = 'bg-emerald-500 text-white border-emerald-600';
+            else if (isPartial) colorClass = 'bg-amber-400 text-slate-900 border-amber-500';
+            const currentClass = (idx === currentIdx) ? 'q-pill-current font-black border-blue-600' : '';
+            html += `<button type="button" onclick="window.jumpToQuestion(${idx})" class="q-pill min-w-[38px] h-9 px-2 rounded-lg border text-xs font-bold ${colorClass} ${currentClass}">${label}</button>`;
+        });
+        mapEl.innerHTML = html;
+    }
+
+    // MỞ BẢNG XẾP HẠNG TỨC THÌ (0ms) + TỰ ĐỘNG CẬP NHẬT DỮ LIỆU MỚI NHẤT TỪ CLOUDFLARE D1
+    window.viewScoresAction = function() {
+        allScores = mergeScoreLists(allScores.length ? allScores : getCachedRemoteScores(), getLocalScores());
+        window.renderScores();
+        showSection('scores');
+
+        const syncIndicator = document.getElementById('scores-sync-indicator');
+        if (syncIndicator) syncIndicator.classList.remove('hidden');
+
+        fetchRemoteScoresFast(5000)
+            .then(remoteList => {
+                allScores = mergeScoreLists(remoteList, getLocalScores());
+                window.renderScores();
+            })
+            .catch(err => {
+                console.warn("Dùng dữ liệu đã lưu cục bộ:", err);
+            })
+            .finally(() => {
+                if (syncIndicator) syncIndicator.classList.add('hidden');
+            });
+    };
+
+    window.goHome = function() {
+        document.body.style.overflow = '';
+        if(document.getElementById('hoTen')) document.getElementById('hoTen').value = '';
+        if(document.getElementById('lop')) document.getElementById('lop').value = '';
+        const errDiv = document.getElementById('login-error');
+        if(errDiv) errDiv.classList.add('hidden');
+        clearInterval(timerInterval);
+        isQuizStarted = false;
+        showSection('login');
+    };
+
+    function getTotalScoreItems() {
+        let count = 0;
+        currentQuestions.forEach(q => {
+            if (q.type === 'tf_cluster') count += q.items.length;
+            else count += 1;
+        });
+        return count;
+    }
+
+    function getAnsweredCount() {
+        return Object.keys(userAnswers).length;
+    }
+
+    // CHỌN ĐÁP ÁN PHẦN I VÀ PHẦN II (GIỮ NGUYÊN VỊ TRÍ CUỘN KHI BẤM Ý a, b, c, d)
+    window.selectAnswer = function(qId, val, type) {
+        const savedScrollY = window.scrollY;
+        if (type === 'tf') {
+            if (userAnswers[qId] !== undefined) return;
+            userAnswers[qId] = val;
+
+            const btnT = document.getElementById(`tf_t_${qId}`);
+            const btnF = document.getElementById(`tf_f_${qId}`);
+            if (btnT && btnF) {
+                btnT.disabled = true;
+                btnF.disabled = true;
+                if (val === true) btnT.classList.add('selected');
+                else btnF.classList.add('selected');
+            }
+            window.updateProgress();
+            renderQuestionMap();
+
+            const parts = qId.split('_');
+            const mainQId = parts.slice(0, 3).join('_');
+            const itemId = parts[3];
+            const q = currentQuestions.find(i => i.id === mainQId);
+            const item = q.items.find(i => i.id === itemId);
+
+            window.showFeedbackModal(item, val, 'tf');
+        } else if (type === 'single') {
+            if (userAnswers[qId] !== undefined) return;
+            userAnswers[qId] = val;
+            window.updateProgress();
+            window.renderQuestion(false);
+            window.scrollTo({ top: savedScrollY, behavior: 'auto' });
+            const q = currentQuestions[currentIdx];
+            window.showFeedbackModal(q, val, 'single');
+        }
+    };
+
+    // POPUP PHẢN HỒI LỜI GIẢI CHI TIẾT (NÚT TIẾP TỤC GẮN CHẶT TRONG CÙNG MỘT KHỐI)
+    window.showFeedbackModal = function(qOrItem, uAns, type = 'single') {
+        const modal = document.getElementById('feedback-modal');
+        const content = document.getElementById('feedback-modal-content');
+        const header = document.getElementById('feedback-header');
+        const body = document.getElementById('feedback-body');
+
+        if(!modal || !content) return;
+
+        window.autoAdvance = (type === 'single');
+
+        let isCorrect = false;
+        let explanation = qOrItem.explanation || qOrItem.expl || "Chưa có lời giải chi tiết.";
+        let optionsHtml = '';
+        let questionText = (type === 'single') ? (qOrItem.question || "") : (qOrItem.text || "");
+
+        let questionHtml = `<div class="bg-slate-50 border-l-4 border-blue-500 p-3.5 sm:p-4 rounded-r-xl shadow-sm mb-4 text-left">
+            <div class="text-xs sm:text-sm font-bold text-blue-600 uppercase tracking-wider mb-1">Nội dung câu hỏi:</div>
+            <div class="text-slate-800 font-bold text-base sm:text-xl leading-relaxed safe-text">${questionText}</div>
+        </div>`;
+
+        if (type === 'single') {
+            isCorrect = (uAns === qOrItem.correct);
+            optionsHtml += `<div class="space-y-2 mb-4 mt-2">`;
+            qOrItem.options.forEach((opt, i) => {
+                let optBg = ''; let iconHtml = ''; let textStyle = 'font-medium';
+                if (qOrItem.correct === i) {
+                    optBg = 'bg-emerald-100 text-emerald-900 border-emerald-400 border-2 shadow-sm';
+                    iconHtml = '<div class="text-lg ml-auto pl-2 flex-shrink-0">✅</div>';
+                    textStyle = 'font-bold';
+                } else if (uAns === i && !isCorrect) {
+                    optBg = 'bg-red-50 text-red-900 border-red-300 border-2 opacity-85';
+                    iconHtml = '<div class="text-lg ml-auto pl-2 flex-shrink-0">❌</div>';
+                    textStyle = 'font-bold line-through decoration-red-500 decoration-2';
+                } else {
+                    optBg = 'bg-white text-slate-700 border border-slate-200';
+                }
+
+                let letterBg = (qOrItem.correct === i) ? 'bg-emerald-200 text-emerald-800' :
+                               ((uAns === i && !isCorrect) ? 'bg-red-200 text-red-800' : 'bg-slate-100');
+
+                optionsHtml += `<div class="p-3 rounded-xl ${optBg} flex items-start sm:items-center gap-2.5">
+                                    <div class="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-lg ${letterBg} text-xs sm:text-sm font-black shadow-sm flex-shrink-0 mt-0.5 sm:mt-0">${String.fromCharCode(65 + i)}</div>
+                                    <div class="${textStyle} flex-1 safe-text text-left text-base sm:text-lg leading-snug">${opt}</div>
+                                    ${iconHtml}
+                                </div>`;
+            });
+            optionsHtml += `</div>`;
+        } else if (type === 'tf') {
+            isCorrect = (uAns === qOrItem.correct);
+            let ansText = qOrItem.correct ? 'ĐÚNG' : 'SAI';
+            let uAnsText = uAns ? 'ĐÚNG' : 'SAI';
+            optionsHtml += `
+                <div class="p-3.5 sm:p-4 bg-white border-2 border-indigo-100 rounded-xl shadow-sm mb-4 mt-2 text-left">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-base font-bold text-gray-500">Em chọn: <span class="font-black uppercase ${isCorrect ? 'text-emerald-600' : 'text-red-500 line-through decoration-red-500 decoration-2'}">${uAnsText}</span></span>
+                        <span class="font-black text-base sm:text-lg text-emerald-600 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-200">ĐÁP ÁN: ${ansText}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        let emoji = isCorrect ? '🎉' : '💡';
+        let statusTitle = isCorrect ? 'Chính xác!' : 'Chưa chính xác!';
+        let headerColor = isCorrect ? 'text-emerald-600' : 'text-red-600';
+
+        header.innerHTML = `<div class="text-4xl sm:text-5xl mb-2">${emoji}</div><h3 class="text-xl sm:text-3xl font-black ${headerColor} uppercase tracking-wider">${statusTitle}</h3>`;
+
+        body.innerHTML = questionHtml + optionsHtml;
+        body.innerHTML += `<div class="mt-2"><div class="inline-block bg-blue-100 text-blue-800 px-3.5 py-1.5 rounded-t-xl font-black uppercase text-base sm:text-lg border-b-4 border-blue-500">📖 Giải thích khoa học:</div><div class="p-4 sm:p-5 bg-white border-2 border-blue-200 rounded-b-2xl rounded-tr-2xl shadow-sm text-black font-medium text-lg sm:text-xl leading-relaxed safe-text text-left">${explanation}</div></div>`;
+
+        document.body.style.overflow = 'hidden';
+        modal.classList.remove('hidden');
+        modal.scrollTop = 0;
+        void modal.offsetWidth;
+        content.classList.remove('translate-y-4', 'opacity-0');
+        content.classList.add('translate-y-0', 'opacity-100');
+    };
+
+    window.closeFeedbackModal = function() {
+        const modal = document.getElementById('feedback-modal');
+        const content = document.getElementById('feedback-modal-content');
+        if(!modal) return;
+        content.classList.remove('translate-y-0', 'opacity-100');
+        content.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => {
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+            if (window.autoAdvance && currentIdx < currentQuestions.length - 1) {
+                window.nextQuestion();
+            }
+        }, 160);
+    };
+
+    // HIỂN THỊ CÂU HỎI
+    window.renderQuestion = function(animate = false) {
+        if (!currentQuestions || currentQuestions.length === 0) return;
+        const q = currentQuestions[currentIdx];
+        const container = document.getElementById('question-container');
+        if(!container) return;
+
+        let html = `<div class="${animate ? 'soft-appear' : ''} w-full">`;
+
+        if (q.type === 'single') {
+            const hasAnswered = userAnswers[q.id] !== undefined;
+            const uAns = userAnswers[q.id];
+
+            html += `<div class="flex items-center gap-2.5 mb-4 border-b-2 border-blue-100 pb-2.5"><span class="bg-gradient-to-br from-blue-500 to-cyan-500 text-white w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-xl font-black text-base sm:text-lg shadow flex-shrink-0">I</span><h3 class="text-sm sm:text-xl font-black text-blue-700 tracking-wide uppercase">PHẦN I. TRẮC NGHIỆM 1 LỰA CHỌN</h3></div>`;
+            html += `<div class="mb-4"><div class="w-full safe-text"><p class="text-lg sm:text-xl font-bold text-red-600 leading-relaxed">${q.question}</p></div></div>`;
+            html += `<div class="space-y-3 sm:pl-3 mt-3">`;
+            q.options.forEach((opt, i) => {
+                const isChecked = (uAns === i) ? 'checked' : '';
+                const disabledClass = hasAnswered ? 'disabled-option' : '';
+                html += `<div class="flex items-center">
+                    <input type="radio" id="opt_${i}" name="q_${q.id}" value="${i}" class="hidden single-radio" ${isChecked} ${hasAnswered ? 'disabled' : ''} onchange="window.selectAnswer('${q.id}', ${i}, 'single')">
+                    <label for="opt_${i}" class="option-label ${disabledClass} w-full p-3.5 sm:p-4 border-2 border-gray-200 rounded-2xl flex items-start sm:items-center gap-3 sm:gap-4 bg-white shadow-sm font-bold text-base sm:text-lg cursor-pointer">
+                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border-2 border-gray-300 flex items-center justify-center text-sm sm:text-base font-black text-gray-500 flex-shrink-0 bg-gray-50 mt-0.5 sm:mt-0">${String.fromCharCode(65 + i)}</div>
+                        <div class="text-gray-800 leading-relaxed safe-text flex-1">${opt}</div>
+                    </label>
+                </div>`;
+            });
+            html += `</div>`;
+        }
+        else if (q.type === 'tf_cluster') {
+            html += `<div class="flex items-center gap-2.5 mb-4 border-b-2 border-purple-100 pb-2.5"><span class="bg-gradient-to-br from-indigo-500 to-purple-600 text-white w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-xl font-black text-base sm:text-lg shadow flex-shrink-0">II</span><h3 class="text-sm sm:text-xl font-black text-indigo-700 tracking-wide uppercase">PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI</h3></div>`;
+            html += `<div class="bg-red-50 text-red-800 p-3.5 sm:p-5 rounded-2xl font-bold mb-4 border-2 border-red-200 text-base sm:text-lg leading-relaxed safe-text">${q.context}</div>`;
+            html += `<div class="space-y-3.5 mt-3">`;
+            q.items.forEach((item) => {
+                const combinedId = q.id + '_' + item.id;
+                let ans = userAnswers[combinedId];
+                let hasAns = ans !== undefined;
+                let btnT = ans === true ? 'selected' : '';
+                let btnF = ans === false ? 'selected' : '';
+
+                html += `<div class="p-3.5 sm:p-5 border-2 border-gray-200 rounded-2xl bg-white shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3.5">
+                    <div class="font-bold text-gray-800 flex-1 text-base sm:text-lg leading-relaxed safe-text">${item.text}</div>
+                    <div class="grid grid-cols-2 md:flex gap-2.5 shrink-0 w-full md:w-auto">
+                        <button type="button" id="tf_t_${combinedId}" ${hasAns ? 'disabled' : ''} onclick="window.selectAnswer('${combinedId}', true, 'tf')" class="btn-tf w-full md:w-24 py-3 rounded-xl font-extrabold text-base ${btnT}">ĐÚNG</button>
+                        <button type="button" id="tf_f_${combinedId}" ${hasAns ? 'disabled' : ''} onclick="window.selectAnswer('${combinedId}', false, 'tf')" class="btn-tf w-full md:w-24 py-3 rounded-xl font-extrabold text-base ${btnF}">SAI</button>
+                    </div>
+                </div>`;
+            });
+            html += `</div>`;
+        }
+
+        html += `</div>`;
+        container.innerHTML = html;
+        window.updateNav();
+        window.updateProgress();
+        renderQuestionMap();
+    };
+
+    window.updateNav = function() {
+        const pBtn = document.getElementById('prev-btn');
+        const nBtn = document.getElementById('next-btn');
+        const sBtn = document.getElementById('submit-btn');
+        if(pBtn) pBtn.style.display = (currentIdx === 0) ? 'none' : 'block';
+        if(nBtn) nBtn.style.display = (currentIdx === currentQuestions.length - 1) ? 'none' : 'block';
+        if(sBtn) sBtn.style.display = (currentIdx === currentQuestions.length - 1) ? 'block' : 'none';
+    };
+
+    window.updateProgress = function() {
+        const answered = getAnsweredCount();
+        const total = getTotalScoreItems();
+        const pgText = document.getElementById('progress-text');
+        const pgFill = document.getElementById('progress-bar-fill');
+        if(pgText) pgText.innerText = `${answered}/${total} ý`;
+        if(pgFill) pgFill.style.width = `${Math.round((answered / total) * 100)}%`;
+    };
+
+    /*================================================================================================
+      PHÂN LOẠI CHUẨN 4 MỨC (ĐIỂM & PHẦN TRĂM)
+      - Dưới 5.0 (hoặc < 50%): Yếu
+      - Từ 5.0 đến 7.0 (hoặc 50% – 70%): Trung bình
+      - Trên 7.0 đến 8.9 (hoặc 71% – 89%): Khá giỏi
+      - Từ 9.0 trở lên (hoặc >= 90%): Xuất sắc
+    =================================================================================================*/
+    function classifyScoreLevel(score) {
+        if (score < 5.0) {
+            return {
+                code: 'yeu',
+                label: 'Yếu',
+                badgeText: 'YẾU 💪',
+                badgeClass: 'bg-red-100 text-red-700 border-red-300',
+                pillClass: 'bg-red-100 text-red-700 border-red-200',
+                barClass: 'bg-red-500',
+                textClass: 'text-red-600'
+            };
+        } else if (score <= 7.0) {
+            return {
+                code: 'trung_binh',
+                label: 'Trung bình',
+                badgeText: 'TRUNG BÌNH 📘',
+                badgeClass: 'bg-amber-100 text-amber-800 border-amber-300',
+                pillClass: 'bg-amber-100 text-amber-800 border-amber-200',
+                barClass: 'bg-amber-500',
+                textClass: 'text-amber-700'
+            };
+        } else if (score < 9.0) {
+            return {
+                code: 'kha_gioi',
+                label: 'Khá giỏi',
+                badgeText: 'KHÁ GIỎI 🎯',
+                badgeClass: 'bg-blue-100 text-blue-800 border-blue-300',
+                pillClass: 'bg-blue-100 text-blue-700 border-blue-200',
+                barClass: 'bg-blue-500',
+                textClass: 'text-blue-700'
+            };
+        } else {
+            return {
+                code: 'xuat_sac',
+                label: 'Xuất sắc',
+                badgeText: 'XUẤT SẮC 🌟',
+                badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+                pillClass: 'bg-emerald-100 text-emerald-700 border-emerald-200',
+                barClass: 'bg-emerald-500',
+                textClass: 'text-emerald-700'
+            };
+        }
+    }
+
+    function classifyPercentLevel(pct) {
+        if (pct < 50) {
+            return {
+                code: 'yeu',
+                label: 'Yếu',
+                pillClass: 'bg-red-100 text-red-700 border-red-200',
+                barClass: 'bg-red-500',
+                textClass: 'text-red-600'
+            };
+        } else if (pct <= 70) {
+            return {
+                code: 'trung_binh',
+                label: 'Trung bình',
+                pillClass: 'bg-amber-100 text-amber-800 border-amber-200',
+                barClass: 'bg-amber-500',
+                textClass: 'text-amber-700'
+            };
+        } else if (pct < 90) {
+            return {
+                code: 'kha_gioi',
+                label: 'Khá giỏi',
+                pillClass: 'bg-blue-100 text-blue-700 border-blue-200',
+                barClass: 'bg-blue-500',
+                textClass: 'text-blue-700'
+            };
+        } else {
+            return {
+                code: 'xuat_sac',
+                label: 'Xuất sắc',
+                pillClass: 'bg-emerald-100 text-emerald-700 border-emerald-200',
+                barClass: 'bg-emerald-500',
+                textClass: 'text-emerald-700'
+            };
+        }
+    }
+
+    /*================================================================================================
+      CHẤM ĐIỂM & AI PHÂN TÍCH KHOA HỌC
+    =================================================================================================*/
+    function calculateScoreBreakdown(questionsList, answersMap) {
+        let part1Score = 0;
+        let part1CorrectCount = 0;
+        let part1WrongCount = 0;
+        let part1BlankCount = 0;
+
+        let part2Score = 0;
+        let part2CorrectItems = 0;
+        let part2WrongItems = 0;
+        let part2BlankItems = 0;
+        let part2ClusterDetails = [];
+
+        const topicStats = {};
+        Object.keys(TOPIC_META).forEach(k => {
+            topicStats[k] = {
+                key: k,
+                name: TOPIC_META[k].name,
+                focus: TOPIC_META[k].focus,
+                total: 0,
+                correct: 0,
+                p1WrongNums: [],
+                p2WrongMap: {}
+            };
+        });
+
+        questionsList.forEach(q => {
+            if (q.type === 'single') {
+                const tKey = q.topic || 'hub_switch_wap';
+                topicStats[tKey].total++;
+                const uAns = answersMap ? answersMap[q.id] : undefined;
+                if (uAns === undefined) {
+                    part1BlankCount++;
+                    topicStats[tKey].p1WrongNums.push(q.num);
+                } else if (uAns === q.correct) {
+                    part1Score += 0.25;
+                    part1CorrectCount++;
+                    topicStats[tKey].correct++;
+                } else {
+                    part1WrongCount++;
+                    topicStats[tKey].p1WrongNums.push(q.num);
+                }
+            } else if (q.type === 'tf_cluster') {
+                let c = 0;
+                q.items.forEach(item => {
+                    const tKey = item.topic || 'hub_switch_wap';
+                    topicStats[tKey].total++;
+                    const uAns = answersMap ? answersMap[q.id + '_' + item.id] : undefined;
+                    if (uAns === undefined) {
+                        part2BlankItems++;
+                        if (!topicStats[tKey].p2WrongMap[q.num]) topicStats[tKey].p2WrongMap[q.num] = [];
+                        topicStats[tKey].p2WrongMap[q.num].push(item.id);
+                    } else if (uAns === item.correct) {
+                        c++;
+                        part2CorrectItems++;
+                        topicStats[tKey].correct++;
+                    } else {
+                        part2WrongItems++;
+                        if (!topicStats[tKey].p2WrongMap[q.num]) topicStats[tKey].p2WrongMap[q.num] = [];
+                        topicStats[tKey].p2WrongMap[q.num].push(item.id);
+                    }
+                });
+                let pts = 0;
+                if (c === 1) pts = 0.1;
+                else if (c === 2) pts = 0.25;
+                else if (c === 3) pts = 0.5;
+                else if (c === 4) pts = 1.0;
+                part2Score += pts;
+                part2ClusterDetails.push({ num: q.num, correct: c, total: q.items.length, pts: pts });
+            }
+        });
+
+        const total = +(part1Score + part2Score).toFixed(2);
+        return {
+            total,
+            part1Score: +part1Score.toFixed(2),
+            part1CorrectCount,
+            part1WrongCount,
+            part1BlankCount,
+            part2Score: +part2Score.toFixed(2),
+            part2CorrectItems,
+            part2WrongItems,
+            part2BlankItems,
+            part2ClusterDetails,
+            totalItems: 40,
+            totalCorrectItems: part1CorrectCount + part2CorrectItems,
+            totalWrongItems: part1WrongCount + part2WrongItems,
+            totalBlankItems: part1BlankCount + part2BlankItems,
+            topicStats: Object.values(topicStats)
+        };
+    }
+
+    function formatTopicMistakesHTML(t) {
+        const hasP1 = t.p1WrongNums.length > 0;
+        const p2Keys = Object.keys(t.p2WrongMap).sort((a, b) => Number(a) - Number(b));
+        const hasP2 = p2Keys.length > 0;
+
+        if (!hasP1 && !hasP2) {
+            return `<div class="text-sm sm:text-base text-emerald-600 font-bold mt-2">✨ Đạt độ chính xác 100% ở chuyên đề này!</div>`;
+        }
+
+        let lines = [];
+        if (hasP1) {
+            lines.push(`<div><span class="font-extrabold text-slate-700">• Phần 1:</span> <span class="font-bold text-red-600">Câu ${t.p1WrongNums.join(', ')}</span></div>`);
+        }
+        if (hasP2) {
+            const p2Text = p2Keys.map(num => `Câu ${num} (${t.p2WrongMap[num].join(', ')})`).join('; ');
+            lines.push(`<div><span class="font-extrabold text-slate-700">• Phần 2:</span> <span class="font-bold text-red-600">${p2Text}</span></div>`);
+        }
+
+        return `<div class="mt-2.5 pt-2 border-t border-slate-100 text-sm sm:text-base leading-relaxed space-y-1">
+            <div class="text-xs sm:text-sm font-bold text-slate-500 uppercase">Câu sai / chưa làm cần rà soát:</div>
+            ${lines.join('')}
+        </div>`;
+    }
+
+    function buildAIAnalysisHTML(studentName, breakdown) {
+        const score = breakdown.total;
+        const p1Acc = Math.round((breakdown.part1CorrectCount / 24) * 100);
+        const p2Acc = Math.round((breakdown.part2CorrectItems / 16) * 100);
+        const totalAcc = Math.round((breakdown.totalCorrectItems / breakdown.totalItems) * 100);
+
+        const overallLevel = classifyScoreLevel(score);
+        const p1Level = classifyPercentLevel(p1Acc);
+        const p2Level = classifyPercentLevel(p2Acc);
+        const totalAccLevel = classifyPercentLevel(totalAcc);
+
+        const sortedTopics = [...breakdown.topicStats]
+            .map(t => ({ ...t, pct: t.total > 0 ? Math.round((t.correct / t.total) * 100) : 0 }))
+            .sort((a, b) => b.pct - a.pct);
+
+        const strongestTopic = sortedTopics[0];
+        const weakestTopic = sortedTopics[sortedTopics.length - 1];
+
+        // 1. CHẨN ĐOÁN TƯ DUY RÕ RÀNG
+        let diagnosticNote = "";
+        let diagnosticBoxClass = "bg-blue-50/80 border-blue-200";
+
+        if (p1Level.code === 'yeu' && p2Level.code === 'yeu') {
+            diagnosticBoxClass = "bg-red-50/90 border-red-200";
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Mức Yếu cả 2 phần):</b> Hiện tại cả phần lí thuyết về chức năng các thiết bị mạng (Phần 1: <b class="text-red-600">${p1Acc}% — Yếu</b>) lẫn kĩ năng phân tích tình huống thiết kế, kết nối mạng thực tế (Phần 2: <b class="text-red-600">${p2Acc}% — Yếu</b>) của em đều đang ở mức <b>Yếu</b>. Em nên ôn chậm chức năng 5 thiết bị cốt lõi (Hub, Switch, WAP, Router, Modem) trước khi áp dụng vào các bài tình huống.`;
+        } else if (p1Level.code !== 'yeu' && p2Level.code === 'yeu') {
+            diagnosticBoxClass = "bg-amber-50/90 border-amber-200";
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Hổng kĩ năng vận dụng tình huống mạng):</b> Phần lí thuyết đơn lẻ của em đạt mức <b>${p1Level.label}</b> (Phần 1: <b>${p1Acc}%</b>), nhưng kĩ năng phân tích mô hình mạng thực tế ở Phần 2 đang ở mức <b class="text-red-600">Yếu (${p2Acc}%)</b>. Em cần luyện chọn đúng thiết bị cho từng bối cảnh (văn phòng 30 máy, mạng gia đình, trường học, xe khách) và rà kĩ điều kiện bảo mật Wi-Fi.`;
+        } else if (p1Level.code === 'yeu' && p2Level.code !== 'yeu') {
+            diagnosticBoxClass = "bg-amber-50/90 border-amber-200";
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Hổng kiến thức lí thuyết nền):</b> Em phân tích tình huống mạng ở Phần 2 đạt mức <b>${p2Level.label} (${p2Acc}%)</b>, nhưng Phần 1 lại đang ở mức <b class="text-red-600">Yếu (${p1Acc}%)</b>. Em cần hệ thống lại khái niệm định tuyến, điều chế/giải điều chế của Modem, cáp UTP/RJ45 và 4 bước kết nối Wi-Fi trong SGK để không mất điểm ở câu ngắn.`;
+        } else if (p1Level.code === 'xuat_sac' && p2Level.code === 'xuat_sac') {
+            diagnosticBoxClass = "bg-emerald-50/90 border-emerald-200";
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Xuất sắc đồng đều):</b> Em đạt mức <b class="text-emerald-700">Xuất sắc</b> ở cả lí thuyết (Phần 1: <b>${p1Acc}%</b>) lẫn phân tích tình huống triển khai thiết bị mạng thực tế (Phần 2: <b>${p2Acc}%</b>). Tư duy về hạ tầng mạng máy tính của em rất vững vàng!`;
+        } else if (p1Acc - p2Acc >= 15) {
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Lí thuyết tốt hơn tình huống thực tế):</b> Em nắm lí thuyết khá tốt (Phần 1: <b>${p1Acc}% — ${p1Level.label}</b>), cao hơn rõ rệt so với phân tích mô hình thực tế (Phần 2: <b>${p2Acc}% — ${p2Level.label}</b>). Hãy rà kĩ các câu bẫy về Hub vs Switch, không thể thay Router bằng Switch và mô hình mạng trường học ở Phần 2.`;
+        } else if (p2Acc - p1Acc >= 15) {
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Tình huống thực tế tốt hơn lí thuyết):</b> Khả năng đánh giá tình huống mạng của em nổi trội (Phần 2: <b>${p2Acc}% — ${p2Level.label}</b>), vượt trội hơn Phần 1 (<b>${p1Acc}% — ${p1Level.label}</b>). Xem nhanh phần tóm tắt SGK bên dưới sẽ giúp em kéo điểm Phần 1 lên rất nhanh.`;
+        } else if (p1Level.code === 'trung_binh' && p2Level.code === 'trung_binh') {
+            diagnosticBoxClass = "bg-amber-50/80 border-amber-200";
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Mức Trung bình ở cả 2 phần):</b> Cả Phần 1 (<b>${p1Acc}% — Trung bình</b>) và Phần 2 (<b>${p2Acc}% — Trung bình</b>) đều dừng ở mức cơ bản. Em đã nhận diện được một số thiết bị quen thuộc nhưng còn dễ nhầm vai trò giữa Switch, Router, WAP và Modem — hãy củng cố các chuyên đề dưới 71% để lên mức Khá giỏi.`;
+        } else {
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Tốt và cân đối):</b> Em nắm vững kiến thức ở mức tốt và khá đồng đều giữa lí thuyết (Phần 1: <b>${p1Acc}% — ${p1Level.label}</b>) và phân tích tình huống mạng thực tế (Phần 2: <b>${p2Acc}% — ${p2Level.label}</b>). Chỉ cần hoàn thiện thêm các chuyên đề dưới 90% để chạm mốc Xuất sắc.`;
+        }
+
+        if (breakdown.totalBlankItems >= 4) {
+            diagnosticNote += `<br><span class="inline-block mt-2 text-red-700 font-bold">⏰ Lưu ý: Em còn bỏ trống ${breakdown.totalBlankItems}/${breakdown.totalItems} câu/ý nên điểm số bị kéo xuống đáng kể. Lần sau hãy đọc kĩ và hoàn thành hết các câu nhé!</span>`;
+        }
+
+        // 2. LỜI KHUYÊN CHÂN THÀNH + LỘ TRÌNH PHÙ HỢP TỪNG NHÓM HỌC SINH THEO BÀI 3
+        let adviceTitle = "";
+        let adviceBoxClass = "";
+        let adviceBodyHtml = "";
+
+        if (overallLevel.code === 'yeu') {
+            adviceTitle = `❤️ Lời nhắn chân thành & Động lực dành cho ${studentName} (Mức Yếu — ${score.toFixed(2)}đ):`;
+            adviceBoxClass = "bg-gradient-to-br from-rose-50 via-amber-50 to-orange-50 border-red-200";
+            adviceBodyHtml = `
+                <p class="mb-3">Kết quả <b>${score.toFixed(2)} điểm (Xếp loại Yếu)</b> lần này chỉ là bước kiểm tra để thấy mình đang nhầm thiết bị nào — <b>đừng nản lòng nhé ${studentName}!</b> Bài 3 chỉ xoay quanh đúng 5 thiết bị mạng rất quen thuộc, chỉ cần thuộc từ khoá chức năng của từng thiết bị là em sẽ kéo điểm lên rất nhanh.</p>
+                <div class="bg-white/90 border border-red-200 rounded-xl p-3.5 sm:p-4 space-y-2">
+                    <div class="font-black text-red-700 text-sm sm:text-base uppercase">🌱 3 bước nhỏ giúp em lấy lại gốc Bài 3 ngay hôm nay:</div>
+                    <ul class="list-disc pl-5 space-y-1.5 text-slate-800">
+                        <li><b>Bước 1 — Nhớ 5 từ khoá cho 5 thiết bị:</b> <b>Hub</b> (phát tán mọi cổng → dễ xung đột); <b>Switch</b> (tạo kênh riêng → tránh xung đột); <b>WAP</b> (phát sóng Wi-Fi nối vào LAN); <b>Router</b> (định tuyến nối các LAN/Internet qua cổng WAN); <b>Modem</b> (đổi tín hiệu số ↔ tương tự/quang/di động).</li>
+                        <li><b>Bước 2 — Nhớ nhanh kết nối thực hành:</b> Có dây dùng cáp <code class="code-inline">UTP</code> + đầu <code class="code-inline">RJ45</code>; không dây chọn <code class="code-inline">SSID</code> + mật khẩu (nếu có ổ khoá).</li>
+                        <li><b>Bước 3 — Xem lại bài &amp; làm lại lần 2:</b> Bấm <b>"Xem lại bài &amp; Giải thích"</b> để đọc kĩ các câu sai ở mảng yếu nhất (<b>${weakestTopic.name} — ${weakestTopic.pct}%</b>), rồi thử làm lại 1 lượt để nâng điểm ngay nhé!</li>
+                    </ul>
+                </div>
+            `;
+        } else if (overallLevel.code === 'trung_binh') {
+            adviceTitle = `📘 Lời khuyên củng cố dành cho ${studentName} (Mức Trung bình — ${score.toFixed(2)}đ):`;
+            adviceBoxClass = "bg-gradient-to-br from-amber-50 to-orange-50 border-amber-300";
+            adviceBodyHtml = `
+                <p class="mb-3"><b>${studentName}</b> đạt <b>${score.toFixed(2)} điểm (Xếp loại Trung bình)</b> — em đã nhận diện được các thiết bị mạng cơ bản của Bài 3! Đây là nền tảng tốt để em bứt phá lên mức <b>Khá giỏi (trên 7.0)</b>.</p>
+                <div class="bg-white/90 border border-amber-200 rounded-xl p-3.5 sm:p-4 space-y-1.5">
+                    <div class="font-black text-amber-800 text-sm sm:text-base uppercase">🎯 Điểm cần tập trung để vượt mốc 7.0:</div>
+                    <ul class="list-disc pl-5 space-y-1.5 text-slate-800">
+                        <li>Ưu tiên củng cố chuyên đề còn thấp nhất: <b>${weakestTopic.name} (${weakestTopic.pct}%)</b>.</li>
+                        <li>Phân biệt thật rạch ròi 3 cặp hay nhầm: <b>Switch</b> (chỉ nối trong 1 LAN) vs <b>Router</b> (nối nhiều LAN/Internet); <b>Router</b> (định tuyến) vs <b>Modem</b> (chuyển đổi tín hiệu); <b>mạng gia đình</b> (Router Wi-Fi) vs <b>xe khách</b> (Modem GSM tích hợp Router Wi-Fi).</li>
+                        <li>Mở <b>"Xem lại bài &amp; Giải thích"</b>, rà lại 4 câu tình huống ở Phần 2 rồi thử làm lại để chắc điểm Khá giỏi nhé!</li>
+                    </ul>
+                </div>
+            `;
+        } else if (overallLevel.code === 'kha_gioi') {
+            adviceTitle = `🎯 Lời khuyên bứt phá dành cho ${studentName} (Mức Khá giỏi — ${score.toFixed(2)}đ):`;
+            adviceBoxClass = "bg-gradient-to-br from-blue-50 to-indigo-50 border-blue-300";
+            adviceBodyHtml = `
+                <p class="mb-3">Làm rất tốt, <b>${studentName}</b>! Với <b>${score.toFixed(2)} điểm (Xếp loại Khá giỏi)</b>, em đã làm chủ phần lớn kiến thức về thiết bị mạng và kết nối thực hành, nổi bật nhất là chuyên đề <b>"${strongestTopic.name}" (${strongestTopic.pct}%)</b>.</p>
+                <div class="bg-white/90 border border-blue-200 rounded-xl p-3.5 sm:p-4 space-y-1.5">
+                    <div class="font-black text-blue-800 text-sm sm:text-base uppercase">⚡ Bí quyết chạm mốc Xuất sắc (9.0 – 10):</div>
+                    <ul class="list-disc pl-5 space-y-1.5 text-slate-800">
+                        <li>Rà soát nhanh các lỗi nhỏ ở chuyên đề thấp điểm nhất: <b>${weakestTopic.name} (${weakestTopic.pct}%)</b>.</li>
+                        <li>Nhớ kĩ 3 lí do phòng thực hành chọn cáp mạng: <i>ổn định/băng thông lớn – mật độ cao tránh nghẽn – máy đặt cố định tối ưu chi phí/hiệu năng</i>.</li>
+                        <li>Quan sát trực tiếp thiết bị Router Wi-Fi tại nhà và hệ thống Switch/WAP tại trường để gắn lí thuyết với phần cứng thật (cổng WAN, cổng LAN RJ45, cáp quang).</li>
+                    </ul>
+                </div>
+            `;
+        } else {
+            adviceTitle = `🌟 Chúc mừng & Định hướng phát triển cho ${studentName} (Mức Xuất sắc — ${score.toFixed(2)}đ):`;
+            adviceBoxClass = "bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 border-emerald-300";
+            adviceBodyHtml = `
+                <p class="mb-3">Tuyệt vời, <b>${studentName}</b>! Em đạt <b>${score.toFixed(2)} điểm (Xếp loại Xuất sắc)</b> — nắm cực kì chắc chắn nguyên lí hoạt động của Hub, Switch, WAP, Router, Modem cùng khả năng vận dụng xuất sắc vào các mô hình mạng thực tế (nổi bật nhất là <b>"${strongestTopic.name}" — ${strongestTopic.pct}%</b>).</p>
+                <div class="bg-white/90 border border-emerald-200 rounded-xl p-3.5 sm:p-4 space-y-2">
+                    <div class="font-black text-emerald-800 text-sm sm:text-base uppercase">🚀 Hướng phát triển nâng cao từ Bài 3:</div>
+                    <ul class="list-disc pl-5 space-y-1.5 text-slate-800">
+                        <li><b>Khám phá sâu hơn tầng mạng (MAC &amp; IP):</b> Tìm hiểu cách Switch sử dụng bảng địa chỉ vật lí (MAC) để thiết lập kênh truyền riêng, còn Router sử dụng bảng định tuyến địa chỉ IP để chuyển gói tin qua Internet.</li>
+                        <li><b>Tìm hiểu chuẩn kết nối mới:</b> Khám phá các chuẩn Wi-Fi thế hệ mới (Wi-Fi 6/6E/7), công nghệ mạng lưới <i>Mesh Wi-Fi</i> phủ sóng toàn nhà nhiều tầng và chuẩn cáp mạng <code class="code-inline">Cat5e / Cat6</code>.</li>
+                        <li><b>Sẵn sàng cho Bài 4 (Giao thức mạng):</b> Với nền tảng phần cứng vững chắc này, em sẽ dễ dàng nắm bắt cách các thiết bị trao đổi dữ liệu qua bộ giao thức TCP/IP ở bài tiếp theo!</li>
+                    </ul>
+                </div>
+            `;
+        }
+
+        // 3. THANH MỨC ĐỘ TỪNG CHUYÊN ĐỀ
+        const topicBarsHtml = breakdown.topicStats.map(t => {
+            const pct = t.total > 0 ? Math.round((t.correct / t.total) * 100) : 0;
+            const lv = classifyPercentLevel(pct);
+
+            return `
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">
+                        <span class="font-extrabold text-slate-800 text-base sm:text-lg">${t.name}</span>
+                        <span class="text-sm sm:text-base font-black ${lv.textClass}">${t.correct}/${t.total} đúng (${pct}%)</span>
+                    </div>
+                    <div class="text-xs sm:text-sm font-medium text-slate-500 mb-2">${t.focus}</div>
+                    <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                        <div class="${lv.barClass} h-full rounded-full" style="width: ${pct}%"></div>
+                    </div>
+                    ${formatTopicMistakesHTML(t)}
+                </div>
+            `;
+        }).join('');
+
+        // 4. Ý CHÍNH CẦN ÔN TẬP
+        const needReviewTopics = [...breakdown.topicStats]
+            .map(t => ({ ...t, pct: t.total > 0 ? Math.round((t.correct / t.total) * 100) : 0 }))
+            .filter(t => t.pct < 90)
+            .sort((a, b) => a.pct - b.pct);
+
+        let studyCardsHtml = '';
+        if (needReviewTopics.length === 0) {
+            studyCardsHtml = `
+                <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4">
+                    <div class="font-black text-emerald-800 text-base sm:text-lg mb-2">🌟 Em đạt từ 90% trở lên ở tất cả 4 chuyên đề Bài 3!</div>
+                    <ul class="space-y-2 text-base sm:text-lg text-slate-800 font-medium leading-relaxed list-disc pl-5">
+                        <li>Em đã làm chủ hoàn toàn kiến thức nền SGK Bài 3: cơ chế hoạt động của Hub, Switch, WAP, Router, Modem, thực hành kết nối mạng có dây/không dây và thiết kế mô hình mạng thực tế.</li>
+                        <li>Hãy áp dụng ngay <b>Hướng phát triển nâng cao</b> ở khung phía dưới để khám phá sâu hơn về hạ tầng mạng hiện đại nhé!</li>
+                    </ul>
+                </div>
+            `;
+        } else {
+            studyCardsHtml = needReviewTopics.map((t, idx) => {
+                const lv = classifyPercentLevel(t.pct);
+                const bulletsHtml = TOPIC_META[t.key].bullets
+                    .map(b => `<li class="leading-relaxed">${b}</li>`)
+                    .join('');
+                return `
+                    <div class="bg-slate-50/90 border border-indigo-100 rounded-2xl p-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-full bg-indigo-600 text-white text-sm font-black flex items-center justify-center flex-shrink-0">${idx + 1}</span>
+                                <h5 class="font-black text-indigo-800 text-base sm:text-lg">${t.name}</h5>
+                            </div>
+                            <span class="px-2.5 py-0.5 rounded-full border text-xs sm:text-sm font-extrabold ${lv.pillClass}">${t.pct}%</span>
+                        </div>
+                        <ul class="space-y-2 text-base sm:text-lg text-slate-800 font-medium list-disc pl-6">
+                            ${bulletsHtml}
+                        </ul>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        const p2MiniBadges = breakdown.part2ClusterDetails.map(d => {
+            const cls = d.correct === 4 ? 'bg-emerald-50 border-emerald-300 text-emerald-700'
+                      : (d.correct === 3 ? 'bg-blue-50 border-blue-200 text-blue-700'
+                      : (d.correct === 2 ? 'bg-amber-50 border-amber-300 text-amber-800' : 'bg-red-50 border-red-200 text-red-700'));
+            return `<span class="px-3 py-1.5 rounded-lg border text-sm sm:text-base font-extrabold ${cls}">Câu ${d.num}: ${d.correct}/4 ý (+${d.pts}đ)</span>`;
+        }).join('');
+
+        return `
+            <div class="mt-6 rounded-2xl sm:rounded-3xl border-2 border-indigo-200 bg-gradient-to-br from-indigo-50/90 via-white to-blue-50/90 p-4 sm:p-6 shadow-md text-left">
+                <div class="flex flex-wrap items-center justify-between gap-2.5 pb-4 border-b-2 border-indigo-100 mb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white flex items-center justify-center text-2xl shadow flex-shrink-0">🤖</div>
+                        <div>
+                            <h4 class="text-lg sm:text-2xl font-black text-indigo-800 uppercase tracking-wide leading-tight">AI Phân Tích Khoa Học &amp; Lộ Trình Học</h4>
+                            <p class="text-sm sm:text-base font-semibold text-slate-500">Đánh giá chi tiết kết quả &amp; định hướng ôn tập Bài 3</p>
+                        </div>
+                    </div>
+                    <span class="px-3.5 py-1.5 rounded-full border-2 font-black text-sm sm:text-base ${overallLevel.badgeClass}">${overallLevel.badgeText}</span>
+                </div>
+
+                <!-- 1. Tóm tắt số câu đúng + Xếp loại từng phần -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-sm font-extrabold text-slate-600 uppercase">Phần 1 (1 lựa chọn)</span>
+                            <span class="px-2 py-0.5 rounded-md border text-xs font-black ${p1Level.pillClass}">${p1Level.label}</span>
+                        </div>
+                        <div class="text-2xl font-black text-slate-800 mt-1.5">${breakdown.part1CorrectCount} / 24 <span class="text-base font-extrabold ${p1Level.textClass}">(${p1Acc}%)</span></div>
+                        <div class="text-sm font-semibold text-slate-500 mt-1">Sai: ${breakdown.part1WrongCount} • Trống: ${breakdown.part1BlankCount}</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-sm font-extrabold text-slate-600 uppercase">Phần 2 (Đúng / Sai)</span>
+                            <span class="px-2 py-0.5 rounded-md border text-xs font-black ${p2Level.pillClass}">${p2Level.label}</span>
+                        </div>
+                        <div class="text-2xl font-black text-slate-800 mt-1.5">${breakdown.part2CorrectItems} / 16 <span class="text-base font-extrabold ${p2Level.textClass}">(${p2Acc}%)</span></div>
+                        <div class="text-sm font-semibold text-slate-500 mt-1">Sai: ${breakdown.part2WrongItems} • Trống: ${breakdown.part2BlankItems}</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-sm font-extrabold text-slate-600 uppercase">Tổng độ chính xác</span>
+                            <span class="px-2 py-0.5 rounded-md border text-xs font-black ${totalAccLevel.pillClass}">${totalAccLevel.label}</span>
+                        </div>
+                        <div class="text-2xl font-black text-slate-800 mt-1.5">${breakdown.totalCorrectItems} / ${breakdown.totalItems} <span class="text-base font-extrabold ${totalAccLevel.textClass}">(${totalAcc}%)</span></div>
+                        <div class="text-sm font-semibold text-slate-500 mt-1">Điểm: <b class="${overallLevel.textClass}">${breakdown.total.toFixed(2)} / 10 (${overallLevel.label})</b></div>
+                    </div>
+                </div>
+
+                <!-- Chẩn đoán năng lực -->
+                <div class="mb-5 border-2 rounded-2xl p-4 text-base sm:text-lg text-slate-800 font-medium leading-relaxed ${diagnosticBoxClass}">
+                    ${diagnosticNote}
+                </div>
+
+                <!-- Chi tiết Phần 2 -->
+                <div class="mb-5 bg-white p-4 rounded-2xl border border-indigo-100">
+                    <div class="text-base sm:text-lg font-extrabold text-indigo-700 uppercase mb-2.5">📌 Chi tiết Phần 2 (Đúng / Sai tình huống thiết bị mạng):</div>
+                    <div class="flex flex-wrap gap-2">${p2MiniBadges}</div>
+                </div>
+
+                <!-- 2. Phân tích từng chuyên đề -->
+                <div class="mb-5">
+                    <div class="text-base sm:text-lg font-black text-slate-700 uppercase tracking-wide mb-3">📊 Mức độ nắm vững theo từng chuyên đề:</div>
+                    <div class="space-y-3">${topicBarsHtml}</div>
+                </div>
+
+                <!-- 3. Ý chính cần ôn tập -->
+                <div class="mb-5 bg-white p-4 sm:p-5 rounded-2xl border-2 border-indigo-100 shadow-sm">
+                    <div class="text-base sm:text-lg font-black text-indigo-700 uppercase tracking-wide mb-3.5">📚 Ý chính cần ôn tập (Tóm tắt SGK Bài 3):</div>
+                    <div class="space-y-3.5">${studyCardsHtml}</div>
+                </div>
+
+                <!-- 4. Lời khuyên chân thành & Định hướng phát triển -->
+                <div class="border-2 rounded-2xl p-4 sm:p-5 ${adviceBoxClass}">
+                    <div class="text-base sm:text-lg font-black text-slate-800 uppercase tracking-wide mb-2.5">${adviceTitle}</div>
+                    <div class="text-base sm:text-lg text-slate-800 font-medium leading-relaxed">${adviceBodyHtml}</div>
+                </div>
+            </div>
+        `;
+    }
+
+    // XÁC NHẬN TRƯỚC KHI NỘP BÀI
+    window.requestSubmitQuiz = function() {
+        if (!isQuizStarted) return;
+        const answered = getAnsweredCount();
+        const total = getTotalScoreItems();
+        if (answered < total) {
+            const modal = document.getElementById('confirm-submit-modal');
+            const txt = document.getElementById('confirm-submit-text');
+            if (txt) {
+                txt.innerHTML = `Em mới trả lời <b>${answered}/${total} ý</b> (còn <span class="text-red-600 font-black">${total - answered} ý</span> chưa chọn). Em có chắc chắn muốn nộp bài ngay bây giờ không?`;
+            }
+            if (modal) modal.classList.remove('hidden');
+        } else {
+            window.submitQuiz();
+        }
+    };
+
+    window.closeConfirmSubmitModal = function() {
+        const modal = document.getElementById('confirm-submit-modal');
+        if (modal) modal.classList.add('hidden');
+    };
+
+    window.confirmAndSubmitQuiz = function() {
+        window.closeConfirmSubmitModal();
+        window.submitQuiz();
+    };
+
+    // NỘP BÀI SIÊU NHANH (ĐỒNG BỘ NGẦM LÊN CLOUDFLARE D1 QUA WORKER)
+    window.submitQuiz = function() {
+        if (!isQuizStarted) return;
+        isQuizStarted = false;
+        quizEndTime = new Date();
+        clearInterval(timerInterval);
+        document.body.style.overflow = '';
+        window.closeConfirmSubmitModal();
+
+        const result = calculateScoreBreakdown(currentQuestions, userAnswers);
+        const scoreStr = result.total.toFixed(2);
+
+        const recordId = 'sub_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
+        const recordPayload = {
+            hoTen: currentStudent.hoTen,
+            lop: currentStudent.lop,
+            maDe: currentStudent.maDe,
+            tenDe: currentStudent.tenDe,
+            diem: result.total,
+            diemP1: result.part1Score,
+            diemP2: result.part2Score,
+            soCauDungP1: result.part1CorrectCount,
+            soYDungP2: result.part2CorrectItems,
+            thoiGian: new Date().toISOString(),
+            deviceId: deviceId,
+            answers: JSON.parse(JSON.stringify(userAnswers))
+        };
+        const recordWithId = { ...recordPayload, id: recordId };
+
+        lastSubmittedId = recordId;
+        saveLocalScore(recordWithId);
+        allScores = mergeScoreLists(allScores, [recordWithId]);
+
+        window.showModalResult(scoreStr, result);
+
+        pushRemoteScoreFast(recordId, recordPayload, 6000)
+            .then(() => {
+                fetchRemoteScoresFast(5000)
+                    .then(remoteList => { allScores = mergeScoreLists(remoteList, getLocalScores()); })
+                    .catch(() => {});
+            })
+            .catch((err) => {
+                console.warn("Đồng bộ Cloudflare D1 chưa thành công:", err);
+            });
+    };
+
+    window.showModalResult = function(score, breakdown) {
+        showSection('result');
+        const aiHtml = buildAIAnalysisHTML(currentStudent.hoTen, breakdown);
+        const lv = classifyScoreLevel(breakdown.total);
+        const contentEl = document.getElementById('result-content');
+        if(contentEl) contentEl.innerHTML = `
+        <div class="flex items-center justify-between mb-4">
+            <button type="button" onclick="window.goHome()" class="px-3.5 py-2 bg-gray-100 text-gray-700 rounded-xl font-bold shadow-sm border border-gray-200 text-sm flex items-center gap-1.5">🏠 Trang chủ</button>
+            <span class="text-xs font-extrabold text-slate-400 uppercase">${currentStudent.tenDe}</span>
+        </div>
+        <div class="text-center">
+            <div class="text-5xl sm:text-6xl mb-2">${breakdown.total >= 5 ? '🎉' : '💪'}</div>
+            <h3 class="text-2xl sm:text-3xl font-black ${breakdown.total >= 5 ? 'text-emerald-600' : 'text-red-600'} mb-1">Hoàn thành bài kiểm tra!</h3>
+            <p class="text-gray-600 mb-4 mt-1">
+                <span class="font-extrabold text-blue-700 text-lg sm:text-xl uppercase tracking-wider">${currentStudent.hoTen} - Lớp ${currentStudent.lop}</span>
+            </p>
+        </div>
+        <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl sm:rounded-3xl p-5 sm:p-6 mb-5 shadow-inner text-center">
+            <div class="text-xs sm:text-sm text-blue-600 font-extrabold mb-1 uppercase tracking-widest">TỔNG ĐIỂM CỦA EM</div>
+            <div class="text-5xl sm:text-6xl font-black ${lv.textClass} drop-shadow-sm">${score} <span class="text-2xl text-gray-400">/ 10</span></div>
+            <div class="mt-2">
+                <span class="inline-block px-4 py-1 rounded-full border-2 font-black text-sm sm:text-base ${lv.badgeClass}">Xếp loại: ${lv.badgeText}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 mt-4 max-w-md mx-auto">
+                <div class="bg-white rounded-2xl p-3 border border-blue-100 shadow-sm">
+                    <div class="text-xs font-bold text-gray-500 uppercase">Phần 1 (24 câu)</div>
+                    <div class="text-lg font-black text-blue-600">${breakdown.part1Score} điểm</div>
+                    <div class="text-xs sm:text-sm text-gray-500 font-semibold">Đúng ${breakdown.part1CorrectCount}/24 câu</div>
+                </div>
+                <div class="bg-white rounded-2xl p-3 border border-purple-100 shadow-sm">
+                    <div class="text-xs font-bold text-gray-500 uppercase">Phần 2 (Đúng/Sai)</div>
+                    <div class="text-lg font-black text-indigo-600">${breakdown.part2Score} điểm</div>
+                    <div class="text-xs sm:text-sm text-gray-500 font-semibold">Đúng ${breakdown.part2CorrectItems}/16 ý</div>
+                </div>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button type="button" onclick="window.reviewCurrentQuiz()" class="w-full py-3.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl font-extrabold shadow-md text-base sm:text-lg">👀 Xem lại bài &amp; Giải thích</button>
+            <button type="button" onclick="window.viewScoresAction()" class="w-full py-3.5 bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-xl font-extrabold shadow-md text-base sm:text-lg">🏆 Xem Bảng xếp hạng</button>
+        </div>
+        ${aiHtml}`;
+    };
+
+    // XEM LẠI BÀI VỪA LÀM
+    window.reviewCurrentQuiz = function() {
+        reviewReturnTarget = 'result';
+        const breakdown = calculateScoreBreakdown(currentQuestions, userAnswers);
+        renderReviewPage({
+            hoTen: currentStudent.hoTen,
+            lop: currentStudent.lop,
+            diem: breakdown.total,
+            diemP1: breakdown.part1Score,
+            diemP2: breakdown.part2Score,
+            thoiGian: new Date().toISOString()
+        }, currentQuestions, userAnswers);
+    };
+
+    // XEM LẠI BÀI TỪ BẢNG XẾP HẠNG
+    window.reviewFromLeaderboard = function(recordId) {
+        const rec = allScores.find(item => item.id === recordId);
+        if (!rec) return;
+        reviewReturnTarget = 'scores';
+        const qBank = testBanks[rec.maDe] || testBanks.bai3;
+        const ansMap = rec.answers || {};
+        const breakdown = calculateScoreBreakdown(qBank, ansMap);
+        renderReviewPage({
+            hoTen: rec.hoTen,
+            lop: rec.lop,
+            diem: rec.diem,
+            diemP1: rec.diemP1 !== undefined ? rec.diemP1 : breakdown.part1Score,
+            diemP2: rec.diemP2 !== undefined ? rec.diemP2 : breakdown.part2Score,
+            thoiGian: rec.thoiGian,
+            ngayThiText: rec.ngayThiText
+        }, qBank, ansMap);
+    };
+
+    window.backFromReview = function() {
+        if (reviewReturnTarget === 'scores') showSection('scores');
+        else showSection('result');
+    };
+
+    // RENDER TRANG XEM LẠI
+    function renderReviewPage(studentMeta, questionsList, answersMap) {
+        showSection('review');
+        const backBtn = document.getElementById('review-back-btn');
+        if (backBtn) {
+            backBtn.innerText = (reviewReturnTarget === 'scores') ? "🔙 Quay lại BXH" : "🔙 Quay lại";
+        }
+
+        const banner = document.getElementById('review-summary-banner');
+        if (banner) {
+            const dateStr = studentMeta.thoiGian
+                ? new Date(studentMeta.thoiGian).toLocaleDateString('vi-VN')
+                : (studentMeta.ngayThiText || '--/--/----');
+            banner.innerHTML = `
+                <div class="bg-gradient-to-r from-indigo-50 via-blue-50 to-purple-50 border-2 border-indigo-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 shadow-sm">
+                    <div>
+                        <div class="text-xs font-extrabold text-indigo-500 uppercase tracking-wider">Bài làm của học sinh</div>
+                        <div class="text-lg sm:text-xl font-black text-slate-800 mt-0.5">${studentMeta.hoTen} <span class="text-blue-600">- Lớp ${studentMeta.lop}</span></div>
+                        <div class="text-xs sm:text-sm font-bold text-slate-500 mt-1">Ngày thi: ${dateStr}</div>
+                    </div>
+                    <div class="grid grid-cols-2 sm:flex items-center gap-2.5">
+                        <div class="bg-white px-4 py-2 rounded-xl border border-indigo-200 text-center shadow-sm">
+                            <div class="text-[11px] font-bold text-gray-500 uppercase">Tổng điểm</div>
+                            <div class="text-2xl font-black text-red-600">${Number(studentMeta.diem).toFixed(2)}</div>
+                        </div>
+                        <div class="bg-white px-3 py-2 rounded-xl border border-blue-200 text-center shadow-sm">
+                            <div class="text-[11px] font-bold text-gray-500 uppercase">Phần 1 / Phần 2</div>
+                            <div class="text-sm font-black text-blue-700 mt-1">${studentMeta.diemP1}đ / ${studentMeta.diemP2}đ</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        const container = document.getElementById('review-content');
+        if (!container) return;
+
+        const part1Questions = questionsList.filter(q => q.type === 'single');
+        const part2Questions = questionsList.filter(q => q.type === 'tf_cluster');
+
+        let html = '';
+
+        // ===== HEADER PHẦN 1 =====
+        html += `
+            <div class="flex items-center gap-3 p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-md">
+                <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center font-black text-xl flex-shrink-0">I</div>
+                <div>
+                    <h3 class="text-base sm:text-xl font-black uppercase tracking-wide">PHẦN 1. TRẮC NGHIỆM MỘT LỰA CHỌN</h3>
+                    <p class="text-xs sm:text-sm text-blue-100 font-semibold">Gồm 24 câu hỏi — Mỗi câu đúng được 0.25 điểm</p>
+                </div>
+            </div>
+        `;
+
+        part1Questions.forEach((q) => {
+            let uAns = answersMap[q.id];
+            let isCorrect = uAns === q.correct;
+            let borderColor = isCorrect ? 'border-emerald-300 bg-emerald-50/70' : 'border-red-300 bg-red-50/70';
+            let statusText = '';
+            let statusClass = '';
+
+            if (uAns === undefined) {
+                statusText = '⚠️ Chưa làm';
+                statusClass = 'text-orange-600 bg-orange-50 border-orange-300';
+                borderColor = 'border-orange-300 bg-orange-50/70';
+            } else if (isCorrect) {
+                statusText = '✅ Chính xác (+0.25đ)';
+                statusClass = 'text-emerald-700 bg-emerald-100 border-emerald-300';
+            } else {
+                statusText = '❌ Làm sai';
+                statusClass = 'text-red-700 bg-red-100 border-red-300';
+            }
+
+            html += `<div class="p-4 sm:p-6 border-2 rounded-2xl shadow-sm ${borderColor} relative mt-4 text-left">`;
+            html += `<div class="inline-block sm:absolute sm:-top-4 sm:right-4 mb-2.5 sm:mb-0 px-3 py-1 rounded-full border-2 ${statusClass} font-bold text-xs sm:text-sm shadow-sm">${statusText}</div>`;
+            html += `<div class="font-bold text-base sm:text-xl text-slate-800 mb-3.5 leading-relaxed safe-text">${q.question}</div>`;
+            html += `<div class="space-y-2">`;
+
+            q.options.forEach((opt, i) => {
+                let optBg = ''; let iconHtml = ''; let textStyle = 'font-medium';
+                if (q.correct === i) {
+                    optBg = 'bg-emerald-100 text-emerald-900 border-emerald-400 border-2 shadow-sm';
+                    iconHtml = '<div class="text-lg ml-auto pl-2 flex-shrink-0">✅</div>';
+                    textStyle = 'font-bold';
+                } else if (uAns === i && !isCorrect) {
+                    optBg = 'bg-red-50 text-red-900 border-red-300 border-2 opacity-85';
+                    iconHtml = '<div class="text-lg ml-auto pl-2 flex-shrink-0">❌</div>';
+                    textStyle = 'font-bold line-through decoration-red-500 decoration-2';
+                } else {
+                    optBg = 'bg-white text-slate-700 border border-slate-200';
+                }
+
+                let letterBg = (q.correct === i) ? 'bg-emerald-200 text-emerald-800' :
+                               ((uAns === i && !isCorrect) ? 'bg-red-200 text-red-800' : 'bg-slate-100');
+
+                html += `<div class="p-3 rounded-xl ${optBg} flex items-start sm:items-center gap-2.5">
+                            <div class="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-lg ${letterBg} text-xs sm:text-sm font-black shadow-sm flex-shrink-0 mt-0.5 sm:mt-0">${String.fromCharCode(65 + i)}</div>
+                            <div class="${textStyle} flex-1 safe-text text-left text-base sm:text-lg leading-snug">${opt}</div>
+                            ${iconHtml}
+                        </div>`;
+            });
+            html += `</div>`;
+            if (q.explanation) {
+                html += `<div class="mt-4 pt-3.5 border-t-2 border-gray-200/80"><p class="text-base sm:text-lg font-black uppercase tracking-wider text-blue-700 mb-1.5">💡 Giải thích:</p><p class="text-slate-800 font-medium text-lg sm:text-xl leading-relaxed safe-text">${q.explanation}</p></div>`;
+            }
+            html += `</div>`;
+        });
+
+        // ===== HEADER PHẦN 2 =====
+        html += `
+            <div class="my-8 border-t-4 border-dashed border-purple-300 pt-7">
+                <div class="flex items-center gap-3 p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md">
+                    <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center font-black text-xl flex-shrink-0">II</div>
+                    <div>
+                        <h3 class="text-base sm:text-xl font-black uppercase tracking-wide">PHẦN 2. PHẦN TRẢ LỜI ĐÚNG SAI</h3>
+                        <p class="text-xs sm:text-sm text-indigo-100 font-semibold">4 câu tình huống thực tế về thiết bị mạng — 1 ý: 0.1đ | 2 ý: 0.25đ | 3 ý: 0.5đ | 4 ý: 1.0đ</p>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        part2Questions.forEach((q) => {
+            let correctSubCount = 0;
+            q.items.forEach(it => {
+                if (answersMap[q.id + '_' + it.id] === it.correct) correctSubCount++;
+            });
+            let subPts = 0;
+            if (correctSubCount === 1) subPts = 0.1;
+            else if (correctSubCount === 2) subPts = 0.25;
+            else if (correctSubCount === 3) subPts = 0.5;
+            else if (correctSubCount === 4) subPts = 1.0;
+
+            html += `<div class="p-3.5 sm:p-6 border-2 border-indigo-300 bg-indigo-50/70 rounded-2xl shadow-sm mb-5 text-left">`;
+            html += `<div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-600 text-white">Câu hỏi Đúng / Sai</span>
+                        <span class="text-xs sm:text-sm font-black px-3 py-1 rounded-full bg-white border-2 border-indigo-200 text-indigo-700">Đúng ${correctSubCount}/4 ý (+${subPts}đ)</span>
+                     </div>`;
+            html += `<div class="font-bold text-base sm:text-xl text-indigo-950 mb-4 leading-relaxed safe-text">${q.context}</div>`;
+            html += `<div class="space-y-3.5">`;
+
+            q.items.forEach(item => {
+                let uAns = answersMap[q.id + '_' + item.id];
+                let isCorrect = uAns === item.correct;
+                let ansText = item.correct ? 'ĐÚNG' : 'SAI';
+                let statusText = '';
+                let statusColor = '';
+
+                if (uAns === undefined) {
+                    statusText = '⚠️ Chưa làm';
+                    statusColor = 'text-orange-600 border-orange-200 bg-orange-50';
+                } else if (isCorrect) {
+                    statusText = '✅ Chính xác';
+                    statusColor = 'text-emerald-700 border-emerald-200 bg-emerald-50';
+                } else {
+                    statusText = '❌ Làm sai';
+                    statusColor = 'text-red-700 border-red-200 bg-red-50';
+                }
+
+                html += `<div class="p-3.5 sm:p-5 bg-white border-2 border-indigo-100 rounded-xl shadow-sm">
+                    <div class="font-bold text-gray-800 safe-text mb-3 text-base sm:text-lg leading-relaxed">${item.text}</div>
+                    <div class="flex flex-wrap items-center justify-between border-b border-gray-100 pb-3 gap-2">
+                        <span class="text-sm sm:text-base font-bold text-gray-500">Đã chọn: <span class="${uAns === undefined ? 'text-gray-400' : (isCorrect ? 'text-emerald-600' : 'text-red-500 line-through decoration-2')} font-black uppercase">${uAns === undefined ? 'Chưa trả lời' : (uAns ? 'ĐÚNG' : 'SAI')}</span></span>
+                        <span class="font-black text-sm sm:text-base text-emerald-700 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-200">ĐÁP ÁN: ${ansText}</span>
+                        <span class="font-bold text-sm sm:text-base ${statusColor} px-3 py-1 rounded-lg border text-center">${statusText}</span>
+                    </div>
+                    <div class="mt-3 text-base sm:text-lg text-slate-800 font-medium leading-relaxed safe-text"><span class="text-indigo-700 font-extrabold uppercase">Giải thích:</span> ${item.expl}</div>
+                </div>`;
+            });
+            html += `</div></div>`;
+        });
+
+        container.innerHTML = html;
+        window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    /*================================================================================================
+      BẢNG XẾP HẠNG 1 DÒNG CHUẨN NHƯ MÁY TÍNH (VUỐT NGANG MƯỢT TRÊN ĐIỆN THOẠI)
+    =================================================================================================*/
+    function getVietnameseGivenName(fullName) {
+        if (!fullName) return '';
+        const parts = fullName.trim().split(/\s+/);
+        return parts[parts.length - 1] || '';
+    }
+
+    function compareByClassAndName(a, b) {
+        const classCmp = (a.lop || '').localeCompare(b.lop || '', 'vi', { numeric: true, sensitivity: 'base' });
+        if (classCmp !== 0) return classCmp;
+        const givenA = getVietnameseGivenName(a.hoTen);
+        const givenB = getVietnameseGivenName(b.hoTen);
+        const givenCmp = givenA.localeCompare(givenB, 'vi', { sensitivity: 'base' });
+        if (givenCmp !== 0) return givenCmp;
+        return (a.hoTen || '').localeCompare(b.hoTen || '', 'vi', { sensitivity: 'base' });
+    }
+
+    window.renderScores = function() {
+        const tbody = document.getElementById('scores-tbody');
+        const noScore = document.getElementById('no-scores');
+        const studentCard = document.getElementById('leaderboard-student-card');
+
+        if (!tbody) return;
+
+        const sortedList = [...allScores].sort((a, b) => {
+            if (b.diem !== a.diem) return b.diem - a.diem;
+            return compareByClassAndName(a, b);
+        });
+
+        const rankMap = {};
+        let currentRank = 0;
+        let prevScore = null;
+        sortedList.forEach((item, index) => {
+            if (prevScore === null || item.diem < prevScore) {
+                currentRank = index + 1;
+                prevScore = item.diem;
+            }
+            rankMap[item.id] = currentRank;
+        });
+
+        if (studentCard) {
+            let myRecord = null;
+            if (lastSubmittedId) {
+                myRecord = sortedList.find(s => s.id === lastSubmittedId);
+            }
+            if (!myRecord) {
+                const myRecords = sortedList.filter(s => s.deviceId === deviceId);
+                if (myRecords.length > 0) myRecord = myRecords[0];
+            }
+
+            const totalStudents = sortedList.length;
+            if (myRecord) {
+                studentCard.innerHTML = `
+                    <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-pink-50 via-rose-50 to-orange-50 border-2 border-pink-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+                        <div>
+                            <div class="text-xs font-extrabold text-pink-600 uppercase tracking-wider">👤 Học sinh thi</div>
+                            <div class="text-lg sm:text-2xl font-black text-slate-800 mt-0.5 leading-snug break-words">${myRecord.hoTen} <span class="text-blue-600 whitespace-nowrap">(${myRecord.lop})</span></div>
+                            <div class="text-sm sm:text-base font-bold text-slate-600 mt-1.5">
+                                Điểm: <span class="text-emerald-600 font-black text-base sm:text-lg">${Number(myRecord.diem).toFixed(2)}</span>
+                                <span class="mx-2 text-slate-300">|</span>
+                                Hạng: <span class="text-red-600 font-black text-base sm:text-lg">${rankMap[myRecord.id]} / ${totalStudents}</span>
+                            </div>
+                        </div>
+                        <button type="button" onclick="window.reviewFromLeaderboard('${myRecord.id}')" class="w-full sm:w-auto px-5 py-3 bg-indigo-600 hover:bg-indigo-700 text-white text-sm sm:text-base font-extrabold rounded-xl shadow-md flex-shrink-0">👀 Xem lại</button>
+                    </div>
+                `;
+            } else {
+                studentCard.innerHTML = '';
+            }
+        }
+
+        if (sortedList.length === 0) {
+            tbody.innerHTML = '';
+            if (noScore) noScore.classList.remove('hidden');
+            return;
+        }
+        if (noScore) noScore.classList.add('hidden');
+
+        tbody.innerHTML = sortedList.map((s, idx) => {
+            const isMine = (s.id === lastSubmittedId) || (s.deviceId === deviceId);
+            const dateDisplay = s.thoiGian
+                ? new Date(s.thoiGian).toLocaleDateString('vi-VN')
+                : (s.ngayThiText || '--/--/----');
+
+            return `
+            <tr class="${isMine ? 'my-score-row' : 'hover:bg-slate-50'} transition-colors border-b border-slate-100">
+                <td class="px-3 sm:px-4 py-3 sm:py-3.5 text-center font-black text-slate-600">${idx + 1}</td>
+                <td class="px-3 sm:px-4 py-3 sm:py-3.5 text-center font-black text-blue-600">${s.lop}</td>
+                <td class="px-3 sm:px-4 py-3 sm:py-3.5 font-extrabold text-slate-800">${s.hoTen} ${isMine ? '<span class="ml-1.5 bg-pink-500 text-white text-[11px] px-2 py-0.5 rounded-md">Em</span>' : ''}</td>
+                <td class="px-3 sm:px-4 py-3 sm:py-3.5 text-center"><span class="font-black text-base sm:text-lg ${s.diem >= 5 ? 'text-emerald-600' : 'text-red-600'}">${Number(s.diem).toFixed(2)}</span></td>
+                <td class="px-3 sm:px-4 py-3 sm:py-3.5 text-center text-sm text-slate-500 font-bold">${dateDisplay}</td>
+                <td class="px-3 sm:px-4 py-3 sm:py-3.5 text-center">
+                    <button type="button" onclick="window.reviewFromLeaderboard('${s.id}')" class="px-3 sm:px-3.5 py-1.5 bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200 rounded-lg font-extrabold text-xs sm:text-sm shadow-sm">👀 Xem lại</button>
+                </td>
+            </tr>`;
+        }).join('');
+    };
+
+    function showSection(id) {
+        ['login', 'quiz', 'scores', 'result', 'review'].forEach(s => {
+            const el = document.getElementById(s + '-section');
+            if(el) el.classList.add('hidden');
+        });
+        const tgt = document.getElementById(id + '-section');
+        if(tgt) tgt.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    function startTimer(seconds) {
+        clearInterval(timerInterval);
+        const display = document.getElementById('timer');
+        if(!display) return;
+        let remaining = seconds;
+        const m0 = Math.floor(remaining / 60).toString().padStart(2, '0');
+        const s0 = (remaining % 60).toString().padStart(2, '0');
+        display.innerText = `${m0}:${s0}`;
+        timerInterval = setInterval(() => {
+            remaining--;
+            const m = Math.floor(remaining / 60).toString().padStart(2, '0');
+            const s = (remaining % 60).toString().padStart(2, '0');
+            display.innerText = `${m}:${s}`;
+            if (remaining <= 0) window.submitQuiz();
+        }, 1000);
+    }
+
+    try {
+        if (!localStorage.getItem('deviceId')) localStorage.setItem('deviceId', 'dev_' + Math.random().toString(36).substr(2) + Date.now());
+        deviceId = localStorage.getItem('deviceId');
+    } catch (e) { deviceId = 'dev_temp_' + Math.random().toString(36).substr(2); }
+
+    function clearLoginFields() {
+        const h = document.getElementById('hoTen');
+        const l = document.getElementById('lop');
+        if (h) h.value = '';
+        if (l) l.value = '';
+    }
+    window.addEventListener('DOMContentLoaded', clearLoginFields);
+    window.addEventListener('pageshow', clearLoginFields);
+    setTimeout(clearLoginFields, 150);
+
+    prefetchScoresInBackground();
+  </script>
+  <script src="/ictspark-ai-helper.js"></script>
+ </body>
+
+
+
+</html>
