@@ -1,0 +1,2488 @@
+<!doctype html>
+<html lang="vi">
+ <head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#2563eb">
+  <title>40 Câu Trắc Nghiệm Python Ôn Thi Tốt Nghiệp THPT | ICT Spark</title>
+  <meta name="robots" content="index, follow">
+  <meta name="description" content="Bộ 40 câu trắc nghiệm đoạn chương trình Python chuẩn đề thi Tốt nghiệp THPT môn Tin học (Truy vết, List &amp; Str, Hàm &amp; Phạm vi biến, Điền khuyết, Kiểm thử &amp; Gỡ lỗi) có chấm điểm tự động và AI phân tích.">
+  <link rel="canonical" href="https://ictspark.io.vn/baihoc/luyen_tap_python_thpt.html">
+
+  <!-- Hiển thị đẹp khi gửi link qua Zalo, Facebook cho học sinh -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="40 Câu Trắc Nghiệm Python Ôn Thi Tốt Nghiệp THPT | ICT Spark">
+  <meta property="og:description" content="Bộ 40 câu trắc nghiệm 1 lựa chọn về đoạn chương trình Python bám sát đề thi Tốt nghiệp THPT môn Tin học, có giải thích chi tiết và AI phân tích.">
+  <meta property="og:url" content="https://ictspark.io.vn/baihoc/luyen_tap_python_thpt.html">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CXMQ1SFHQS"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-CXMQ1SFHQS');
+    gtag('config', 'G-NSJCVSL9RM');
+    gtag('config', 'G-HE4GXY8B53');
+
+    setInterval(function() {
+      if (!document.hidden) {
+        gtag('event', 'keep_alive', {
+          'event_category': 'Engagement',
+          'event_label': 'Học sinh đang thực hành 40 câu Python THPT',
+          'non_interaction': false
+        });
+      }
+    }, 30000);
+  </script>
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      -webkit-overflow-scrolling: touch;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background: #eef2ff;
+    }
+
+    @media (min-width: 640px) {
+      body {
+        background: linear-gradient(135deg, #3b82f6 0%, #6366f1 50%, #ec4899 100%);
+        background-attachment: fixed;
+      }
+    }
+
+    /* Chống tự động phóng to trên Safari iOS khi bấm ô nhập liệu */
+    input, select, textarea {
+      font-size: 16px !important;
+    }
+
+    #app {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: clip;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .glass-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+    }
+    @media (min-width: 640px) {
+      .glass-card {
+        background: rgba(255, 255, 255, 0.98);
+        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+      }
+    }
+
+    .option-label {
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+      border-color: #e2e8f0;
+      min-height: 56px;
+      user-select: none;
+    }
+    @media (hover: hover) {
+      .option-label:not(.disabled-option):hover {
+        background-color: #f0fdfa;
+        border-color: #38bdf8;
+      }
+      .btn-tf:not(:disabled):hover {
+        background-color: #f3f4f6;
+      }
+    }
+
+    input[type="radio"].de-radio:checked + .de-label {
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      border-color: #0ea5e9;
+      box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.25);
+    }
+    input[type="radio"].de-radio:checked + .de-label .de-icon {
+      background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+      color: white;
+    }
+
+    input[type="radio"].single-radio:checked + .option-label {
+      background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
+      color: white;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+    input[type="radio"].single-radio:checked + .option-label div:first-child {
+      background-color: rgba(255,255,255,0.25);
+      border-color: transparent;
+      color: white;
+    }
+    input[type="radio"].single-radio:checked + .option-label div:last-child {
+      color: white;
+    }
+    input[type="radio"].single-radio:checked + .option-label .code-inline {
+      background-color: rgba(255,255,255,0.22);
+      color: #ffffff;
+      border-color: rgba(255,255,255,0.55);
+    }
+
+    .soft-appear {
+      animation: softAppear 0.16s ease-out;
+    }
+    @keyframes softAppear {
+      from { opacity: 0.45; }
+      to { opacity: 1; }
+    }
+
+    .my-score-row {
+      background: linear-gradient(to right, #fdf4ff, #ffffff) !important;
+      border-left: 4px solid #db2777 !important;
+      font-weight: 700 !important;
+      color: #9d174d !important;
+    }
+    .my-score-row td { padding-top: 14px; padding-bottom: 14px; }
+
+    button:active {
+      opacity: 0.9;
+    }
+
+    .disabled-option {
+      opacity: 0.92;
+      pointer-events: none !important;
+    }
+
+    #feedback-modal, #confirm-submit-modal { z-index: 9999; }
+    #feedback-modal-content { transition: opacity 0.16s ease, transform 0.16s ease; }
+
+    .btn-tf {
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+      border-width: 2px;
+      min-height: 48px;
+      user-select: none;
+    }
+    .btn-tf.selected {
+      background-color: #2563eb;
+      color: white;
+      border-color: #1d4ed8;
+    }
+    .btn-tf:not(.selected) {
+      background-color: white;
+      color: #4b5563;
+      border-color: #cbd5e1;
+    }
+    .btn-tf:disabled {
+      opacity: 0.9;
+      cursor: not-allowed;
+    }
+
+    .safe-text {
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    /* TẤT CẢ MÃ PYTHON: NỀN XANH NHẠT & CHỮ BLUE — GỌN GÀNG TRÊN ĐIỆN THOẠI */
+    .code-inline {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background-color: #e0f2fe;
+      color: #1d4ed8;
+      border: 1.5px solid #93c5fd;
+      border-radius: 7px;
+      padding: 1px 6px;
+      font-size: 0.92em;
+      font-weight: 700;
+      display: inline;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      line-height: 1.6;
+    }
+    .code-block {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background-color: #e0f2fe;
+      color: #0f172a;
+      border: 2px solid #93c5fd;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-top: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.7;
+      text-align: left;
+      max-width: 100%;
+      overflow-x: auto;
+      touch-action: pan-x pan-y;
+      white-space: pre;
+      box-shadow: inset 0 1px 3px rgba(29, 78, 216, 0.08);
+    }
+    .code-block .hl-punc { color: #0369a1; font-weight: 700; }
+    .code-block .hl-tag { color: #be123c; font-weight: 800; }
+    .code-block .hl-attr { color: #6d28d9; font-weight: 700; }
+    .code-block .hl-val { color: #166534; font-weight: 700; }
+    .code-block .hl-prop { color: #1d4ed8; font-weight: 800; }
+    .code-block .hl-cval { color: #c2410c; font-weight: 700; }
+    .code-block .hl-imp { color: #b45309; background-color: #fef3c7; padding: 0 6px; border-radius: 5px; font-weight: 900; border: 1px solid #f59e0b; }
+    .code-block .hl-comment { color: #64748b; font-weight: 700; user-select: none; }
+
+    .q-pill {
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+    .q-pill-current {
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.45);
+    }
+
+    /* Thanh trên ghim gọn, không chiếm chỗ nội dung */
+    .sticky-quiz-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: #ffffff;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .modal-bottom-safe {
+      padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .table-scroll-touch {
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y;
+    }
+  </style>
+ </head>
+
+
+
+
+ <body>
+ <div id="app" class="p-0 sm:p-4 md:p-8 pb-12 sm:pb-10">
+
+   <!-- TRANG ĐĂNG NHẬP -->
+   <div id="login-section" class="w-full max-w-md mx-auto flex flex-col justify-center flex-grow">
+    <div class="glass-card rounded-none sm:rounded-3xl p-5 sm:p-8 flex flex-col justify-center min-h-screen sm:min-h-0 border-t-8 border-blue-600 bg-white relative">
+     <div class="text-center mb-6">
+      <div class="flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-3.5 rounded-full border-4 border-yellow-400 bg-red-600 shadow-lg">
+          <span class="text-white font-black text-3xl sm:text-4xl tracking-tighter">HS</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-black text-red-600 mb-1.5 leading-tight">ÔN TẬP PYTHON THI TỐT NGHIỆP THPT</h1>
+      <p class="text-xs sm:text-sm font-bold text-blue-700">Chuyên đề đoạn chương trình Python — Môn Tin học</p>
+     </div>
+
+     <form id="login-form" autocomplete="off" onsubmit="event.preventDefault(); window.startQuizAction();" class="space-y-4">
+      <input type="text" name="fake_user_trap" tabindex="-1" aria-hidden="true" autocomplete="username" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;">
+
+      <div class="flex flex-col sm:flex-row gap-3.5">
+          <div class="w-full sm:flex-1">
+               <label for="hoTen" class="block text-sm font-bold text-gray-700 mb-1.5">Họ và tên học sinh</label>
+               <input type="text" id="hoTen" name="hs_hoten_nocache" maxlength="50" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all font-semibold" placeholder="VD: Nguyễn Văn An">
+          </div>
+          <div class="w-full sm:w-1/3">
+               <label for="lop" class="block text-sm font-bold text-gray-700 mb-1.5">Lớp</label>
+               <input type="text" id="lop" name="hs_lop_nocache" maxlength="10" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all font-semibold uppercase" placeholder="12A6">
+          </div>
+      </div>
+
+      <div class="pt-1 pb-1">
+        <label class="block text-sm font-bold text-red-600 mb-2">📚 Đề luyện tập áp dụng:</label>
+        <div class="grid grid-cols-1 gap-3">
+            <label class="cursor-pointer">
+                <input type="radio" name="chonDe" value="python40" class="hidden de-radio" checked>
+                <div class="de-label flex items-center p-3.5 sm:p-4 border-2 border-gray-200 rounded-2xl transition-all w-full bg-white shadow-sm">
+                    <div class="de-icon w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 text-white flex items-center justify-center font-black text-base sm:text-lg mr-3.5 shadow flex-shrink-0">PY</div>
+                    <div class="de-text text-gray-800 font-extrabold text-base sm:text-lg tracking-wide leading-snug">40 CÂU ĐOẠN CHƯƠNG TRÌNH PYTHON<br><span class="text-xs font-semibold text-gray-500">40 câu Trắc nghiệm 1 lựa chọn (0.25đ/câu) • 5 dạng chuẩn đề THPT • 50 phút</span></div>
+                </div>
+            </label>
+        </div>
+      </div>
+
+      <div id="login-error" class="hidden bg-red-100 border-2 border-red-300 text-red-700 font-bold text-sm p-3.5 rounded-xl text-center shadow-sm leading-snug"></div>
+
+      <button type="submit" id="start-btn" class="w-full py-4 mt-2 bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-extrabold rounded-2xl shadow-xl text-lg sm:text-xl tracking-wide"> 🚀 BẮT ĐẦU LÀM BÀI </button>
+     </form>
+
+     <div class="mt-5 text-center pb-4 sm:pb-0">
+         <button onclick="window.viewScoresAction()" id="view-scores-btn" type="button" class="text-red-600 font-extrabold hover:text-red-800 py-2 px-4 rounded-xl text-base sm:text-lg">🏆 Xem bảng xếp hạng</button>
+     </div>
+    </div>
+   </div>
+
+   <!-- PHẦN LÀM BÀI THI (CÂU HỎI VÀ NÚT ĐIỀU HƯỚNG GẮN LIỀN THÀNH MỘT KHỐI, CUỘN TỰ NHIÊN 100%) -->
+   <div id="quiz-section" class="w-full max-w-4xl mx-auto hidden">
+    <div class="glass-card rounded-none sm:rounded-3xl border-t-4 sm:border-t-8 border-blue-600 bg-white">
+
+     <!-- THANH TRÊN -->
+     <div class="sticky-quiz-header px-3.5 py-2.5 sm:px-8 sm:pt-6 sm:pb-4 sm:rounded-t-3xl">
+      <div class="flex items-center justify-between gap-2">
+       <div class="flex items-center gap-2.5 min-w-0">
+        <div class="flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-yellow-400 bg-red-600 shadow-sm flex-shrink-0">
+            <span class="text-white font-black text-base sm:text-xl tracking-tighter">HS</span>
+        </div>
+        <div class="min-w-0">
+         <h2 id="quiz-title" class="text-sm sm:text-2xl font-extrabold text-blue-700 truncate">40 Câu Trắc Nghiệm Python Ôn Thi THPT</h2>
+         <p id="student-info" class="text-xs sm:text-sm font-bold text-gray-500 uppercase truncate"></p>
+        </div>
+       </div>
+
+       <div class="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
+        <div class="bg-red-50 border border-red-200 px-2.5 py-1.5 rounded-xl flex items-center gap-1">
+            <span class="text-sm sm:text-base">⏰</span>
+            <span id="timer" class="text-sm sm:text-xl font-black text-red-600 font-mono">50:00</span>
+        </div>
+        <button type="button" onclick="window.requestSubmitQuiz()" class="px-3 sm:px-4 py-2 bg-gradient-to-r from-emerald-500 to-green-600 text-white font-black text-xs sm:text-sm rounded-xl shadow">✅ NỘP</button>
+       </div>
+      </div>
+
+      <!-- Thanh tiến độ + Nút chọn câu -->
+      <div class="mt-2.5 flex items-center justify-between gap-2">
+        <div class="flex-1 bg-slate-100 h-2.5 rounded-full overflow-hidden">
+            <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-blue-500 to-emerald-500 rounded-full transition-all duration-200" style="width: 0%"></div>
+        </div>
+        <span id="progress-text" class="text-xs sm:text-sm font-black text-blue-700 whitespace-nowrap">0/40 câu</span>
+        <button type="button" onclick="window.toggleQuestionMap()" id="toggle-map-btn" class="px-2.5 py-1 rounded-lg bg-blue-50 border border-blue-200 text-xs font-extrabold text-blue-700 whitespace-nowrap">📌 Chọn câu ▾</button>
+      </div>
+
+      <!-- Bảng chuyển câu nhanh -->
+      <div id="question-map-wrapper" class="hidden mt-2.5 pt-2.5 border-t border-slate-100 max-h-40 overflow-y-auto">
+        <div id="question-map" class="flex flex-wrap gap-1.5"></div>
+      </div>
+     </div>
+
+     <!-- NỘI DUNG CÂU HỎI + NÚT CÂU TRƯỚC / TIẾP THEO GẮN CHẶT NGAY BÊN DƯỚI -->
+     <div class="p-4 sm:p-8 pb-8 sm:pb-8">
+      <div id="question-container" class="w-full max-w-full"></div>
+      <div id="network-error" class="hidden bg-red-100 text-red-700 p-4 rounded-xl mt-4 text-center font-bold text-sm border-2 border-red-300 shadow-sm"></div>
+
+      <!-- THANH ĐIỀU HƯỚNG GẮN LIỀN NGAY DƯỚI ĐÁP ÁN CUỐI -->
+      <div id="nav-buttons" class="mt-6 pt-5 border-t-2 border-slate-100 flex gap-2.5 sm:gap-4">
+        <button type="button" id="prev-btn" onclick="window.prevQuestion()" class="flex-1 py-3.5 sm:py-4 bg-slate-500 text-white font-extrabold text-base sm:text-xl rounded-2xl shadow hidden">⬅ Câu trước</button>
+        <button type="button" id="next-btn" onclick="window.nextQuestion()" class="flex-1 py-3.5 sm:py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-extrabold text-base sm:text-xl rounded-2xl shadow">Tiếp theo ➔</button>
+        <button type="button" id="submit-btn" onclick="window.requestSubmitQuiz()" class="flex-1 py-3.5 sm:py-4 bg-gradient-to-r from-green-500 to-emerald-600 text-white font-extrabold text-base sm:text-xl rounded-2xl shadow hidden">✅ NỘP BÀI NGAY</button>
+      </div>
+     </div>
+
+    </div>
+   </div>
+
+   <!-- POPUP XÁC NHẬN NỘP BÀI -->
+   <div id="confirm-submit-modal" class="fixed inset-0 hidden flex items-center justify-center bg-black/65 p-4">
+       <div class="bg-white border-4 border-emerald-400 rounded-3xl w-full max-w-md shadow-2xl p-6 text-center">
+           <div class="text-5xl mb-3">📝</div>
+           <h3 class="text-xl sm:text-2xl font-black text-slate-800 mb-2">Xác nhận nộp bài</h3>
+           <p id="confirm-submit-text" class="text-slate-600 font-semibold text-base sm:text-lg mb-6 leading-relaxed"></p>
+           <div class="flex gap-3">
+               <button type="button" onclick="window.closeConfirmSubmitModal()" class="flex-1 py-3.5 bg-gray-100 text-gray-700 font-extrabold rounded-xl border border-gray-300 text-sm sm:text-base">Làm tiếp</button>
+               <button type="button" onclick="window.confirmAndSubmitQuiz()" class="flex-1 py-3.5 bg-gradient-to-r from-emerald-500 to-green-600 text-white font-extrabold rounded-xl shadow-md text-sm sm:text-base">✅ Nộp ngay</button>
+           </div>
+       </div>
+   </div>
+
+   <!-- POPUP GIẢI THÍCH TỨC THÌ (GẮN CHẶT NÚT ĐÃ HIỂU & TIẾP TỤC VÀO CÙNG MỘT KHỐI LIỀN MẠCH) -->
+   <div id="feedback-modal" class="fixed inset-0 hidden overflow-y-auto overscroll-contain bg-black/65 p-3 sm:p-5 z-50" style="-webkit-overflow-scrolling: touch;">
+       <div class="min-h-full flex items-center justify-center py-2">
+           <div class="bg-blue-50 border-4 border-blue-400 rounded-3xl w-full max-w-3xl shadow-2xl transform translate-y-4 opacity-0 p-4 sm:p-7 modal-bottom-safe" id="feedback-modal-content">
+               <div id="feedback-header" class="text-center mb-4"></div>
+               <div id="feedback-body" class="text-black font-extrabold text-base sm:text-lg leading-relaxed text-left"></div>
+               <div class="mt-5 pt-4 border-t-2 border-blue-200/80">
+                   <button type="button" onclick="window.closeFeedbackModal()" class="w-full py-3.5 sm:py-4 bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-black text-base sm:text-xl rounded-2xl shadow-lg uppercase tracking-wider">Đã hiểu &amp; Tiếp tục ➔</button>
+               </div>
+           </div>
+       </div>
+   </div>
+
+   <!-- TRANG KẾT QUẢ + AI PHÂN TÍCH -->
+   <div id="result-section" class="w-full max-w-4xl mx-auto hidden">
+    <div class="glass-card rounded-none sm:rounded-3xl p-4 sm:p-8 border-t-8 border-green-500 bg-white relative" id="result-content"></div>
+   </div>
+
+   <!-- TRANG XEM LẠI BÀI LÀM -->
+   <div id="review-section" class="w-full max-w-4xl mx-auto hidden">
+    <div class="glass-card rounded-none sm:rounded-3xl p-4 sm:p-8 border-t-8 border-indigo-600 bg-white relative">
+     <div class="flex flex-wrap items-center justify-between mb-5 pb-4 border-b-2 border-gray-100 gap-2.5">
+      <div class="flex gap-2">
+          <button type="button" onclick="window.goHome()" class="px-3.5 py-2.5 bg-gray-100 text-gray-700 rounded-xl font-bold shadow-sm border border-gray-200 flex items-center gap-1.5 text-sm">🏠 Trang chủ</button>
+          <button type="button" onclick="window.backFromReview()" id="review-back-btn" class="px-3.5 py-2.5 bg-indigo-50 text-indigo-700 rounded-xl font-bold shadow-sm border border-indigo-200 text-sm">🔙 Quay lại</button>
+      </div>
+      <h2 class="text-lg sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">👀 Xem Lại Bài Làm</h2>
+     </div>
+
+     <div id="review-summary-banner" class="mb-5"></div>
+     <div id="review-content" class="space-y-5 w-full max-w-full pb-6"></div>
+    </div>
+   </div>
+
+   <!-- TRANG BẢNG XẾP HẠNG (1 DÒNG CHUẨN NHƯ MÁY TÍNH, VUỐT NGANG MƯỢT TRÊN ĐIỆN THOẠI) -->
+   <div id="scores-section" class="w-full max-w-5xl mx-auto hidden">
+    <div class="glass-card rounded-none sm:rounded-3xl p-4 sm:p-8 border-t-8 border-orange-500 bg-white w-full max-w-full relative">
+
+     <div class="mb-4 sm:mb-5 flex flex-wrap items-center justify-between gap-3 border-b-2 border-gray-100 pb-4">
+      <div class="flex items-center gap-2">
+          <button type="button" onclick="window.goHome()" class="px-3.5 py-2.5 bg-gray-100 text-gray-700 rounded-xl font-bold shadow-sm border border-gray-200 flex items-center gap-1.5 text-sm sm:text-base">🏠 Trang chủ</button>
+          <span id="scores-sync-indicator" class="hidden text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1.5 rounded-full border border-blue-200">🔄 Đang đồng bộ...</span>
+      </div>
+      <h2 class="text-xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-red-600">🏆 Bảng xếp hạng</h2>
+     </div>
+
+     <div id="leaderboard-student-card" class="mb-4 sm:mb-5"></div>
+
+     <div class="sm:hidden text-xs font-bold text-slate-400 text-right mb-1.5">← Vuốt ngang bảng để xem đầy đủ →</div>
+     <div class="overflow-x-auto table-scroll-touch rounded-xl border border-slate-200 shadow-inner bg-white/60 w-full">
+      <table class="w-full text-sm sm:text-base whitespace-nowrap min-w-max">
+       <thead class="bg-gradient-to-r from-orange-500 to-red-500 text-white">
+        <tr>
+         <th class="px-3 sm:px-4 py-3.5 sm:py-4 text-center font-extrabold">STT</th>
+         <th class="px-3 sm:px-4 py-3.5 sm:py-4 text-center font-extrabold">Lớp</th>
+         <th class="px-3 sm:px-4 py-3.5 sm:py-4 text-left font-extrabold">Họ và tên</th>
+         <th class="px-3 sm:px-4 py-3.5 sm:py-4 text-center font-extrabold">Điểm</th>
+         <th class="px-3 sm:px-4 py-3.5 sm:py-4 text-center font-extrabold">Ngày thi</th>
+         <th class="px-3 sm:px-4 py-3.5 sm:py-4 text-center font-extrabold">Xem lại bài</th>
+        </tr>
+       </thead>
+       <tbody id="scores-tbody" class="bg-white/90 divide-y divide-gray-100"></tbody>
+      </table>
+     </div>
+
+     <div id="no-scores" class="text-center py-12 hidden text-gray-500 font-bold text-lg">Chưa có dữ liệu nộp bài 🥲</div>
+    </div>
+   </div>
+
+ </div>
+
+  <script>
+    // CẤU HÌNH KẾT NỐI CLOUDFLARE D1 QUA WORKER (BẢO MẬT, TỰ ĐỘNG TÁCH DỮ LIỆU THEO TỪNG FILE BÀI HỌC)
+    const WORKER_D1_URL = "https://api-diem-thi.thithpttin12.workers.dev";
+    function getAutoD1QuizKey() {
+        let path = decodeURIComponent(window.location.pathname || "");
+        path = path.replace(/^\/+|\/+$/g, "").replace(/\.html?$/i, "");
+        if (path && path !== "index") {
+            return path.replace(/[^a-zA-Z0-9_-]+/g, "_");
+        }
+        return "baihoc_luyen_tap_python_thpt";
+    }
+    const D1_QUIZ_KEY = getAutoD1QuizKey();
+    const LOCAL_STORAGE_KEY = "local_bxh_" + D1_QUIZ_KEY;
+    const CACHE_STORAGE_KEY = "cached_bxh_" + D1_QUIZ_KEY;
+
+    let currentIdx = 0;
+    let reviewReturnTarget = 'result';
+    let isMapOpen = false;
+    let isQuizStarted = false;
+
+    /*================================================================================================
+      Ý CHÍNH KHOA HỌC CHUYÊN ĐỀ LẬP TRÌNH PYTHON THI TỐT NGHIỆP THPT — PHỤC VỤ AI PHÂN TÍCH ÔN TẬP
+    =================================================================================================*/
+    const TOPIC_META = {
+    "truy_vet": {
+        "name": "Dạng 1: Truy vết kết quả đoạn chương trình (Rẽ nhánh & Vòng lặp)",
+        "focus": "Nắm vững phép toán //, %, **, thứ tự thực thi if – elif – else, bước nhảy range(), vòng lặp while, break và continue.",
+        "bullets": [
+            "<b>Phép toán số học Python:</b> Chia nguyên <code class=\"code-inline\">//</code>, chia dư <code class=\"code-inline\">%</code> (dùng tách chữ số cuối <code class=\"code-inline\">n % 10</code> và bỏ chữ số cuối <code class=\"code-inline\">n // 10</code>), lũy thừa <code class=\"code-inline\">**</code> có độ ưu tiên cao hơn nhân chia.",
+            "<b>Rẽ nhánh &amp; Vòng lặp <code class=\"code-inline\">for</code>:</b> Trong chuỗi <code class=\"code-inline\">if – elif – else</code>, chỉ nhánh đúng <b>đầu tiên</b> được thực hiện. Hàm <code class=\"code-inline\">range(start, stop, step)</code> luôn dừng <b>trước</b> giá trị <code class=\"code-inline\">stop</code> (kể cả khi <code class=\"code-inline\">step</code> âm).",
+            "<b>Điều khiển vòng lặp:</b> <code class=\"code-inline\">break</code> thoát ngay khỏi vòng lặp chứa nó, còn <code class=\"code-inline\">continue</code> bỏ qua phần còn lại của lần lặp hiện tại để chuyển ngay sang vòng lặp kế tiếp."
+        ]
+    },
+    "list_str": {
+        "name": "Dạng 2: Xử lí Danh sách (list) & Xâu kí tự (str)",
+        "focus": "Thành thạo chỉ số âm/dương, cắt lát slice, phương thức insert/remove/append, split/join/find/replace và danh sách 2 chiều.",
+        "bullets": [
+            "<b>Thao tác trên <code class=\"code-inline\">list</code>:</b> Chỉ số bắt đầu từ <code class=\"code-inline\">0</code> (chỉ số âm <code class=\"code-inline\">-1</code> là phần tử cuối). <code class=\"code-inline\">insert(i, x)</code> chèn vào vị trí <code class=\"code-inline\">i</code>, <code class=\"code-inline\">remove(x)</code> xóa phần tử <code class=\"code-inline\">x</code> <b>đầu tiên</b>, <code class=\"code-inline\">del A[i]</code> xóa theo chỉ số.",
+            "<b>Xử lí xâu <code class=\"code-inline\">str</code>:</b> Xâu là kiểu <b>bất biến</b> (các phương thức như <code class=\"code-inline\">replace()</code> trả về xâu mới, không đổi xâu gốc). <code class=\"code-inline\">s.split()</code> không đối số tự bỏ toàn bộ khoảng trắng thừa; <code class=\"code-inline\">sep.join(ds)</code> ghép danh sách xâu.",
+            "<b>Cắt lát &amp; Danh sách 2 chiều:</b> <code class=\"code-inline\">s[a:b]</code> lấy từ chỉ số <code class=\"code-inline\">a</code> đến <code class=\"code-inline\">b - 1</code>; danh sách 2 chiều truy cập theo hàng – cột <code class=\"code-inline\">M[i][j]</code> (đường chéo chính là <code class=\"code-inline\">M[i][i]</code>)."
+        ]
+    },
+    "ham_phamvi": {
+        "name": "Dạng 3: Hàm (def), Tham số, return & Phạm vi biến",
+        "focus": "Phân biệt biến cục bộ và biến toàn cục (global), cơ chế truyền danh sách (mutable) và giá trị trả về của hàm (return / None).",
+        "bullets": [
+            "<b>Phạm vi biến:</b> Biến gán bên trong hàm mặc định là <b>biến cục bộ</b> (không làm đổi biến toàn cục cùng tên). Muốn sửa trực tiếp biến toàn cục bên trong hàm phải khai báo <code class=\"code-inline\">global ten_bien</code>.",
+            "<b>Giá trị trả về <code class=\"code-inline\">return</code>:</b> Khi gặp <code class=\"code-inline\">return</code>, hàm trả kết quả và thoát ngay. Nếu hàm không có lệnh <code class=\"code-inline\">return</code> (chỉ gọi <code class=\"code-inline\">print()</code>), giá trị trả về mặc định là <code class=\"code-inline\">None</code>.",
+            "<b>Truyền danh sách vào hàm:</b> Vì <code class=\"code-inline\">list</code> là kiểu <b>khả biến (mutable)</b>, việc sửa trực tiếp phần tử <code class=\"code-inline\">ds[i]</code> bên trong hàm sẽ làm thay đổi chính danh sách gốc bên ngoài."
+        ]
+    },
+    "dien_khuyet": {
+        "name": "Dạng 4: Điền khuyết câu lệnh hoàn thiện chương trình",
+        "focus": "Xác định đúng điều kiện biên vòng lặp, biểu thức chỉ số (i vs A[i]), phương thức chuẩn và phép gán đồng thời trong Python.",
+        "bullets": [
+            "<b>Phân biệt chỉ số và giá trị:</b> Lọc theo vị trí dùng chỉ số <code class=\"code-inline\">i</code> (VD: <code class=\"code-inline\">i % 2 == 1</code>), lọc theo giá trị dùng <code class=\"code-inline\">A[i]</code>. Phần tử đối xứng với <code class=\"code-inline\">s[i]</code> là <code class=\"code-inline\">s[n - 1 - i]</code>; từ cuối sau <code class=\"code-inline\">split()</code> là <code class=\"code-inline\">ds[-1]</code>.",
+            "<b>Điều kiện biên an toàn:</b> Khi so sánh cặp liền kề <code class=\"code-inline\">A[i]</code> và <code class=\"code-inline\">A[i + 1]</code>, vòng lặp chỉ chạy tới <code class=\"code-inline\">range(len(A) - 1)</code> để tránh vượt chỉ số. Tìm <code class=\"code-inline\">n</code> nhỏ nhất để <code class=\"code-inline\">s &gt;= M</code> phải dùng <code class=\"code-inline\">while s &lt; M:</code>.",
+            "<b>Thao tác cập nhật chuẩn:</b> Thêm vào cuối danh sách dùng <code class=\"code-inline\">B.append(x)</code>; cộng dồn dùng <code class=\"code-inline\">+=</code>; cập nhật dãy Fibonacci dùng phép gán đồng thời <code class=\"code-inline\">a, b = b, a + b</code>."
+        ]
+    },
+    "go_loi": {
+        "name": "Dạng 5: Kiểm thử, Gỡ lỗi (Debugging) & Xác định chức năng",
+        "focus": "Nhận diện lỗi cú pháp/ngoại lệ (SyntaxError, IndexError, TypeError, ZeroDivisionError), lỗi logic giá trị biên và đọc hiểu mục đích hàm.",
+        "bullets": [
+            "<b>4 loại lỗi thường gặp trong đề THPT:</b> <code class=\"code-inline\">SyntaxError</code> (nhầm <code class=\"code-inline\">=</code> với <code class=\"code-inline\">==</code>, thiếu dấu <code class=\"code-inline\">:</code>), <code class=\"code-inline\">IndexError</code> (chỉ số vượt <code class=\"code-inline\">len(A) - 1</code>), <code class=\"code-inline\">TypeError</code> (quên ép kiểu <code class=\"code-inline\">int()</code> cho <code class=\"code-inline\">input()</code>), <code class=\"code-inline\">ZeroDivisionError</code> (chia cho <code class=\"code-inline\">dem = 0</code>).",
+            "<b>Lỗi logic &amp; Kiểm thử biên:</b> Tìm giá trị lớn nhất/nhỏ nhất phải khởi tạo bằng <code class=\"code-inline\">A[0]</code> (không gán <code class=\"code-inline\">0</code> để tránh sai khi dãy toàn số âm). Trong vòng lặp <code class=\"code-inline\">while</code>, lệnh cập nhật biến đếm (<code class=\"code-inline\">i += 1</code>) phải đặt đúng mức thụt lề để tránh lặp vô hạn.",
+            "<b>Đọc hiểu chức năng hàm:</b> Kiểm tra kĩ kiểu dữ liệu trả về ở lệnh <code class=\"code-inline\">return</code> (trả về <b>từ</b> hay <b>độ dài</b>), và phân biệt dấu <code class=\"code-inline\">&gt;</code> (giữ vị trí xuất hiện đầu tiên) với <code class=\"code-inline\">&gt;=</code> (lấy vị trí xuất hiện cuối cùng)."
+        ]
+    }
+};
+
+    /*================================================================================================
+      NGÂN HÀNG 40 CÂU TRẮC NGHIỆM ĐOẠN CHƯƠNG TRÌNH PYTHON CHUẨN ĐỀ THI TỐT NGHIỆP THPT
+      (ĐÁP ÁN PHÂN BỐ ĐỀU 10A - 10B - 10C - 10D, KHÔNG TRỘN ĐỀ, 0.25 ĐIỂM/CÂU = 10 ĐIỂM)
+    =================================================================================================*/
+    const python40_data = [
+    {
+        "id": "py_1",
+        "num": 1,
+        "type": "single",
+        "topic": "truy_vet",
+        "question": "<div class=\"mb-2\">Câu 1. Cho đoạn chương trình Python sau. Khi thực hiện đoạn chương trình, kết quả hiển thị trên màn hình là gì?</div><pre class=\"code-block\">n <span class=\"hl-punc\">=</span> <span class=\"hl-cval\">2475</span>\ns <span class=\"hl-punc\">=</span> <span class=\"hl-cval\">0</span>\n<span class=\"hl-prop\">while</span> n <span class=\"hl-punc\">&gt;</span> <span class=\"hl-cval\">0</span><span class=\"hl-punc\">:</span>\n    d <span class=\"hl-punc\">=</span> n <span class=\"hl-punc\">%</span> <span class=\"hl-cval\">10</span>\n    <span class=\"hl-prop\">if</span> d <span class=\"hl-punc\">%</span> <span class=\"hl-cval\">2</span> <span class=\"hl-punc\">==</span> <span class=\"hl-cval\">1</span><span class=\"hl-punc\">:</span>\n        s <span class=\"hl-punc\">=</span> s <span class=\"hl-punc\">+</span> d\n    n <span class=\"hl-punc\">=</span> n <span class=\"hl-punc\">//</span> <span class=\"hl-cval\">10</span>\n<span class=\"hl-attr\">print</span><span class=\"hl-punc\">(</span>s<span class=\"hl-punc\">)</span></pre>",
+        "options": [
+            "<code class=\"code-inline\">18</code>",
+            "<code class=\"code-inline\">6</code>",
+            "<code class=\"code-inline\">12</code>",
+            "<code class=\"code-inline\">14</code>"
+        ],
+        "correct": 2,
+        "explanation": "Vòng lặp tách từng chữ số của <code class=\"code-inline\">2475</code> từ phải sang trái (<code class=\"code-inline\">5, 7, 4, 2</code>) và cộng các chữ số lẻ: <code class=\"code-inline\">5 + 7 = 12</code>."
+    },
+    {
+        "id": "py_2",
+        "num": 2,
+        "type": "single",
+        "topic": "truy_vet",
+        "question": "<div class=\"mb-2\">Câu 2. Cho đoạn chương trình Python sau. Giá trị của biến <code class=\"code-inline\">tong</code> được in ra màn hình là bao nhiêu?</div><pre class=\"code-block\">tong <span class=\"hl-punc\">=</span> <span class=\"hl-cval\">0</span>\n<span class=\"hl-prop\">for</span> i <span class=\"hl-prop\">in</span> <span class=\"hl-attr\">range</span><span class=\"hl-punc\">(</span><span class=\"hl-cval\">1</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">13</span><span class=\"hl-punc\">)</span><span class=\"hl-punc\">:</span>\n    <span class=\"hl-prop\">if</span> i <span class=\"hl-punc\">%</span> <span class=\"hl-cval\">4</span> <span class=\"hl-punc\">==</span> <span class=\"hl-cval\">0</span><span class=\"hl-punc\">:</span>\n        tong <span class=\"hl-punc\">+=</span> i\n    <span class=\"hl-prop\">elif</span> i <span class=\"hl-punc\">%</span> <span class=\"hl-cval\">3</span> <span class=\"hl-punc\">==</span> <span class=\"hl-cval\">0</span><span class=\"hl-punc\">:</span>\n        tong <span class=\"hl-punc\">+=</span> <span class=\"hl-cval\">1</span>\n<span class=\"hl-attr\">print</span><span class=\"hl-punc\">(</span>tong<span class=\"hl-punc\">)</span></pre>",
+        "options": [
+            "<code class=\"code-inline\">30</code>",
+            "<code class=\"code-inline\">28</code>",
+            "<code class=\"code-inline\">24</code>",
+            "<code class=\"code-inline\">27</code>"
+        ],
+        "correct": 3,
+        "explanation": "Các số chia hết cho <code class=\"code-inline\">4</code> trong <code class=\"code-inline\">1..12</code> là <code class=\"code-inline\">4, 8, 12</code> (cộng <code class=\"code-inline\">24</code>); các số không chia hết cho <code class=\"code-inline\">4</code> nhưng chia hết cho <code class=\"code-inline\">3</code> là <code class=\"code-inline\">3, 6, 9</code> (mỗi số cộng <code class=\"code-inline\">1</code>, tổng <code class=\"code-inline\">+3</code>; riêng <code class=\"code-inline\">12</code> đã vào nhánh <code class=\"code-inline\">if</code>). Tổng: <code class=\"code-inline\">24 + 3 = 27</code>."
+    },
+    {
+        "id": "py_3",
+        "num": 3,
+        "type": "single",
+        "topic": "truy_vet",
+        "question": "<div class=\"mb-2\">Câu 3. Khi thực hiện đoạn chương trình Python dưới đây, màn hình in ra kết quả nào?</div><pre class=\"code-block\">x <span class=\"hl-punc\">=</span> <span class=\"hl-cval\">1</span>\ndem <span class=\"hl-punc\">=</span> <span class=\"hl-cval\">0</span>\n<span class=\"hl-prop\">while</span> x <span class=\"hl-punc\">&lt;</span> <span class=\"hl-cval\">50</span><span class=\"hl-punc\">:</span>\n    x <span class=\"hl-punc\">=</span> x <span class=\"hl-punc\">*</span> <span class=\"hl-cval\">2</span> <span class=\"hl-punc\">+</span> <span class=\"hl-cval\">1</span>\n    dem <span class=\"hl-punc\">+=</span> <span class=\"hl-cval\">1</span>\n    <span class=\"hl-prop\">if</span> x <span class=\"hl-punc\">&gt;</span> <span class=\"hl-cval\">20</span><span class=\"hl-punc\">:</span>\n        <span class=\"hl-prop\">break</span>\n<span class=\"hl-attr\">print</span><span class=\"hl-punc\">(</span>x<span class=\"hl-punc\">,</span> dem<span class=\"hl-punc\">)</span></pre>",
+        "options": [
+            "<code class=\"code-inline\">31 4</code>",
+            "<code class=\"code-inline\">15 3</code>",
+            "<code class=\"code-inline\">63 5</code>",
+            "<code class=\"code-inline\">31 5</code>"
+        ],
+        "correct": 0,
+        "explanation": "Giá trị <code class=\"code-inline\">(x, dem)</code> qua từng vòng lặp: <code class=\"code-inline\">(3, 1) → (7, 2) → (15, 3) → (31, 4)</code>. Vì <code class=\"code-inline\">31 &gt; 20</code> nên gặp <code class=\"code-inline\">break</code> thoát ngay và in <code class=\"code-inline\">31 4</code>."
+    },
+    {
+        "id": "py_4",
+        "num": 4,
+        "type": "single",
+        "topic": "truy_vet",
+        "question": "<div class=\"mb-2\">Câu 4. Cho đoạn chương trình Python sau. Kết quả in ra của biến <code class=\"code-inline\">dem</code> là bao nhiêu?</div><pre class=\"code-block\">dem <span class=\"hl-punc\">=</span> <span class=\"hl-cval\">0</span>\n<span class=\"hl-prop\">for</span> i <span class=\"hl-prop\">in</span> <span class=\"hl-attr\">range</span><span class=\"hl-punc\">(</span><span class=\"hl-cval\">1</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">5</span><span class=\"hl-punc\">)</span><span class=\"hl-punc\">:</span>\n    <span class=\"hl-prop\">for</span> j <span class=\"hl-prop\">in</span> <span class=\"hl-attr\">range</span><span class=\"hl-punc\">(</span><span class=\"hl-cval\">1</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">5</span><span class=\"hl-punc\">)</span><span class=\"hl-punc\">:</span>\n        <span class=\"hl-prop\">if</span> i <span class=\"hl-punc\">==</span> j<span class=\"hl-punc\">:</span>\n            <span class=\"hl-prop\">continue</span>\n        <span class=\"hl-prop\">if</span> <span class=\"hl-punc\">(</span>i <span class=\"hl-punc\">+</span> j<span class=\"hl-punc\">)</span> <span class=\"hl-punc\">%</span> <span class=\"hl-cval\">3</span> <span class=\"hl-punc\">==</span> <span class=\"hl-cval\">0</span><span class=\"hl-punc\">:</span>\n            dem <span class=\"hl-punc\">+=</span> <span class=\"hl-cval\">1</span>\n<span class=\"hl-attr\">print</span><span class=\"hl-punc\">(</span>dem<span class=\"hl-punc\">)</span></pre>",
+        "options": [
+            "<code class=\"code-inline\">6</code>",
+            "<code class=\"code-inline\">4</code>",
+            "<code class=\"code-inline\">5</code>",
+            "<code class=\"code-inline\">2</code>"
+        ],
+        "correct": 1,
+        "explanation": "Các cặp <code class=\"code-inline\">(i, j)</code> với <code class=\"code-inline\">i ≠ j</code> trong <code class=\"code-inline\">1..4</code> có <code class=\"code-inline\">i + j</code> chia hết cho <code class=\"code-inline\">3</code> là: <code class=\"code-inline\">(1, 2), (2, 1), (2, 4), (4, 2)</code> → có <code class=\"code-inline\">4</code> cặp (cặp <code class=\"code-inline\">(3, 3)</code> bị bỏ qua bởi <code class=\"code-inline\">continue</code>)."
+    },
+    {
+        "id": "py_5",
+        "num": 5,
+        "type": "single",
+        "topic": "truy_vet",
+        "question": "<div class=\"mb-2\">Câu 5. Đoạn chương trình tính tiền điện theo bậc thang dưới đây in ra kết quả bao nhiêu?</div><pre class=\"code-block\">so_dien <span class=\"hl-punc\">=</span> <span class=\"hl-cval\">120</span>\n<span class=\"hl-prop\">if</span> so_dien <span class=\"hl-punc\">&lt;=</span> <span class=\"hl-cval\">50</span><span class=\"hl-punc\">:</span>\n    tien <span class=\"hl-punc\">=</span> so_dien <span class=\"hl-punc\">*</span> <span class=\"hl-cval\">1800</span>\n<span class=\"hl-prop\">elif</span> so_dien <span class=\"hl-punc\">&lt;=</span> <span class=\"hl-cval\">100</span><span class=\"hl-punc\">:</span>\n    tien <span class=\"hl-punc\">=</span> <span class=\"hl-cval\">50</span> <span class=\"hl-punc\">*</span> <span class=\"hl-cval\">1800</span> <span class=\"hl-punc\">+</span> <span class=\"hl-punc\">(</span>so_dien <span class=\"hl-punc\">-</span> <span class=\"hl-cval\">50</span><span class=\"hl-punc\">)</span> <span class=\"hl-punc\">*</span> <span class=\"hl-cval\">2000</span>\n<span class=\"hl-prop\">else</span><span class=\"hl-punc\">:</span>\n    tien <span class=\"hl-punc\">=</span> <span class=\"hl-cval\">50</span> <span class=\"hl-punc\">*</span> <span class=\"hl-cval\">1800</span> <span class=\"hl-punc\">+</span> <span class=\"hl-cval\">50</span> <span class=\"hl-punc\">*</span> <span class=\"hl-cval\">2000</span> <span class=\"hl-punc\">+</span> <span class=\"hl-punc\">(</span>so_dien <span class=\"hl-punc\">-</span> <span class=\"hl-cval\">100</span><span class=\"hl-punc\">)</span> <span class=\"hl-punc\">*</span> <span class=\"hl-cval\">2500</span>\n<span class=\"hl-attr\">print</span><span class=\"hl-punc\">(</span>tien<span class=\"hl-punc\">)</span></pre>",
+        "options": [
+            "<code class=\"code-inline\">216000</code>",
+            "<code class=\"code-inline\">240000</code>",
+            "<code class=\"code-inline\">230000</code>",
+            "<code class=\"code-inline\">300000</code>"
+        ],
+        "correct": 1,
+        "explanation": "Vì <code class=\"code-inline\">120 &gt; 100</code>, chương trình thực hiện nhánh <code class=\"code-inline\">else</code>: <code class=\"code-inline\">50 * 1800 + 50 * 2000 + 20 * 2500 = 90000 + 100000 + 50000 = 240000</code>."
+    },
+    {
+        "id": "py_6",
+        "num": 6,
+        "type": "single",
+        "topic": "truy_vet",
+        "question": "<div class=\"mb-2\">Câu 6. Cho đoạn chương trình Python sử dụng thuật toán trừ liên tiếp sau. Kết quả in ra là gì?</div><pre class=\"code-block\">a <span class=\"hl-punc\">=</span> <span class=\"hl-cval\">36</span>\nb <span class=\"hl-punc\">=</span> <span class=\"hl-cval\">24</span>\nbuoc <span class=\"hl-punc\">=</span> <span class=\"hl-cval\">0</span>\n<span class=\"hl-prop\">while</span> a <span class=\"hl-punc\">!=</span> b<span class=\"hl-punc\">:</span>\n    <span class=\"hl-prop\">if</span> a <span class=\"hl-punc\">&gt;</span> b<span class=\"hl-punc\">:</span>\n        a <span class=\"hl-punc\">=</span> a <span class=\"hl-punc\">-</span> b\n    <span class=\"hl-prop\">else</span><span class=\"hl-punc\">:</span>\n        b <span class=\"hl-punc\">=</span> b <span class=\"hl-punc\">-</span> a\n    buoc <span class=\"hl-punc\">+=</span> <span class=\"hl-cval\">1</span>\n<span class=\"hl-attr\">print</span><span class=\"hl-punc\">(</span>a<span class=\"hl-punc\">,</span> buoc<span class=\"hl-punc\">)</span></pre>",
+        "options": [
+            "<code class=\"code-inline\">12 3</code>",
+            "<code class=\"code-inline\">24 1</code>",
+            "<code class=\"code-inline\">6 3</code>",
+            "<code class=\"code-inline\">12 2</code>"
+        ],
+        "correct": 3,
+        "explanation": "Bước 1: <code class=\"code-inline\">a = 36 - 24 = 12, b = 24, buoc = 1</code>. Bước 2: <code class=\"code-inline\">b = 24 - 12 = 12, a = 12, buoc = 2</code>. Lúc này <code class=\"code-inline\">a == b</code> nên dừng và in <code class=\"code-inline\">12 2</code>."
+    },
+    {
+        "id": "py_7",
+        "num": 7,
+        "type": "single",
+        "topic": "truy_vet",
+        "question": "<div class=\"mb-2\">Câu 7. Đoạn chương trình Python sau in ra màn hình giá trị nào?</div><pre class=\"code-block\">n <span class=\"hl-punc\">=</span> <span class=\"hl-cval\">18</span>\nk <span class=\"hl-punc\">=</span> <span class=\"hl-cval\">0</span>\n<span class=\"hl-prop\">for</span> i <span class=\"hl-prop\">in</span> <span class=\"hl-attr\">range</span><span class=\"hl-punc\">(</span><span class=\"hl-cval\">1</span><span class=\"hl-punc\">,</span> n <span class=\"hl-punc\">+</span> <span class=\"hl-cval\">1</span><span class=\"hl-punc\">)</span><span class=\"hl-punc\">:</span>\n    <span class=\"hl-prop\">if</span> n <span class=\"hl-punc\">%</span> i <span class=\"hl-punc\">==</span> <span class=\"hl-cval\">0</span> <span class=\"hl-prop\">and</span> i <span class=\"hl-punc\">%</span> <span class=\"hl-cval\">2</span> <span class=\"hl-punc\">==</span> <span class=\"hl-cval\">0</span><span class=\"hl-punc\">:</span>\n        k <span class=\"hl-punc\">+=</span> <span class=\"hl-cval\">1</span>\n<span class=\"hl-attr\">print</span><span class=\"hl-punc\">(</span>k<span class=\"hl-punc\">)</span></pre>",
+        "options": [
+            "<code class=\"code-inline\">6</code>",
+            "<code class=\"code-inline\">4</code>",
+            "<code class=\"code-inline\">3</code>",
+            "<code class=\"code-inline\">2</code>"
+        ],
+        "correct": 2,
+        "explanation": "Các ước nguyên dương của <code class=\"code-inline\">18</code> là <code class=\"code-inline\">1, 2, 3, 6, 9, 18</code>; trong đó có <code class=\"code-inline\">3</code> ước chẵn là <code class=\"code-inline\">2, 6, 18</code>."
+    },
+    {
+        "id": "py_8",
+        "num": 8,
+        "type": "single",
+        "topic": "truy_vet",
+        "question": "<div class=\"mb-2\">Câu 8. Cho đoạn chương trình Python sau. Giá trị của biến <code class=\"code-inline\">s</code> sau khi chạy là bao nhiêu?</div><pre class=\"code-block\">s <span class=\"hl-punc\">=</span> <span class=\"hl-cval\">0</span>\n<span class=\"hl-prop\">for</span> i <span class=\"hl-prop\">in</span> <span class=\"hl-attr\">range</span><span class=\"hl-punc\">(</span><span class=\"hl-cval\">10</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">1</span><span class=\"hl-punc\">,</span> <span class=\"hl-punc\">-</span><span class=\"hl-cval\">3</span><span class=\"hl-punc\">)</span><span class=\"hl-punc\">:</span>\n    s <span class=\"hl-punc\">=</span> s <span class=\"hl-punc\">+</span> i\n<span class=\"hl-attr\">print</span><span class=\"hl-punc\">(</span>s<span class=\"hl-punc\">)</span></pre>",
+        "options": [
+            "<code class=\"code-inline\">22</code>",
+            "<code class=\"code-inline\">21</code>",
+            "<code class=\"code-inline\">17</code>",
+            "<code class=\"code-inline\">18</code>"
+        ],
+        "correct": 1,
+        "explanation": "<code class=\"code-inline\">range(10, 1, -3)</code> sinh các giá trị <code class=\"code-inline\">10, 7, 4</code> (giá trị tiếp theo là <code class=\"code-inline\">1</code> không lớn hơn <code class=\"code-inline\">stop = 1</code> nên dừng). Tổng: <code class=\"code-inline\">10 + 7 + 4 = 21</code>."
+    },
+    {
+        "id": "py_9",
+        "num": 9,
+        "type": "single",
+        "topic": "list_str",
+        "question": "<div class=\"mb-2\">Câu 9. Cho đoạn chương trình xử lí danh sách sau. Kết quả in ra màn hình là gì?</div><pre class=\"code-block\">A <span class=\"hl-punc\">=</span> <span class=\"hl-punc\">[</span><span class=\"hl-cval\">10</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">20</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">30</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">20</span><span class=\"hl-punc\">]</span>\nA<span class=\"hl-punc\">.</span><span class=\"hl-attr\">insert</span><span class=\"hl-punc\">(</span><span class=\"hl-cval\">1</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">15</span><span class=\"hl-punc\">)</span>\nA<span class=\"hl-punc\">.</span><span class=\"hl-attr\">remove</span><span class=\"hl-punc\">(</span><span class=\"hl-cval\">20</span><span class=\"hl-punc\">)</span>\n<span class=\"hl-prop\">del</span> A<span class=\"hl-punc\">[</span><span class=\"hl-cval\">2</span><span class=\"hl-punc\">]</span>\n<span class=\"hl-attr\">print</span><span class=\"hl-punc\">(</span>A<span class=\"hl-punc\">)</span></pre>",
+        "options": [
+            "<code class=\"code-inline\">[10, 15, 30]</code>",
+            "<code class=\"code-inline\">[10, 20, 30]</code>",
+            "<code class=\"code-inline\">[15, 30, 20]</code>",
+            "<code class=\"code-inline\">[10, 15, 20]</code>"
+        ],
+        "correct": 3,
+        "explanation": "<code class=\"code-inline\">insert(1, 15)</code> → <code class=\"code-inline\">[10, 15, 20, 30, 20]</code>; <code class=\"code-inline\">remove(20)</code> xóa phần tử <code class=\"code-inline\">20</code> đầu tiên → <code class=\"code-inline\">[10, 15, 30, 20]</code>; <code class=\"code-inline\">del A[2]</code> xóa <code class=\"code-inline\">30</code> → <code class=\"code-inline\">[10, 15, 20]</code>."
+    },
+    {
+        "id": "py_10",
+        "num": 10,
+        "type": "single",
+        "topic": "list_str",
+        "question": "<div class=\"mb-2\">Câu 10. Khi thực hiện đoạn chương trình Python sau, danh sách <code class=\"code-inline\">A</code> được in ra là danh sách nào?</div><pre class=\"code-block\">A <span class=\"hl-punc\">=</span> <span class=\"hl-punc\">[</span><span class=\"hl-cval\">2</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">3</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">1</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">4</span><span class=\"hl-punc\">]</span>\n<span class=\"hl-prop\">for</span> i <span class=\"hl-prop\">in</span> <span class=\"hl-attr\">range</span><span class=\"hl-punc\">(</span><span class=\"hl-cval\">1</span><span class=\"hl-punc\">,</span> <span class=\"hl-attr\">len</span><span class=\"hl-punc\">(</span>A<span class=\"hl-punc\">)</span><span class=\"hl-punc\">)</span><span class=\"hl-punc\">:</span>\n    A<span class=\"hl-punc\">[</span>i<span class=\"hl-punc\">]</span> <span class=\"hl-punc\">=</span> A<span class=\"hl-punc\">[</span>i<span class=\"hl-punc\">]</span> <span class=\"hl-punc\">+</span> A<span class=\"hl-punc\">[</span>i <span class=\"hl-punc\">-</span> <span class=\"hl-cval\">1</span><span class=\"hl-punc\">]</span>\n<span class=\"hl-attr\">print</span><span class=\"hl-punc\">(</span>A<span class=\"hl-punc\">)</span></pre>",
+        "options": [
+            "<code class=\"code-inline\">[2, 5, 4, 5]</code>",
+            "<code class=\"code-inline\">[2, 5, 6, 10]</code>",
+            "<code class=\"code-inline\">[5, 4, 5, 4]</code>",
+            "<code class=\"code-inline\">[2, 3, 5, 9]</code>"
+        ],
+        "correct": 1,
+        "explanation": "Mỗi phần tử được cộng dồn với phần tử đứng ngay trước đã cập nhật: <code class=\"code-inline\">A[1] = 3 + 2 = 5</code>, <code class=\"code-inline\">A[2] = 1 + 5 = 6</code>, <code class=\"code-inline\">A[3] = 4 + 6 = 10</code> → <code class=\"code-inline\">[2, 5, 6, 10]</code>."
+    },
+    {
+        "id": "py_11",
+        "num": 11,
+        "type": "single",
+        "topic": "list_str",
+        "question": "<div class=\"mb-2\">Câu 11. Cho đoạn chương trình xử lí xâu sau. Kết quả hiển thị trên màn hình là gì?</div><pre class=\"code-block\">s <span class=\"hl-punc\">=</span> <span class=\"hl-val\">&quot;  Tin   hoc   12   ICT  &quot;</span>\nds <span class=\"hl-punc\">=</span> s<span class=\"hl-punc\">.</span><span class=\"hl-attr\">split</span><span class=\"hl-punc\">(</span><span class=\"hl-punc\">)</span>\nkq <span class=\"hl-punc\">=</span> <span class=\"hl-val\">&quot;-&quot;</span><span class=\"hl-punc\">.</span><span class=\"hl-attr\">join</span><span class=\"hl-punc\">(</span>ds<span class=\"hl-punc\">)</span>\n<span class=\"hl-attr\">print</span><span class=\"hl-punc\">(</span><span class=\"hl-attr\">len</span><span class=\"hl-punc\">(</span>ds<span class=\"hl-punc\">)</span><span class=\"hl-punc\">,</span> kq<span class=\"hl-punc\">)</span></pre>",
+        "options": [
+            "<code class=\"code-inline\">4 -Tin-hoc-12-ICT-</code>",
+            "<code class=\"code-inline\">7 Tin-hoc-12-ICT</code>",
+            "<code class=\"code-inline\">4 Tin-hoc-12-ICT</code>",
+            "<code class=\"code-inline\">3 Tin-hoc-12</code>"
+        ],
+        "correct": 2,
+        "explanation": "<code class=\"code-inline\">s.split()</code> (không truyền đối số) tự động bỏ toàn bộ khoảng trắng thừa và tách thành <code class=\"code-inline\">[&#x27;Tin&#x27;, &#x27;hoc&#x27;, &#x27;12&#x27;, &#x27;ICT&#x27;]</code> gồm <code class=\"code-inline\">4</code> phần tử; <code class=\"code-inline\">&quot;-&quot;.join(ds)</code> ghép thành <code class=\"code-inline\">&#x27;Tin-hoc-12-ICT&#x27;</code>."
+    },
+    {
+        "id": "py_12",
+        "num": 12,
+        "type": "single",
+        "topic": "list_str",
+        "question": "<div class=\"mb-2\">Câu 12. Cho đoạn chương trình Python sử dụng phương thức <code class=\"code-inline\">find()</code> sau. Kết quả in ra màn hình là gì?</div><pre class=\"code-block\">s <span class=\"hl-punc\">=</span> <span class=\"hl-val\">&quot;hoctap.io.vn&quot;</span>\np1 <span class=\"hl-punc\">=</span> s<span class=\"hl-punc\">.</span><span class=\"hl-attr\">find</span><span class=\"hl-punc\">(</span><span class=\"hl-val\">&quot;.&quot;</span><span class=\"hl-punc\">)</span>\np2 <span class=\"hl-punc\">=</span> s<span class=\"hl-punc\">.</span><span class=\"hl-attr\">find</span><span class=\"hl-punc\">(</span><span class=\"hl-val\">&quot;.&quot;</span><span class=\"hl-punc\">,</span> p1 <span class=\"hl-punc\">+</span> <span class=\"hl-cval\">1</span><span class=\"hl-punc\">)</span>\n<span class=\"hl-attr\">print</span><span class=\"hl-punc\">(</span>s<span class=\"hl-punc\">[</span>p1 <span class=\"hl-punc\">+</span> <span class=\"hl-cval\">1</span> <span class=\"hl-punc\">:</span> p2<span class=\"hl-punc\">]</span><span class=\"hl-punc\">)</span></pre>",
+        "options": [
+            "<code class=\"code-inline\">hoctap</code>",
+            "<code class=\"code-inline\">.io</code>",
+            "<code class=\"code-inline\">io</code>",
+            "<code class=\"code-inline\">vn</code>"
+        ],
+        "correct": 2,
+        "explanation": "<code class=\"code-inline\">p1 = 6</code> (dấu chấm đầu tiên), <code class=\"code-inline\">p2 = 9</code> (dấu chấm thứ hai). <code class=\"code-inline\">s[7:9]</code> lấy kí tự ở chỉ số <code class=\"code-inline\">7</code> và <code class=\"code-inline\">8</code> là <code class=\"code-inline\">&#x27;io&#x27;</code>."
+    },
+    {
+        "id": "py_13",
+        "num": 13,
+        "type": "single",
+        "topic": "list_str",
+        "question": "<div class=\"mb-2\">Câu 13. Cho đoạn chương trình sau. Kết quả in ra màn hình là gì?</div><pre class=\"code-block\">s <span class=\"hl-punc\">=</span> <span class=\"hl-val\">&quot;ban an banh&quot;</span>\nt <span class=\"hl-punc\">=</span> s<span class=\"hl-punc\">.</span><span class=\"hl-attr\">replace</span><span class=\"hl-punc\">(</span><span class=\"hl-val\">&quot;an&quot;</span><span class=\"hl-punc\">,</span> <span class=\"hl-val\">&quot;em&quot;</span><span class=\"hl-punc\">)</span>\n<span class=\"hl-attr\">print</span><span class=\"hl-punc\">(</span>s<span class=\"hl-punc\">.</span><span class=\"hl-attr\">count</span><span class=\"hl-punc\">(</span><span class=\"hl-val\">&quot;an&quot;</span><span class=\"hl-punc\">)</span><span class=\"hl-punc\">,</span> t<span class=\"hl-punc\">)</span></pre>",
+        "options": [
+            "<code class=\"code-inline\">0 bem em bemh</code>",
+            "<code class=\"code-inline\">3 ban an banh</code>",
+            "<code class=\"code-inline\">3 bem em bemh</code>",
+            "<code class=\"code-inline\">2 bem an bemh</code>"
+        ],
+        "correct": 2,
+        "explanation": "Xâu <code class=\"code-inline\">s</code> là bất biến nên <code class=\"code-inline\">s.replace(...)</code> tạo xâu mới <code class=\"code-inline\">t = &#x27;bem em bemh&#x27;</code> mà không làm thay đổi <code class=\"code-inline\">s</code>; <code class=\"code-inline\">s.count(&#x27;an&#x27;)</code> đếm <code class=\"code-inline\">3</code> lần xuất hiện của <code class=\"code-inline\">&#x27;an&#x27;</code> trong <code class=\"code-inline\">s</code>."
+    },
+    {
+        "id": "py_14",
+        "num": 14,
+        "type": "single",
+        "topic": "list_str",
+        "question": "<div class=\"mb-2\">Câu 14. Cho đoạn chương trình đọc chuỗi điểm số ngăn cách bởi dấu phẩy sau. Kết quả in ra là bao nhiêu?</div><pre class=\"code-block\">dong <span class=\"hl-punc\">=</span> <span class=\"hl-val\">&quot;8.5, 7.0, 9.5, 6.0&quot;</span>\nds <span class=\"hl-punc\">=</span> dong<span class=\"hl-punc\">.</span><span class=\"hl-attr\">split</span><span class=\"hl-punc\">(</span><span class=\"hl-val\">&quot;,&quot;</span><span class=\"hl-punc\">)</span>\ns <span class=\"hl-punc\">=</span> <span class=\"hl-cval\">0</span>\n<span class=\"hl-prop\">for</span> x <span class=\"hl-prop\">in</span> ds<span class=\"hl-punc\">:</span>\n    <span class=\"hl-prop\">if</span> <span class=\"hl-attr\">float</span><span class=\"hl-punc\">(</span>x<span class=\"hl-punc\">)</span> <span class=\"hl-punc\">&gt;=</span> <span class=\"hl-cval\">8.0</span><span class=\"hl-punc\">:</span>\n        s <span class=\"hl-punc\">+=</span> <span class=\"hl-cval\">1</span>\n<span class=\"hl-attr\">print</span><span class=\"hl-punc\">(</span>s<span class=\"hl-punc\">)</span></pre>",
+        "options": [
+            "<code class=\"code-inline\">1</code>",
+            "Báo lỗi <code class=\"code-inline\">ValueError</code>",
+            "<code class=\"code-inline\">3</code>",
+            "<code class=\"code-inline\">2</code>"
+        ],
+        "correct": 3,
+        "explanation": "<code class=\"code-inline\">split(&#x27;,&#x27;)</code> tách thành 4 xâu số; hàm <code class=\"code-inline\">float()</code> tự bỏ qua khoảng trắng hai đầu nên ép kiểu thành <code class=\"code-inline\">8.5, 7.0, 9.5, 6.0</code>. Có <code class=\"code-inline\">2</code> giá trị <code class=\"code-inline\">&gt;= 8.0</code> là <code class=\"code-inline\">8.5</code> và <code class=\"code-inline\">9.5</code>."
+    },
+    {
+        "id": "py_15",
+        "num": 15,
+        "type": "single",
+        "topic": "list_str",
+        "question": "<div class=\"mb-2\">Câu 15. Đoạn chương trình Python sau in ra danh sách <code class=\"code-inline\">B</code> nào?</div><pre class=\"code-block\">A <span class=\"hl-punc\">=</span> <span class=\"hl-punc\">[</span><span class=\"hl-cval\">3</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">5</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">3</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">2</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">5</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">7</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">2</span><span class=\"hl-punc\">]</span>\nB <span class=\"hl-punc\">=</span> <span class=\"hl-punc\">[</span><span class=\"hl-punc\">]</span>\n<span class=\"hl-prop\">for</span> x <span class=\"hl-prop\">in</span> A<span class=\"hl-punc\">:</span>\n    <span class=\"hl-prop\">if</span> x <span class=\"hl-prop\">not</span> <span class=\"hl-prop\">in</span> B<span class=\"hl-punc\">:</span>\n        B<span class=\"hl-punc\">.</span><span class=\"hl-attr\">append</span><span class=\"hl-punc\">(</span>x<span class=\"hl-punc\">)</span>\n<span class=\"hl-attr\">print</span><span class=\"hl-punc\">(</span>B<span class=\"hl-punc\">)</span></pre>",
+        "options": [
+            "<code class=\"code-inline\">[2, 3, 5, 7]</code>",
+            "<code class=\"code-inline\">[3, 5, 2, 7]</code>",
+            "<code class=\"code-inline\">[7]</code>",
+            "<code class=\"code-inline\">[3, 5, 3, 2]</code>"
+        ],
+        "correct": 1,
+        "explanation": "Vòng lặp duyệt <code class=\"code-inline\">A</code> từ trái sang phải, chỉ thêm <code class=\"code-inline\">x</code> vào <code class=\"code-inline\">B</code> nếu <code class=\"code-inline\">x</code> chưa có trong <code class=\"code-inline\">B</code> → loại bỏ phần tử trùng lặp và giữ nguyên thứ tự xuất hiện đầu tiên: <code class=\"code-inline\">[3, 5, 2, 7]</code>."
+    },
+    {
+        "id": "py_16",
+        "num": 16,
+        "type": "single",
+        "topic": "list_str",
+        "question": "<div class=\"mb-2\">Câu 16. Cho đoạn chương trình thao tác trên danh sách 2 chiều <code class=\"code-inline\">M</code> sau. Giá trị của <code class=\"code-inline\">s</code> được in ra là bao nhiêu?</div><pre class=\"code-block\">M <span class=\"hl-punc\">=</span> <span class=\"hl-punc\">[</span><span class=\"hl-punc\">[</span><span class=\"hl-cval\">1</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">2</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">3</span><span class=\"hl-punc\">]</span><span class=\"hl-punc\">,</span> <span class=\"hl-punc\">[</span><span class=\"hl-cval\">4</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">5</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">6</span><span class=\"hl-punc\">]</span><span class=\"hl-punc\">,</span> <span class=\"hl-punc\">[</span><span class=\"hl-cval\">7</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">8</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">9</span><span class=\"hl-punc\">]</span><span class=\"hl-punc\">]</span>\ns <span class=\"hl-punc\">=</span> <span class=\"hl-cval\">0</span>\n<span class=\"hl-prop\">for</span> i <span class=\"hl-prop\">in</span> <span class=\"hl-attr\">range</span><span class=\"hl-punc\">(</span><span class=\"hl-attr\">len</span><span class=\"hl-punc\">(</span>M<span class=\"hl-punc\">)</span><span class=\"hl-punc\">)</span><span class=\"hl-punc\">:</span>\n    s <span class=\"hl-punc\">+=</span> M<span class=\"hl-punc\">[</span>i<span class=\"hl-punc\">]</span><span class=\"hl-punc\">[</span>i<span class=\"hl-punc\">]</span>\n<span class=\"hl-attr\">print</span><span class=\"hl-punc\">(</span>s<span class=\"hl-punc\">)</span></pre>",
+        "options": [
+            "<code class=\"code-inline\">15</code>",
+            "<code class=\"code-inline\">12</code>",
+            "<code class=\"code-inline\">18</code>",
+            "<code class=\"code-inline\">45</code>"
+        ],
+        "correct": 0,
+        "explanation": "<code class=\"code-inline\">i</code> chạy <code class=\"code-inline\">0, 1, 2</code>, cộng các phần tử trên đường chéo chính: <code class=\"code-inline\">M[0][0] + M[1][1] + M[2][2] = 1 + 5 + 9 = 15</code>."
+    },
+    {
+        "id": "py_17",
+        "num": 17,
+        "type": "single",
+        "topic": "ham_phamvi",
+        "question": "<div class=\"mb-2\">Câu 17. Cho đoạn chương trình Python về phạm vi biến sau. Kết quả in ra màn hình là gì?</div><pre class=\"code-block\">n <span class=\"hl-punc\">=</span> <span class=\"hl-cval\">10</span>\n<span class=\"hl-prop\">def</span> <span class=\"hl-tag\">tang</span><span class=\"hl-punc\">(</span>k<span class=\"hl-punc\">)</span><span class=\"hl-punc\">:</span>\n    n <span class=\"hl-punc\">=</span> k <span class=\"hl-punc\">+</span> <span class=\"hl-cval\">5</span>\n    <span class=\"hl-prop\">return</span> n\n\na <span class=\"hl-punc\">=</span> tang<span class=\"hl-punc\">(</span><span class=\"hl-cval\">4</span><span class=\"hl-punc\">)</span>\n<span class=\"hl-attr\">print</span><span class=\"hl-punc\">(</span>a<span class=\"hl-punc\">,</span> n<span class=\"hl-punc\">)</span></pre>",
+        "options": [
+            "<code class=\"code-inline\">9 9</code>",
+            "<code class=\"code-inline\">14 9</code>",
+            "<code class=\"code-inline\">15 10</code>",
+            "<code class=\"code-inline\">9 10</code>"
+        ],
+        "correct": 3,
+        "explanation": "Trong hàm <code class=\"code-inline\">tang</code>, <code class=\"code-inline\">n</code> là biến cục bộ nên không làm thay đổi biến toàn cục <code class=\"code-inline\">n = 10</code>. Hàm trả về <code class=\"code-inline\">4 + 5 = 9</code>, do đó in <code class=\"code-inline\">9 10</code>."
+    },
+    {
+        "id": "py_18",
+        "num": 18,
+        "type": "single",
+        "topic": "ham_phamvi",
+        "question": "<div class=\"mb-2\">Câu 18. Khi thực hiện đoạn chương trình có từ khóa <code class=\"code-inline\">global</code> dưới đây, giá trị in ra là bao nhiêu?</div><pre class=\"code-block\">dem <span class=\"hl-punc\">=</span> <span class=\"hl-cval\">2</span>\n<span class=\"hl-prop\">def</span> <span class=\"hl-tag\">cap_nhat</span><span class=\"hl-punc\">(</span>x<span class=\"hl-punc\">)</span><span class=\"hl-punc\">:</span>\n    <span class=\"hl-prop\">global</span> dem\n    dem <span class=\"hl-punc\">=</span> dem <span class=\"hl-punc\">+</span> x\n\ncap_nhat<span class=\"hl-punc\">(</span><span class=\"hl-cval\">3</span><span class=\"hl-punc\">)</span>\ncap_nhat<span class=\"hl-punc\">(</span><span class=\"hl-cval\">5</span><span class=\"hl-punc\">)</span>\n<span class=\"hl-attr\">print</span><span class=\"hl-punc\">(</span>dem<span class=\"hl-punc\">)</span></pre>",
+        "options": [
+            "<code class=\"code-inline\">2</code>",
+            "<code class=\"code-inline\">5</code>",
+            "<code class=\"code-inline\">8</code>",
+            "<code class=\"code-inline\">10</code>"
+        ],
+        "correct": 3,
+        "explanation": "Nhờ khai báo <code class=\"code-inline\">global dem</code>, mỗi lần gọi hàm đều cộng trực tiếp vào biến toàn cục <code class=\"code-inline\">dem</code>: <code class=\"code-inline\">2 + 3 = 5</code>, sau đó <code class=\"code-inline\">5 + 5 = 10</code>."
+    },
+    {
+        "id": "py_19",
+        "num": 19,
+        "type": "single",
+        "topic": "ham_phamvi",
+        "question": "<div class=\"mb-2\">Câu 19. Cho đoạn chương trình truyền danh sách <code class=\"code-inline\">A</code> làm đối số của hàm sau. Kết quả in ra là gì?</div><pre class=\"code-block\"><span class=\"hl-prop\">def</span> <span class=\"hl-tag\">bien_doi</span><span class=\"hl-punc\">(</span>ds<span class=\"hl-punc\">)</span><span class=\"hl-punc\">:</span>\n    <span class=\"hl-prop\">for</span> i <span class=\"hl-prop\">in</span> <span class=\"hl-attr\">range</span><span class=\"hl-punc\">(</span><span class=\"hl-attr\">len</span><span class=\"hl-punc\">(</span>ds<span class=\"hl-punc\">)</span><span class=\"hl-punc\">)</span><span class=\"hl-punc\">:</span>\n        <span class=\"hl-prop\">if</span> ds<span class=\"hl-punc\">[</span>i<span class=\"hl-punc\">]</span> <span class=\"hl-punc\">%</span> <span class=\"hl-cval\">2</span> <span class=\"hl-punc\">==</span> <span class=\"hl-cval\">0</span><span class=\"hl-punc\">:</span>\n            ds<span class=\"hl-punc\">[</span>i<span class=\"hl-punc\">]</span> <span class=\"hl-punc\">=</span> ds<span class=\"hl-punc\">[</span>i<span class=\"hl-punc\">]</span> <span class=\"hl-punc\">//</span> <span class=\"hl-cval\">2</span>\n\nA <span class=\"hl-punc\">=</span> <span class=\"hl-punc\">[</span><span class=\"hl-cval\">4</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">7</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">10</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">3</span><span class=\"hl-punc\">]</span>\nbien_doi<span class=\"hl-punc\">(</span>A<span class=\"hl-punc\">)</span>\n<span class=\"hl-attr\">print</span><span class=\"hl-punc\">(</span>A<span class=\"hl-punc\">)</span></pre>",
+        "options": [
+            "<code class=\"code-inline\">[4, 7, 10, 3]</code>",
+            "<code class=\"code-inline\">None</code>",
+            "<code class=\"code-inline\">[2, 3, 5, 1]</code>",
+            "<code class=\"code-inline\">[2, 7, 5, 3]</code>"
+        ],
+        "correct": 3,
+        "explanation": "Danh sách là kiểu khả biến (mutable) nên việc sửa <code class=\"code-inline\">ds[i]</code> trong hàm làm thay đổi trực tiếp danh sách <code class=\"code-inline\">A</code>: các số chẵn <code class=\"code-inline\">4, 10</code> chia đôi thành <code class=\"code-inline\">2, 5</code> → <code class=\"code-inline\">[2, 7, 5, 3]</code>."
+    },
+    {
+        "id": "py_20",
+        "num": 20,
+        "type": "single",
+        "topic": "ham_phamvi",
+        "question": "<div class=\"mb-2\">Câu 20. Cho đoạn chương trình Python sau. Danh sách <code class=\"code-inline\">kq</code> được in ra là gì?</div><pre class=\"code-block\"><span class=\"hl-prop\">def</span> <span class=\"hl-tag\">la_nt</span><span class=\"hl-punc\">(</span>n<span class=\"hl-punc\">)</span><span class=\"hl-punc\">:</span>\n    <span class=\"hl-prop\">if</span> n <span class=\"hl-punc\">&lt;</span> <span class=\"hl-cval\">2</span><span class=\"hl-punc\">:</span>\n        <span class=\"hl-prop\">return</span> <span class=\"hl-prop\">False</span>\n    <span class=\"hl-prop\">for</span> i <span class=\"hl-prop\">in</span> <span class=\"hl-attr\">range</span><span class=\"hl-punc\">(</span><span class=\"hl-cval\">2</span><span class=\"hl-punc\">,</span> n<span class=\"hl-punc\">)</span><span class=\"hl-punc\">:</span>\n        <span class=\"hl-prop\">if</span> n <span class=\"hl-punc\">%</span> i <span class=\"hl-punc\">==</span> <span class=\"hl-cval\">0</span><span class=\"hl-punc\">:</span>\n            <span class=\"hl-prop\">return</span> <span class=\"hl-prop\">False</span>\n    <span class=\"hl-prop\">return</span> <span class=\"hl-prop\">True</span>\n\nkq <span class=\"hl-punc\">=</span> <span class=\"hl-punc\">[</span><span class=\"hl-punc\">]</span>\n<span class=\"hl-prop\">for</span> x <span class=\"hl-prop\">in</span> <span class=\"hl-attr\">range</span><span class=\"hl-punc\">(</span><span class=\"hl-cval\">1</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">10</span><span class=\"hl-punc\">)</span><span class=\"hl-punc\">:</span>\n    <span class=\"hl-prop\">if</span> la_nt<span class=\"hl-punc\">(</span>x<span class=\"hl-punc\">)</span><span class=\"hl-punc\">:</span>\n        kq<span class=\"hl-punc\">.</span><span class=\"hl-attr\">append</span><span class=\"hl-punc\">(</span>x<span class=\"hl-punc\">)</span>\n<span class=\"hl-attr\">print</span><span class=\"hl-punc\">(</span>kq<span class=\"hl-punc\">)</span></pre>",
+        "options": [
+            "<code class=\"code-inline\">[1, 2, 3, 5, 7]</code>",
+            "<code class=\"code-inline\">[2, 3, 5, 7]</code>",
+            "<code class=\"code-inline\">[2, 3, 5, 7, 9]</code>",
+            "<code class=\"code-inline\">[3, 5, 7]</code>"
+        ],
+        "correct": 1,
+        "explanation": "Hàm <code class=\"code-inline\">la_nt(n)</code> kiểm tra số nguyên tố (<code class=\"code-inline\">n &gt;= 2</code> và không có ước trong <code class=\"code-inline\">2..n-1</code>). Các số nguyên tố trong <code class=\"code-inline\">1..9</code> là <code class=\"code-inline\">[2, 3, 5, 7]</code>."
+    },
+    {
+        "id": "py_21",
+        "num": 21,
+        "type": "single",
+        "topic": "ham_phamvi",
+        "question": "<div class=\"mb-2\">Câu 21. Cho hai hàm <code class=\"code-inline\">f(x)</code> và <code class=\"code-inline\">g(x)</code> dưới đây. Kết quả của lệnh <code class=\"code-inline\">print(g(3))</code> là bao nhiêu?</div><pre class=\"code-block\"><span class=\"hl-prop\">def</span> <span class=\"hl-tag\">f</span><span class=\"hl-punc\">(</span>x<span class=\"hl-punc\">)</span><span class=\"hl-punc\">:</span>\n    <span class=\"hl-prop\">return</span> x <span class=\"hl-punc\">*</span> <span class=\"hl-cval\">2</span> <span class=\"hl-punc\">-</span> <span class=\"hl-cval\">1</span>\n\n<span class=\"hl-prop\">def</span> <span class=\"hl-tag\">g</span><span class=\"hl-punc\">(</span>x<span class=\"hl-punc\">)</span><span class=\"hl-punc\">:</span>\n    <span class=\"hl-prop\">return</span> f<span class=\"hl-punc\">(</span>x<span class=\"hl-punc\">)</span> <span class=\"hl-punc\">+</span> f<span class=\"hl-punc\">(</span>x <span class=\"hl-punc\">+</span> <span class=\"hl-cval\">1</span><span class=\"hl-punc\">)</span>\n\n<span class=\"hl-attr\">print</span><span class=\"hl-punc\">(</span>g<span class=\"hl-punc\">(</span><span class=\"hl-cval\">3</span><span class=\"hl-punc\">)</span><span class=\"hl-punc\">)</span></pre>",
+        "options": [
+            "<code class=\"code-inline\">12</code>",
+            "<code class=\"code-inline\">11</code>",
+            "<code class=\"code-inline\">10</code>",
+            "<code class=\"code-inline\">14</code>"
+        ],
+        "correct": 0,
+        "explanation": "<code class=\"code-inline\">f(3) = 3 * 2 - 1 = 5</code>; <code class=\"code-inline\">f(4) = 4 * 2 - 1 = 7</code>; do đó <code class=\"code-inline\">g(3) = 5 + 7 = 12</code>."
+    },
+    {
+        "id": "py_22",
+        "num": 22,
+        "type": "single",
+        "topic": "ham_phamvi",
+        "question": "<div class=\"mb-2\">Câu 22. Khi thực hiện đoạn chương trình sau, màn hình hiển thị hai dòng nào?</div><pre class=\"code-block\"><span class=\"hl-prop\">def</span> <span class=\"hl-tag\">cong</span><span class=\"hl-punc\">(</span>a<span class=\"hl-punc\">,</span> b<span class=\"hl-punc\">)</span><span class=\"hl-punc\">:</span>\n    tong <span class=\"hl-punc\">=</span> a <span class=\"hl-punc\">+</span> b\n    <span class=\"hl-attr\">print</span><span class=\"hl-punc\">(</span>tong<span class=\"hl-punc\">)</span>\n\nkq <span class=\"hl-punc\">=</span> cong<span class=\"hl-punc\">(</span><span class=\"hl-cval\">4</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">6</span><span class=\"hl-punc\">)</span>\n<span class=\"hl-attr\">print</span><span class=\"hl-punc\">(</span>kq<span class=\"hl-punc\">)</span></pre>",
+        "options": [
+            "<code class=\"code-inline\">10</code> và <code class=\"code-inline\">10</code>",
+            "<code class=\"code-inline\">10</code> và <code class=\"code-inline\">None</code>",
+            "<code class=\"code-inline\">None</code> và <code class=\"code-inline\">10</code>",
+            "Báo lỗi cú pháp"
+        ],
+        "correct": 1,
+        "explanation": "Hàm <code class=\"code-inline\">cong(4, 6)</code> in ra <code class=\"code-inline\">10</code> nhưng không có câu lệnh <code class=\"code-inline\">return</code> nên giá trị trả về cho biến <code class=\"code-inline\">kq</code> là <code class=\"code-inline\">None</code>. Dòng thứ hai in <code class=\"code-inline\">None</code>."
+    },
+    {
+        "id": "py_23",
+        "num": 23,
+        "type": "single",
+        "topic": "ham_phamvi",
+        "question": "<div class=\"mb-2\">Câu 23. Đoạn chương trình dưới đây đếm các từ thỏa mãn điều kiện độ dài. Kết quả in ra là bao nhiêu?</div><pre class=\"code-block\"><span class=\"hl-prop\">def</span> <span class=\"hl-tag\">xu_ly</span><span class=\"hl-punc\">(</span>s<span class=\"hl-punc\">,</span> k<span class=\"hl-punc\">)</span><span class=\"hl-punc\">:</span>\n    dem <span class=\"hl-punc\">=</span> <span class=\"hl-cval\">0</span>\n    <span class=\"hl-prop\">for</span> tu <span class=\"hl-prop\">in</span> s<span class=\"hl-punc\">.</span><span class=\"hl-attr\">split</span><span class=\"hl-punc\">(</span><span class=\"hl-punc\">)</span><span class=\"hl-punc\">:</span>\n        <span class=\"hl-prop\">if</span> <span class=\"hl-attr\">len</span><span class=\"hl-punc\">(</span>tu<span class=\"hl-punc\">)</span> <span class=\"hl-punc\">&gt;=</span> k<span class=\"hl-punc\">:</span>\n            dem <span class=\"hl-punc\">+=</span> <span class=\"hl-cval\">1</span>\n    <span class=\"hl-prop\">return</span> dem\n\n<span class=\"hl-attr\">print</span><span class=\"hl-punc\">(</span>xu_ly<span class=\"hl-punc\">(</span><span class=\"hl-val\">&quot;On thi tot nghiep THPT mon Tin hoc&quot;</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">4</span><span class=\"hl-punc\">)</span><span class=\"hl-punc\">)</span></pre>",
+        "options": [
+            "<code class=\"code-inline\">1</code>",
+            "<code class=\"code-inline\">3</code>",
+            "<code class=\"code-inline\">2</code>",
+            "<code class=\"code-inline\">4</code>"
+        ],
+        "correct": 2,
+        "explanation": "Các từ tách được gồm: <code class=\"code-inline\">On (2), thi (3), tot (3), nghiep (6), THPT (4), mon (3), Tin (3), hoc (3)</code>. Có <code class=\"code-inline\">2</code> từ có độ dài <code class=\"code-inline\">&gt;= 4</code> là <code class=\"code-inline\">&#x27;nghiep&#x27;</code> và <code class=\"code-inline\">&#x27;THPT&#x27;</code>."
+    },
+    {
+        "id": "py_24",
+        "num": 24,
+        "type": "single",
+        "topic": "ham_phamvi",
+        "question": "<div class=\"mb-2\">Câu 24. Cho đoạn chương trình Python sau. Kết quả in ra màn hình là bao nhiêu?</div><pre class=\"code-block\"><span class=\"hl-prop\">def</span> <span class=\"hl-tag\">tim_cuoi</span><span class=\"hl-punc\">(</span>A<span class=\"hl-punc\">,</span> x<span class=\"hl-punc\">)</span><span class=\"hl-punc\">:</span>\n    vt <span class=\"hl-punc\">=</span> <span class=\"hl-punc\">-</span><span class=\"hl-cval\">1</span>\n    <span class=\"hl-prop\">for</span> i <span class=\"hl-prop\">in</span> <span class=\"hl-attr\">range</span><span class=\"hl-punc\">(</span><span class=\"hl-attr\">len</span><span class=\"hl-punc\">(</span>A<span class=\"hl-punc\">)</span><span class=\"hl-punc\">)</span><span class=\"hl-punc\">:</span>\n        <span class=\"hl-prop\">if</span> A<span class=\"hl-punc\">[</span>i<span class=\"hl-punc\">]</span> <span class=\"hl-punc\">==</span> x<span class=\"hl-punc\">:</span>\n            vt <span class=\"hl-punc\">=</span> i\n    <span class=\"hl-prop\">return</span> vt\n\n<span class=\"hl-attr\">print</span><span class=\"hl-punc\">(</span>tim_cuoi<span class=\"hl-punc\">(</span><span class=\"hl-punc\">[</span><span class=\"hl-cval\">5</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">3</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">8</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">3</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">9</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">3</span><span class=\"hl-punc\">]</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">3</span><span class=\"hl-punc\">)</span><span class=\"hl-punc\">)</span></pre>",
+        "options": [
+            "<code class=\"code-inline\">1</code>",
+            "<code class=\"code-inline\">5</code>",
+            "<code class=\"code-inline\">3</code>",
+            "<code class=\"code-inline\">-1</code>"
+        ],
+        "correct": 1,
+        "explanation": "Vòng lặp duyệt hết danh sách và cập nhật <code class=\"code-inline\">vt = i</code> mỗi khi gặp <code class=\"code-inline\">3</code> (tại các chỉ số <code class=\"code-inline\">1, 3, 5</code>) nên giá trị trả về là chỉ số xuất hiện cuối cùng: <code class=\"code-inline\">5</code>."
+    },
+    {
+        "id": "py_25",
+        "num": 25,
+        "type": "single",
+        "topic": "dien_khuyet",
+        "question": "<div class=\"mb-2\">Câu 25. Hàm sau dùng để tính tổng các phần tử nằm ở <b>chỉ số lẻ</b> (<code class=\"code-inline\">1, 3, 5, ...</code>) trong danh sách <code class=\"code-inline\">A</code>. Cần điền biểu thức nào vào chỗ trống <code class=\"code-inline\">...</code> ở dòng 4?</div><pre class=\"code-block\"><span class=\"hl-comment\"> 1</span>  <span class=\"hl-prop\">def</span> <span class=\"hl-tag\">tong_vi_tri_le</span><span class=\"hl-punc\">(</span>A<span class=\"hl-punc\">)</span><span class=\"hl-punc\">:</span>\n<span class=\"hl-comment\"> 2</span>      s <span class=\"hl-punc\">=</span> <span class=\"hl-cval\">0</span>\n<span class=\"hl-comment\"> 3</span>      <span class=\"hl-prop\">for</span> i <span class=\"hl-prop\">in</span> <span class=\"hl-attr\">range</span><span class=\"hl-punc\">(</span><span class=\"hl-attr\">len</span><span class=\"hl-punc\">(</span>A<span class=\"hl-punc\">)</span><span class=\"hl-punc\">)</span><span class=\"hl-punc\">:</span>\n<span class=\"hl-comment\"> 4</span>          <span class=\"hl-prop\">if</span> <span class=\"hl-imp\">...</span><span class=\"hl-punc\">:</span>\n<span class=\"hl-comment\"> 5</span>              s <span class=\"hl-punc\">+=</span> A<span class=\"hl-punc\">[</span>i<span class=\"hl-punc\">]</span>\n<span class=\"hl-comment\"> 6</span>      <span class=\"hl-prop\">return</span> s</pre>",
+        "options": [
+            "<code class=\"code-inline\">i % 2 == 1</code>",
+            "<code class=\"code-inline\">A[i] % 2 == 1</code>",
+            "<code class=\"code-inline\">i % 2 == 0</code>",
+            "<code class=\"code-inline\">A[i] % 2 == 0</code>"
+        ],
+        "correct": 0,
+        "explanation": "Đề yêu cầu lọc theo <b>chỉ số lẻ</b> nên phải kiểm tra chỉ số <code class=\"code-inline\">i</code> (<code class=\"code-inline\">i % 2 == 1</code>), không phải kiểm tra giá trị phần tử <code class=\"code-inline\">A[i]</code>."
+    },
+    {
+        "id": "py_26",
+        "num": 26,
+        "type": "single",
+        "topic": "dien_khuyet",
+        "question": "<div class=\"mb-2\">Câu 26. Hàm sau kiểm tra xâu <code class=\"code-inline\">s</code> có phải là <b>xâu đối xứng</b> (đọc xuôi và đọc ngược giống nhau, ví dụ <code class=\"code-inline\">&#x27;radar&#x27;</code>) hay không. Cần điền điều kiện nào vào chỗ trống <code class=\"code-inline\">...</code> ở dòng 4?</div><pre class=\"code-block\"><span class=\"hl-comment\"> 1</span>  <span class=\"hl-prop\">def</span> <span class=\"hl-tag\">doi_xung</span><span class=\"hl-punc\">(</span>s<span class=\"hl-punc\">)</span><span class=\"hl-punc\">:</span>\n<span class=\"hl-comment\"> 2</span>      n <span class=\"hl-punc\">=</span> <span class=\"hl-attr\">len</span><span class=\"hl-punc\">(</span>s<span class=\"hl-punc\">)</span>\n<span class=\"hl-comment\"> 3</span>      <span class=\"hl-prop\">for</span> i <span class=\"hl-prop\">in</span> <span class=\"hl-attr\">range</span><span class=\"hl-punc\">(</span>n <span class=\"hl-punc\">//</span> <span class=\"hl-cval\">2</span><span class=\"hl-punc\">)</span><span class=\"hl-punc\">:</span>\n<span class=\"hl-comment\"> 4</span>          <span class=\"hl-prop\">if</span> <span class=\"hl-imp\">...</span><span class=\"hl-punc\">:</span>\n<span class=\"hl-comment\"> 5</span>              <span class=\"hl-prop\">return</span> <span class=\"hl-prop\">False</span>\n<span class=\"hl-comment\"> 6</span>      <span class=\"hl-prop\">return</span> <span class=\"hl-prop\">True</span></pre>",
+        "options": [
+            "<code class=\"code-inline\">s[i] == s[n - 1 - i]</code>",
+            "<code class=\"code-inline\">s[i] != s[n - i]</code>",
+            "<code class=\"code-inline\">s[i] != s[n - 1 - i]</code>",
+            "<code class=\"code-inline\">s[i] == s[i + 1]</code>"
+        ],
+        "correct": 2,
+        "explanation": "Kí tự ở chỉ số <code class=\"code-inline\">i</code> đối xứng với kí tự ở chỉ số <code class=\"code-inline\">n - 1 - i</code>. Nếu có bất kì cặp nào khác nhau (<code class=\"code-inline\">!=</code>) thì lập tức <code class=\"code-inline\">return False</code>."
+    },
+    {
+        "id": "py_27",
+        "num": 27,
+        "type": "single",
+        "topic": "dien_khuyet",
+        "question": "<div class=\"mb-2\">Câu 27. Đoạn chương trình sau tìm số nguyên dương <code class=\"code-inline\">n</code> <b>nhỏ nhất</b> sao cho tổng <code class=\"code-inline\">1 + 2 + ... + n &gt;= M</code>. Cần điền điều kiện nào vào chỗ trống <code class=\"code-inline\">...</code> ở dòng 4?</div><pre class=\"code-block\"><span class=\"hl-comment\"> 1</span>  M <span class=\"hl-punc\">=</span> <span class=\"hl-cval\">20</span>\n<span class=\"hl-comment\"> 2</span>  n <span class=\"hl-punc\">=</span> <span class=\"hl-cval\">0</span>\n<span class=\"hl-comment\"> 3</span>  s <span class=\"hl-punc\">=</span> <span class=\"hl-cval\">0</span>\n<span class=\"hl-comment\"> 4</span>  <span class=\"hl-prop\">while</span> <span class=\"hl-imp\">...</span><span class=\"hl-punc\">:</span>\n<span class=\"hl-comment\"> 5</span>      n <span class=\"hl-punc\">+=</span> <span class=\"hl-cval\">1</span>\n<span class=\"hl-comment\"> 6</span>      s <span class=\"hl-punc\">+=</span> n\n<span class=\"hl-comment\"> 7</span>  <span class=\"hl-attr\">print</span><span class=\"hl-punc\">(</span>n<span class=\"hl-punc\">)</span></pre>",
+        "options": [
+            "<code class=\"code-inline\">s &lt; M</code>",
+            "<code class=\"code-inline\">s &lt;= M</code>",
+            "<code class=\"code-inline\">s &gt;= M</code>",
+            "<code class=\"code-inline\">n &lt; M</code>"
+        ],
+        "correct": 0,
+        "explanation": "Vòng lặp phải tiếp tục cộng thêm khi tổng <code class=\"code-inline\">s</code> vẫn còn nhỏ hơn <code class=\"code-inline\">M</code> (<code class=\"code-inline\">while s &lt; M:</code>). Ngay khi <code class=\"code-inline\">s &gt;= M</code> thì dừng; nếu dùng <code class=\"code-inline\">s &lt;= M</code> sẽ bị thừa 1 bước khi <code class=\"code-inline\">s == M</code>."
+    },
+    {
+        "id": "py_28",
+        "num": 28,
+        "type": "single",
+        "topic": "dien_khuyet",
+        "question": "<div class=\"mb-2\">Câu 28. Đoạn chương trình sau dùng để lấy ra <b>tên</b> (từ cuối cùng, ví dụ <code class=\"code-inline\">&#x27;Anh&#x27;</code>) từ xâu họ tên bất kì <code class=\"code-inline\">ho_ten</code>. Biểu thức đúng nhất để điền vào chỗ trống <code class=\"code-inline\">...</code> ở dòng 3 là gì?</div><pre class=\"code-block\"><span class=\"hl-comment\"> 1</span>  ho_ten <span class=\"hl-punc\">=</span> <span class=\"hl-val\">&quot;Nguyen Minh Anh&quot;</span>\n<span class=\"hl-comment\"> 2</span>  ds <span class=\"hl-punc\">=</span> ho_ten<span class=\"hl-punc\">.</span><span class=\"hl-attr\">split</span><span class=\"hl-punc\">(</span><span class=\"hl-punc\">)</span>\n<span class=\"hl-comment\"> 3</span>  ten <span class=\"hl-punc\">=</span> <span class=\"hl-imp\">...</span>\n<span class=\"hl-comment\"> 4</span>  <span class=\"hl-attr\">print</span><span class=\"hl-punc\">(</span>ten<span class=\"hl-punc\">)</span></pre>",
+        "options": [
+            "<code class=\"code-inline\">ds[0]</code>",
+            "<code class=\"code-inline\">ho_ten[-1]</code>",
+            "<code class=\"code-inline\">ds[-1]</code>",
+            "<code class=\"code-inline\">ds[len(ds)]</code>"
+        ],
+        "correct": 2,
+        "explanation": "<code class=\"code-inline\">ds</code> là danh sách các từ tách ra (<code class=\"code-inline\">[&#x27;Nguyen&#x27;, &#x27;Minh&#x27;, &#x27;Anh&#x27;]</code>), nên <code class=\"code-inline\">ds[-1]</code> luôn lấy từ cuối cùng dù họ tên có 2, 3 hay 4 từ (<code class=\"code-inline\">ds[len(ds)]</code> gây <code class=\"code-inline\">IndexError</code>)."
+    },
+    {
+        "id": "py_29",
+        "num": 29,
+        "type": "single",
+        "topic": "dien_khuyet",
+        "question": "<div class=\"mb-2\">Câu 29. Hàm <code class=\"code-inline\">tang_dan(A)</code> kiểm tra các phần tử trong danh sách <code class=\"code-inline\">A</code> có xếp theo thứ tự <b>tăng dần chặt</b> (<code class=\"code-inline\">A[0] &lt; A[1] &lt; ...</code>) hay không. Cần điền biểu thức nào vào chỗ trống <code class=\"code-inline\">...</code> ở dòng 2 để không bị lỗi vượt chỉ số?</div><pre class=\"code-block\"><span class=\"hl-comment\"> 1</span>  <span class=\"hl-prop\">def</span> <span class=\"hl-tag\">tang_dan</span><span class=\"hl-punc\">(</span>A<span class=\"hl-punc\">)</span><span class=\"hl-punc\">:</span>\n<span class=\"hl-comment\"> 2</span>      <span class=\"hl-prop\">for</span> i <span class=\"hl-prop\">in</span> <span class=\"hl-attr\">range</span><span class=\"hl-punc\">(</span><span class=\"hl-imp\">...</span><span class=\"hl-punc\">)</span><span class=\"hl-punc\">:</span>\n<span class=\"hl-comment\"> 3</span>          <span class=\"hl-prop\">if</span> A<span class=\"hl-punc\">[</span>i<span class=\"hl-punc\">]</span> <span class=\"hl-punc\">&gt;=</span> A<span class=\"hl-punc\">[</span>i <span class=\"hl-punc\">+</span> <span class=\"hl-cval\">1</span><span class=\"hl-punc\">]</span><span class=\"hl-punc\">:</span>\n<span class=\"hl-comment\"> 4</span>              <span class=\"hl-prop\">return</span> <span class=\"hl-prop\">False</span>\n<span class=\"hl-comment\"> 5</span>      <span class=\"hl-prop\">return</span> <span class=\"hl-prop\">True</span></pre>",
+        "options": [
+            "<code class=\"code-inline\">len(A) - 1</code>",
+            "<code class=\"code-inline\">len(A)</code>",
+            "<code class=\"code-inline\">len(A) + 1</code>",
+            "<code class=\"code-inline\">1, len(A)</code>"
+        ],
+        "correct": 0,
+        "explanation": "Vì dòng 3 truy cập <code class=\"code-inline\">A[i + 1]</code>, chỉ số <code class=\"code-inline\">i</code> chỉ được chạy tối đa đến <code class=\"code-inline\">len(A) - 2</code>, tức <code class=\"code-inline\">range(len(A) - 1)</code>. Nếu dùng <code class=\"code-inline\">range(len(A))</code> sẽ gây <code class=\"code-inline\">IndexError</code>."
+    },
+    {
+        "id": "py_30",
+        "num": 30,
+        "type": "single",
+        "topic": "dien_khuyet",
+        "question": "<div class=\"mb-2\">Câu 30. Để lọc tất cả các số chia hết cho <code class=\"code-inline\">3</code> từ danh sách <code class=\"code-inline\">A</code> đưa vào danh sách <code class=\"code-inline\">B</code> theo đúng thứ tự, cần điền câu lệnh nào vào chỗ trống <code class=\"code-inline\">...</code> ở dòng 5?</div><pre class=\"code-block\"><span class=\"hl-comment\"> 1</span>  A <span class=\"hl-punc\">=</span> <span class=\"hl-punc\">[</span><span class=\"hl-cval\">4</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">9</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">12</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">7</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">15</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">2</span><span class=\"hl-punc\">]</span>\n<span class=\"hl-comment\"> 2</span>  B <span class=\"hl-punc\">=</span> <span class=\"hl-punc\">[</span><span class=\"hl-punc\">]</span>\n<span class=\"hl-comment\"> 3</span>  <span class=\"hl-prop\">for</span> x <span class=\"hl-prop\">in</span> A<span class=\"hl-punc\">:</span>\n<span class=\"hl-comment\"> 4</span>      <span class=\"hl-prop\">if</span> x <span class=\"hl-punc\">%</span> <span class=\"hl-cval\">3</span> <span class=\"hl-punc\">==</span> <span class=\"hl-cval\">0</span><span class=\"hl-punc\">:</span>\n<span class=\"hl-comment\"> 5</span>          <span class=\"hl-imp\">...</span>\n<span class=\"hl-comment\"> 6</span>  <span class=\"hl-attr\">print</span><span class=\"hl-punc\">(</span>B<span class=\"hl-punc\">)</span></pre>",
+        "options": [
+            "<code class=\"code-inline\">B.add(x)</code>",
+            "<code class=\"code-inline\">B = x</code>",
+            "<code class=\"code-inline\">A.append(x)</code>",
+            "<code class=\"code-inline\">B.append(x)</code>"
+        ],
+        "correct": 3,
+        "explanation": "Phương thức thêm một phần tử vào cuối danh sách trong Python là <code class=\"code-inline\">B.append(x)</code> (danh sách không có phương thức <code class=\"code-inline\">.add()</code>)."
+    },
+    {
+        "id": "py_31",
+        "num": 31,
+        "type": "single",
+        "topic": "dien_khuyet",
+        "question": "<div class=\"mb-2\">Câu 31. Hai danh sách <code class=\"code-inline\">so_luong</code> và <code class=\"code-inline\">don_gia</code> lưu số lượng và đơn giá tương ứng của từng mặt hàng trong hóa đơn. Cần điền lệnh nào vào chỗ trống <code class=\"code-inline\">...</code> ở dòng 5 để tính đúng tổng tiền <code class=\"code-inline\">tong</code>?</div><pre class=\"code-block\"><span class=\"hl-comment\"> 1</span>  so_luong <span class=\"hl-punc\">=</span> <span class=\"hl-punc\">[</span><span class=\"hl-cval\">2</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">5</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">1</span><span class=\"hl-punc\">]</span>\n<span class=\"hl-comment\"> 2</span>  don_gia <span class=\"hl-punc\">=</span> <span class=\"hl-punc\">[</span><span class=\"hl-cval\">15000</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">8000</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">20000</span><span class=\"hl-punc\">]</span>\n<span class=\"hl-comment\"> 3</span>  tong <span class=\"hl-punc\">=</span> <span class=\"hl-cval\">0</span>\n<span class=\"hl-comment\"> 4</span>  <span class=\"hl-prop\">for</span> i <span class=\"hl-prop\">in</span> <span class=\"hl-attr\">range</span><span class=\"hl-punc\">(</span><span class=\"hl-attr\">len</span><span class=\"hl-punc\">(</span>so_luong<span class=\"hl-punc\">)</span><span class=\"hl-punc\">)</span><span class=\"hl-punc\">:</span>\n<span class=\"hl-comment\"> 5</span>      <span class=\"hl-imp\">...</span>\n<span class=\"hl-comment\"> 6</span>  <span class=\"hl-attr\">print</span><span class=\"hl-punc\">(</span>tong<span class=\"hl-punc\">)</span></pre>",
+        "options": [
+            "<code class=\"code-inline\">tong = so_luong[i] * don_gia[i]</code>",
+            "<code class=\"code-inline\">tong += so_luong[i] + don_gia[i]</code>",
+            "<code class=\"code-inline\">tong += so_luong[i] * don_gia[i]</code>",
+            "<code class=\"code-inline\">tong += so_luong * don_gia</code>"
+        ],
+        "correct": 2,
+        "explanation": "Phải cộng dồn (<code class=\"code-inline\">+=</code>) tích của từng cặp phần tử tương ứng <code class=\"code-inline\">so_luong[i] * don_gia[i]</code>. Nếu chỉ viết <code class=\"code-inline\">=</code> thì <code class=\"code-inline\">tong</code> sẽ bị ghi đè ở mỗi bước."
+    },
+    {
+        "id": "py_32",
+        "num": 32,
+        "type": "single",
+        "topic": "dien_khuyet",
+        "question": "<div class=\"mb-2\">Câu 32. Đoạn chương trình sau dùng để in ra <code class=\"code-inline\">5</code> số đầu tiên của dãy Fibonacci (<code class=\"code-inline\">1 1 2 3 5</code>). Cần điền câu lệnh nào vào chỗ trống <code class=\"code-inline\">...</code> ở dòng 4?</div><pre class=\"code-block\"><span class=\"hl-comment\"> 1</span>  a<span class=\"hl-punc\">,</span> b <span class=\"hl-punc\">=</span> <span class=\"hl-cval\">1</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">1</span>\n<span class=\"hl-comment\"> 2</span>  <span class=\"hl-prop\">for</span> i <span class=\"hl-prop\">in</span> <span class=\"hl-attr\">range</span><span class=\"hl-punc\">(</span><span class=\"hl-cval\">5</span><span class=\"hl-punc\">)</span><span class=\"hl-punc\">:</span>\n<span class=\"hl-comment\"> 3</span>      <span class=\"hl-attr\">print</span><span class=\"hl-punc\">(</span>a<span class=\"hl-punc\">,</span> end<span class=\"hl-punc\">=</span><span class=\"hl-val\">&quot; &quot;</span><span class=\"hl-punc\">)</span>\n<span class=\"hl-comment\"> 4</span>      <span class=\"hl-imp\">...</span></pre>",
+        "options": [
+            "<code class=\"code-inline\">a = a + 1; b = b + 1</code>",
+            "<code class=\"code-inline\">a = b; b = a + b</code>",
+            "<code class=\"code-inline\">a, b = a + b, b</code>",
+            "<code class=\"code-inline\">a, b = b, a + b</code>"
+        ],
+        "correct": 3,
+        "explanation": "Phép gán đồng thời <code class=\"code-inline\">a, b = b, a + b</code> cập nhật <code class=\"code-inline\">a</code> bằng <code class=\"code-inline\">b</code> cũ và <code class=\"code-inline\">b</code> bằng tổng <code class=\"code-inline\">a + b</code> cũ. Nếu viết tuần tự <code class=\"code-inline\">a = b; b = a + b</code> thì <code class=\"code-inline\">b</code> bị tính thành <code class=\"code-inline\">2 * b</code> (<code class=\"code-inline\">1 1 2 4 8</code>)."
+    },
+    {
+        "id": "py_33",
+        "num": 33,
+        "type": "single",
+        "topic": "go_loi",
+        "question": "<div class=\"mb-2\">Câu 33. Khi chạy đoạn chương trình tính tổng các phần tử của danh sách <code class=\"code-inline\">A</code> dưới đây, Python phát sinh lỗi nào?</div><pre class=\"code-block\"><span class=\"hl-comment\"> 1</span>  A <span class=\"hl-punc\">=</span> <span class=\"hl-punc\">[</span><span class=\"hl-cval\">5</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">10</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">15</span><span class=\"hl-punc\">,</span> <span class=\"hl-cval\">20</span><span class=\"hl-punc\">]</span>\n<span class=\"hl-comment\"> 2</span>  s <span class=\"hl-punc\">=</span> <span class=\"hl-cval\">0</span>\n<span class=\"hl-comment\"> 3</span>  <span class=\"hl-prop\">for</span> i <span class=\"hl-prop\">in</span> <span class=\"hl-attr\">range</span><span class=\"hl-punc\">(</span><span class=\"hl-cval\">1</span><span class=\"hl-punc\">,</span> <span class=\"hl-attr\">len</span><span class=\"hl-punc\">(</span>A<span class=\"hl-punc\">)</span> <span class=\"hl-punc\">+</span> <span class=\"hl-cval\">1</span><span class=\"hl-punc\">)</span><span class=\"hl-punc\">:</span>\n<span class=\"hl-comment\"> 4</span>      s <span class=\"hl-punc\">+=</span> A<span class=\"hl-punc\">[</span>i<span class=\"hl-punc\">]</span>\n<span class=\"hl-comment\"> 5</span>  <span class=\"hl-attr\">print</span><span class=\"hl-punc\">(</span>s<span class=\"hl-punc\">)</span></pre>",
+        "options": [
+            "<code class=\"code-inline\">IndexError</code> (lỗi vượt phạm vi chỉ số)",
+            "<code class=\"code-inline\">SyntaxError</code> (lỗi cú pháp)",
+            "<code class=\"code-inline\">TypeError</code> (lỗi kiểu dữ liệu)",
+            "<code class=\"code-inline\">ZeroDivisionError</code> (lỗi chia cho 0)"
+        ],
+        "correct": 0,
+        "explanation": "Danh sách <code class=\"code-inline\">A</code> có <code class=\"code-inline\">4</code> phần tử với chỉ số hợp lệ <code class=\"code-inline\">0..3</code>. Vòng lặp chạy tới <code class=\"code-inline\">i = 4</code> làm <code class=\"code-inline\">A[4]</code> vượt quá chỉ số cho phép → phát sinh <code class=\"code-inline\">IndexError</code>."
+    },
+    {
+        "id": "py_34",
+        "num": 34,
+        "type": "single",
+        "topic": "go_loi",
+        "question": "<div class=\"mb-2\">Câu 34. Giả sử người dùng nhập <code class=\"code-inline\">7</code> từ bàn phím khi chạy đoạn chương trình sau. Điều gì sẽ xảy ra ở dòng 2?</div><pre class=\"code-block\"><span class=\"hl-comment\"> 1</span>  n <span class=\"hl-punc\">=</span> <span class=\"hl-attr\">input</span><span class=\"hl-punc\">(</span><span class=\"hl-val\">&quot;Nhap so nguyen n: &quot;</span><span class=\"hl-punc\">)</span>\n<span class=\"hl-comment\"> 2</span>  kq <span class=\"hl-punc\">=</span> n <span class=\"hl-punc\">*</span> <span class=\"hl-cval\">2</span> <span class=\"hl-punc\">+</span> <span class=\"hl-cval\">5</span>\n<span class=\"hl-comment\"> 3</span>  <span class=\"hl-attr\">print</span><span class=\"hl-punc\">(</span>kq<span class=\"hl-punc\">)</span></pre>",
+        "options": [
+            "In ra kết quả <code class=\"code-inline\">19</code>",
+            "Báo lỗi <code class=\"code-inline\">TypeError</code> vì không thể cộng xâu kí tự với số nguyên",
+            "In ra chuỗi <code class=\"code-inline\">&#x27;775&#x27;</code>",
+            "Báo lỗi <code class=\"code-inline\">SyntaxError</code> ngay trước khi chạy"
+        ],
+        "correct": 1,
+        "explanation": "Hàm <code class=\"code-inline\">input()</code> luôn trả về xâu (<code class=\"code-inline\">&#x27;7&#x27;</code>). Ở dòng 2, <code class=\"code-inline\">n * 2</code> cho xâu <code class=\"code-inline\">&#x27;77&#x27;</code>, sau đó <code class=\"code-inline\">&#x27;77&#x27; + 5</code> gây <code class=\"code-inline\">TypeError</code> vì không thể cộng <code class=\"code-inline\">str</code> với <code class=\"code-inline\">int</code>."
+    },
+    {
+        "id": "py_35",
+        "num": 35,
+        "type": "single",
+        "topic": "go_loi",
+        "question": "<div class=\"mb-2\">Câu 35. Hàm <code class=\"code-inline\">tim_max(A)</code> dưới đây viết nhằm tìm giá trị lớn nhất của danh sách số nguyên <code class=\"code-inline\">A</code> (khác rỗng). Khi kiểm thử với <code class=\"code-inline\">A = [-8, -3, -12]</code>, hàm trả về sai là <code class=\"code-inline\">0</code>. Cần sửa dòng nào và sửa như thế nào để hàm luôn đúng?</div><pre class=\"code-block\"><span class=\"hl-comment\"> 1</span>  <span class=\"hl-prop\">def</span> <span class=\"hl-tag\">tim_max</span><span class=\"hl-punc\">(</span>A<span class=\"hl-punc\">)</span><span class=\"hl-punc\">:</span>\n<span class=\"hl-comment\"> 2</span>      m <span class=\"hl-punc\">=</span> <span class=\"hl-cval\">0</span>\n<span class=\"hl-comment\"> 3</span>      <span class=\"hl-prop\">for</span> x <span class=\"hl-prop\">in</span> A<span class=\"hl-punc\">:</span>\n<span class=\"hl-comment\"> 4</span>          <span class=\"hl-prop\">if</span> x <span class=\"hl-punc\">&gt;</span> m<span class=\"hl-punc\">:</span>\n<span class=\"hl-comment\"> 5</span>              m <span class=\"hl-punc\">=</span> x\n<span class=\"hl-comment\"> 6</span>      <span class=\"hl-prop\">return</span> m</pre>",
+        "options": [
+            "Sửa dòng 2 thành <code class=\"code-inline\">m = A[0]</code>",
+            "Sửa dòng 4 thành <code class=\"code-inline\">if x &lt; m:</code>",
+            "Sửa dòng 3 thành <code class=\"code-inline\">for x in range(len(A)):</code>",
+            "Sửa dòng 6 thành <code class=\"code-inline\">print(m)</code>"
+        ],
+        "correct": 0,
+        "explanation": "Khởi tạo <code class=\"code-inline\">m = 0</code> gây lỗi logic khi mọi phần tử trong <code class=\"code-inline\">A</code> đều âm. Sửa dòng 2 thành <code class=\"code-inline\">m = A[0]</code> để luôn so sánh với phần tử thực tế của danh sách."
+    },
+    {
+        "id": "py_36",
+        "num": 36,
+        "type": "single",
+        "topic": "go_loi",
+        "question": "<div class=\"mb-2\">Câu 36. Một học sinh viết đoạn chương trình tính tổng các số chẵn từ <code class=\"code-inline\">1</code> đến <code class=\"code-inline\">5</code> như sau nhưng chương trình bị <b>lặp vô hạn</b> (treo máy). Nguyên nhân và cách sửa đúng là gì?</div><pre class=\"code-block\"><span class=\"hl-comment\"> 1</span>  i <span class=\"hl-punc\">=</span> <span class=\"hl-cval\">1</span>\n<span class=\"hl-comment\"> 2</span>  s <span class=\"hl-punc\">=</span> <span class=\"hl-cval\">0</span>\n<span class=\"hl-comment\"> 3</span>  <span class=\"hl-prop\">while</span> i <span class=\"hl-punc\">&lt;=</span> <span class=\"hl-cval\">5</span><span class=\"hl-punc\">:</span>\n<span class=\"hl-comment\"> 4</span>      <span class=\"hl-prop\">if</span> i <span class=\"hl-punc\">%</span> <span class=\"hl-cval\">2</span> <span class=\"hl-punc\">==</span> <span class=\"hl-cval\">0</span><span class=\"hl-punc\">:</span>\n<span class=\"hl-comment\"> 5</span>          s <span class=\"hl-punc\">+=</span> i\n<span class=\"hl-comment\"> 6</span>          i <span class=\"hl-punc\">+=</span> <span class=\"hl-cval\">1</span>\n<span class=\"hl-comment\"> 7</span>  <span class=\"hl-attr\">print</span><span class=\"hl-punc\">(</span>s<span class=\"hl-punc\">)</span></pre>",
+        "options": [
+            "Đổi điều kiện dòng 3 thành <code class=\"code-inline\">while i &lt; 5:</code>",
+            "Đổi dòng 4 thành <code class=\"code-inline\">if i % 2 == 1:</code>",
+            "Giảm thụt lề dòng 6 (<code class=\"code-inline\">i += 1</code>) để nằm cùng mức với lệnh <code class=\"code-inline\">if</code> (bên ngoài nhánh <code class=\"code-inline\">if</code>)",
+            "Xóa dòng 2 (<code class=\"code-inline\">s = 0</code>)"
+        ],
+        "correct": 2,
+        "explanation": "Với <code class=\"code-inline\">i = 1</code>, điều kiện <code class=\"code-inline\">i % 2 == 0</code> sai nên <code class=\"code-inline\">i += 1</code> không bao giờ được chạy, khiến <code class=\"code-inline\">i</code> mãi bằng <code class=\"code-inline\">1</code>. Cần đưa <code class=\"code-inline\">i += 1</code> ra ngoài nhánh <code class=\"code-inline\">if</code> (cùng mức thụt lề với <code class=\"code-inline\">if</code>)."
+    },
+    {
+        "id": "py_37",
+        "num": 37,
+        "type": "single",
+        "topic": "go_loi",
+        "question": "<div class=\"mb-2\">Câu 37. Cho hàm <code class=\"code-inline\">tb_chan(A)</code> tính trung bình cộng các số chẵn trong danh sách <code class=\"code-inline\">A</code>. Bộ dữ liệu kiểm thử nào sau đây làm chương trình phát sinh lỗi <code class=\"code-inline\">ZeroDivisionError</code> ở dòng 8?</div><pre class=\"code-block\"><span class=\"hl-comment\"> 1</span>  <span class=\"hl-prop\">def</span> <span class=\"hl-tag\">tb_chan</span><span class=\"hl-punc\">(</span>A<span class=\"hl-punc\">)</span><span class=\"hl-punc\">:</span>\n<span class=\"hl-comment\"> 2</span>      tong <span class=\"hl-punc\">=</span> <span class=\"hl-cval\">0</span>\n<span class=\"hl-comment\"> 3</span>      dem <span class=\"hl-punc\">=</span> <span class=\"hl-cval\">0</span>\n<span class=\"hl-comment\"> 4</span>      <span class=\"hl-prop\">for</span> x <span class=\"hl-prop\">in</span> A<span class=\"hl-punc\">:</span>\n<span class=\"hl-comment\"> 5</span>          <span class=\"hl-prop\">if</span> x <span class=\"hl-punc\">%</span> <span class=\"hl-cval\">2</span> <span class=\"hl-punc\">==</span> <span class=\"hl-cval\">0</span><span class=\"hl-punc\">:</span>\n<span class=\"hl-comment\"> 6</span>              tong <span class=\"hl-punc\">+=</span> x\n<span class=\"hl-comment\"> 7</span>              dem <span class=\"hl-punc\">+=</span> <span class=\"hl-cval\">1</span>\n<span class=\"hl-comment\"> 8</span>      <span class=\"hl-prop\">return</span> tong <span class=\"hl-punc\">/</span> dem</pre>",
+        "options": [
+            "<code class=\"code-inline\">A = [2, 4, 6]</code>",
+            "<code class=\"code-inline\">A = [1, 3, 5]</code>",
+            "<code class=\"code-inline\">A = [0, 1, 3]</code>",
+            "<code class=\"code-inline\">A = [-2, 5, 7]</code>"
+        ],
+        "correct": 1,
+        "explanation": "Với <code class=\"code-inline\">A = [1, 3, 5]</code>, không có số chẵn nào nên <code class=\"code-inline\">dem = 0</code>, dẫn đến phép chia <code class=\"code-inline\">tong / 0</code> gây lỗi <code class=\"code-inline\">ZeroDivisionError</code> (còn với <code class=\"code-inline\">[0, 1, 3]</code>, <code class=\"code-inline\">0</code> là số chẵn nên <code class=\"code-inline\">dem = 1</code>)."
+    },
+    {
+        "id": "py_38",
+        "num": 38,
+        "type": "single",
+        "topic": "go_loi",
+        "question": "<div class=\"mb-2\">Câu 38. Đoạn chương trình kiểm tra tính chẵn lẻ dưới đây bị báo lỗi cú pháp (<code class=\"code-inline\">SyntaxError</code>). Lỗi nằm ở dòng nào và cách sửa đúng là gì?</div><pre class=\"code-block\"><span class=\"hl-comment\"> 1</span>  n <span class=\"hl-punc\">=</span> <span class=\"hl-attr\">int</span><span class=\"hl-punc\">(</span><span class=\"hl-attr\">input</span><span class=\"hl-punc\">(</span><span class=\"hl-punc\">)</span><span class=\"hl-punc\">)</span>\n<span class=\"hl-comment\"> 2</span>  <span class=\"hl-prop\">if</span> n <span class=\"hl-punc\">%</span> <span class=\"hl-cval\">2</span> <span class=\"hl-punc\">=</span> <span class=\"hl-cval\">0</span><span class=\"hl-punc\">:</span>\n<span class=\"hl-comment\"> 3</span>      <span class=\"hl-attr\">print</span><span class=\"hl-punc\">(</span><span class=\"hl-val\">&quot;Chan&quot;</span><span class=\"hl-punc\">)</span>\n<span class=\"hl-comment\"> 4</span>  <span class=\"hl-prop\">else</span><span class=\"hl-punc\">:</span>\n<span class=\"hl-comment\"> 5</span>      <span class=\"hl-attr\">print</span><span class=\"hl-punc\">(</span><span class=\"hl-val\">&quot;Le&quot;</span><span class=\"hl-punc\">)</span></pre>",
+        "options": [
+            "Dòng 2: đổi dấu <code class=\"code-inline\">=</code> thành toán tử so sánh <code class=\"code-inline\">==</code>",
+            "Dòng 1: đổi <code class=\"code-inline\">int(input())</code> thành <code class=\"code-inline\">str(input())</code>",
+            "Dòng 4: bỏ dấu hai chấm <code class=\"code-inline\">:</code> sau <code class=\"code-inline\">else</code>",
+            "Dòng 3: bỏ dấu ngoặc kép quanh chữ <code class=\"code-inline\">Chan</code>"
+        ],
+        "correct": 0,
+        "explanation": "Trong Python, <code class=\"code-inline\">=</code> là phép gán, còn phép so sánh bằng trong điều kiện <code class=\"code-inline\">if</code> bắt buộc phải dùng <code class=\"code-inline\">==</code> (<code class=\"code-inline\">if n % 2 == 0:</code>)."
+    },
+    {
+        "id": "py_39",
+        "num": 39,
+        "type": "single",
+        "topic": "go_loi",
+        "question": "<div class=\"mb-2\">Câu 39. Cho hàm Python sau (với <code class=\"code-inline\">A</code> là danh sách gồm ít nhất 2 số nguyên). Hàm <code class=\"code-inline\">xuly(A)</code> thực hiện công việc nào sau đây?</div><pre class=\"code-block\"><span class=\"hl-prop\">def</span> <span class=\"hl-tag\">xuly</span><span class=\"hl-punc\">(</span>A<span class=\"hl-punc\">)</span><span class=\"hl-punc\">:</span>\n    k <span class=\"hl-punc\">=</span> <span class=\"hl-cval\">0</span>\n    <span class=\"hl-prop\">for</span> i <span class=\"hl-prop\">in</span> <span class=\"hl-attr\">range</span><span class=\"hl-punc\">(</span><span class=\"hl-cval\">1</span><span class=\"hl-punc\">,</span> <span class=\"hl-attr\">len</span><span class=\"hl-punc\">(</span>A<span class=\"hl-punc\">)</span><span class=\"hl-punc\">)</span><span class=\"hl-punc\">:</span>\n        <span class=\"hl-prop\">if</span> A<span class=\"hl-punc\">[</span>i<span class=\"hl-punc\">]</span> <span class=\"hl-punc\">&gt;</span> A<span class=\"hl-punc\">[</span>i <span class=\"hl-punc\">-</span> <span class=\"hl-cval\">1</span><span class=\"hl-punc\">]</span><span class=\"hl-punc\">:</span>\n            k <span class=\"hl-punc\">+=</span> <span class=\"hl-cval\">1</span>\n    <span class=\"hl-prop\">return</span> k</pre>",
+        "options": [
+            "Đếm số lượng phần tử lớn hơn phần tử đứng ngay trước nó trong danh sách <code class=\"code-inline\">A</code>",
+            "Đếm số lượng phần tử dương có trong danh sách <code class=\"code-inline\">A</code>",
+            "Tìm giá trị lớn nhất trong danh sách <code class=\"code-inline\">A</code>",
+            "Tính tổng các phần tử tăng dần trong danh sách <code class=\"code-inline\">A</code>"
+        ],
+        "correct": 0,
+        "explanation": "Với mỗi chỉ số <code class=\"code-inline\">i</code> từ <code class=\"code-inline\">1</code> đến <code class=\"code-inline\">len(A) - 1</code>, hàm kiểm tra <code class=\"code-inline\">A[i] &gt; A[i - 1]</code> và tăng biến đếm <code class=\"code-inline\">k</code> thêm <code class=\"code-inline\">1</code> → đếm số phần tử lớn hơn phần tử đứng ngay trước nó."
+    },
+    {
+        "id": "py_40",
+        "num": 40,
+        "type": "single",
+        "topic": "go_loi",
+        "question": "<div class=\"mb-2\">Câu 40. Cho hàm <code class=\"code-inline\">kiem_tra(s)</code> dưới đây (với <code class=\"code-inline\">s</code> là một xâu văn bản khác rỗng có chứa các từ cách nhau bởi dấu cách). Hàm trả về kết quả nào sau đây?</div><pre class=\"code-block\"><span class=\"hl-prop\">def</span> <span class=\"hl-tag\">kiem_tra</span><span class=\"hl-punc\">(</span>s<span class=\"hl-punc\">)</span><span class=\"hl-punc\">:</span>\n    s <span class=\"hl-punc\">=</span> s<span class=\"hl-punc\">.</span><span class=\"hl-attr\">strip</span><span class=\"hl-punc\">(</span><span class=\"hl-punc\">)</span>\n    <span class=\"hl-prop\">if</span> <span class=\"hl-attr\">len</span><span class=\"hl-punc\">(</span>s<span class=\"hl-punc\">)</span> <span class=\"hl-punc\">==</span> <span class=\"hl-cval\">0</span><span class=\"hl-punc\">:</span>\n        <span class=\"hl-prop\">return</span> <span class=\"hl-cval\">0</span>\n    ds <span class=\"hl-punc\">=</span> s<span class=\"hl-punc\">.</span><span class=\"hl-attr\">split</span><span class=\"hl-punc\">(</span><span class=\"hl-punc\">)</span>\n    m <span class=\"hl-punc\">=</span> ds<span class=\"hl-punc\">[</span><span class=\"hl-cval\">0</span><span class=\"hl-punc\">]</span>\n    <span class=\"hl-prop\">for</span> w <span class=\"hl-prop\">in</span> ds<span class=\"hl-punc\">:</span>\n        <span class=\"hl-prop\">if</span> <span class=\"hl-attr\">len</span><span class=\"hl-punc\">(</span>w<span class=\"hl-punc\">)</span> <span class=\"hl-punc\">&gt;</span> <span class=\"hl-attr\">len</span><span class=\"hl-punc\">(</span>m<span class=\"hl-punc\">)</span><span class=\"hl-punc\">:</span>\n            m <span class=\"hl-punc\">=</span> w\n    <span class=\"hl-prop\">return</span> m</pre>",
+        "options": [
+            "Độ dài của từ dài nhất trong xâu <code class=\"code-inline\">s</code>",
+            "Số lượng từ có trong xâu <code class=\"code-inline\">s</code>",
+            "Từ cuối cùng có độ dài lớn nhất trong xâu <code class=\"code-inline\">s</code>",
+            "Từ có độ dài lớn nhất (xuất hiện đầu tiên nếu có nhiều từ dài bằng nhau) trong xâu <code class=\"code-inline\">s</code>"
+        ],
+        "correct": 3,
+        "explanation": "Hàm tách xâu thành danh sách các từ <code class=\"code-inline\">ds</code>, khởi tạo <code class=\"code-inline\">m = ds[0]</code> và chỉ cập nhật <code class=\"code-inline\">m = w</code> khi <code class=\"code-inline\">len(w) &gt; len(m)</code> (dấu <code class=\"code-inline\">&gt;</code> chặt) nên trả về chính <b>từ</b> dài nhất xuất hiện đầu tiên."
+    }
+];
+
+    const testBanks = { python40: python40_data };
+    let currentQuestions = [];
+    let deviceId = '';
+    let allScores = [];
+    let currentStudent = {};
+    let userAnswers = {};
+    let timerInterval;
+    let quizStartTime, quizEndTime;
+    let lastSubmittedId = null;
+
+    /*================================================================================================
+      KIỂM SOÁT TÊN HỌC SINH (CHẶN TÊN BẬY, TÊN GIẢ, KÝ TỰ RÁC)
+    =================================================================================================*/
+    function removeVietnameseTones(str) {
+        return str
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/đ/g, "d")
+            .replace(/Đ/g, "D")
+            .toLowerCase();
+    }
+
+    function validateStudentInput(rawName, rawClass) {
+        const name = rawName.trim().replace(/\s+/g, ' ');
+        const lop = rawClass.trim().replace(/\s+/g, '').toUpperCase();
+
+        if (!name || !lop) {
+            return { ok: false, msg: "⚠️ Vui lòng nhập đầy đủ Họ và tên và Lớp trước khi bắt đầu!" };
+        }
+
+        const validVietnameseNameRegex = /^[a-zA-ZÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠàáâãèéêìíòóôõùúăđĩũơƯĂẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼỀỀỂưăạảấầẩẫậắằẳẵặẹẻẽềềểỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪễệỉịọỏốồổỗộớờởỡợụủứừỬỮỰỲỴÝỶỸửữựỳỵỷỹ\s]+$/;
+        if (!validVietnameseNameRegex.test(name)) {
+            return { ok: false, msg: "⚠️ Họ và tên chỉ được chứa chữ cái tiếng Việt, không nhập số hoặc ký tự đặc biệt!" };
+        }
+
+        const words = name.split(' ');
+        if (words.length < 2 || name.length < 5) {
+            return { ok: false, msg: "⚠️ Vui lòng nhập đầy đủ cả Họ và Tên thật (ít nhất 2 từ)!" };
+        }
+
+        if (/(.)\1{2,}/i.test(name)) {
+            return { ok: false, msg: "⚠️ Họ và tên không hợp lệ! Vui lòng nhập tên thật của em." };
+        }
+
+        const exactBadWordsWithTones = [
+            "địt", "đụ", "đéo", "đệch", "lồn", "cặc", "buồi", "dái", "đĩ", "điếm", "phò",
+            "chó", "ngu", "đần", "khùng", "điên", "rác", "cứt", "ỉa", "đái", "mẹ", "má", "cha", "bố"
+        ];
+        const safeSingleBadNoTones = [
+            "dm", "dkm", "dcm", "dit", "ditme", "duma", "dume", "vcl", "vl", "cl", "cc", "ccc",
+            "lon", "cac", "buoi", "dai", "deo", "dech", "loz", "l0n", "c4c", "dmm", "vkl", "ml",
+            "fuck", "shit", "bitch", "dick", "pussy", "asshole", "wtf", "ngu", "cho", "cut",
+            "admin", "test", "testing", "abc", "xyz", "asdf", "qwerty", "haha", "hihi", "hehe",
+            "huhu", "kkk", "kkkk", "lol", "lmao", "noob", "hacker", "bot", "guest", "user"
+        ];
+        const badPhrasesNoTones = [
+            "khong ten", "an danh", "hoc sinh", "nguoi la", "vo danh", "con cho", "do ngu",
+            "suc vat", "mat day", "bo lao", "tao lao", "du ma", "dit me", "con di", "thang ngu",
+            "con ngu", "cu cai", "cai lon", "con cac", "thang cho", "do khung", "do dien",
+            "khong biet", "chua biet", "test thu", "lam thu", "ten gi", "ai biet", "bo may", "me may", "cha may"
+        ];
+
+        const lowerOriginal = name.toLowerCase();
+        const lowerNoTone = removeVietnameseTones(name);
+        const origTokens = lowerOriginal.split(' ');
+        const noToneTokens = lowerNoTone.split(' ');
+
+        for (const phrase of badPhrasesNoTones) {
+            if (lowerNoTone.includes(phrase)) {
+                return { ok: false, msg: "🚫 Hệ thống phát hiện tên không phù hợp! Vui lòng nhập đúng Họ và Tên thật của em." };
+            }
+        }
+        for (const tok of origTokens) {
+            if (exactBadWordsWithTones.includes(tok)) {
+                return { ok: false, msg: "🚫 Nghiêm cấm nhập từ ngữ thiếu văn hóa! Vui lòng nhập đúng Họ và Tên thật." };
+            }
+        }
+        for (const tok of noToneTokens) {
+            if (safeSingleBadNoTones.includes(tok)) {
+                return { ok: false, msg: "🚫 Tên không hợp lệ hoặc chứa từ ngữ bị cấm! Vui lòng nhập đúng Họ và Tên thật." };
+            }
+        }
+
+        if (lop.length < 2 || lop.length > 10 || !/^[0-9A-Z]+$/.test(lop)) {
+            return { ok: false, msg: "⚠️ Tên lớp không hợp lệ! Ví dụ hợp lệ: 12A1, 12A6, 12A8." };
+        }
+        if (safeSingleBadNoTones.includes(lop.toLowerCase())) {
+            return { ok: false, msg: "🚫 Tên lớp không phù hợp! Vui lòng nhập đúng lớp của em." };
+        }
+
+        const formattedName = words
+            .map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+            .join(' ');
+
+        return { ok: true, hoTen: formattedName, lop: lop };
+    }
+
+    /*================================================================================================
+      ĐỒNG BỘ DỮ LIỆU AN TOÀN VỚI CLOUDFLARE D1 QUA WORKER (+ CACHE HIỂN THỊ TỨC THÌ 0ms)
+    =================================================================================================*/
+    function getLocalScores() {
+        try {
+            return JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) || '[]');
+        } catch(e) { return []; }
+    }
+    function saveLocalScore(rec) {
+        try {
+            const list = getLocalScores();
+            const existsIdx = list.findIndex(x => x.id === rec.id);
+            if (existsIdx >= 0) list[existsIdx] = rec;
+            else list.push(rec);
+            localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(list));
+        } catch(e) {}
+    }
+    function getCachedRemoteScores() {
+        try {
+            return JSON.parse(localStorage.getItem(CACHE_STORAGE_KEY) || '[]');
+        } catch(e) { return []; }
+    }
+    function saveCachedRemoteScores(list) {
+        try {
+            localStorage.setItem(CACHE_STORAGE_KEY, JSON.stringify(list));
+        } catch(e) {}
+    }
+
+    function mergeScoreLists(remoteList, localList) {
+        const map = new Map();
+        (remoteList || []).forEach(item => {
+            if (item && item.id) map.set(item.id, item);
+        });
+        (localList || []).forEach(item => {
+            if (item && item.id && !map.has(item.id)) map.set(item.id, item);
+        });
+        return Array.from(map.values());
+    }
+
+    async function fetchRemoteScoresFast(timeoutMs = 5000) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+            const res = await fetch(`${WORKER_D1_URL}?maDe=${encodeURIComponent(D1_QUIZ_KEY)}`, {
+                method: 'GET',
+                cache: 'no-store',
+                signal: controller.signal
+            });
+            clearTimeout(timer);
+            if (!res.ok) throw new Error('HTTP_' + res.status);
+            const rows = await res.json();
+            const remoteList = Array.isArray(rows)
+                ? rows.map(row => {
+                    let extra = {};
+                    try {
+                        extra = typeof row.BAI_LAM === 'string'
+                            ? JSON.parse(row.BAI_LAM || '{}')
+                            : (row.BAI_LAM || {});
+                    } catch (e) { extra = {}; }
+
+                    return {
+                        id: extra.recordId || ('d1_' + row.ID),
+                        d1Id: row.ID,
+                        hoTen: row.HO_TEN,
+                        lop: row.LOP,
+                        maDe: extra.maDe || 'python40',
+                        tenDe: extra.tenDe || '40 Câu Trắc Nghiệm Python Ôn Thi THPT',
+                        diem: Number(row.DIEM),
+                        diemP1: extra.diemP1,
+                        diemP2: extra.diemP2,
+                        soCauDungP1: extra.soCauDungP1,
+                        soYDungP2: extra.soYDungP2,
+                        thoiGian: extra.thoiGian || null,
+                        ngayThiText: row.NGAY_THI || '--/--/----',
+                        deviceId: extra.deviceId || '',
+                        answers: extra.answers || {}
+                    };
+                })
+                : [];
+            saveCachedRemoteScores(remoteList);
+            return remoteList;
+        } catch (err) {
+            clearTimeout(timer);
+            throw err;
+        }
+    }
+
+    async function pushRemoteScoreFast(recordId, payload, timeoutMs = 6000) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+            const res = await fetch(WORKER_D1_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    maDe: D1_QUIZ_KEY,
+                    hoTen: payload.hoTen,
+                    lop: payload.lop,
+                    diem: payload.diem,
+                    baiLam: {
+                        recordId: recordId,
+                        maDe: payload.maDe,
+                        tenDe: payload.tenDe,
+                        diemP1: payload.diemP1,
+                        diemP2: payload.diemP2,
+                        soCauDungP1: payload.soCauDungP1,
+                        soYDungP2: payload.soYDungP2,
+                        thoiGian: payload.thoiGian,
+                        deviceId: payload.deviceId,
+                        answers: payload.answers
+                    }
+                }),
+                signal: controller.signal
+            });
+            clearTimeout(timer);
+            if (!res.ok) throw new Error('HTTP_' + res.status);
+            const data = await res.json();
+            if (!data.success) throw new Error(data.error || 'D1_SAVE_FAILED');
+            return true;
+        } catch (err) {
+            clearTimeout(timer);
+            throw err;
+        }
+    }
+
+    function prefetchScoresInBackground() {
+        allScores = mergeScoreLists(getCachedRemoteScores(), getLocalScores());
+        fetchRemoteScoresFast(5000)
+            .then(remoteList => {
+                allScores = mergeScoreLists(remoteList, getLocalScores());
+                const scoresSection = document.getElementById('scores-section');
+                if (scoresSection && !scoresSection.classList.contains('hidden')) {
+                    window.renderScores();
+                }
+            })
+            .catch(() => {});
+    }
+
+    // BẮT ĐẦU BÀI THI
+    window.startQuizAction = function() {
+        try {
+            const errDiv = document.getElementById('login-error');
+            if(errDiv) errDiv.classList.add('hidden');
+
+            const nameEl = document.getElementById('hoTen');
+            const lopEl = document.getElementById('lop');
+
+            const check = validateStudentInput(nameEl.value, lopEl.value);
+            if (!check.ok) {
+                if(errDiv) {
+                    errDiv.innerText = check.msg;
+                    errDiv.classList.remove('hidden');
+                }
+                return;
+            }
+
+            if (document.activeElement && document.activeElement.blur) {
+                document.activeElement.blur();
+            }
+
+            const checkedRadio = document.querySelector('input[name="chonDe"]:checked');
+            if (checkedRadio) {
+                const maDe = checkedRadio.value;
+                const tenDe = "40 Câu Trắc Nghiệm Python Ôn Thi THPT";
+                currentStudent = { hoTen: check.hoTen, lop: check.lop, maDe: maDe, tenDe: tenDe };
+                currentQuestions = JSON.parse(JSON.stringify(testBanks[maDe]));
+                quizStartTime = new Date();
+                isQuizStarted = true;
+
+                isMapOpen = window.innerWidth >= 640;
+                applyQuestionMapState();
+
+                showSection('quiz');
+
+                const titleEl = document.getElementById('quiz-title');
+                const infoEl = document.getElementById('student-info');
+                if (titleEl) titleEl.innerText = currentStudent.tenDe;
+                if (infoEl) infoEl.innerText = `${currentStudent.hoTen} • Lớp ${currentStudent.lop}`;
+
+                currentIdx = 0;
+                userAnswers = {};
+                window.renderQuestion(true);
+                startTimer(50 * 60);
+            }
+        } catch (error) {
+            console.error(error);
+        }
+    };
+
+    window.prevQuestion = function() {
+        if (currentIdx > 0) {
+            currentIdx--;
+            window.renderQuestion(true);
+            window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+    };
+
+    window.nextQuestion = function() {
+        if (currentIdx < currentQuestions.length - 1) {
+            currentIdx++;
+            window.renderQuestion(true);
+            window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+    };
+
+    window.jumpToQuestion = function(idx) {
+        if (idx >= 0 && idx < currentQuestions.length) {
+            currentIdx = idx;
+            if (window.innerWidth < 640) {
+                isMapOpen = false;
+                applyQuestionMapState();
+            }
+            window.renderQuestion(true);
+            window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+    };
+
+    function applyQuestionMapState() {
+        const wrap = document.getElementById('question-map-wrapper');
+        const btn = document.getElementById('toggle-map-btn');
+        if (wrap) wrap.classList.toggle('hidden', !isMapOpen);
+        if (btn) btn.innerText = isMapOpen ? "📌 Đóng ▴" : "📌 Chọn câu ▾";
+    }
+
+    window.toggleQuestionMap = function() {
+        isMapOpen = !isMapOpen;
+        applyQuestionMapState();
+    };
+
+    function renderQuestionMap() {
+        const mapEl = document.getElementById('question-map');
+        if (!mapEl) return;
+        let html = '';
+        currentQuestions.forEach((q, idx) => {
+            let isDone = userAnswers[q.id] !== undefined;
+            let label = `${q.num}`;
+            let colorClass = isDone
+                ? 'bg-emerald-500 text-white border-emerald-600'
+                : 'bg-white text-slate-600 border-slate-300';
+            const currentClass = (idx === currentIdx) ? 'q-pill-current font-black border-blue-600' : '';
+            html += `<button type="button" onclick="window.jumpToQuestion(${idx})" class="q-pill min-w-[38px] h-9 px-2 rounded-lg border text-xs font-bold ${colorClass} ${currentClass}">${label}</button>`;
+        });
+        mapEl.innerHTML = html;
+    }
+
+    // MỞ BẢNG XẾP HẠNG TỨC THÌ (0ms) + TỰ ĐỘNG CẬP NHẬT DỮ LIỆU MỚI NHẤT TỪ CLOUDFLARE D1
+    window.viewScoresAction = function() {
+        allScores = mergeScoreLists(allScores.length ? allScores : getCachedRemoteScores(), getLocalScores());
+        window.renderScores();
+        showSection('scores');
+
+        const syncIndicator = document.getElementById('scores-sync-indicator');
+        if (syncIndicator) syncIndicator.classList.remove('hidden');
+
+        fetchRemoteScoresFast(5000)
+            .then(remoteList => {
+                allScores = mergeScoreLists(remoteList, getLocalScores());
+                window.renderScores();
+            })
+            .catch(err => {
+                console.warn("Dùng dữ liệu đã lưu cục bộ:", err);
+            })
+            .finally(() => {
+                if (syncIndicator) syncIndicator.classList.add('hidden');
+            });
+    };
+
+    window.goHome = function() {
+        document.body.style.overflow = '';
+        if(document.getElementById('hoTen')) document.getElementById('hoTen').value = '';
+        if(document.getElementById('lop')) document.getElementById('lop').value = '';
+        const errDiv = document.getElementById('login-error');
+        if(errDiv) errDiv.classList.add('hidden');
+        clearInterval(timerInterval);
+        isQuizStarted = false;
+        showSection('login');
+    };
+
+    function getTotalScoreItems() {
+        return currentQuestions.length;
+    }
+
+    function getAnsweredCount() {
+        return Object.keys(userAnswers).length;
+    }
+
+    // CHỌN ĐÁP ÁN TRẮC NGHIỆM 1 LỰA CHỌN
+    window.selectAnswer = function(qId, val, type) {
+        const savedScrollY = window.scrollY;
+        if (type === 'single') {
+            if (userAnswers[qId] !== undefined) return;
+            userAnswers[qId] = val;
+            window.updateProgress();
+            window.renderQuestion(false);
+            window.scrollTo({ top: savedScrollY, behavior: 'auto' });
+            const q = currentQuestions[currentIdx];
+            window.showFeedbackModal(q, val, 'single');
+        }
+    };
+
+    // POPUP PHẢN HỒI LỜI GIẢI CHI TIẾT (NÚT TIẾP TỤC GẮN CHẶT TRONG CÙNG MỘT KHỐI)
+    window.showFeedbackModal = function(qOrItem, uAns, type = 'single') {
+        const modal = document.getElementById('feedback-modal');
+        const content = document.getElementById('feedback-modal-content');
+        const header = document.getElementById('feedback-header');
+        const body = document.getElementById('feedback-body');
+
+        if(!modal || !content) return;
+
+        window.autoAdvance = (type === 'single');
+
+        let isCorrect = (uAns === qOrItem.correct);
+        let explanation = qOrItem.explanation || "Chưa có lời giải chi tiết.";
+        let questionText = qOrItem.question || "";
+
+        let questionHtml = `<div class="bg-slate-50 border-l-4 border-blue-500 p-3.5 sm:p-4 rounded-r-xl shadow-sm mb-4 text-left">
+            <div class="text-xs sm:text-sm font-bold text-blue-600 uppercase tracking-wider mb-1">Nội dung câu hỏi:</div>
+            <div class="text-slate-800 font-bold text-base sm:text-xl leading-relaxed safe-text">${questionText}</div>
+        </div>`;
+
+        let optionsHtml = `<div class="space-y-2 mb-4 mt-2">`;
+        qOrItem.options.forEach((opt, i) => {
+            let optBg = ''; let iconHtml = ''; let textStyle = 'font-medium';
+            if (qOrItem.correct === i) {
+                optBg = 'bg-emerald-100 text-emerald-900 border-emerald-400 border-2 shadow-sm';
+                iconHtml = '<div class="text-lg ml-auto pl-2 flex-shrink-0">✅</div>';
+                textStyle = 'font-bold';
+            } else if (uAns === i && !isCorrect) {
+                optBg = 'bg-red-50 text-red-900 border-red-300 border-2 opacity-85';
+                iconHtml = '<div class="text-lg ml-auto pl-2 flex-shrink-0">❌</div>';
+                textStyle = 'font-bold line-through decoration-red-500 decoration-2';
+            } else {
+                optBg = 'bg-white text-slate-700 border border-slate-200';
+            }
+
+            let letterBg = (qOrItem.correct === i) ? 'bg-emerald-200 text-emerald-800' :
+                           ((uAns === i && !isCorrect) ? 'bg-red-200 text-red-800' : 'bg-slate-100');
+
+            optionsHtml += `<div class="p-3 rounded-xl ${optBg} flex items-start sm:items-center gap-2.5">
+                                <div class="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-lg ${letterBg} text-xs sm:text-sm font-black shadow-sm flex-shrink-0 mt-0.5 sm:mt-0">${String.fromCharCode(65 + i)}</div>
+                                <div class="${textStyle} flex-1 safe-text text-left text-base sm:text-lg leading-snug">${opt}</div>
+                                ${iconHtml}
+                            </div>`;
+        });
+        optionsHtml += `</div>`;
+
+        let emoji = isCorrect ? '🎉' : '💡';
+        let statusTitle = isCorrect ? 'Chính xác!' : 'Chưa chính xác!';
+        let headerColor = isCorrect ? 'text-emerald-600' : 'text-red-600';
+
+        header.innerHTML = `<div class="text-4xl sm:text-5xl mb-2">${emoji}</div><h3 class="text-xl sm:text-3xl font-black ${headerColor} uppercase tracking-wider">${statusTitle}</h3>`;
+
+        body.innerHTML = questionHtml + optionsHtml;
+        body.innerHTML += `<div class="mt-2"><div class="inline-block bg-blue-100 text-blue-800 px-3.5 py-1.5 rounded-t-xl font-black uppercase text-base sm:text-lg border-b-4 border-blue-500">📖 Giải thích khoa học:</div><div class="p-4 sm:p-5 bg-white border-2 border-blue-200 rounded-b-2xl rounded-tr-2xl shadow-sm text-black font-medium text-lg sm:text-xl leading-relaxed safe-text text-left">${explanation}</div></div>`;
+
+        document.body.style.overflow = 'hidden';
+        modal.classList.remove('hidden');
+        modal.scrollTop = 0;
+        void modal.offsetWidth;
+        content.classList.remove('translate-y-4', 'opacity-0');
+        content.classList.add('translate-y-0', 'opacity-100');
+    };
+
+    window.closeFeedbackModal = function() {
+        const modal = document.getElementById('feedback-modal');
+        const content = document.getElementById('feedback-modal-content');
+        if(!modal) return;
+        content.classList.remove('translate-y-0', 'opacity-100');
+        content.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => {
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+            if (window.autoAdvance && currentIdx < currentQuestions.length - 1) {
+                window.nextQuestion();
+            }
+        }, 160);
+    };
+
+    // HIỂN THỊ CÂU HỎI
+    window.renderQuestion = function(animate = false) {
+        if (!currentQuestions || currentQuestions.length === 0) return;
+        const q = currentQuestions[currentIdx];
+        const container = document.getElementById('question-container');
+        if(!container) return;
+
+        const hasAnswered = userAnswers[q.id] !== undefined;
+        const uAns = userAnswers[q.id];
+        const topicLabel = (TOPIC_META[q.topic] && TOPIC_META[q.topic].name) ? TOPIC_META[q.topic].name : "TRẮC NGHIỆM PYTHON";
+
+        let html = `<div class="${animate ? 'soft-appear' : ''} w-full">`;
+        html += `<div class="flex items-center gap-2.5 mb-4 border-b-2 border-blue-100 pb-2.5">
+            <span class="bg-gradient-to-br from-blue-500 to-cyan-500 text-white px-2.5 h-8 sm:h-10 flex items-center justify-center rounded-xl font-black text-sm sm:text-base shadow flex-shrink-0">${q.num}/40</span>
+            <h3 class="text-xs sm:text-lg font-black text-blue-700 tracking-wide uppercase leading-snug">${topicLabel}</h3>
+        </div>`;
+        html += `<div class="mb-4"><div class="w-full safe-text text-lg sm:text-xl font-bold text-red-600 leading-relaxed">${q.question}</div></div>`;
+        html += `<div class="space-y-3 sm:pl-3 mt-3">`;
+        q.options.forEach((opt, i) => {
+            const isChecked = (uAns === i) ? 'checked' : '';
+            const disabledClass = hasAnswered ? 'disabled-option' : '';
+            html += `<div class="flex items-center">
+                <input type="radio" id="opt_${i}" name="q_${q.id}" value="${i}" class="hidden single-radio" ${isChecked} ${hasAnswered ? 'disabled' : ''} onchange="window.selectAnswer('${q.id}', ${i}, 'single')">
+                <label for="opt_${i}" class="option-label ${disabledClass} w-full p-3.5 sm:p-4 border-2 border-gray-200 rounded-2xl flex items-start sm:items-center gap-3 sm:gap-4 bg-white shadow-sm font-bold text-base sm:text-lg cursor-pointer">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border-2 border-gray-300 flex items-center justify-center text-sm sm:text-base font-black text-gray-500 flex-shrink-0 bg-gray-50 mt-0.5 sm:mt-0">${String.fromCharCode(65 + i)}</div>
+                    <div class="text-gray-800 leading-relaxed safe-text flex-1">${opt}</div>
+                </label>
+            </div>`;
+        });
+        html += `</div>`;
+        html += `</div>`;
+
+        container.innerHTML = html;
+        window.updateNav();
+        window.updateProgress();
+        renderQuestionMap();
+    };
+
+    window.updateNav = function() {
+        const pBtn = document.getElementById('prev-btn');
+        const nBtn = document.getElementById('next-btn');
+        const sBtn = document.getElementById('submit-btn');
+        if(pBtn) pBtn.style.display = (currentIdx === 0) ? 'none' : 'block';
+        if(nBtn) nBtn.style.display = (currentIdx === currentQuestions.length - 1) ? 'none' : 'block';
+        if(sBtn) sBtn.style.display = (currentIdx === currentQuestions.length - 1) ? 'block' : 'none';
+    };
+
+    window.updateProgress = function() {
+        const answered = getAnsweredCount();
+        const total = getTotalScoreItems();
+        const pgText = document.getElementById('progress-text');
+        const pgFill = document.getElementById('progress-bar-fill');
+        if(pgText) pgText.innerText = `${answered}/${total} câu`;
+        if(pgFill) pgFill.style.width = `${Math.round((answered / total) * 100)}%`;
+    };
+
+    /*================================================================================================
+      PHÂN LOẠI CHUẨN 4 MỨC (ĐIỂM & PHẦN TRĂM)
+      - Dưới 5.0 (hoặc < 50%): Yếu
+      - Từ 5.0 đến 7.0 (hoặc 50% – 70%): Trung bình
+      - Trên 7.0 đến 8.9 (hoặc 71% – 89%): Khá giỏi
+      - Từ 9.0 trở lên (hoặc >= 90%): Xuất sắc
+    =================================================================================================*/
+    function classifyScoreLevel(score) {
+        if (score < 5.0) {
+            return {
+                code: 'yeu',
+                label: 'Yếu',
+                badgeText: 'YẾU 💪',
+                badgeClass: 'bg-red-100 text-red-700 border-red-300',
+                pillClass: 'bg-red-100 text-red-700 border-red-200',
+                barClass: 'bg-red-500',
+                textClass: 'text-red-600'
+            };
+        } else if (score <= 7.0) {
+            return {
+                code: 'trung_binh',
+                label: 'Trung bình',
+                badgeText: 'TRUNG BÌNH 📘',
+                badgeClass: 'bg-amber-100 text-amber-800 border-amber-300',
+                pillClass: 'bg-amber-100 text-amber-800 border-amber-200',
+                barClass: 'bg-amber-500',
+                textClass: 'text-amber-700'
+            };
+        } else if (score < 9.0) {
+            return {
+                code: 'kha_gioi',
+                label: 'Khá giỏi',
+                badgeText: 'KHÁ GIỎI 🎯',
+                badgeClass: 'bg-blue-100 text-blue-800 border-blue-300',
+                pillClass: 'bg-blue-100 text-blue-700 border-blue-200',
+                barClass: 'bg-blue-500',
+                textClass: 'text-blue-700'
+            };
+        } else {
+            return {
+                code: 'xuat_sac',
+                label: 'Xuất sắc',
+                badgeText: 'XUẤT SẮC 🌟',
+                badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+                pillClass: 'bg-emerald-100 text-emerald-700 border-emerald-200',
+                barClass: 'bg-emerald-500',
+                textClass: 'text-emerald-700'
+            };
+        }
+    }
+
+    function classifyPercentLevel(pct) {
+        if (pct < 50) {
+            return {
+                code: 'yeu',
+                label: 'Yếu',
+                pillClass: 'bg-red-100 text-red-700 border-red-200',
+                barClass: 'bg-red-500',
+                textClass: 'text-red-600'
+            };
+        } else if (pct <= 70) {
+            return {
+                code: 'trung_binh',
+                label: 'Trung bình',
+                pillClass: 'bg-amber-100 text-amber-800 border-amber-200',
+                barClass: 'bg-amber-500',
+                textClass: 'text-amber-700'
+            };
+        } else if (pct < 90) {
+            return {
+                code: 'kha_gioi',
+                label: 'Khá giỏi',
+                pillClass: 'bg-blue-100 text-blue-700 border-blue-200',
+                barClass: 'bg-blue-500',
+                textClass: 'text-blue-700'
+            };
+        } else {
+            return {
+                code: 'xuat_sac',
+                label: 'Xuất sắc',
+                pillClass: 'bg-emerald-100 text-emerald-700 border-emerald-200',
+                barClass: 'bg-emerald-500',
+                textClass: 'text-emerald-700'
+            };
+        }
+    }
+
+    /*================================================================================================
+      CHẤM ĐIỂM & AI PHÂN TÍCH KHOA HỌC (40 CÂU × 0.25 ĐIỂM = 10.00 ĐIỂM)
+    =================================================================================================*/
+    function calculateScoreBreakdown(questionsList, answersMap) {
+        let totalScore = 0;
+        let correctCount = 0;
+        let wrongCount = 0;
+        let blankCount = 0;
+
+        let traceCorrect = 0, traceTotal = 0;   // Dạng 1, 2, 3 (Câu 1–24: Truy vết, List/Str, Hàm)
+        let debugCorrect = 0, debugTotal = 0;   // Dạng 4, 5 (Câu 25–40: Điền khuyết, Gỡ lỗi, Đọc chức năng)
+
+        const topicStats = {};
+        Object.keys(TOPIC_META).forEach(k => {
+            topicStats[k] = {
+                key: k,
+                name: TOPIC_META[k].name,
+                focus: TOPIC_META[k].focus,
+                total: 0,
+                correct: 0,
+                wrongNums: []
+            };
+        });
+
+        questionsList.forEach(q => {
+            const tKey = q.topic || 'truy_vet';
+            topicStats[tKey].total++;
+            const isTraceGroup = (tKey === 'truy_vet' || tKey === 'list_str' || tKey === 'ham_phamvi');
+            if (isTraceGroup) traceTotal++;
+            else debugTotal++;
+
+            const uAns = answersMap ? answersMap[q.id] : undefined;
+            if (uAns === undefined) {
+                blankCount++;
+                topicStats[tKey].wrongNums.push(q.num);
+            } else if (uAns === q.correct) {
+                totalScore += 0.25;
+                correctCount++;
+                topicStats[tKey].correct++;
+                if (isTraceGroup) traceCorrect++;
+                else debugCorrect++;
+            } else {
+                wrongCount++;
+                topicStats[tKey].wrongNums.push(q.num);
+            }
+        });
+
+        const total = +totalScore.toFixed(2);
+        return {
+            total,
+            part1Score: total,
+            part2Score: 0,
+            totalItems: questionsList.length,
+            correctCount,
+            wrongCount,
+            blankCount,
+            traceCorrect,
+            traceTotal,
+            debugCorrect,
+            debugTotal,
+            topicStats: Object.values(topicStats)
+        };
+    }
+
+    function formatTopicMistakesHTML(t) {
+        if (!t.wrongNums || t.wrongNums.length === 0) {
+            return `<div class="text-sm sm:text-base text-emerald-600 font-bold mt-2">✨ Đạt độ chính xác 100% ở dạng bài này!</div>`;
+        }
+        return `<div class="mt-2.5 pt-2 border-t border-slate-100 text-sm sm:text-base leading-relaxed">
+            <span class="font-extrabold text-slate-600">Câu sai / chưa làm:</span>
+            <span class="font-bold text-red-600 ml-1">Câu ${t.wrongNums.join(', ')}</span>
+        </div>`;
+    }
+
+    function buildAIAnalysisHTML(studentName, breakdown) {
+        const score = breakdown.total;
+        const traceAcc = breakdown.traceTotal > 0 ? Math.round((breakdown.traceCorrect / breakdown.traceTotal) * 100) : 0;
+        const debugAcc = breakdown.debugTotal > 0 ? Math.round((breakdown.debugCorrect / breakdown.debugTotal) * 100) : 0;
+        const totalAcc = Math.round((breakdown.correctCount / breakdown.totalItems) * 100);
+
+        const overallLevel = classifyScoreLevel(score);
+        const traceLevel = classifyPercentLevel(traceAcc);
+        const debugLevel = classifyPercentLevel(debugAcc);
+        const totalAccLevel = classifyPercentLevel(totalAcc);
+
+        const sortedTopics = [...breakdown.topicStats]
+            .map(t => ({ ...t, pct: t.total > 0 ? Math.round((t.correct / t.total) * 100) : 0 }))
+            .sort((a, b) => b.pct - a.pct);
+
+        const strongestTopic = sortedTopics[0];
+        const weakestTopic = sortedTopics[sortedTopics.length - 1];
+
+        // 1. CHẨN ĐOÁN TƯ DUY LẬP TRÌNH PYTHON
+        let diagnosticNote = "";
+        let diagnosticBoxClass = "bg-blue-50/80 border-blue-200";
+
+        if (traceLevel.code === 'yeu' && debugLevel.code === 'yeu') {
+            diagnosticBoxClass = "bg-red-50/90 border-red-200";
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Mức Yếu cả 2 nhóm kĩ năng):</b> Hiện tại cả kĩ năng truy vết đoạn mã – xử lí <code class="code-inline">list/str</code> – hàm (Câu 1–24: <b class="text-red-600">${traceAcc}% — Yếu</b>) lẫn tư duy điền khuyết, kiểm thử &amp; gỡ lỗi (Câu 25–40: <b class="text-red-600">${debugAcc}% — Yếu</b>) của em đều đang ở mức <b>Yếu</b>. Em cần tập lập bảng giá trị biến từng bước khi chạy vòng lặp và nắm chắc các ngoại lệ quen thuộc (<code class="code-inline">IndexError</code>, <code class="code-inline">TypeError</code>, <code class="code-inline">ZeroDivisionError</code>).`;
+        } else if (traceLevel.code !== 'yeu' && debugLevel.code === 'yeu') {
+            diagnosticBoxClass = "bg-amber-50/90 border-amber-200";
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Hổng kĩ năng điền khuyết &amp; gỡ lỗi):</b> Kĩ năng truy vết đoạn mã của em đạt mức <b>${traceLevel.label} (${traceAcc}%)</b>, nhưng phần điền khuyết điều kiện biên, tìm lỗi và đọc hiểu chức năng hàm (Câu 25–40) đang ở mức <b class="text-red-600">Yếu (${debugAcc}%)</b>. Em hãy luyện kiểm thử bằng dữ liệu biên (dãy số âm, dãy không có số chẵn, phần tử cuối <code class="code-inline">len(A) - 1</code>).`;
+        } else if (traceLevel.code === 'yeu' && debugLevel.code !== 'yeu') {
+            diagnosticBoxClass = "bg-amber-50/90 border-amber-200";
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Cần rèn thêm kĩ năng truy vết từng bước):</b> Em nhận diện lỗi và điền khuyết khá ổn (Câu 25–40: <b>${debugAcc}% — ${debugLevel.label}</b>), nhưng lại dễ mất điểm khi tính tay kết quả chạy đoạn mã (Câu 1–24: <b class="text-red-600">${traceAcc}% — Yếu</b>). Hãy ghi nhanh giá trị biến ra nháp sau mỗi vòng lặp thay vì nhẩm trong đầu.`;
+        } else if (traceLevel.code === 'xuat_sac' && debugLevel.code === 'xuat_sac') {
+            diagnosticBoxClass = "bg-emerald-50/90 border-emerald-200";
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Xuất sắc đồng đều):</b> Em đạt mức <b class="text-emerald-700">Xuất sắc</b> ở cả kĩ năng truy vết đoạn mã (<b>${traceAcc}%</b>) lẫn tư duy điền khuyết, kiểm thử &amp; gỡ lỗi Python (<b>${debugAcc}%</b>). Khả năng đọc hiểu chương trình của em đã sẵn sàng lấy trọn điểm phần Python trong đề thi Tốt nghiệp THPT!`;
+        } else if (traceAcc - debugAcc >= 15) {
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Truy vết tốt hơn gỡ lỗi/điền khuyết):</b> Em tính tay kết quả chạy code khá chắc (Câu 1–24: <b>${traceAcc}% — ${traceLevel.label}</b>), cao hơn rõ rệt so với nhóm điền khuyết &amp; gỡ lỗi (Câu 25–40: <b>${debugAcc}% — ${debugLevel.label}</b>). Hãy rà soát kĩ các bẫy chỉ số <code class="code-inline">i</code> với <code class="code-inline">A[i]</code> và điều kiện dừng vòng lặp.`;
+        } else if (debugAcc - traceAcc >= 15) {
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Điền khuyết &amp; gỡ lỗi tốt hơn truy vết):</b> Em có tư duy phát hiện lỗi và hoàn thiện code rất tốt (Câu 25–40: <b>${debugAcc}% — ${debugLevel.label}</b>), cao hơn kĩ năng truy vết (Câu 1–24: <b>${traceAcc}% — ${traceLevel.label}</b>). Chỉ cần cẩn thận hơn với phạm vi biến (<code class="code-inline">global</code>) và phép cắt lát <code class="code-inline">slice</code> là điểm sẽ tăng rất nhanh.`;
+        } else if (traceLevel.code === 'trung_binh' && debugLevel.code === 'trung_binh') {
+            diagnosticBoxClass = "bg-amber-50/80 border-amber-200";
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Mức Trung bình ở cả 2 nhóm):</b> Cả truy vết đoạn mã (<b>${traceAcc}% — Trung bình</b>) lẫn điền khuyết &amp; gỡ lỗi (<b>${debugAcc}% — Trung bình</b>) đều dừng ở mức cơ bản. Em đã nắm cú pháp Python nền tảng nhưng còn dễ nhầm điều kiện biên — hãy củng cố các dạng dưới 71% để bứt lên Khá giỏi.`;
+        } else {
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Tốt và cân đối):</b> Em nắm vững kiến thức Python ở mức tốt và khá đồng đều giữa truy vết đoạn mã (<b>${traceAcc}% — ${traceLevel.label}</b>) và điền khuyết, gỡ lỗi (<b>${debugAcc}% — ${debugLevel.label}</b>). Hoàn thiện thêm các dạng dưới 90% để chạm mốc Xuất sắc.`;
+        }
+
+        if (breakdown.blankCount >= 4) {
+            diagnosticNote += `<br><span class="inline-block mt-2 text-red-700 font-bold">⏰ Lưu ý: Em còn bỏ trống ${breakdown.blankCount}/${breakdown.totalItems} câu nên điểm số bị kéo xuống đáng kể. Lần sau hãy phân bổ thời gian hợp lí để làm hết 40 câu nhé!</span>`;
+        }
+
+        // 2. LỜI KHUYÊN CHÂN THÀNH + LỘ TRÌNH ÔN TẬP PYTHON THI THPT
+        let adviceTitle = "";
+        let adviceBoxClass = "";
+        let adviceBodyHtml = "";
+
+        if (overallLevel.code === 'yeu') {
+            adviceTitle = `❤️ Lời nhắn chân thành & Động lực dành cho ${studentName} (Mức Yếu — ${score.toFixed(2)}đ):`;
+            adviceBoxClass = "bg-gradient-to-br from-rose-50 via-amber-50 to-orange-50 border-red-200";
+            adviceBodyHtml = `
+                <p class="mb-3">Kết quả <b>${score.toFixed(2)} điểm (Xếp loại Yếu)</b> lần này phản ánh đúng rằng em chưa vững cách đọc hiểu đoạn mã Python — nhưng <b>đừng nản lòng nhé ${studentName}!</b> Các câu Python trong đề thi Tốt nghiệp THPT luôn xoay quanh 5 dạng quen thuộc này, nên chỉ cần luyện đúng phương pháp truy vết ra giấy là em sẽ bứt điểm rất nhanh!</p>
+                <div class="bg-white/90 border border-red-200 rounded-xl p-3.5 sm:p-4 space-y-2">
+                    <div class="font-black text-red-700 text-sm sm:text-base uppercase">🌱 3 bước lấy lại gốc lập trình Python ngay hôm nay:</div>
+                    <ul class="list-disc pl-5 space-y-1.5 text-slate-800">
+                        <li><b>Bước 1 — Kẻ bảng truy vết ra giấy nháp:</b> Khi gặp vòng lặp <code class="code-inline">for</code> hoặc <code class="code-inline">while</code>, đừng nhẩm! Hãy ghi từng dòng giá trị của biến (<code class="code-inline">i, s, n, dem</code>) qua từng lượt lặp để không bao giờ tính sót.</li>
+                        <li><b>Bước 2 — Thuộc các quy tắc "bắt buộc nhớ":</b> <code class="code-inline">range(a, b)</code> không lấy <code class="code-inline">b</code>; chỉ số <code class="code-inline">list/str</code> bắt đầu từ <code class="code-inline">0</code> và <code class="code-inline">-1</code> là phần tử cuối; <code class="code-inline">input()</code> luôn trả về xâu <code class="code-inline">str</code>.</li>
+                        <li><b>Bước 3 — Xem lại giải thích dạng yếu nhất:</b> Bấm <b>"Xem lại bài &amp; Giải thích"</b>, đọc chậm từng câu sai ở mảng thấp nhất (<b>${weakestTopic.name} — ${weakestTopic.pct}%</b>) rồi làm lại 1 lượt để thấy điểm tăng rõ rệt!</li>
+                    </ul>
+                </div>
+            `;
+        } else if (overallLevel.code === 'trung_binh') {
+            adviceTitle = `📘 Lời khuyên củng cố dành cho ${studentName} (Mức Trung bình — ${score.toFixed(2)}đ):`;
+            adviceBoxClass = "bg-gradient-to-br from-amber-50 to-orange-50 border-amber-300";
+            adviceBodyHtml = `
+                <p class="mb-3"><b>${studentName}</b> đạt <b>${score.toFixed(2)} điểm (Xếp loại Trung bình)</b> — em đã đọc hiểu được các cấu trúc Python cơ bản! Để nâng lên mức <b>Khá giỏi (trên 7.0)</b>, em chỉ cần tránh các "bẫy" kinh điển trong đề thi.</p>
+                <div class="bg-white/90 border border-amber-200 rounded-xl p-3.5 sm:p-4 space-y-1.5">
+                    <div class="font-black text-amber-800 text-sm sm:text-base uppercase">🎯 Trọng tâm ôn tập để vượt mốc 7.0:</div>
+                    <ul class="list-disc pl-5 space-y-1.5 text-slate-800">
+                        <li>Ưu tiên ôn chắc dạng bài đang thấp điểm nhất: <b>${weakestTopic.name} (${weakestTopic.pct}%)</b>.</li>
+                        <li>Ghi nhớ 5 "bẫy" hay mất điểm nhất: (1) nhầm <code class="code-inline">i</code> (chỉ số) với <code class="code-inline">A[i]</code> (giá trị); (2) quên xâu <code class="code-inline">str</code> là bất biến khi gọi <code class="code-inline">replace()</code>; (3) quên biến cục bộ trong hàm không làm đổi biến toàn cục nếu thiếu <code class="code-inline">global</code>; (4) hàm không có <code class="code-inline">return</code> sẽ trả về <code class="code-inline">None</code>; (5) vòng lặp so sánh <code class="code-inline">A[i + 1]</code> chỉ chạy đến <code class="code-inline">len(A) - 1</code>.</li>
+                        <li>Mở <b>"Xem lại bài &amp; Giải thích"</b> để rà lại toàn bộ câu sai rồi thử sức lại lần 2 nhé!</li>
+                    </ul>
+                </div>
+            `;
+        } else if (overallLevel.code === 'kha_gioi') {
+            adviceTitle = `🎯 Lời khuyên bứt phá dành cho ${studentName} (Mức Khá giỏi — ${score.toFixed(2)}đ):`;
+            adviceBoxClass = "bg-gradient-to-br from-blue-50 to-indigo-50 border-blue-300";
+            adviceBodyHtml = `
+                <p class="mb-3">Làm rất tốt, <b>${studentName}</b>! Với <b>${score.toFixed(2)} điểm (Xếp loại Khá giỏi)</b> trên trọn bộ 40 câu đoạn chương trình Python chuẩn đề THPT, em đã rất vững tư duy lập trình, nổi bật nhất ở <b>"${strongestTopic.name}" (${strongestTopic.pct}%)</b>.</p>
+                <div class="bg-white/90 border border-blue-200 rounded-xl p-3.5 sm:p-4 space-y-1.5">
+                    <div class="font-black text-blue-800 text-sm sm:text-base uppercase">⚡ Bí quyết khóa trọn điểm Xuất sắc (9.0 – 10):</div>
+                    <ul class="list-disc pl-5 space-y-1.5 text-slate-800">
+                        <li>Rà soát nhanh các lỗi nhỏ ở dạng thấp nhất: <b>${weakestTopic.name} (${weakestTopic.pct}%)</b>.</li>
+                        <li>Khi gặp câu kiểm thử &amp; gỡ lỗi, luôn thử 3 bộ test biên trong đầu: <b>dãy toàn số âm</b>, <b>dãy không có phần tử thỏa điều kiện</b> (dễ dính <code class="code-inline">ZeroDivisionError</code>), và <b>phần tử trùng giá trị lớn nhất</b> (để phân biệt dấu <code class="code-inline">&gt;</code> với <code class="code-inline">&gt;=</code>).</li>
+                        <li>Thử gõ lại các đoạn code sai/lạ vào Python và chạy kiểm chứng từng dòng để nhớ bản chất thật sâu!</li>
+                    </ul>
+                </div>
+            `;
+        } else {
+            adviceTitle = `🌟 Chúc mừng & Định hướng chinh phục điểm 10 cho ${studentName} (Mức Xuất sắc — ${score.toFixed(2)}đ):`;
+            adviceBoxClass = "bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 border-emerald-300";
+            adviceBodyHtml = `
+                <p class="mb-3">Quá ấn tượng, <b>${studentName}</b>! Em đạt <b>${score.toFixed(2)} điểm (Xếp loại Xuất sắc)</b> trên trọn bộ 40 câu đoạn chương trình Python chuẩn đề thi Tốt nghiệp THPT (nổi bật nhất ở <b>"${strongestTopic.name}" — ${strongestTopic.pct}%</b>). Em hoàn toàn đủ tự tin để lấy tối đa điểm các câu Python trong kì thi chính thức!</p>
+                <div class="bg-white/90 border border-emerald-200 rounded-xl p-3.5 sm:p-4 space-y-2">
+                    <div class="font-black text-emerald-800 text-sm sm:text-base uppercase">🚀 Định hướng duy trì phong độ điểm 9.5 – 10:</div>
+                    <ul class="list-disc pl-5 space-y-1.5 text-slate-800">
+                        <li><b>Giữ tốc độ &amp; độ chính xác khi làm đề thi tổng hợp:</b> Trong đề thi thật 50 phút, hãy giải quyết nhanh gọn các câu Python Phần chung trong khoảng 10–12 phút để dành thời gian tối đa cho 4 câu Đúng/Sai tình huống (Mạng, HTML/CSS, CSDL &amp; SQL).</li>
+                        <li><b>Rèn thêm phản xạ đọc hiểu hàm ngắn:</b> Tập đọc nhanh mục đích thuật toán mà không cần chạy từng bước ở các mẫu quen (tìm max/min, đếm điều kiện, lọc trùng, đảo xâu, tách từ).</li>
+                        <li><b>Kết hợp luyện đều các chuyên đề còn lại:</b> Tiếp tục ôn luyện trọn bộ Mạng máy tính, HTML/CSS và 40 câu CSDL – SQL trên ICT Spark để bứt phá điểm số cao nhất!</li>
+                    </ul>
+                </div>
+            `;
+        }
+
+        // 3. THANH MỨC ĐỘ TỪNG DẠNG BÀI (ĐÚNG THỨ TỰ 1 -> 2 -> 3 -> 4 -> 5)
+        const topicBarsHtml = breakdown.topicStats.map(t => {
+            const pct = t.total > 0 ? Math.round((t.correct / t.total) * 100) : 0;
+            const lv = classifyPercentLevel(pct);
+
+            return `
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">
+                        <span class="font-extrabold text-slate-800 text-base sm:text-lg">${t.name}</span>
+                        <span class="text-sm sm:text-base font-black ${lv.textClass}">${t.correct}/${t.total} đúng (${pct}%)</span>
+                    </div>
+                    <div class="text-xs sm:text-sm font-medium text-slate-500 mb-2">${t.focus}</div>
+                    <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                        <div class="${lv.barClass} h-full rounded-full" style="width: ${pct}%"></div>
+                    </div>
+                    ${formatTopicMistakesHTML(t)}
+                </div>
+            `;
+        }).join('');
+
+        // 4. Ý CHÍNH CẦN ÔN TẬP (GIỮ ĐÚNG THỨ TỰ DẠNG 1 → 2 → 3 → 4 → 5)
+        const needReviewTopics = [...breakdown.topicStats]
+            .map((t, i) => ({ ...t, order: i + 1, pct: t.total > 0 ? Math.round((t.correct / t.total) * 100) : 0 }))
+            .filter(t => t.pct < 90);
+
+        let studyCardsHtml = '';
+        if (needReviewTopics.length === 0) {
+            studyCardsHtml = `
+                <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4">
+                    <div class="font-black text-emerald-800 text-base sm:text-lg mb-2">🌟 Em đạt từ 90% trở lên ở tất cả 5 dạng bài Python thi THPT!</div>
+                    <ul class="space-y-2 text-base sm:text-lg text-slate-800 font-medium leading-relaxed list-disc pl-5">
+                        <li>Em đã làm chủ hoàn toàn cả 5 dạng câu hỏi đoạn chương trình Python: Truy vết thuật toán, Xử lí <code class="code-inline">list/str</code>, Hàm &amp; Phạm vi biến, Điền khuyết câu lệnh và Kiểm thử – Gỡ lỗi.</li>
+                        <li>Hãy duy trì nhịp luyện đề tổng hợp theo định hướng ở khung phía dưới để tự tin đạt điểm 9+ – 10 trong kì thi Tốt nghiệp THPT nhé!</li>
+                    </ul>
+                </div>
+            `;
+        } else {
+            studyCardsHtml = needReviewTopics.map((t) => {
+                const lv = classifyPercentLevel(t.pct);
+                const bulletsHtml = TOPIC_META[t.key].bullets
+                    .map(b => `<li class="leading-relaxed">${b}</li>`)
+                    .join('');
+                return `
+                    <div class="bg-slate-50/90 border border-indigo-100 rounded-2xl p-4">
+                        <div class="flex items-start justify-between gap-2.5 mb-2.5">
+                            <div class="flex items-start gap-2.5 min-w-0 flex-1">
+                                <span class="w-7 h-7 rounded-full bg-indigo-600 text-white text-sm font-black flex items-center justify-center flex-shrink-0 mt-0.5">${t.order}</span>
+                                <h5 class="font-black text-indigo-800 text-base sm:text-lg leading-snug">${t.name}</h5>
+                            </div>
+                            <span class="px-2.5 py-0.5 rounded-full border text-xs sm:text-sm font-extrabold flex-shrink-0 mt-0.5 ${lv.pillClass}">${t.pct}%</span>
+                        </div>
+                        <ul class="space-y-2 text-base sm:text-lg text-slate-800 font-medium list-disc pl-6">
+                            ${bulletsHtml}
+                        </ul>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        return `
+            <div class="mt-6 rounded-2xl sm:rounded-3xl border-2 border-indigo-200 bg-gradient-to-br from-indigo-50/90 via-white to-blue-50/90 p-4 sm:p-6 shadow-md text-left">
+                <div class="flex flex-wrap items-center justify-between gap-2.5 pb-4 border-b-2 border-indigo-100 mb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white flex items-center justify-center text-2xl shadow flex-shrink-0">🤖</div>
+                        <div>
+                            <h4 class="text-lg sm:text-2xl font-black text-indigo-800 uppercase tracking-wide leading-tight">AI Phân Tích Khoa Học &amp; Lộ Trình Học</h4>
+                            <p class="text-sm sm:text-base font-semibold text-slate-500">Đánh giá chi tiết kết quả &amp; định hướng ôn tập Python thi THPT</p>
+                        </div>
+                    </div>
+                    <span class="px-3.5 py-1.5 rounded-full border-2 font-black text-sm sm:text-base ${overallLevel.badgeClass}">${overallLevel.badgeText}</span>
+                </div>
+
+                <!-- 1. Tóm tắt số câu đúng + Xếp loại từng nhóm kĩ năng -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-sm font-extrabold text-slate-600 uppercase">Truy vết, List/Str &amp; Hàm</span>
+                            <span class="px-2 py-0.5 rounded-md border text-xs font-black ${traceLevel.pillClass}">${traceLevel.label}</span>
+                        </div>
+                        <div class="text-2xl font-black text-slate-800 mt-1.5">${breakdown.traceCorrect} / ${breakdown.traceTotal} <span class="text-base font-extrabold ${traceLevel.textClass}">(${traceAcc}%)</span></div>
+                        <div class="text-sm font-semibold text-slate-500 mt-1">Dạng 1 – 3 (Câu 1 – 24)</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-sm font-extrabold text-slate-600 uppercase">Điền khuyết &amp; Gỡ lỗi</span>
+                            <span class="px-2 py-0.5 rounded-md border text-xs font-black ${debugLevel.pillClass}">${debugLevel.label}</span>
+                        </div>
+                        <div class="text-2xl font-black text-slate-800 mt-1.5">${breakdown.debugCorrect} / ${breakdown.debugTotal} <span class="text-base font-extrabold ${debugLevel.textClass}">(${debugAcc}%)</span></div>
+                        <div class="text-sm font-semibold text-slate-500 mt-1">Dạng 4 – 5 (Câu 25 – 40)</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-sm font-extrabold text-slate-600 uppercase">Tổng độ chính xác</span>
+                            <span class="px-2 py-0.5 rounded-md border text-xs font-black ${totalAccLevel.pillClass}">${totalAccLevel.label}</span>
+                        </div>
+                        <div class="text-2xl font-black text-slate-800 mt-1.5">${breakdown.correctCount} / ${breakdown.totalItems} <span class="text-base font-extrabold ${totalAccLevel.textClass}">(${totalAcc}%)</span></div>
+                        <div class="text-sm font-semibold text-slate-500 mt-1">Sai: ${breakdown.wrongCount} • Trống: ${breakdown.blankCount}</div>
+                    </div>
+                </div>
+
+                <!-- Chẩn đoán năng lực -->
+                <div class="mb-5 border-2 rounded-2xl p-4 text-base sm:text-lg text-slate-800 font-medium leading-relaxed ${diagnosticBoxClass}">
+                    ${diagnosticNote}
+                </div>
+
+                <!-- 2. Phân tích từng dạng bài (1 -> 5) -->
+                <div class="mb-5">
+                    <div class="text-base sm:text-lg font-black text-slate-700 uppercase tracking-wide mb-3">📊 Mức độ nắm vững theo 5 dạng bài Python THPT:</div>
+                    <div class="space-y-3">${topicBarsHtml}</div>
+                </div>
+
+                <!-- 3. Ý chính cần ôn tập (1 -> 5) -->
+                <div class="mb-5 bg-white p-4 sm:p-5 rounded-2xl border-2 border-indigo-100 shadow-sm">
+                    <div class="text-base sm:text-lg font-black text-indigo-700 uppercase tracking-wide mb-3.5">📚 Ý chính cần ôn tập (Tóm tắt 5 dạng Python trọng tâm):</div>
+                    <div class="space-y-3.5">${studyCardsHtml}</div>
+                </div>
+
+                <!-- 4. Lời khuyên chân thành & Định hướng phát triển -->
+                <div class="border-2 rounded-2xl p-4 sm:p-5 ${adviceBoxClass}">
+                    <div class="text-base sm:text-lg font-black text-slate-800 uppercase tracking-wide mb-2.5">${adviceTitle}</div>
+                    <div class="text-base sm:text-lg text-slate-800 font-medium leading-relaxed">${adviceBodyHtml}</div>
+                </div>
+            </div>
+        `;
+    }
+
+    // XÁC NHẬN TRƯỚC KHI NỘP BÀI
+    window.requestSubmitQuiz = function() {
+        if (!isQuizStarted) return;
+        const answered = getAnsweredCount();
+        const total = getTotalScoreItems();
+        if (answered < total) {
+            const modal = document.getElementById('confirm-submit-modal');
+            const txt = document.getElementById('confirm-submit-text');
+            if (txt) {
+                txt.innerHTML = `Em mới trả lời <b>${answered}/${total} câu</b> (còn <span class="text-red-600 font-black">${total - answered} câu</span> chưa chọn). Em có chắc chắn muốn nộp bài ngay bây giờ không?`;
+            }
+            if (modal) modal.classList.remove('hidden');
+        } else {
+            window.submitQuiz();
+        }
+    };
+
+    window.closeConfirmSubmitModal = function() {
+        const modal = document.getElementById('confirm-submit-modal');
+        if (modal) modal.classList.add('hidden');
+    };
+
+    window.confirmAndSubmitQuiz = function() {
+        window.closeConfirmSubmitModal();
+        window.submitQuiz();
+    };
+
+    // NỘP BÀI SIÊU NHANH (ĐỒNG BỘ NGẦM LÊN CLOUDFLARE D1 QUA WORKER)
+    window.submitQuiz = function() {
+        if (!isQuizStarted) return;
+        isQuizStarted = false;
+        quizEndTime = new Date();
+        clearInterval(timerInterval);
+        document.body.style.overflow = '';
+        window.closeConfirmSubmitModal();
+
+        const result = calculateScoreBreakdown(currentQuestions, userAnswers);
+        const scoreStr = result.total.toFixed(2);
+
+        const recordId = 'sub_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
+        const recordPayload = {
+            hoTen: currentStudent.hoTen,
+            lop: currentStudent.lop,
+            maDe: currentStudent.maDe,
+            tenDe: currentStudent.tenDe,
+            diem: result.total,
+            diemP1: result.part1Score,
+            diemP2: 0,
+            soCauDungP1: result.correctCount,
+            soYDungP2: 0,
+            thoiGian: new Date().toISOString(),
+            deviceId: deviceId,
+            answers: JSON.parse(JSON.stringify(userAnswers))
+        };
+        const recordWithId = { ...recordPayload, id: recordId };
+
+        lastSubmittedId = recordId;
+        saveLocalScore(recordWithId);
+        allScores = mergeScoreLists(allScores, [recordWithId]);
+
+        window.showModalResult(scoreStr, result);
+
+        pushRemoteScoreFast(recordId, recordPayload, 6000)
+            .then(() => {
+                fetchRemoteScoresFast(5000)
+                    .then(remoteList => { allScores = mergeScoreLists(remoteList, getLocalScores()); })
+                    .catch(() => {});
+            })
+            .catch((err) => {
+                console.warn("Đồng bộ Cloudflare D1 chưa thành công:", err);
+            });
+    };
+
+    window.showModalResult = function(score, breakdown) {
+        showSection('result');
+        const aiHtml = buildAIAnalysisHTML(currentStudent.hoTen, breakdown);
+        const lv = classifyScoreLevel(breakdown.total);
+        const contentEl = document.getElementById('result-content');
+        if(contentEl) contentEl.innerHTML = `
+        <div class="flex items-center justify-between mb-4">
+            <button type="button" onclick="window.goHome()" class="px-3.5 py-2 bg-gray-100 text-gray-700 rounded-xl font-bold shadow-sm border border-gray-200 text-sm flex items-center gap-1.5">🏠 Trang chủ</button>
+            <span class="text-xs font-extrabold text-slate-400 uppercase">${currentStudent.tenDe}</span>
+        </div>
+        <div class="text-center">
+            <div class="text-5xl sm:text-6xl mb-2">${breakdown.total >= 5 ? '🎉' : '💪'}</div>
+            <h3 class="text-2xl sm:text-3xl font-black ${breakdown.total >= 5 ? 'text-emerald-600' : 'text-red-600'} mb-1">Hoàn thành bài luyện tập!</h3>
+            <p class="text-gray-600 mb-4 mt-1">
+                <span class="font-extrabold text-blue-700 text-lg sm:text-xl uppercase tracking-wider">${currentStudent.hoTen} - Lớp ${currentStudent.lop}</span>
+            </p>
+        </div>
+        <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl sm:rounded-3xl p-5 sm:p-6 mb-5 shadow-inner text-center">
+            <div class="text-xs sm:text-sm text-blue-600 font-extrabold mb-1 uppercase tracking-widest">TỔNG ĐIỂM CỦA EM</div>
+            <div class="text-5xl sm:text-6xl font-black ${lv.textClass} drop-shadow-sm">${score} <span class="text-2xl text-gray-400">/ 10</span></div>
+            <div class="mt-2">
+                <span class="inline-block px-4 py-1 rounded-full border-2 font-black text-sm sm:text-base ${lv.badgeClass}">Xếp loại: ${lv.badgeText}</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-3 mt-4 max-w-lg mx-auto">
+                <div class="bg-white rounded-2xl p-3 border border-emerald-100 shadow-sm">
+                    <div class="text-xs font-bold text-gray-500 uppercase">Số câu đúng</div>
+                    <div class="text-lg sm:text-xl font-black text-emerald-600">${breakdown.correctCount} / ${breakdown.totalItems}</div>
+                </div>
+                <div class="bg-white rounded-2xl p-3 border border-red-100 shadow-sm">
+                    <div class="text-xs font-bold text-gray-500 uppercase">Làm sai</div>
+                    <div class="text-lg sm:text-xl font-black text-red-600">${breakdown.wrongCount} câu</div>
+                </div>
+                <div class="bg-white rounded-2xl p-3 border border-amber-100 shadow-sm">
+                    <div class="text-xs font-bold text-gray-500 uppercase">Chưa làm</div>
+                    <div class="text-lg sm:text-xl font-black text-amber-600">${breakdown.blankCount} câu</div>
+                </div>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button type="button" onclick="window.reviewCurrentQuiz()" class="w-full py-3.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl font-extrabold shadow-md text-base sm:text-lg">👀 Xem lại bài &amp; Giải thích</button>
+            <button type="button" onclick="window.viewScoresAction()" class="w-full py-3.5 bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-xl font-extrabold shadow-md text-base sm:text-lg">🏆 Xem Bảng xếp hạng</button>
+        </div>
+        ${aiHtml}`;
+    };
+
+    // XEM LẠI BÀI VỪA LÀM
+    window.reviewCurrentQuiz = function() {
+        reviewReturnTarget = 'result';
+        const breakdown = calculateScoreBreakdown(currentQuestions, userAnswers);
+        renderReviewPage({
+            hoTen: currentStudent.hoTen,
+            lop: currentStudent.lop,
+            diem: breakdown.total,
+            soCauDung: breakdown.correctCount,
+            tongCau: breakdown.totalItems,
+            thoiGian: new Date().toISOString()
+        }, currentQuestions, userAnswers);
+    };
+
+    // XEM LẠI BÀI TỪ BẢNG XẾP HẠNG
+    window.reviewFromLeaderboard = function(recordId) {
+        const rec = allScores.find(item => item.id === recordId);
+        if (!rec) return;
+        reviewReturnTarget = 'scores';
+        const qBank = testBanks[rec.maDe] || testBanks.python40;
+        const ansMap = rec.answers || {};
+        const breakdown = calculateScoreBreakdown(qBank, ansMap);
+        renderReviewPage({
+            hoTen: rec.hoTen,
+            lop: rec.lop,
+            diem: rec.diem,
+            soCauDung: rec.soCauDungP1 !== undefined ? rec.soCauDungP1 : breakdown.correctCount,
+            tongCau: qBank.length,
+            thoiGian: rec.thoiGian,
+            ngayThiText: rec.ngayThiText
+        }, qBank, ansMap);
+    };
+
+    window.backFromReview = function() {
+        if (reviewReturnTarget === 'scores') showSection('scores');
+        else showSection('result');
+    };
+
+    // RENDER TRANG XEM LẠI
+    function renderReviewPage(studentMeta, questionsList, answersMap) {
+        showSection('review');
+        const backBtn = document.getElementById('review-back-btn');
+        if (backBtn) {
+            backBtn.innerText = (reviewReturnTarget === 'scores') ? "🔙 Quay lại BXH" : "🔙 Quay lại";
+        }
+
+        const banner = document.getElementById('review-summary-banner');
+        if (banner) {
+            const dateStr = studentMeta.thoiGian
+                ? new Date(studentMeta.thoiGian).toLocaleDateString('vi-VN')
+                : (studentMeta.ngayThiText || '--/--/----');
+            banner.innerHTML = `
+                <div class="bg-gradient-to-r from-indigo-50 via-blue-50 to-purple-50 border-2 border-indigo-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 shadow-sm">
+                    <div>
+                        <div class="text-xs font-extrabold text-indigo-500 uppercase tracking-wider">Bài làm của học sinh</div>
+                        <div class="text-lg sm:text-xl font-black text-slate-800 mt-0.5">${studentMeta.hoTen} <span class="text-blue-600">- Lớp ${studentMeta.lop}</span></div>
+                        <div class="text-xs sm:text-sm font-bold text-slate-500 mt-1">Ngày thi: ${dateStr}</div>
+                    </div>
+                    <div class="grid grid-cols-2 sm:flex items-center gap-2.5">
+                        <div class="bg-white px-4 py-2 rounded-xl border border-indigo-200 text-center shadow-sm">
+                            <div class="text-[11px] font-bold text-gray-500 uppercase">Tổng điểm</div>
+                            <div class="text-2xl font-black text-red-600">${Number(studentMeta.diem).toFixed(2)}</div>
+                        </div>
+                        <div class="bg-white px-3.5 py-2 rounded-xl border border-emerald-200 text-center shadow-sm">
+                            <div class="text-[11px] font-bold text-gray-500 uppercase">Số câu đúng</div>
+                            <div class="text-base font-black text-emerald-700 mt-1">${studentMeta.soCauDung} / ${studentMeta.tongCau} câu</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        const container = document.getElementById('review-content');
+        if (!container) return;
+
+        let html = `
+            <div class="flex items-center gap-3 p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-md">
+                <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center font-black text-lg flex-shrink-0">PY</div>
+                <div>
+                    <h3 class="text-base sm:text-xl font-black uppercase tracking-wide">40 CÂU TRẮC NGHIỆM ĐOẠN CHƯƠNG TRÌNH PYTHON</h3>
+                    <p class="text-xs sm:text-sm text-blue-100 font-semibold">Mỗi câu trả lời đúng được 0.25 điểm — Tổng tối đa 10.00 điểm</p>
+                </div>
+            </div>
+        `;
+
+        questionsList.forEach((q) => {
+            let uAns = answersMap[q.id];
+            let isCorrect = uAns === q.correct;
+            let borderColor = isCorrect ? 'border-emerald-300 bg-emerald-50/70' : 'border-red-300 bg-red-50/70';
+            let statusText = '';
+            let statusClass = '';
+
+            if (uAns === undefined) {
+                statusText = '⚠️ Chưa làm';
+                statusClass = 'text-orange-600 bg-orange-50 border-orange-300';
+                borderColor = 'border-orange-300 bg-orange-50/70';
+            } else if (isCorrect) {
+                statusText = '✅ Chính xác (+0.25đ)';
+                statusClass = 'text-emerald-700 bg-emerald-100 border-emerald-300';
+            } else {
+                statusText = '❌ Làm sai';
+                statusClass = 'text-red-700 bg-red-100 border-red-300';
+            }
+
+            html += `<div class="p-4 sm:p-6 border-2 rounded-2xl shadow-sm ${borderColor} relative mt-4 text-left">`;
+            html += `<div class="inline-block sm:absolute sm:-top-4 sm:right-4 mb-2.5 sm:mb-0 px-3 py-1 rounded-full border-2 ${statusClass} font-bold text-xs sm:text-sm shadow-sm">${statusText}</div>`;
+            html += `<div class="font-bold text-base sm:text-xl text-slate-800 mb-3.5 leading-relaxed safe-text">${q.question}</div>`;
+            html += `<div class="space-y-2">`;
+
+            q.options.forEach((opt, i) => {
+                let optBg = ''; let iconHtml = ''; let textStyle = 'font-medium';
+                if (q.correct === i) {
+                    optBg = 'bg-emerald-100 text-emerald-900 border-emerald-400 border-2 shadow-sm';
+                    iconHtml = '<div class="text-lg ml-auto pl-2 flex-shrink-0">✅</div>';
+                    textStyle = 'font-bold';
+                } else if (uAns === i && !isCorrect) {
+                    optBg = 'bg-red-50 text-red-900 border-red-300 border-2 opacity-85';
+                    iconHtml = '<div class="text-lg ml-auto pl-2 flex-shrink-0">❌</div>';
+                    textStyle = 'font-bold line-through decoration-red-500 decoration-2';
+                } else {
+                    optBg = 'bg-white text-slate-700 border border-slate-200';
+                }
+
+                let letterBg = (q.correct === i) ? 'bg-emerald-200 text-emerald-800' :
+                               ((uAns === i && !isCorrect) ? 'bg-red-200 text-red-800' : 'bg-slate-100');
+
+                html += `<div class="p-3 rounded-xl ${optBg} flex items-start sm:items-center gap-2.5">
+                            <div class="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-lg ${letterBg} text-xs sm:text-sm font-black shadow-sm flex-shrink-0 mt-0.5 sm:mt-0">${String.fromCharCode(65 + i)}</div>
+                            <div class="${textStyle} flex-1 safe-text text-left text-base sm:text-lg leading-snug">${opt}</div>
+                            ${iconHtml}
+                        </div>`;
+            });
+            html += `</div>`;
+            if (q.explanation) {
+                html += `<div class="mt-4 pt-3.5 border-t-2 border-gray-200/80"><p class="text-base sm:text-lg font-black uppercase tracking-wider text-blue-700 mb-1.5">💡 Giải thích:</p><p class="text-slate-800 font-medium text-lg sm:text-xl leading-relaxed safe-text">${q.explanation}</p></div>`;
+            }
+            html += `</div>`;
+        });
+
+        container.innerHTML = html;
+        window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    /*================================================================================================
+      BẢNG XẾP HẠNG 1 DÒNG CHUẨN NHƯ MÁY TÍNH (VUỐT NGANG MƯỢT TRÊN ĐIỆN THOẠI)
+    =================================================================================================*/
+    function getVietnameseGivenName(fullName) {
+        if (!fullName) return '';
+        const parts = fullName.trim().split(/\s+/);
+        return parts[parts.length - 1] || '';
+    }
+
+    function compareByClassAndName(a, b) {
+        const classCmp = (a.lop || '').localeCompare(b.lop || '', 'vi', { numeric: true, sensitivity: 'base' });
+        if (classCmp !== 0) return classCmp;
+        const givenA = getVietnameseGivenName(a.hoTen);
+        const givenB = getVietnameseGivenName(b.hoTen);
+        const givenCmp = givenA.localeCompare(givenB, 'vi', { sensitivity: 'base' });
+        if (givenCmp !== 0) return givenCmp;
+        return (a.hoTen || '').localeCompare(b.hoTen || '', 'vi', { sensitivity: 'base' });
+    }
+
+    window.renderScores = function() {
+        const tbody = document.getElementById('scores-tbody');
+        const noScore = document.getElementById('no-scores');
+        const studentCard = document.getElementById('leaderboard-student-card');
+
+        if (!tbody) return;
+
+        const sortedList = [...allScores].sort((a, b) => {
+            if (b.diem !== a.diem) return b.diem - a.diem;
+            return compareByClassAndName(a, b);
+        });
+
+        const rankMap = {};
+        let currentRank = 0;
+        let prevScore = null;
+        sortedList.forEach((item, index) => {
+            if (prevScore === null || item.diem < prevScore) {
+                currentRank = index + 1;
+                prevScore = item.diem;
+            }
+            rankMap[item.id] = currentRank;
+        });
+
+        if (studentCard) {
+            let myRecord = null;
+            if (lastSubmittedId) {
+                myRecord = sortedList.find(s => s.id === lastSubmittedId);
+            }
+            if (!myRecord) {
+                const myRecords = sortedList.filter(s => s.deviceId === deviceId);
+                if (myRecords.length > 0) myRecord = myRecords[0];
+            }
+
+            const totalStudents = sortedList.length;
+            if (myRecord) {
+                studentCard.innerHTML = `
+                    <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-pink-50 via-rose-50 to-orange-50 border-2 border-pink-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+                        <div>
+                            <div class="text-xs font-extrabold text-pink-600 uppercase tracking-wider">👤 Học sinh thi</div>
+                            <div class="text-lg sm:text-2xl font-black text-slate-800 mt-0.5 leading-snug break-words">${myRecord.hoTen} <span class="text-blue-600 whitespace-nowrap">(${myRecord.lop})</span></div>
+                            <div class="text-sm sm:text-base font-bold text-slate-600 mt-1.5">
+                                Điểm: <span class="text-emerald-600 font-black text-base sm:text-lg">${Number(myRecord.diem).toFixed(2)}</span>
+                                <span class="mx-2 text-slate-300">|</span>
+                                Hạng: <span class="text-red-600 font-black text-base sm:text-lg">${rankMap[myRecord.id]} / ${totalStudents}</span>
+                            </div>
+                        </div>
+                        <button type="button" onclick="window.reviewFromLeaderboard('${myRecord.id}')" class="w-full sm:w-auto px-5 py-3 bg-indigo-600 hover:bg-indigo-700 text-white text-sm sm:text-base font-extrabold rounded-xl shadow-md flex-shrink-0">👀 Xem lại</button>
+                    </div>
+                `;
+            } else {
+                studentCard.innerHTML = '';
+            }
+        }
+
+        if (sortedList.length === 0) {
+            tbody.innerHTML = '';
+            if (noScore) noScore.classList.remove('hidden');
+            return;
+        }
+        if (noScore) noScore.classList.add('hidden');
+
+        tbody.innerHTML = sortedList.map((s, idx) => {
+            const isMine = (s.id === lastSubmittedId) || (s.deviceId === deviceId);
+            const dateDisplay = s.thoiGian
+                ? new Date(s.thoiGian).toLocaleDateString('vi-VN')
+                : (s.ngayThiText || '--/--/----');
+
+            return `
+            <tr class="${isMine ? 'my-score-row' : 'hover:bg-slate-50'} transition-colors border-b border-slate-100">
+                <td class="px-3 sm:px-4 py-3 sm:py-3.5 text-center font-black text-slate-600">${idx + 1}</td>
+                <td class="px-3 sm:px-4 py-3 sm:py-3.5 text-center font-black text-blue-600">${s.lop}</td>
+                <td class="px-3 sm:px-4 py-3 sm:py-3.5 font-extrabold text-slate-800">${s.hoTen} ${isMine ? '<span class="ml-1.5 bg-pink-500 text-white text-[11px] px-2 py-0.5 rounded-md">Em</span>' : ''}</td>
+                <td class="px-3 sm:px-4 py-3 sm:py-3.5 text-center"><span class="font-black text-base sm:text-lg ${s.diem >= 5 ? 'text-emerald-600' : 'text-red-600'}">${Number(s.diem).toFixed(2)}</span></td>
+                <td class="px-3 sm:px-4 py-3 sm:py-3.5 text-center text-sm text-slate-500 font-bold">${dateDisplay}</td>
+                <td class="px-3 sm:px-4 py-3 sm:py-3.5 text-center">
+                    <button type="button" onclick="window.reviewFromLeaderboard('${s.id}')" class="px-3 sm:px-3.5 py-1.5 bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200 rounded-lg font-extrabold text-xs sm:text-sm shadow-sm">👀 Xem lại</button>
+                </td>
+            </tr>`;
+        }).join('');
+    };
+
+    function showSection(id) {
+        ['login', 'quiz', 'scores', 'result', 'review'].forEach(s => {
+            const el = document.getElementById(s + '-section');
+            if(el) el.classList.add('hidden');
+        });
+        const tgt = document.getElementById(id + '-section');
+        if(tgt) tgt.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    function startTimer(seconds) {
+        clearInterval(timerInterval);
+        const display = document.getElementById('timer');
+        if(!display) return;
+        let remaining = seconds;
+        const m0 = Math.floor(remaining / 60).toString().padStart(2, '0');
+        const s0 = (remaining % 60).toString().padStart(2, '0');
+        display.innerText = `${m0}:${s0}`;
+        timerInterval = setInterval(() => {
+            remaining--;
+            const m = Math.floor(remaining / 60).toString().padStart(2, '0');
+            const s = (remaining % 60).toString().padStart(2, '0');
+            display.innerText = `${m}:${s}`;
+            if (remaining <= 0) window.submitQuiz();
+        }, 1000);
+    }
+
+    try {
+        if (!localStorage.getItem('deviceId')) localStorage.setItem('deviceId', 'dev_' + Math.random().toString(36).substr(2) + Date.now());
+        deviceId = localStorage.getItem('deviceId');
+    } catch (e) { deviceId = 'dev_temp_' + Math.random().toString(36).substr(2); }
+
+    function clearLoginFields() {
+        const h = document.getElementById('hoTen');
+        const l = document.getElementById('lop');
+        if (h) h.value = '';
+        if (l) l.value = '';
+    }
+    window.addEventListener('DOMContentLoaded', clearLoginFields);
+    window.addEventListener('pageshow', clearLoginFields);
+    setTimeout(clearLoginFields, 150);
+
+    prefetchScoresInBackground();
+  </script>
+  <script src="/ictspark-ai-helper.js"></script>
+  <script src="/ictspark-student-validator.js"></script>
+ </body>
+</html>
