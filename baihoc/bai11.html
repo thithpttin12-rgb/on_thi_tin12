@@ -1052,32 +1052,48 @@
     let lastSubmittedId = null;
 
     /*================================================================================================
-      KIỂM SOÁT TÊN HỌC SINH (CHẶN TÊN BẬY, TÊN GIẢ, KÝ TỰ RÁC)
+      KIỂM SOÁT TÊN HỌC SINH (ĐÃ NÂNG CẤP: ĐẦY ĐỦ TIẾNG VIỆT, CHUẨN NFC & CHỐNG LỖI BÀN PHÍM ĐIỆN THOẠI)
     =================================================================================================*/
+    function normalizeCleanText(str) {
+        let s = String(str || '');
+        if (typeof s.normalize === 'function') {
+            s = s.normalize('NFC');
+        }
+        // Xóa ký tự ẩn (Zero-Width, BOM, Soft Hyphen) do bàn phím gợi ý trên điện thoại chèn vào
+        s = s.replace(/[\u200B-\u200D\u2060\uFEFF\u00AD]/g, '');
+        // Chuẩn hóa mọi loại dấu cách đặc biệt (Non-Breaking Space...) về dấu cách thường
+        s = s.replace(/[\u00A0\u1680\u2000-\u200A\u202F\u205F\u3000]/g, ' ');
+        return s;
+    }
+
     function removeVietnameseTones(str) {
-        return str
-            .normalize("NFD")
-            .replace(/[\u0300-\u036f]/g, "")
-            .replace(/đ/g, "d")
-            .replace(/Đ/g, "D")
+        let s = normalizeCleanText(str);
+        if (typeof s.normalize === 'function') {
+            s = s.normalize('NFD');
+        }
+        return s
+            .replace(/[\u0300-\u036f]/g, '')
+            .replace(/đ/g, 'd')
+            .replace(/Đ/g, 'D')
             .toLowerCase();
     }
 
     function validateStudentInput(rawName, rawClass) {
-        const name = rawName.trim().replace(/\s+/g, ' ');
-        const lop = rawClass.trim().replace(/\s+/g, '').toUpperCase();
+        const name = normalizeCleanText(rawName).trim().replace(/\s+/g, ' ');
+        const lop = normalizeCleanText(rawClass).trim().replace(/\s+/g, '').toLocaleUpperCase('vi-VN');
 
         if (!name || !lop) {
             return { ok: false, msg: "⚠️ Vui lòng nhập đầy đủ Họ và tên và Lớp trước khi bắt đầu!" };
         }
 
-        const validVietnameseNameRegex = /^[a-zA-ZÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠàáâãèéêìíòóôõùúăđĩũơƯĂẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼỀỀỂưăạảấầẩẫậắằẳẵặẹẻẽềềểỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪễệỉịọỏốồổỗộớờởỡợụủứừỬỮỰỲỴÝỶỸửữựỳỵỷỹ\s]+$/;
+        // Đầy đủ toàn bộ 134 chữ cái tiếng Việt có dấu (đã bổ sung ế, Ế, ý bị thiếu ở bản cũ)
+        const validVietnameseNameRegex = /^[a-zA-ZàáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴĐ\s]+$/;
         if (!validVietnameseNameRegex.test(name)) {
             return { ok: false, msg: "⚠️ Họ và tên chỉ được chứa chữ cái tiếng Việt, không nhập số hoặc ký tự đặc biệt!" };
         }
 
         const words = name.split(' ');
-        if (words.length < 2 || name.length < 5) {
+        if (words.length < 2 || name.length < 4) {
             return { ok: false, msg: "⚠️ Vui lòng nhập đầy đủ cả Họ và Tên thật (ít nhất 2 từ)!" };
         }
 
@@ -1089,10 +1105,11 @@
             "địt", "đụ", "đéo", "đệch", "lồn", "cặc", "buồi", "dái", "đĩ", "điếm", "phò",
             "chó", "ngu", "đần", "khùng", "điên", "rác", "cứt", "ỉa", "đái", "mẹ", "má", "cha", "bố"
         ];
+        // Đã gỡ "dai" và "ngu" khỏi danh sách không dấu để tránh chặn nhầm tên thật như Đại, Đài, Ngũ
         const safeSingleBadNoTones = [
             "dm", "dkm", "dcm", "dit", "ditme", "duma", "dume", "vcl", "vl", "cl", "cc", "ccc",
-            "lon", "cac", "buoi", "dai", "deo", "dech", "loz", "l0n", "c4c", "dmm", "vkl", "ml",
-            "fuck", "shit", "bitch", "dick", "pussy", "asshole", "wtf", "ngu", "cho", "cut",
+            "lon", "cac", "buoi", "deo", "dech", "loz", "l0n", "c4c", "dmm", "vkl", "ml",
+            "fuck", "shit", "bitch", "dick", "pussy", "asshole", "wtf", "cho", "cut",
             "admin", "test", "testing", "abc", "xyz", "asdf", "qwerty", "haha", "hihi", "hehe",
             "huhu", "kkk", "kkkk", "lol", "lmao", "noob", "hacker", "bot", "guest", "user"
         ];
@@ -1103,13 +1120,14 @@
             "khong biet", "chua biet", "test thu", "lam thu", "ten gi", "ai biet", "bo may", "me may", "cha may"
         ];
 
-        const lowerOriginal = name.toLowerCase();
+        const lowerOriginal = name.toLocaleLowerCase('vi-VN');
         const lowerNoTone = removeVietnameseTones(name);
+        const paddedNoTone = ' ' + lowerNoTone + ' ';
         const origTokens = lowerOriginal.split(' ');
         const noToneTokens = lowerNoTone.split(' ');
 
         for (const phrase of badPhrasesNoTones) {
-            if (lowerNoTone.includes(phrase)) {
+            if (paddedNoTone.includes(' ' + phrase + ' ')) {
                 return { ok: false, msg: "🚫 Hệ thống phát hiện tên không phù hợp! Vui lòng nhập đúng Họ và Tên thật của em." };
             }
         }
@@ -1124,7 +1142,7 @@
             }
         }
 
-        if (lop.length < 2 || lop.length > 10 || !/^[0-9A-Z]+$/.test(lop)) {
+        if (lop.length < 2 || lop.length > 12 || !/^[0-9A-ZĐ/.\-]+$/.test(lop)) {
             return { ok: false, msg: "⚠️ Tên lớp không hợp lệ! Ví dụ hợp lệ: 12A1, 12A6, 12A8." };
         }
         if (safeSingleBadNoTones.includes(lop.toLowerCase())) {
@@ -1132,7 +1150,7 @@
         }
 
         const formattedName = words
-            .map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+            .map(w => w.charAt(0).toLocaleUpperCase('vi-VN') + w.slice(1).toLocaleLowerCase('vi-VN'))
             .join(' ');
 
         return { ok: true, hoTen: formattedName, lop: lop };
@@ -2568,7 +2586,18 @@
         if (h) h.value = '';
         if (l) l.value = '';
     }
-    window.addEventListener('DOMContentLoaded', clearLoginFields);
+    window.addEventListener('DOMContentLoaded', function() {
+        clearLoginFields();
+        ['hoTen', 'lop'].forEach(function(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.addEventListener('input', function() {
+                    const errDiv = document.getElementById('login-error');
+                    if (errDiv) errDiv.classList.add('hidden');
+                });
+            }
+        });
+    });
     window.addEventListener('pageshow', clearLoginFields);
     setTimeout(clearLoginFields, 150);
 
