@@ -1,0 +1,2571 @@
+<!doctype html>
+<html lang="vi">
+ <head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#2563eb">
+  <title>Ôn tập Tốt nghiệp THPT: Trí tuệ nhân tạo (AI) - Tin học 12 | ICT Spark</title>
+  <meta name="robots" content="index, follow">
+  <meta name="description" content="Đề ôn tập Tốt nghiệp THPT môn Tin học 12 chủ đề Trí tuệ nhân tạo (AI): gồm 24 câu trắc nghiệm nhiều phương án và 4 câu Đúng/Sai chuẩn cấu trúc Bộ GD&ĐT, chấm điểm tự động và AI phân tích.">
+  <link rel="canonical" href="https://ictspark.io.vn/ontap/ontap_trituenhantao.html">
+
+  <!-- Hiển thị đẹp khi gửi link qua Zalo, Facebook cho học sinh -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Ôn tập Tốt nghiệp THPT: Trí tuệ nhân tạo (AI) - Tin học 12 | ICT Spark">
+  <meta property="og:description" content="Đề ôn tập Tốt nghiệp THPT môn Tin học 12 chủ đề Trí tuệ nhân tạo (AI) gồm 28 câu chuẩn cấu trúc, có giải thích chi tiết và AI phân tích.">
+  <meta property="og:url" content="https://ictspark.io.vn/ontap/ontap_trituenhantao.html">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CXMQ1SFHQS"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-CXMQ1SFHQS');
+    gtag('config', 'G-NSJCVSL9RM');
+    gtag('config', 'G-HE4GXY8B53');
+
+    setInterval(function() {
+      if (!document.hidden) {
+        gtag('event', 'keep_alive', {
+          'event_category': 'Engagement',
+          'event_label': 'Học sinh đang ôn tập Trí tuệ nhân tạo (AI)',
+          'non_interaction': false
+        });
+      }
+    }, 30000);
+  </script>
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      -webkit-overflow-scrolling: touch;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background: #eef2ff;
+    }
+
+    @media (min-width: 640px) {
+      body {
+        background: linear-gradient(135deg, #3b82f6 0%, #6366f1 50%, #ec4899 100%);
+        background-attachment: fixed;
+      }
+    }
+
+    /* Chống tự động phóng to trên Safari iOS khi bấm ô nhập liệu */
+    input, select, textarea {
+      font-size: 16px !important;
+    }
+
+    #app {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: clip;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .glass-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+    }
+    @media (min-width: 640px) {
+      .glass-card {
+        background: rgba(255, 255, 255, 0.98);
+        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+      }
+    }
+
+    .option-label {
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+      border-color: #e2e8f0;
+      min-height: 56px;
+      user-select: none;
+    }
+    @media (hover: hover) {
+      .option-label:not(.disabled-option):hover {
+        background-color: #f0fdfa;
+        border-color: #38bdf8;
+      }
+      .btn-tf:not(:disabled):hover {
+        background-color: #f3f4f6;
+      }
+    }
+
+    input[type="radio"].de-radio:checked + .de-label {
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      border-color: #0ea5e9;
+      box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.25);
+    }
+    input[type="radio"].de-radio:checked + .de-label .de-icon {
+      background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+      color: white;
+    }
+
+    input[type="radio"].single-radio:checked + .option-label {
+      background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
+      color: white;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+    input[type="radio"].single-radio:checked + .option-label div:first-child {
+      background-color: rgba(255,255,255,0.25);
+      border-color: transparent;
+      color: white;
+    }
+    input[type="radio"].single-radio:checked + .option-label div:last-child {
+      color: white;
+    }
+    input[type="radio"].single-radio:checked + .option-label .code-inline {
+      background-color: rgba(255,255,255,0.22);
+      color: #ffffff;
+      border-color: rgba(255,255,255,0.55);
+    }
+
+    .soft-appear {
+      animation: softAppear 0.16s ease-out;
+    }
+    @keyframes softAppear {
+      from { opacity: 0.45; }
+      to { opacity: 1; }
+    }
+
+    .my-score-row {
+      background: linear-gradient(to right, #fdf4ff, #ffffff) !important;
+      border-left: 4px solid #db2777 !important;
+      font-weight: 700 !important;
+      color: #9d174d !important;
+    }
+    .my-score-row td { padding-top: 14px; padding-bottom: 14px; }
+
+    button:active {
+      opacity: 0.9;
+    }
+
+    .disabled-option {
+      opacity: 0.92;
+      pointer-events: none !important;
+    }
+
+    #feedback-modal, #confirm-submit-modal { z-index: 9999; }
+    #feedback-modal-content { transition: opacity 0.16s ease, transform 0.16s ease; }
+
+    .btn-tf {
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+      border-width: 2px;
+      min-height: 48px;
+      user-select: none;
+    }
+    .btn-tf.selected {
+      background-color: #2563eb;
+      color: white;
+      border-color: #1d4ed8;
+    }
+    .btn-tf:not(.selected) {
+      background-color: white;
+      color: #4b5563;
+      border-color: #cbd5e1;
+    }
+    .btn-tf:disabled {
+      opacity: 0.9;
+      cursor: not-allowed;
+    }
+
+    .safe-text {
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    /* KHUNG THUẬT NGỮ NỔI BẬT — GỌN GÀNG TRÊN ĐIỆN THOẠI */
+    .code-inline {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background-color: #e0f2fe;
+      color: #1d4ed8;
+      border: 1.5px solid #93c5fd;
+      border-radius: 7px;
+      padding: 1px 6px;
+      font-size: 0.92em;
+      font-weight: 700;
+      display: inline;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      line-height: 1.6;
+    }
+    .code-block {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background-color: #e0f2fe;
+      color: #0f172a;
+      border: 2px solid #93c5fd;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-top: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.7;
+      text-align: left;
+      max-width: 100%;
+      overflow-x: auto;
+      touch-action: pan-x pan-y;
+      white-space: pre-wrap;
+      word-break: break-word;
+      box-shadow: inset 0 1px 3px rgba(29, 78, 216, 0.08);
+    }
+
+    .q-pill {
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+    .q-pill-current {
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.45);
+    }
+
+    /* Thanh trên ghim gọn, không chiếm chỗ nội dung */
+    .sticky-quiz-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: #ffffff;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .modal-bottom-safe {
+      padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .table-scroll-touch {
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y;
+    }
+  </style>
+ </head>
+
+ <body>
+ <div id="app" class="p-0 sm:p-4 md:p-8 pb-12 sm:pb-10">
+
+   <!-- TRANG ĐĂNG NHẬP -->
+   <div id="login-section" class="w-full max-w-md mx-auto flex flex-col justify-center flex-grow">
+    <div class="glass-card rounded-none sm:rounded-3xl p-5 sm:p-8 flex flex-col justify-center min-h-screen sm:min-h-0 border-t-8 border-blue-600 bg-white relative">
+     <div class="text-center mb-6">
+      <div class="flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-3.5 rounded-full border-4 border-yellow-400 bg-red-600 shadow-lg">
+          <span class="text-white font-black text-3xl sm:text-4xl tracking-tighter">HS</span>
+      </div>
+      <span class="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-700 font-extrabold text-xs uppercase tracking-wider mb-2">Ôn tập Tốt nghiệp THPT • Tin học 12</span>
+      <h1 class="text-2xl sm:text-3xl font-black text-red-600 mb-1.5 leading-tight">ÔN TẬP: TRÍ TUỆ NHÂN TẠO (AI)</h1>
+     </div>
+
+     <form id="login-form" autocomplete="off" onsubmit="event.preventDefault(); window.startQuizAction();" class="space-y-4">
+      <input type="text" name="fake_user_trap" tabindex="-1" aria-hidden="true" autocomplete="username" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;">
+
+      <div class="flex flex-col sm:flex-row gap-3.5">
+          <div class="w-full sm:flex-1">
+               <label for="hoTen" class="block text-sm font-bold text-gray-700 mb-1.5">Họ và tên học sinh</label>
+               <input type="text" id="hoTen" name="hs_hoten_nocache" maxlength="50" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all font-semibold" placeholder="VD: Nguyễn Văn An">
+          </div>
+          <div class="w-full sm:w-1/3">
+               <label for="lop" class="block text-sm font-bold text-gray-700 mb-1.5">Lớp</label>
+               <input type="text" id="lop" name="hs_lop_nocache" maxlength="10" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all font-semibold uppercase" placeholder="12A6">
+          </div>
+      </div>
+
+      <div class="pt-1 pb-1">
+        <label class="block text-sm font-bold text-red-600 mb-2">📚 Đề ôn tập áp dụng:</label>
+        <div class="grid grid-cols-1 gap-3">
+            <label class="cursor-pointer">
+                <input type="radio" name="chonDe" value="ontap_ai" class="hidden de-radio" checked>
+                <div class="de-label flex items-center p-3.5 sm:p-4 border-2 border-gray-200 rounded-2xl transition-all w-full bg-white shadow-sm">
+                    <div class="de-icon w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 text-white flex items-center justify-center font-black text-lg mr-3.5 shadow flex-shrink-0">AI</div>
+                    <div class="de-text text-gray-800 font-extrabold text-base sm:text-xl tracking-wide leading-snug">ÔN TẬP: TRÍ TUỆ NHÂN TẠO (AI)<br><span class="text-xs font-semibold text-gray-500">Chuẩn THPT: Phần I (24 câu) &amp; Phần II (4 câu Đ/S) • 50 phút</span></div>
+                </div>
+            </label>
+        </div>
+      </div>
+
+      <div id="login-error" class="hidden bg-red-100 border-2 border-red-300 text-red-700 font-bold text-sm p-3.5 rounded-xl text-center shadow-sm leading-snug"></div>
+
+      <button type="submit" id="start-btn" class="w-full py-4 mt-2 bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-extrabold rounded-2xl shadow-xl text-lg sm:text-xl tracking-wide"> 🚀 BẮT ĐẦU ÔN TẬP </button>
+     </form>
+
+     <div class="mt-5 text-center pb-4 sm:pb-0">
+         <button onclick="window.viewScoresAction()" id="view-scores-btn" type="button" class="text-red-600 font-extrabold hover:text-red-800 py-2 px-4 rounded-xl text-base sm:text-lg">🏆 Xem bảng xếp hạng</button>
+     </div>
+    </div>
+   </div>
+
+   <!-- PHẦN LÀM BÀI THI (CÂU HỎI VÀ NÚT ĐIỀU HƯỚNG GẮN LIỀN THÀNH MỘT KHỐI, CUỘN TỰ NHIÊN 100%) -->
+   <div id="quiz-section" class="w-full max-w-4xl mx-auto hidden">
+    <div class="glass-card rounded-none sm:rounded-3xl border-t-4 sm:border-t-8 border-blue-600 bg-white">
+
+     <!-- THANH TRÊN -->
+     <div class="sticky-quiz-header px-3.5 py-2.5 sm:px-8 sm:pt-6 sm:pb-4 sm:rounded-t-3xl">
+      <div class="flex items-center justify-between gap-2">
+       <div class="flex items-center gap-2.5 min-w-0">
+        <div class="flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-yellow-400 bg-red-600 shadow-sm flex-shrink-0">
+            <span class="text-white font-black text-base sm:text-xl tracking-tighter">HS</span>
+        </div>
+        <div class="min-w-0">
+         <h2 id="quiz-title" class="text-sm sm:text-2xl font-extrabold text-blue-700 truncate">Ôn tập: Trí tuệ nhân tạo (AI)</h2>
+         <p id="student-info" class="text-xs sm:text-sm font-bold text-gray-500 uppercase truncate"></p>
+        </div>
+       </div>
+
+       <div class="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
+        <div class="bg-red-50 border border-red-200 px-2.5 py-1.5 rounded-xl flex items-center gap-1">
+            <span class="text-sm sm:text-base">⏰</span>
+            <span id="timer" class="text-sm sm:text-xl font-black text-red-600 font-mono">50:00</span>
+        </div>
+        <button type="button" onclick="window.requestSubmitQuiz()" class="px-3 sm:px-4 py-2 bg-gradient-to-r from-emerald-500 to-green-600 text-white font-black text-xs sm:text-sm rounded-xl shadow">✅ NỘP</button>
+       </div>
+      </div>
+
+      <!-- Thanh tiến độ + Nút chọn câu -->
+      <div class="mt-2.5 flex items-center justify-between gap-2">
+        <div class="flex-1 bg-slate-100 h-2.5 rounded-full overflow-hidden">
+            <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-blue-500 to-emerald-500 rounded-full transition-all duration-200" style="width: 0%"></div>
+        </div>
+        <span id="progress-text" class="text-xs sm:text-sm font-black text-blue-700 whitespace-nowrap">0/40 ý</span>
+        <button type="button" onclick="window.toggleQuestionMap()" id="toggle-map-btn" class="px-2.5 py-1 rounded-lg bg-blue-50 border border-blue-200 text-xs font-extrabold text-blue-700 whitespace-nowrap">📌 Chọn câu ▾</button>
+      </div>
+
+      <!-- Bảng chuyển câu nhanh -->
+      <div id="question-map-wrapper" class="hidden mt-2.5 pt-2.5 border-t border-slate-100 max-h-40 overflow-y-auto">
+        <div id="question-map" class="flex flex-wrap gap-1.5"></div>
+      </div>
+     </div>
+
+     <!-- NỘI DUNG CÂU HỎI + NÚT CÂU TRƯỚC / TIẾP THEO GẮN CHẶT NGAY BÊN DƯỚI -->
+     <div class="p-4 sm:p-8 pb-8 sm:pb-8">
+      <div id="question-container" class="w-full max-w-full"></div>
+      <div id="network-error" class="hidden bg-red-100 text-red-700 p-4 rounded-xl mt-4 text-center font-bold text-sm border-2 border-red-300 shadow-sm"></div>
+
+      <!-- THANH ĐIỀU HƯỚNG GẮN LIỀN NGAY DƯỚI ĐÁP ÁN CUỐI -->
+      <div id="nav-buttons" class="mt-6 pt-5 border-t-2 border-slate-100 flex gap-2.5 sm:gap-4">
+        <button type="button" id="prev-btn" onclick="window.prevQuestion()" class="flex-1 py-3.5 sm:py-4 bg-slate-500 text-white font-extrabold text-base sm:text-xl rounded-2xl shadow hidden">⬅ Câu trước</button>
+        <button type="button" id="next-btn" onclick="window.nextQuestion()" class="flex-1 py-3.5 sm:py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-extrabold text-base sm:text-xl rounded-2xl shadow">Tiếp theo ➔</button>
+        <button type="button" id="submit-btn" onclick="window.requestSubmitQuiz()" class="flex-1 py-3.5 sm:py-4 bg-gradient-to-r from-green-500 to-emerald-600 text-white font-extrabold text-base sm:text-xl rounded-2xl shadow hidden">✅ NỘP BÀI NGAY</button>
+      </div>
+     </div>
+
+    </div>
+   </div>
+
+   <!-- POPUP XÁC NHẬN NỘP BÀI -->
+   <div id="confirm-submit-modal" class="fixed inset-0 hidden flex items-center justify-center bg-black/65 p-4">
+       <div class="bg-white border-4 border-emerald-400 rounded-3xl w-full max-w-md shadow-2xl p-6 text-center">
+           <div class="text-5xl mb-3">📝</div>
+           <h3 class="text-xl sm:text-2xl font-black text-slate-800 mb-2">Xác nhận nộp bài</h3>
+           <p id="confirm-submit-text" class="text-slate-600 font-semibold text-base sm:text-lg mb-6 leading-relaxed"></p>
+           <div class="flex gap-3">
+               <button type="button" onclick="window.closeConfirmSubmitModal()" class="flex-1 py-3.5 bg-gray-100 text-gray-700 font-extrabold rounded-xl border border-gray-300 text-sm sm:text-base">Làm tiếp</button>
+               <button type="button" onclick="window.confirmAndSubmitQuiz()" class="flex-1 py-3.5 bg-gradient-to-r from-emerald-500 to-green-600 text-white font-extrabold rounded-xl shadow-md text-sm sm:text-base">✅ Nộp ngay</button>
+           </div>
+       </div>
+   </div>
+
+   <!-- POPUP GIẢI THÍCH TỨC THÌ (GẮN CHẶT NÚT ĐÃ HIỂU & TIẾP TỤC VÀO CÙNG MỘT KHỐI LIỀN MẠCH) -->
+   <div id="feedback-modal" class="fixed inset-0 hidden overflow-y-auto overscroll-contain bg-black/65 p-3 sm:p-5 z-50" style="-webkit-overflow-scrolling: touch;">
+       <div class="min-h-full flex items-center justify-center py-2">
+           <div class="bg-blue-50 border-4 border-blue-400 rounded-3xl w-full max-w-3xl shadow-2xl transform translate-y-4 opacity-0 p-4 sm:p-7 modal-bottom-safe" id="feedback-modal-content">
+               <div id="feedback-header" class="text-center mb-4"></div>
+               <div id="feedback-body" class="text-black font-extrabold text-base sm:text-lg leading-relaxed text-left"></div>
+               <div class="mt-5 pt-4 border-t-2 border-blue-200/80">
+                   <button type="button" onclick="window.closeFeedbackModal()" class="w-full py-3.5 sm:py-4 bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-black text-base sm:text-xl rounded-2xl shadow-lg uppercase tracking-wider">Đã hiểu &amp; Tiếp tục ➔</button>
+               </div>
+           </div>
+       </div>
+   </div>
+
+   <!-- TRANG KẾT QUẢ + AI PHÂN TÍCH -->
+   <div id="result-section" class="w-full max-w-4xl mx-auto hidden">
+    <div class="glass-card rounded-none sm:rounded-3xl p-4 sm:p-8 border-t-8 border-green-500 bg-white relative" id="result-content"></div>
+   </div>
+
+   <!-- TRANG XEM LẠI BÀI LÀM -->
+   <div id="review-section" class="w-full max-w-4xl mx-auto hidden">
+    <div class="glass-card rounded-none sm:rounded-3xl p-4 sm:p-8 border-t-8 border-indigo-600 bg-white relative">
+     <div class="flex flex-wrap items-center justify-between mb-5 pb-4 border-b-2 border-gray-100 gap-2.5">
+      <div class="flex gap-2">
+          <button type="button" onclick="window.goHome()" class="px-3.5 py-2.5 bg-gray-100 text-gray-700 rounded-xl font-bold shadow-sm border border-gray-200 flex items-center gap-1.5 text-sm">🏠 Trang chủ</button>
+          <button type="button" onclick="window.backFromReview()" id="review-back-btn" class="px-3.5 py-2.5 bg-indigo-50 text-indigo-700 rounded-xl font-bold shadow-sm border border-indigo-200 text-sm">🔙 Quay lại</button>
+      </div>
+      <h2 class="text-lg sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">👀 Xem Lại Bài Làm</h2>
+     </div>
+
+     <div id="review-summary-banner" class="mb-5"></div>
+     <div id="review-content" class="space-y-5 w-full max-w-full pb-6"></div>
+    </div>
+   </div>
+
+   <!-- TRANG BẢNG XẾP HẠNG (1 DÒNG CHUẨN NHƯ MÁY TÍNH, VUỐT NGANG MƯỢT TRÊN ĐIỆN THOẠI) -->
+   <div id="scores-section" class="w-full max-w-5xl mx-auto hidden">
+    <div class="glass-card rounded-none sm:rounded-3xl p-4 sm:p-8 border-t-8 border-orange-500 bg-white w-full max-w-full relative">
+
+     <div class="mb-4 sm:mb-5 flex flex-wrap items-center justify-between gap-3 border-b-2 border-gray-100 pb-4">
+      <div class="flex items-center gap-2">
+          <button type="button" onclick="window.goHome()" class="px-3.5 py-2.5 bg-gray-100 text-gray-700 rounded-xl font-bold shadow-sm border border-gray-200 flex items-center gap-1.5 text-sm sm:text-base">🏠 Trang chủ</button>
+          <span id="scores-sync-indicator" class="hidden text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1.5 rounded-full border border-blue-200">🔄 Đang đồng bộ...</span>
+      </div>
+      <h2 class="text-xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-red-600">🏆 Bảng xếp hạng</h2>
+     </div>
+
+     <div id="leaderboard-student-card" class="mb-4 sm:mb-5"></div>
+
+     <div class="sm:hidden text-xs font-bold text-slate-400 text-right mb-1.5">← Vuốt ngang bảng để xem đầy đủ →</div>
+     <div class="overflow-x-auto table-scroll-touch rounded-xl border border-slate-200 shadow-inner bg-white/60 w-full">
+      <table class="w-full text-sm sm:text-base whitespace-nowrap min-w-max">
+       <thead class="bg-gradient-to-r from-orange-500 to-red-500 text-white">
+        <tr>
+         <th class="px-3 sm:px-4 py-3.5 sm:py-4 text-center font-extrabold">STT</th>
+         <th class="px-3 sm:px-4 py-3.5 sm:py-4 text-center font-extrabold">Lớp</th>
+         <th class="px-3 sm:px-4 py-3.5 sm:py-4 text-left font-extrabold">Họ và tên</th>
+         <th class="px-3 sm:px-4 py-3.5 sm:py-4 text-center font-extrabold">Điểm</th>
+         <th class="px-3 sm:px-4 py-3.5 sm:py-4 text-center font-extrabold">Ngày thi</th>
+         <th class="px-3 sm:px-4 py-3.5 sm:py-4 text-center font-extrabold">Xem lại bài</th>
+        </tr>
+       </thead>
+       <tbody id="scores-tbody" class="bg-white/90 divide-y divide-gray-100"></tbody>
+      </table>
+     </div>
+
+     <div id="no-scores" class="text-center py-12 hidden text-gray-500 font-bold text-lg">Chưa có dữ liệu nộp bài 🥲</div>
+    </div>
+   </div>
+
+ </div>
+
+  <script>
+    // CẤU HÌNH KẾT NỐI CLOUDFLARE D1 QUA WORKER (TÁCH RIÊNG DỮ LIỆU PHẦN ÔN TẬP TRÍ TUỆ NHÂN TẠO)
+    const WORKER_D1_URL = "https://api-diem-thi.thithpttin12.workers.dev";
+    function getAutoD1QuizKey() {
+        let path = decodeURIComponent(window.location.pathname || "");
+        path = path.replace(/^\/+|\/+$/g, "").replace(/\.html?$/i, "");
+        if (path && path !== "index") {
+            return path.replace(/[^a-zA-Z0-9_-]+/g, "_");
+        }
+        return "ontap_trituenhantao";
+    }
+    const D1_QUIZ_KEY = getAutoD1QuizKey();
+    const LOCAL_STORAGE_KEY = "local_bxh_" + D1_QUIZ_KEY;
+    const CACHE_STORAGE_KEY = "cached_bxh_" + D1_QUIZ_KEY;
+
+    let currentIdx = 0;
+    let reviewReturnTarget = 'result';
+    let isMapOpen = false;
+    let isQuizStarted = false;
+
+    /*================================================================================================
+      Ý CHÍNH KHOA HỌC THEO SGK TIN HỌC 12 (CHỦ ĐỀ TRÍ TUỆ NHÂN TẠO) — PHỤC VỤ AI PHÂN TÍCH ÔN TẬP
+    =================================================================================================*/
+    const TOPIC_META = {
+        "concept": {
+            "name": "Khái niệm, lịch sử & 5 đặc trưng của AI",
+            "focus": "Nắm vững khái niệm AI, Hội thảo Dartmouth 1956, phép thử Turing và 5 đặc trưng cốt lõi của hệ thống AI.",
+            "bullets": [
+                "<b>Khái niệm & Lịch sử:</b> Trí tuệ nhân tạo (<code class=\"code-inline\">AI</code>) là khả năng của máy tính thực hiện các công việc mang tính trí tuệ của con người. Thuật ngữ AI ra đời chính thức tại <b>Hội thảo Dartmouth (1956)</b>; nhà toán học Alan Turing đề xuất <b>phép thử Turing</b> nhằm đánh giá khả năng thể hiện trí thông minh của máy.",
+                "<b>5 đặc trưng cốt lõi của AI:</b> (1) <b>Khả năng học</b> (rút ra tri thức từ dữ liệu để tự cải thiện); (2) <b>Khả năng suy luận</b> (vận dụng tri thức và quy tắc logic để rút ra kết luận); (3) <b>Khả năng nhận thức</b> (thu nhận thông tin môi trường qua camera, cảm biến, âm thanh); (4) <b>Khả năng hiểu ngôn ngữ</b> (xử lí ngôn ngữ tự nhiên); (5) <b>Khả năng giải quyết vấn đề</b> (đưa ra quyết định xử lí tình huống phức tạp).",
+                "Trong thực tế (như xe tự lái hay trợ lí ảo), các hệ thống AI thường kết hợp đồng thời nhiều đặc trưng, ví dụ <b>nhận thức môi trường</b> qua cảm biến kết hợp <b>giải quyết vấn đề</b> để phanh hoặc chuyển làn."
+            ]
+        },
+        "classify": {
+            "name": "Phân loại AI (AI hẹp & AI tổng quát)",
+            "focus": "Phân biệt bản chất AI hẹp (AI yếu) và AI tổng quát (AI mạnh), tránh nhầm lẫn AI hiện đại đã có ý thức.",
+            "bullets": [
+                "<b>AI hẹp (AI yếu - ANI):</b> Được thiết kế và huấn luyện để thực hiện tốt <b>một hoặc một nhóm nhiệm vụ cụ thể</b> (nhận diện khuôn mặt, dịch máy, chơi cờ vây, phân tích X-quang, chatbot tạo sinh).",
+                "<b>AI tổng quát (AI mạnh - AGI):</b> Là mục tiêu nghiên cứu hướng tới hệ thống có khả năng tự học, tự thích nghi và giải quyết linh hoạt nhiều lĩnh vực trí tuệ tương đương con người — <b>hiện chưa đạt được</b>.",
+                "<b>Lưu ý bẫy đề thi THPT:</b> Dù các công cụ như <code class=\"code-inline\">ChatGPT</code>, <code class=\"code-inline\">AlphaGo</code>, xe tự lái hay phần mềm y tế xử lí rất nhanh và linh hoạt, tất cả <b>vẫn thuộc AI hẹp</b> và không có cảm xúc hay ý thức độc lập."
+            ]
+        },
+        "application": {
+            "name": "Các hệ thống & ứng dụng tiêu biểu của AI",
+            "focus": "Nhận diện đúng các hệ thống kinh điển (MYCIN, AlphaGo, IBM Watson...) và ứng dụng AI trong đời sống, giáo dục, y tế.",
+            "bullets": [
+                "<b>Hệ thống dấu mốc lịch sử:</b> <code class=\"code-inline\">MYCIN</code> (1972) là hệ chuyên gia hỗ trợ chẩn đoán bệnh nhiễm trùng; <code class=\"code-inline\">AlphaGo</code> (2016) đánh bại nhà vô địch cờ vây Lee Sedol; <code class=\"code-inline\">IBM Watson for Oncology</code> hỗ trợ bác sĩ phân tích hồ sơ và đề xuất phác đồ điều trị ung thư.",
+                "<b>Ứng dụng quen thuộc:</b> Mở khóa bằng nhận dạng khuôn mặt (<code class=\"code-inline\">Face ID</code>) thuộc lĩnh vực <b>Thị giác máy tính</b>; <code class=\"code-inline\">Google Assistant</code>, <code class=\"code-inline\">Siri</code>, <code class=\"code-inline\">Alexa</code> là các <b>trợ lí ảo</b>.",
+                "<b>AI trong giáo dục:</b> Lợi ích nổi bật là <b>dạy học cá nhân hóa</b> — điều chỉnh nội dung, bài tập và lộ trình phù hợp với năng lực từng học sinh, đóng vai trò công cụ hỗ trợ chứ không thay thế vai trò giáo dục của thầy cô."
+            ]
+        },
+        "ethics": {
+            "name": "Cảnh báo rủi ro, đạo đức & dùng AI an toàn",
+            "focus": "Nhận diện các nguy cơ (deepfake, hộp đen, thiên vị dữ liệu, ảo giác AI, quyền riêng tư) và ứng xử có trách nhiệm.",
+            "bullets": [
+                "<b>Rủi ro kĩ thuật & xã hội:</b> <b>Deepfake</b> giả mạo khuôn mặt/giọng nói để lừa đảo; <b>tính thiếu minh bạch (hộp đen)</b> khiến con người khó giải thích lí do AI ra quyết định; <b>thiên vị dữ liệu</b> gây đánh giá bất công; <b>ảo giác AI</b> tạo thông tin/trích dẫn không có thật; tác động làm thay đổi mạnh thị trường lao động.",
+                "<b>Bảo vệ quyền riêng tư & an toàn:</b> Không nhập dữ liệu định danh nhạy cảm (CCCD, mật khẩu, bảng lương) vào chatbot công cộng; cần mã hóa và giới hạn mục đích sử dụng dữ liệu sinh trắc học; luôn xác minh lại qua kênh tin cậy khi nghi ngờ cuộc gọi lừa đảo <code class=\"code-inline\">deepfake</code>.",
+                "<b>Sử dụng AI có trách nhiệm:</b> Luôn đối chiếu thông tin AI cung cấp với SGK và nguồn chính thống; không giao toàn quyền quyết định pháp lí/chuyên môn cho AI; rèn luyện tư duy phản biện, sáng tạo và kĩ năng làm chủ công cụ AI thay vì cấm đoán tuyệt đối."
+            ]
+        }
+    };
+
+    /*================================================================================================
+      NGÂN HÀNG CÂU HỎI ÔN TẬP TỐT NGHIỆP THPT: CHỦ ĐỀ TRÍ TUỆ NHÂN TẠO (AI)
+      (24 CÂU PHẦN I PHÂN BỐ ĐỀU 6A - 6B - 6C - 6D + 4 CÂU PHẦN II ĐÚNG/SAI, KHÔNG TRỘN ĐỀ)
+    =================================================================================================*/
+    const ontap_ai_data = [
+        {
+            "id": "ai_1",
+            "num": 1,
+            "type": "single",
+            "topic": "concept",
+            "question": "Câu 1. Trí tuệ nhân tạo (AI) là khả năng của máy tính thực hiện các công việc",
+            "options": [
+                "đòi hỏi tốc độ tính toán số học lớn.",
+                "lưu trữ khối lượng dữ liệu khổng lồ.",
+                "có tính chất trí tuệ của con người.",
+                "kết nối mạng truyền thông toàn cầu."
+            ],
+            "correct": 2,
+            "explanation": "Theo SGK Tin học 12, <b>Trí tuệ nhân tạo (AI)</b> là khả năng của máy tính có thể làm những công việc mang tính trí tuệ của con người (như đọc chữ, hiểu tiếng nói, dịch thuật, lái xe hay khả năng học và ra quyết định)."
+        },
+        {
+            "id": "ai_2",
+            "num": 2,
+            "type": "single",
+            "topic": "concept",
+            "question": "Câu 2. Thuật ngữ \"Trí tuệ nhân tạo\" (Artificial Intelligence) lần đầu tiên được đề xuất chính thức tại sự kiện nào?",
+            "options": [
+                "Hội thảo Dartmouth vào năm 1956.",
+                "Hội nghị Tin học Quốc tế năm 1950.",
+                "Triển lãm Công nghệ IBM năm 1965.",
+                "Đại hội Khoa học Máy tính năm 1972."
+            ],
+            "correct": 0,
+            "explanation": "Thuật ngữ <code class=\"code-inline\">Artificial Intelligence</code> (Trí tuệ nhân tạo) được John McCarthy và các nhà khoa học đề xuất chính thức tại <b>Hội thảo Dartmouth năm 1956</b> — mốc ra đời của ngành khoa học AI."
+        },
+        {
+            "id": "ai_3",
+            "num": 3,
+            "type": "single",
+            "topic": "concept",
+            "question": "Câu 3. Phép thử Turing do nhà toán học Alan Turing đề xuất nhằm mục đích chính nào sau đây?",
+            "options": [
+                "Đo tốc độ xử lý lệnh của bộ vi xử lý trung tâm.",
+                "Kiểm tra dung lượng bộ nhớ của hệ thống máy tính.",
+                "Xác định mức độ bảo mật của đường truyền mạng.",
+                "Đánh giá khả năng thể hiện trí thông minh của máy."
+            ],
+            "correct": 3,
+            "explanation": "Năm 1950, nhà toán học Alan Turing đề xuất <b>phép thử Turing</b> để kiểm tra xem một chiếc máy có thể thể hiện hành vi thông minh tương đương hoặc không thể phân biệt với con người hay không."
+        },
+        {
+            "id": "ai_4",
+            "num": 4,
+            "type": "single",
+            "topic": "concept",
+            "question": "Câu 4. Khả năng của hệ thống AI thu nhận thông tin từ môi trường xung quanh thông qua cảm biến, hình ảnh hoặc âm thanh được gọi là",
+            "options": [
+                "khả năng suy luận logic.",
+                "khả năng nhận thức môi trường.",
+                "khả năng học từ dữ liệu.",
+                "khả năng hiểu ngôn ngữ."
+            ],
+            "correct": 1,
+            "explanation": "<b>Khả năng nhận thức</b> là khả năng hệ thống AI cảm nhận và hiểu biết về môi trường xung quanh thông qua các thiết bị cảm biến, camera hình ảnh hoặc micro thu âm thanh."
+        },
+        {
+            "id": "ai_5",
+            "num": 5,
+            "type": "single",
+            "topic": "concept",
+            "question": "Câu 5. Khả năng của hệ thống AI rút ra tri thức mới từ dữ liệu và cải thiện hiệu suất theo thời gian thuộc đặc trưng nào?",
+            "options": [
+                "Khả năng học.",
+                "Khả năng nhận thức.",
+                "Khả năng hiểu ngôn ngữ.",
+                "Khả năng giải quyết vấn đề."
+            ],
+            "correct": 0,
+            "explanation": "<b>Khả năng học</b> giúp hệ thống AI nắm bắt thông tin, rút ra tri thức từ tập dữ liệu lớn và tự điều chỉnh để nâng cao độ chính xác qua quá trình hoạt động."
+        },
+        {
+            "id": "ai_6",
+            "num": 6,
+            "type": "single",
+            "topic": "classify",
+            "question": "Câu 6. Theo chức năng hoạt động, Trí tuệ nhân tạo thường được chia thành hai loại chính nào sau đây?",
+            "options": [
+                "AI tĩnh và AI động.",
+                "AI phần cứng và AI phần mềm.",
+                "AI trực tuyến và AI ngoại tuyến.",
+                "AI hẹp và AI tổng quát."
+            ],
+            "correct": 3,
+            "explanation": "Theo chức năng, AI được chia làm hai loại chính: <b>AI hẹp (AI yếu - ANI)</b> chuyên sâu cho từng nhiệm vụ cụ thể và <b>AI tổng quát (AI mạnh - AGI)</b> có khả năng tự học và giải quyết đa dạng vấn đề như con người."
+        },
+        {
+            "id": "ai_7",
+            "num": 7,
+            "type": "single",
+            "topic": "application",
+            "question": "Câu 7. Hệ chuyên gia <code class=\"code-inline\">MYCIN</code> (ra đời năm 1972) là hệ thống AI tiêu biểu được xây dựng cho lĩnh vực nào sau đây?",
+            "options": [
+                "Điều khiển xe tự hành đường bộ.",
+                "Hỗ trợ chẩn đoán bệnh nhiễm trùng.",
+                "Chơi cờ vua với kiện tướng quốc tế.",
+                "Dịch tự động các văn bản đa ngôn ngữ."
+            ],
+            "correct": 1,
+            "explanation": "<code class=\"code-inline\">MYCIN</code> (phát triển tại Đại học Stanford năm 1972) là hệ chuyên gia nổi tiếng trong lĩnh vực <b>y học</b>, giúp chẩn đoán các bệnh nhiễm trùng máu và gợi ý phác đồ kháng sinh."
+        },
+        {
+            "id": "ai_8",
+            "num": 8,
+            "type": "single",
+            "topic": "application",
+            "question": "Câu 8. Chương trình máy tính nào đã đánh bại nhà vô địch cờ vây thế giới Lee Sedol vào năm 2016?",
+            "options": [
+                "Hệ thống ELIZA.",
+                "Hệ thống MYCIN.",
+                "Hệ thống AlphaGo.",
+                "Hệ thống Deep Blue."
+            ],
+            "correct": 2,
+            "explanation": "Năm 2016, chương trình <code class=\"code-inline\">AlphaGo</code> do Google DeepMind phát triển đã chiến thắng kỳ thủ cờ vây hàng đầu thế giới Lee Sedol với tỉ số 4–1 (còn <code class=\"code-inline\">Deep Blue</code> năm 1997 chơi cờ vua)."
+        },
+        {
+            "id": "ai_9",
+            "num": 9,
+            "type": "single",
+            "topic": "application",
+            "question": "Câu 9. Tính năng mở khóa điện thoại thông minh bằng nhận dạng khuôn mặt (<code class=\"code-inline\">Face ID</code>) là ứng dụng tiêu biểu của lĩnh vực AI nào?",
+            "options": [
+                "Tổng hợp tiếng nói.",
+                "Dịch máy tự động.",
+                "Lập lịch công việc.",
+                "Thị giác máy tính."
+            ],
+            "correct": 3,
+            "explanation": "Nhận dạng khuôn mặt (<code class=\"code-inline\">Face ID</code>) phân tích đặc điểm hình ảnh khuôn mặt người dùng nên là ứng dụng tiêu biểu của lĩnh vực <b>Thị giác máy tính (Computer Vision)</b>."
+        },
+        {
+            "id": "ai_10",
+            "num": 10,
+            "type": "single",
+            "topic": "application",
+            "question": "Câu 10. Công cụ nào sau đây là ví dụ tiêu biểu cho trợ lý ảo tích hợp Trí tuệ nhân tạo?",
+            "options": [
+                "Trợ lý Google Assistant.",
+                "Hệ điều hành Windows.",
+                "Bảng tính Microsoft Excel.",
+                "Trình duyệt Mozilla Firefox."
+            ],
+            "correct": 0,
+            "explanation": "<code class=\"code-inline\">Google Assistant</code> (cùng với Siri, Alexa) là trợ lý ảo ứng dụng AI giúp hiểu lệnh giọng nói tự nhiên, trả lời câu hỏi và điều khiển thiết bị thông minh."
+        },
+        {
+            "id": "ai_11",
+            "num": 11,
+            "type": "single",
+            "topic": "ethics",
+            "question": "Câu 11. Công nghệ sử dụng AI để ghép khuôn mặt hoặc giả mạo giọng nói của người khác một cách tinh vi được gọi là",
+            "options": [
+                "tường lửa.",
+                "deepfake.",
+                "mã hóa khóa.",
+                "chữ ký số."
+            ],
+            "correct": 1,
+            "explanation": "<code class=\"code-inline\">Deepfake</code> là công nghệ dùng học sâu (Deep Learning) để tái tạo, ghép khuôn mặt và mô phỏng giọng nói người khác giống như thật, dễ bị lợi dụng để lừa đảo và bôi nhọ danh dự."
+        },
+        {
+            "id": "ai_12",
+            "num": 12,
+            "type": "single",
+            "topic": "application",
+            "question": "Câu 12. Trong lĩnh vực y tế, hệ thống <code class=\"code-inline\">IBM Watson for Oncology</code> được thiết kế nhằm hỗ trợ bác sĩ thực hiện công việc nào?",
+            "options": [
+                "Tự động phẫu thuật thay thế hoàn toàn bác sĩ.",
+                "Quản lý thu chi tài chính của các bệnh viện.",
+                "Phân tích hồ sơ và đề xuất phác đồ điều trị.",
+                "Sản xuất hàng loạt các loại dược phẩm mới."
+            ],
+            "correct": 2,
+            "explanation": "<code class=\"code-inline\">IBM Watson for Oncology</code> khai thác kho tài liệu y khoa khổng lồ để hỗ trợ bác sĩ <b>phân tích hồ sơ bệnh án ung thư và đề xuất các phác đồ điều trị</b> tối ưu."
+        },
+        {
+            "id": "ai_13",
+            "num": 13,
+            "type": "single",
+            "topic": "classify",
+            "question": "Câu 13. Điểm khác biệt cốt lõi giữa AI hẹp (AI yếu) và AI tổng quát (AI mạnh) là gì?",
+            "options": [
+                "AI hẹp chạy trên điện thoại còn AI tổng quát chạy trên siêu máy tính.",
+                "AI hẹp làm tốt một nhiệm vụ cụ thể còn AI tổng quát có trí tuệ toàn diện.",
+                "AI hẹp không cần dữ liệu huấn luyện còn AI tổng quát cần dữ liệu rất lớn.",
+                "AI hẹp hoạt động không cần Internet còn AI tổng quát luôn cần kết nối mạng."
+            ],
+            "correct": 1,
+            "explanation": "Bản chất phân biệt nằm ở <b>phạm vi năng lực trí tuệ</b>: AI hẹp chỉ giỏi trong một/vài tác vụ xác định trước, còn AI tổng quát có khả năng tự học và giải quyết đa dạng vấn đề toàn diện như con người."
+        },
+        {
+            "id": "ai_14",
+            "num": 14,
+            "type": "single",
+            "topic": "concept",
+            "question": "Câu 14. Khi hệ thống chẩn đoán y tế căn cứ vào triệu chứng và kết quả xét nghiệm để đưa ra kết luận bệnh lý, hệ thống đang thể hiện rõ nhất đặc trưng nào của AI?",
+            "options": [
+                "Khả năng nhận thức môi trường.",
+                "Khả năng hiểu ngôn ngữ tự nhiên.",
+                "Khả năng tổng hợp hình ảnh số.",
+                "Khả năng suy luận từ tri thức."
+            ],
+            "correct": 3,
+            "explanation": "Việc vận dụng cơ sở tri thức y khoa và các quy tắc logic từ dữ kiện (triệu chứng, xét nghiệm) để rút ra kết luận bệnh lý là biểu hiện điển hình của <b>khả năng suy luận</b>."
+        },
+        {
+            "id": "ai_15",
+            "num": 15,
+            "type": "single",
+            "topic": "concept",
+            "question": "Câu 15. Một ứng dụng dịch thuật có thể nghe câu nói tiếng Việt, nắm bắt ngữ cảnh rồi chuyển ngữ sang tiếng Anh tự nhiên. Ứng dụng này thể hiện nổi bật đặc trưng nào?",
+            "options": [
+                "Khả năng hiểu ngôn ngữ.",
+                "Khả năng điều khiển cơ khí.",
+                "Khả năng giải phương trình số.",
+                "Khả năng bảo mật đường truyền."
+            ],
+            "correct": 0,
+            "explanation": "Nghe hiểu lời nói, nắm bắt ngữ cảnh và dịch sang ngôn ngữ khác tự nhiên thuộc <b>khả năng hiểu ngôn ngữ</b> (Xử lý ngôn ngữ tự nhiên – NLP)."
+        },
+        {
+            "id": "ai_16",
+            "num": 16,
+            "type": "single",
+            "topic": "classify",
+            "question": "Câu 16. Phát biểu nào sau đây là <b>đúng</b> khi đánh giá về mức độ phát triển của các hệ thống AI hiện nay (như ChatGPT, xe tự lái, AlphaGo)?",
+            "options": [
+                "Tất cả đều đã đạt trình độ AI tổng quát có ý thức độc lập.",
+                "Tất cả đều có khả năng tự cảm nhận cảm xúc như con người.",
+                "Tất cả vẫn thuộc loại AI hẹp dù hoạt động rất linh hoạt.",
+                "Tất cả đều không cần con người thiết kế hay giám sát nữa."
+            ],
+            "correct": 2,
+            "explanation": "Mọi hệ thống AI hiện có trên thực tế (kể cả AI tạo sinh như <code class=\"code-inline\">ChatGPT</code>, xe tự lái hay <code class=\"code-inline\">AlphaGo</code>) đều <b>thuộc loại AI hẹp</b>, chưa đạt tới AI tổng quát và chưa có ý thức hay cảm xúc."
+        },
+        {
+            "id": "ai_17",
+            "num": 17,
+            "type": "single",
+            "topic": "application",
+            "question": "Câu 17. Lợi ích nổi bật nhất của việc ứng dụng AI trong dạy học cá nhân hóa là gì?",
+            "options": [
+                "Điều chỉnh nội dung và lộ trình phù hợp với năng lực từng học sinh.",
+                "Thay thế hoàn toàn vai trò định hướng và giáo dục của giáo viên.",
+                "Tự động làm thay toàn bộ bài kiểm tra đánh giá cho mọi học sinh.",
+                "Loại bỏ hoàn toàn nhu cầu giao tiếp trực tiếp trong lớp học."
+            ],
+            "correct": 0,
+            "explanation": "AI phân tích tiến độ, điểm mạnh và lỗi sai của từng người học để gợi ý <b>nội dung ôn tập và lộ trình phù hợp với năng lực từng cá nhân</b>, hỗ trợ giáo viên nâng cao hiệu quả dạy học."
+        },
+        {
+            "id": "ai_18",
+            "num": 18,
+            "type": "single",
+            "topic": "ethics",
+            "question": "Câu 18. Cảnh báo về \"tính thiếu minh bạch\" (hộp đen) trong các hệ thống AI hiện đại đề cập đến vấn đề nào sau đây?",
+            "options": [
+                "Người dùng không biết chi phí điện năng để vận hành hệ thống.",
+                "Con người khó giải thích rõ lý do hệ thống đưa ra một quyết định.",
+                "Giao diện của phần mềm AI thường sử dụng tông màu tối khó nhìn.",
+                "Các công ty công nghệ không bán phần mềm AI cho cá nhân sử dụng."
+            ],
+            "correct": 1,
+            "explanation": "Nhiều mô hình học sâu có hàng tỉ tham số phức tạp khiến chính các chuyên gia cũng <b>khó giải thích tường minh vì sao hệ thống lại đưa ra một kết quả hoặc quyết định cụ thể</b> — gọi là tính \"hộp đen\" (thiếu minh bạch)."
+        },
+        {
+            "id": "ai_19",
+            "num": 19,
+            "type": "single",
+            "topic": "ethics",
+            "question": "Câu 19. Một hệ thống AI tuyển dụng nhân sự đánh giá thấp hồ sơ của một nhóm ứng viên chỉ vì dữ liệu lịch sử dùng để huấn luyện mang định kiến. Đây là biểu hiện của rủi ro nào?",
+            "options": [
+                "Sự cố ngắt kết nối máy chủ.",
+                "Rủi ro xâm phạm bản quyền ảnh.",
+                "Nguy cơ quá tải bộ nhớ lưu trữ.",
+                "Sự thiên vị bắt nguồn từ dữ liệu."
+            ],
+            "correct": 3,
+            "explanation": "AI học trực tiếp từ dữ liệu huấn luyện; nếu dữ liệu lịch sử chứa định kiến xã hội hoặc mất cân đối, mô hình sẽ kế thừa và tái tạo <b>sự thiên vị bắt nguồn từ dữ liệu (AI Bias)</b>."
+        },
+        {
+            "id": "ai_20",
+            "num": 20,
+            "type": "single",
+            "topic": "concept",
+            "question": "Câu 20. Trên một chiếc xe tự lái, hệ thống camera và cảm biến liên tục phát hiện người đi bộ, biển báo và chướng ngại vật để quyết định phanh hoặc chuyển làn. Quá trình này kết hợp trực tiếp hai đặc trưng nào của AI?",
+            "options": [
+                "Hiểu ngôn ngữ và dịch thuật tự động.",
+                "Lưu trữ dữ liệu và mã hóa thông tin.",
+                "Nhận thức môi trường và giải quyết vấn đề.",
+                "Sáng tác nghệ thuật và giao tiếp xã hội."
+            ],
+            "correct": 2,
+            "explanation": "Camera và cảm biến phát hiện chướng ngại vật/biển báo thể hiện <b>khả năng nhận thức môi trường</b>; việc phân tích tình huống để quyết định phanh hoặc chuyển làn an toàn thể hiện <b>khả năng giải quyết vấn đề</b>."
+        },
+        {
+            "id": "ai_21",
+            "num": 21,
+            "type": "single",
+            "topic": "ethics",
+            "question": "Câu 21. Khi sử dụng một chatbot AI công cộng để hỗ trợ soạn thảo văn bản, hành động nào sau đây là <b>an toàn và phù hợp nhất</b> để bảo vệ quyền riêng tư?",
+            "options": [
+                "Nhập đầy đủ số căn cước và địa chỉ nhà để AI viết sát thực tế.",
+                "Tải toàn bộ bảng lương và hồ sơ cá nhân lên để AI tổng hợp nhanh.",
+                "Chia sẻ mật khẩu tài khoản ngân hàng để AI lập kế hoạch chi tiêu.",
+                "Ẩn hoặc thay thế mọi thông tin định danh cá nhân bằng dữ liệu giả định."
+            ],
+            "correct": 3,
+            "explanation": "Dữ liệu gửi lên chatbot công cộng có thể bị lưu lại hoặc dùng để cải thiện mô hình. Cách an toàn nhất là <b>ẩn danh hoặc thay thế mọi thông tin định danh cá nhân bằng dữ liệu giả định</b>."
+        },
+        {
+            "id": "ai_22",
+            "num": 22,
+            "type": "single",
+            "topic": "ethics",
+            "question": "Câu 22. Trong quá trình ôn thi môn Lịch sử, một học sinh nhờ chatbot AI cung cấp mốc thời gian và trích dẫn tài liệu nhưng nhận thấy có chi tiết mâu thuẫn với sách giáo khoa. Cách xử lý nào sau đây là <b>đúng đắn nhất</b>?",
+            "options": [
+                "Tin tưởng hoàn toàn vào AI vì hệ thống được huấn luyện từ dữ liệu lớn.",
+                "Đối chiếu thông tin với sách giáo khoa và các nguồn học thuật chính thống.",
+                "Hỏi lại cùng một câu hỏi cho đến khi AI đưa ra kết quả trùng khớp ý mình.",
+                "Ngừng sử dụng mọi công cụ công nghệ trong học tập để tránh bị sai lệch."
+            ],
+            "correct": 1,
+            "explanation": "Chatbot AI tạo sinh có thể gặp hiện tượng \"ảo giác\" (tạo thông tin sai lệch). Người học có trách nhiệm phải luôn <b>kiểm chứng và đối chiếu với sách giáo khoa cùng nguồn học thuật chính thống</b>."
+        },
+        {
+            "id": "ai_23",
+            "num": 23,
+            "type": "single",
+            "topic": "ethics",
+            "question": "Câu 23. Bạn nhận được một cuộc gọi video có hình ảnh và giọng nói rất giống người thân đang nhờ chuyển tiền gấp, nhưng khuôn mặt có dấu hiệu giật nhẹ khi quay nghiêng. Biện pháp xử lý đầu tiên hợp lý nhất là gì?",
+            "options": [
+                "Tạm dừng chuyển tiền và gọi lại bằng số điện thoại thường dùng để xác minh.",
+                "Chuyển ngay một khoản tiền nhỏ trước để kiểm tra xem tài khoản có đúng không.",
+                "Yêu cầu người gọi đọc lại số tài khoản một lần nữa ngay trên cuộc gọi đó.",
+                "Ghi lại màn hình cuộc gọi rồi đăng công khai lên mạng xã hội để hỏi mọi người."
+            ],
+            "correct": 0,
+            "explanation": "Biểu hiện khuôn mặt giật nhẹ kèm yêu cầu chuyển tiền gấp là dấu hiệu điển hình của lừa đảo <code class=\"code-inline\">deepfake</code>. Cần bình tĩnh <b>tạm dừng giao dịch và gọi lại bằng kênh/số điện thoại thường dùng để xác minh trực tiếp</b>."
+        },
+        {
+            "id": "ai_24",
+            "num": 24,
+            "type": "single",
+            "topic": "ethics",
+            "question": "Câu 24. Trước cảnh báo nhiều công việc lặp đi lặp lại có thể bị tự động hóa bởi AI trong tương lai, định hướng nào sau đây giúp học sinh THPT thích ứng hiệu quả nhất?",
+            "options": [
+                "Tránh lựa chọn mọi ngành nghề có liên quan đến máy tính và công nghệ.",
+                "Chỉ ghi nhớ kiến thức máy móc để cạnh tranh tốc độ xử lý với hệ thống AI.",
+                "Rèn luyện tư duy phản biện, sáng tạo và kỹ năng làm chủ công cụ AI.",
+                "Chờ đợi khi AI phát triển hoàn chỉnh rồi mới bắt đầu học thêm kỹ năng mới."
+            ],
+            "correct": 2,
+            "explanation": "Để thích ứng với kỷ nguyên AI, học sinh cần phát huy những năng lực mà máy móc khó thay thế như <b>tư duy phản biện, sáng tạo, giao tiếp</b> và chủ động <b>làm chủ các công cụ AI</b>."
+        },
+        {
+            "id": "ai_II_1",
+            "num": 1,
+            "type": "tf_cluster",
+            "context": "Câu 1. Một trường THPT triển khai hệ thống điểm danh thông minh sử dụng camera AI đặt tại cổng trường. Khi học sinh đi qua, hệ thống tự động nhận diện khuôn mặt, đối chiếu với cơ sở dữ liệu ảnh học sinh đã đăng ký để ghi nhận giờ đến lớp và gửi thông báo về ứng dụng của phụ huynh. Ban giám hiệu quy định dữ liệu khuôn mặt chỉ phục vụ mục đích điểm danh và được mã hóa bảo mật.",
+            "items": [
+                {
+                    "id": "a",
+                    "topic": "classify",
+                    "text": "a) Hệ thống điểm danh bằng khuôn mặt trên thuộc loại Trí tuệ nhân tạo hẹp (AI yếu).",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Hệ thống chỉ được thiết kế cho nhiệm vụ cụ thể là nhận diện khuôn mặt để điểm danh học sinh, nên thuộc loại <b>AI hẹp (AI yếu)</b>."
+                },
+                {
+                    "id": "b",
+                    "topic": "concept",
+                    "text": "b) Việc camera thu nhận hình ảnh khuôn mặt học sinh tại cổng trường thể hiện đặc trưng khả năng nhận thức của AI.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Camera đóng vai trò thiết bị cảm nhận môi trường xung quanh để thu nhận dữ liệu hình ảnh khuôn mặt — đây là <b>khả năng nhận thức</b> của AI."
+                },
+                {
+                    "id": "c",
+                    "topic": "classify",
+                    "text": "c) Do sử dụng AI, hệ thống này có thể tự động hiểu được hoàn cảnh gia đình và lý do học sinh đi học muộn mà không cần nhập thêm dữ liệu.",
+                    "correct": false,
+                    "expl": "<b>SAI.</b> Hệ thống AI hẹp chỉ xử lý đúng tác vụ nhận dạng khuôn mặt và ghi giờ đến lớp; nó không thể tự suy đoán hoàn cảnh gia đình hay lý do đi muộn ngoài phạm vi dữ liệu được cung cấp."
+                },
+                {
+                    "id": "d",
+                    "topic": "ethics",
+                    "text": "d) Việc quy định phạm vi sử dụng và mã hóa dữ liệu khuôn mặt là cần thiết nhằm hạn chế nguy cơ xâm phạm quyền riêng tư của học sinh.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Ảnh khuôn mặt là dữ liệu sinh trắc học cá nhân nhạy cảm; giới hạn mục đích sử dụng và mã hóa bảo mật là biện pháp thiết yếu để bảo vệ <b>quyền riêng tư</b>."
+                }
+            ]
+        },
+        {
+            "id": "ai_II_2",
+            "num": 2,
+            "type": "tf_cluster",
+            "context": "Câu 2. Trong giai đoạn ôn thi tốt nghiệp THPT, Minh sử dụng một công cụ chatbot AI tạo sinh để tóm tắt kiến thức Tin học, giải thích các câu hỏi khó và gợi ý dàn ý cho bài viết luận. Có lần, công cụ này đưa ra một trích dẫn văn học nghe rất thuyết phục nhưng thực tế không hề tồn tại trong tác phẩm gốc.",
+            "items": [
+                {
+                    "id": "a",
+                    "topic": "concept",
+                    "text": "a) Khả năng tiếp nhận câu hỏi tiếng Việt và phản hồi mạch lạc của chatbot thể hiện đặc trưng khả năng hiểu ngôn ngữ của AI.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Tiếp nhận câu hỏi bằng ngôn ngữ tự nhiên (tiếng Việt) và sinh câu trả lời mạch lạc là biểu hiện điển hình của <b>khả năng hiểu ngôn ngữ</b>."
+                },
+                {
+                    "id": "b",
+                    "topic": "ethics",
+                    "text": "b) Mọi trích dẫn và số liệu do chatbot AI tạo sinh cung cấp đều đã được kiểm chứng tuyệt đối nên Minh không cần đối chiếu lại với sách giáo khoa.",
+                    "correct": false,
+                    "expl": "<b>SAI.</b> Chatbot AI tạo sinh vẫn có thể tạo ra thông tin hoặc trích dẫn sai lệch (\"ảo giác AI\"), vì vậy người học luôn phải kiểm chứng lại bằng sách giáo khoa và nguồn tin cậy."
+                },
+                {
+                    "id": "c",
+                    "topic": "ethics",
+                    "text": "c) Hiện tượng chatbot tự tạo ra trích dẫn không có thật chứng tỏ công cụ này đã sở hữu ý thức và cố tình lừa dối người dùng.",
+                    "correct": false,
+                    "expl": "<b>SAI.</b> Sai lệch này xuất phát từ cơ chế dự đoán xác suất chuỗi từ ngữ của mô hình ngôn ngữ lớn, không phải do AI có ý thức hay chủ đích lừa dối."
+                },
+                {
+                    "id": "d",
+                    "topic": "ethics",
+                    "text": "d) Cách sử dụng AI có trách nhiệm là dùng công cụ để gợi ý ý tưởng, tự kiểm chứng lại thông tin bằng nguồn chính thống và tự viết bài làm của mình.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Sử dụng AI như trợ lý hỗ trợ học tập, giữ tính trung thực học thuật, tự kiểm chứng và tự hoàn thiện bài làm mới là cách ứng dụng AI hiệu quả và có trách nhiệm."
+                }
+            ]
+        },
+        {
+            "id": "ai_II_3",
+            "num": 3,
+            "type": "tf_cluster",
+            "context": "Câu 3. Một bệnh viện tuyến tỉnh đưa vào thử nghiệm phần mềm AI hỗ trợ bác sĩ phân tích phim chụp X-quang phổi. Phần mềm được huấn luyện trên hàng trăm nghìn ảnh chụp đã được các chuyên gia y tế gắn nhãn, giúp khoanh vùng nhanh những vị trí nghi ngờ tổn thương chỉ trong vài giây. Tuy nhiên, bệnh viện vẫn yêu cầu bác sĩ chuyên khoa trực tiếp xem xét và ký xác nhận chẩn đoán cuối cùng.",
+            "items": [
+                {
+                    "id": "a",
+                    "topic": "concept",
+                    "text": "a) Việc phần mềm cải thiện độ chính xác chẩn đoán nhờ phân tích hàng trăm nghìn ảnh X-quang đã gắn nhãn thể hiện đặc trưng khả năng học của AI.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Quá trình huấn luyện trên tập dữ liệu ảnh lớn đã được gắn nhãn để nhận diện dấu hiệu tổn thương chính là thể hiện <b>khả năng học</b> từ dữ liệu của AI."
+                },
+                {
+                    "id": "b",
+                    "topic": "classify",
+                    "text": "b) Phần mềm này thuộc loại Trí tuệ nhân tạo tổng quát vì tốc độ phân tích phim X-quang nhanh vượt trội so với bác sĩ.",
+                    "correct": false,
+                    "expl": "<b>SAI.</b> Tốc độ xử lý vượt trội trong một tác vụ chuyên biệt (đọc phim X-quang phổi) vẫn là <b>AI hẹp</b>, không phải Trí tuệ nhân tạo tổng quát."
+                },
+                {
+                    "id": "c",
+                    "topic": "ethics",
+                    "text": "c) Nếu dữ liệu huấn luyện bị thiếu cân đối về độ tuổi hoặc giới tính, kết quả gợi ý của phần mềm có thể xuất hiện sai lệch do thiên vị dữ liệu.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Dữ liệu huấn luyện mất cân đối sẽ làm mô hình hoạt động kém chính xác trên các nhóm ít xuất hiện — đây là rủi ro <b>thiên vị dữ liệu</b> trong y tế."
+                },
+                {
+                    "id": "d",
+                    "topic": "ethics",
+                    "text": "d) Khi phần mềm đạt độ chính xác cao trong thử nghiệm, bệnh viện nên để AI tự động kê đơn thuốc và chịu hoàn toàn trách nhiệm pháp lý thay cho bác sĩ.",
+                    "correct": false,
+                    "expl": "<b>SAI.</b> AI chỉ đóng vai trò công cụ hỗ trợ ra quyết định; máy móc không có tư cách pháp lý và không thể thay thế trách nhiệm chuyên môn, y đức của bác sĩ đối với tính mạng người bệnh."
+                }
+            ]
+        },
+        {
+            "id": "ai_II_4",
+            "num": 4,
+            "type": "tf_cluster",
+            "context": "Câu 4. Cùng với lợi ích to lớn trong sản xuất và dịch vụ, sự phát triển nhanh chóng của Trí tuệ nhân tạo cũng đặt ra nhiều thách thức mới cho xã hội. Nhiều doanh nghiệp bắt đầu dùng hệ thống tự động thay thế một phần nhân sự nhập liệu và chăm sóc khách hàng cơ bản; đồng thời, trên không gian mạng xuất hiện nhiều đoạn video deepfake giả mạo người nổi tiếng để quảng cáo sản phẩm kém chất lượng hoặc lừa đảo chiếm đoạt tài sản.",
+            "items": [
+                {
+                    "id": "a",
+                    "topic": "ethics",
+                    "text": "a) Sự phát triển của AI không gây ảnh hưởng đến thị trường lao động vì máy móc chỉ làm thay những việc nặng nhọc về thể chất.",
+                    "correct": false,
+                    "expl": "<b>SAI.</b> AI tác động mạnh mẽ tới cả nhóm công việc trí óc và văn phòng có tính lặp lại (như nhập liệu, trực tổng đài, biên dịch cơ bản...), làm thay đổi cơ cấu thị trường lao động."
+                },
+                {
+                    "id": "b",
+                    "topic": "ethics",
+                    "text": "b) Video deepfake sử dụng thuật toán AI để giả mạo hình ảnh và giọng nói, tiềm ẩn nguy cơ mất an ninh, an toàn thông tin và gây tổn hại uy tín cá nhân.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> <code class=\"code-inline\">Deepfake</code> bị kẻ xấu lợi dụng để giả mạo người thân, người nổi tiếng nhằm lừa đảo tài chính, phát tán tin giả và xâm phạm nghiêm trọng uy tín cá nhân."
+                },
+                {
+                    "id": "c",
+                    "topic": "ethics",
+                    "text": "c) Việc thu thập dữ liệu hành vi người dùng tràn lan để huấn luyện AI mà không có sự đồng ý có thể vi phạm quyền riêng tư và quy định pháp luật về dữ liệu cá nhân.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Thu thập và khai thác dữ liệu cá nhân trái phép để huấn luyện mô hình AI vi phạm <b>quyền riêng tư</b> và pháp luật về bảo vệ dữ liệu cá nhân."
+                },
+                {
+                    "id": "d",
+                    "topic": "ethics",
+                    "text": "d) Để hạn chế các rủi ro từ AI, giải pháp khả thi nhất là cấm hoàn toàn việc nghiên cứu và ứng dụng AI trong mọi lĩnh vực đời sống.",
+                    "correct": false,
+                    "expl": "<b>SAI.</b> Cấm hoàn toàn AI là không khả thi và làm mất đi các lợi ích to lớn cho xã hội; giải pháp đúng đắn là xây dựng hành lang pháp lý, chuẩn mực đạo đức và tăng cường giám sát của con người."
+                }
+            ]
+        }
+    ];
+
+    const testBanks = { ontap_ai: ontap_ai_data };
+    let currentQuestions = [];
+    let deviceId = '';
+    let allScores = [];
+    let currentStudent = {};
+    let userAnswers = {};
+    let timerInterval;
+    let quizStartTime, quizEndTime;
+    let lastSubmittedId = null;
+
+    /*================================================================================================
+      KIỂM SOÁT TÊN HỌC SINH (CHẶN TÊN BẬY, TÊN GIẢ, KÝ TỰ RÁC)
+    =================================================================================================*/
+    function removeVietnameseTones(str) {
+        return str
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/đ/g, "d")
+            .replace(/Đ/g, "D")
+            .toLowerCase();
+    }
+
+    function validateStudentInput(rawName, rawClass) {
+        const name = rawName.trim().replace(/\s+/g, ' ');
+        const lop = rawClass.trim().replace(/\s+/g, '').toUpperCase();
+
+        if (!name || !lop) {
+            return { ok: false, msg: "⚠️ Vui lòng nhập đầy đủ Họ và tên và Lớp trước khi bắt đầu!" };
+        }
+
+        const validVietnameseNameRegex = /^[a-zA-ZÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠàáâãèéêìíòóôõùúăđĩũơƯĂẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼỀỀỂưăạảấầẩẫậắằẳẵặẹẻẽềềểỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪễệỉịọỏốồổỗộớờởỡợụủứừỬỮỰỲỴÝỶỸửữựỳỵỷỹ\s]+$/;
+        if (!validVietnameseNameRegex.test(name)) {
+            return { ok: false, msg: "⚠️ Họ và tên chỉ được chứa chữ cái tiếng Việt, không nhập số hoặc ký tự đặc biệt!" };
+        }
+
+        const words = name.split(' ');
+        if (words.length < 2 || name.length < 5) {
+            return { ok: false, msg: "⚠️ Vui lòng nhập đầy đủ cả Họ và Tên thật (ít nhất 2 từ)!" };
+        }
+
+        if (/(.)\1{2,}/i.test(name)) {
+            return { ok: false, msg: "⚠️ Họ và tên không hợp lệ! Vui lòng nhập tên thật của em." };
+        }
+
+        const exactBadWordsWithTones = [
+            "địt", "đụ", "đéo", "đệch", "lồn", "cặc", "buồi", "dái", "đĩ", "điếm", "phò",
+            "chó", "ngu", "đần", "khùng", "điên", "rác", "cứt", "ỉa", "đái", "mẹ", "má", "cha", "bố"
+        ];
+        const safeSingleBadNoTones = [
+            "dm", "dkm", "dcm", "dit", "ditme", "duma", "dume", "vcl", "vl", "cl", "cc", "ccc",
+            "lon", "cac", "buoi", "dai", "deo", "dech", "loz", "l0n", "c4c", "dmm", "vkl", "ml",
+            "fuck", "shit", "bitch", "dick", "pussy", "asshole", "wtf", "ngu", "cho", "cut",
+            "admin", "test", "testing", "abc", "xyz", "asdf", "qwerty", "haha", "hihi", "hehe",
+            "huhu", "kkk", "kkkk", "lol", "lmao", "noob", "hacker", "bot", "guest", "user"
+        ];
+        const badPhrasesNoTones = [
+            "khong ten", "an danh", "hoc sinh", "nguoi la", "vo danh", "con cho", "do ngu",
+            "suc vat", "mat day", "bo lao", "tao lao", "du ma", "dit me", "con di", "thang ngu",
+            "con ngu", "cu cai", "cai lon", "con cac", "thang cho", "do khung", "do dien",
+            "khong biet", "chua biet", "test thu", "lam thu", "ten gi", "ai biet", "bo may", "me may", "cha may"
+        ];
+
+        const lowerOriginal = name.toLowerCase();
+        const lowerNoTone = removeVietnameseTones(name);
+        const origTokens = lowerOriginal.split(' ');
+        const noToneTokens = lowerNoTone.split(' ');
+
+        for (const phrase of badPhrasesNoTones) {
+            if (lowerNoTone.includes(phrase)) {
+                return { ok: false, msg: "🚫 Hệ thống phát hiện tên không phù hợp! Vui lòng nhập đúng Họ và Tên thật của em." };
+            }
+        }
+        for (const tok of origTokens) {
+            if (exactBadWordsWithTones.includes(tok)) {
+                return { ok: false, msg: "🚫 Nghiêm cấm nhập từ ngữ thiếu văn hóa! Vui lòng nhập đúng Họ và Tên thật." };
+            }
+        }
+        for (const tok of noToneTokens) {
+            if (safeSingleBadNoTones.includes(tok)) {
+                return { ok: false, msg: "🚫 Tên không hợp lệ hoặc chứa từ ngữ bị cấm! Vui lòng nhập đúng Họ và Tên thật." };
+            }
+        }
+
+        if (lop.length < 2 || lop.length > 10 || !/^[0-9A-Z]+$/.test(lop)) {
+            return { ok: false, msg: "⚠️ Tên lớp không hợp lệ! Ví dụ hợp lệ: 12A1, 12A6, 12A8." };
+        }
+        if (safeSingleBadNoTones.includes(lop.toLowerCase())) {
+            return { ok: false, msg: "🚫 Tên lớp không phù hợp! Vui lòng nhập đúng lớp của em." };
+        }
+
+        const formattedName = words
+            .map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+            .join(' ');
+
+        return { ok: true, hoTen: formattedName, lop: lop };
+    }
+
+    /*================================================================================================
+      ĐỒNG BỘ DỮ LIỆU AN TOÀN VỚI CLOUDFLARE D1 QUA WORKER (+ CACHE HIỂN THỊ TỨC THÌ 0ms)
+    =================================================================================================*/
+    function getLocalScores() {
+        try {
+            return JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) || '[]');
+        } catch(e) { return []; }
+    }
+    function saveLocalScore(rec) {
+        try {
+            const list = getLocalScores();
+            const existsIdx = list.findIndex(x => x.id === rec.id);
+            if (existsIdx >= 0) list[existsIdx] = rec;
+            else list.push(rec);
+            localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(list));
+        } catch(e) {}
+    }
+    function getCachedRemoteScores() {
+        try {
+            return JSON.parse(localStorage.getItem(CACHE_STORAGE_KEY) || '[]');
+        } catch(e) { return []; }
+    }
+    function saveCachedRemoteScores(list) {
+        try {
+            localStorage.setItem(CACHE_STORAGE_KEY, JSON.stringify(list));
+        } catch(e) {}
+    }
+
+    function mergeScoreLists(remoteList, localList) {
+        const map = new Map();
+        (remoteList || []).forEach(item => {
+            if (item && item.id) map.set(item.id, item);
+        });
+        (localList || []).forEach(item => {
+            if (item && item.id && !map.has(item.id)) map.set(item.id, item);
+        });
+        return Array.from(map.values());
+    }
+
+    async function fetchRemoteScoresFast(timeoutMs = 5000) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+            const res = await fetch(`${WORKER_D1_URL}?maDe=${encodeURIComponent(D1_QUIZ_KEY)}`, {
+                method: 'GET',
+                cache: 'no-store',
+                signal: controller.signal
+            });
+            clearTimeout(timer);
+            if (!res.ok) throw new Error('HTTP_' + res.status);
+            const rows = await res.json();
+            const remoteList = Array.isArray(rows)
+                ? rows.map(row => {
+                    let extra = {};
+                    try {
+                        extra = typeof row.BAI_LAM === 'string'
+                            ? JSON.parse(row.BAI_LAM || '{}')
+                            : (row.BAI_LAM || {});
+                    } catch (e) { extra = {}; }
+
+                    return {
+                        id: extra.recordId || ('d1_' + row.ID),
+                        d1Id: row.ID,
+                        hoTen: row.HO_TEN,
+                        lop: row.LOP,
+                        maDe: extra.maDe || 'ontap_ai',
+                        tenDe: extra.tenDe || 'Ôn tập: Trí tuệ nhân tạo (AI)',
+                        diem: Number(row.DIEM),
+                        diemP1: extra.diemP1,
+                        diemP2: extra.diemP2,
+                        soCauDungP1: extra.soCauDungP1,
+                        soYDungP2: extra.soYDungP2,
+                        thoiGian: extra.thoiGian || null,
+                        ngayThiText: row.NGAY_THI || '--/--/----',
+                        deviceId: extra.deviceId || '',
+                        answers: extra.answers || {}
+                    };
+                })
+                : [];
+            saveCachedRemoteScores(remoteList);
+            return remoteList;
+        } catch (err) {
+            clearTimeout(timer);
+            throw err;
+        }
+    }
+
+    async function pushRemoteScoreFast(recordId, payload, timeoutMs = 6000) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+            const res = await fetch(WORKER_D1_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    maDe: D1_QUIZ_KEY,
+                    hoTen: payload.hoTen,
+                    lop: payload.lop,
+                    diem: payload.diem,
+                    baiLam: {
+                        recordId: recordId,
+                        maDe: payload.maDe,
+                        tenDe: payload.tenDe,
+                        diemP1: payload.diemP1,
+                        diemP2: payload.diemP2,
+                        soCauDungP1: payload.soCauDungP1,
+                        soYDungP2: payload.soYDungP2,
+                        thoiGian: payload.thoiGian,
+                        deviceId: payload.deviceId,
+                        answers: payload.answers
+                    }
+                }),
+                signal: controller.signal
+            });
+            clearTimeout(timer);
+            if (!res.ok) throw new Error('HTTP_' + res.status);
+            const data = await res.json();
+            if (!data.success) throw new Error(data.error || 'D1_SAVE_FAILED');
+            return true;
+        } catch (err) {
+            clearTimeout(timer);
+            throw err;
+        }
+    }
+
+    function prefetchScoresInBackground() {
+        allScores = mergeScoreLists(getCachedRemoteScores(), getLocalScores());
+        fetchRemoteScoresFast(5000)
+            .then(remoteList => {
+                allScores = mergeScoreLists(remoteList, getLocalScores());
+                const scoresSection = document.getElementById('scores-section');
+                if (scoresSection && !scoresSection.classList.contains('hidden')) {
+                    window.renderScores();
+                }
+            })
+            .catch(() => {});
+    }
+
+    // BẮT ĐẦU BÀI THI
+    window.startQuizAction = function() {
+        try {
+            const errDiv = document.getElementById('login-error');
+            if(errDiv) errDiv.classList.add('hidden');
+
+            const nameEl = document.getElementById('hoTen');
+            const lopEl = document.getElementById('lop');
+
+            const check = validateStudentInput(nameEl.value, lopEl.value);
+            if (!check.ok) {
+                if(errDiv) {
+                    errDiv.innerText = check.msg;
+                    errDiv.classList.remove('hidden');
+                }
+                return;
+            }
+
+            if (document.activeElement && document.activeElement.blur) {
+                document.activeElement.blur();
+            }
+
+            const checkedRadio = document.querySelector('input[name="chonDe"]:checked');
+            if (checkedRadio) {
+                const maDe = checkedRadio.value;
+                const tenDe = "Ôn tập: Trí tuệ nhân tạo (AI)";
+                currentStudent = { hoTen: check.hoTen, lop: check.lop, maDe: maDe, tenDe: tenDe };
+                currentQuestions = JSON.parse(JSON.stringify(testBanks[maDe]));
+                quizStartTime = new Date();
+                isQuizStarted = true;
+
+                isMapOpen = window.innerWidth >= 640;
+                applyQuestionMapState();
+
+                showSection('quiz');
+
+                const titleEl = document.getElementById('quiz-title');
+                const infoEl = document.getElementById('student-info');
+                if (titleEl) titleEl.innerText = currentStudent.tenDe;
+                if (infoEl) infoEl.innerText = `${currentStudent.hoTen} • Lớp ${currentStudent.lop}`;
+
+                currentIdx = 0;
+                userAnswers = {};
+                window.renderQuestion(true);
+                startTimer(50 * 60);
+            }
+        } catch (error) {
+            console.error(error);
+        }
+    };
+
+    window.prevQuestion = function() {
+        if (currentIdx > 0) {
+            currentIdx--;
+            window.renderQuestion(true);
+            window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+    };
+
+    window.nextQuestion = function() {
+        if (currentIdx < currentQuestions.length - 1) {
+            currentIdx++;
+            window.renderQuestion(true);
+            window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+    };
+
+    window.jumpToQuestion = function(idx) {
+        if (idx >= 0 && idx < currentQuestions.length) {
+            currentIdx = idx;
+            if (window.innerWidth < 640) {
+                isMapOpen = false;
+                applyQuestionMapState();
+            }
+            window.renderQuestion(true);
+            window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+    };
+
+    function applyQuestionMapState() {
+        const wrap = document.getElementById('question-map-wrapper');
+        const btn = document.getElementById('toggle-map-btn');
+        if (wrap) wrap.classList.toggle('hidden', !isMapOpen);
+        if (btn) btn.innerText = isMapOpen ? "📌 Đóng ▴" : "📌 Chọn câu ▾";
+    }
+
+    window.toggleQuestionMap = function() {
+        isMapOpen = !isMapOpen;
+        applyQuestionMapState();
+    };
+
+    function renderQuestionMap() {
+        const mapEl = document.getElementById('question-map');
+        if (!mapEl) return;
+        let html = '';
+        currentQuestions.forEach((q, idx) => {
+            let isDone = false;
+            let isPartial = false;
+            let label = '';
+            if (q.type === 'single') {
+                isDone = userAnswers[q.id] !== undefined;
+                label = `${q.num}`;
+            } else {
+                const answeredSub = q.items.filter(it => userAnswers[q.id + '_' + it.id] !== undefined).length;
+                isDone = (answeredSub === q.items.length);
+                isPartial = (answeredSub > 0 && answeredSub < q.items.length);
+                label = `II.${q.num}`;
+            }
+            let colorClass = 'bg-white text-slate-600 border-slate-300';
+            if (isDone) colorClass = 'bg-emerald-500 text-white border-emerald-600';
+            else if (isPartial) colorClass = 'bg-amber-400 text-slate-900 border-amber-500';
+            const currentClass = (idx === currentIdx) ? 'q-pill-current font-black border-blue-600' : '';
+            html += `<button type="button" onclick="window.jumpToQuestion(${idx})" class="q-pill min-w-[38px] h-9 px-2 rounded-lg border text-xs font-bold ${colorClass} ${currentClass}">${label}</button>`;
+        });
+        mapEl.innerHTML = html;
+    }
+
+    // MỞ BẢNG XẾP HẠNG TỨC THÌ (0ms) + TỰ ĐỘNG CẬP NHẬT DỮ LIỆU MỚI NHẤT TỪ CLOUDFLARE D1
+    window.viewScoresAction = function() {
+        allScores = mergeScoreLists(allScores.length ? allScores : getCachedRemoteScores(), getLocalScores());
+        window.renderScores();
+        showSection('scores');
+
+        const syncIndicator = document.getElementById('scores-sync-indicator');
+        if (syncIndicator) syncIndicator.classList.remove('hidden');
+
+        fetchRemoteScoresFast(5000)
+            .then(remoteList => {
+                allScores = mergeScoreLists(remoteList, getLocalScores());
+                window.renderScores();
+            })
+            .catch(err => {
+                console.warn("Dùng dữ liệu đã lưu cục bộ:", err);
+            })
+            .finally(() => {
+                if (syncIndicator) syncIndicator.classList.add('hidden');
+            });
+    };
+
+    window.goHome = function() {
+        document.body.style.overflow = '';
+        if(document.getElementById('hoTen')) document.getElementById('hoTen').value = '';
+        if(document.getElementById('lop')) document.getElementById('lop').value = '';
+        const errDiv = document.getElementById('login-error');
+        if(errDiv) errDiv.classList.add('hidden');
+        clearInterval(timerInterval);
+        isQuizStarted = false;
+        showSection('login');
+    };
+
+    function getTotalScoreItems() {
+        let count = 0;
+        currentQuestions.forEach(q => {
+            if (q.type === 'tf_cluster') count += q.items.length;
+            else count += 1;
+        });
+        return count;
+    }
+
+    function getAnsweredCount() {
+        return Object.keys(userAnswers).length;
+    }
+
+    // CHỌN ĐÁP ÁN PHẦN I VÀ PHẦN II (GIỮ NGUYÊN VỊ TRÍ CUỘN KHI BẤM Ý a, b, c, d)
+    window.selectAnswer = function(qId, val, type) {
+        const savedScrollY = window.scrollY;
+        if (type === 'tf') {
+            if (userAnswers[qId] !== undefined) return;
+            userAnswers[qId] = val;
+
+            const btnT = document.getElementById(`tf_t_${qId}`);
+            const btnF = document.getElementById(`tf_f_${qId}`);
+            if (btnT && btnF) {
+                btnT.disabled = true;
+                btnF.disabled = true;
+                if (val === true) btnT.classList.add('selected');
+                else btnF.classList.add('selected');
+            }
+            window.updateProgress();
+            renderQuestionMap();
+
+            const lastIdx = qId.lastIndexOf('_');
+            const mainQId = qId.slice(0, lastIdx);
+            const itemId = qId.slice(lastIdx + 1);
+            const q = currentQuestions.find(i => i.id === mainQId);
+            const item = q.items.find(i => i.id === itemId);
+
+            window.showFeedbackModal(item, val, 'tf');
+        } else if (type === 'single') {
+            if (userAnswers[qId] !== undefined) return;
+            userAnswers[qId] = val;
+            window.updateProgress();
+            window.renderQuestion(false);
+            window.scrollTo({ top: savedScrollY, behavior: 'auto' });
+            const q = currentQuestions[currentIdx];
+            window.showFeedbackModal(q, val, 'single');
+        }
+    };
+
+    // POPUP PHẢN HỒI LỜI GIẢI CHI TIẾT (NÚT TIẾP TỤC GẮN CHẶT TRONG CÙNG MỘT KHỐI)
+    window.showFeedbackModal = function(qOrItem, uAns, type = 'single') {
+        const modal = document.getElementById('feedback-modal');
+        const content = document.getElementById('feedback-modal-content');
+        const header = document.getElementById('feedback-header');
+        const body = document.getElementById('feedback-body');
+
+        if(!modal || !content) return;
+
+        window.autoAdvance = (type === 'single');
+
+        let isCorrect = false;
+        let explanation = qOrItem.explanation || qOrItem.expl || "Chưa có lời giải chi tiết.";
+        let optionsHtml = '';
+        let questionText = (type === 'single') ? (qOrItem.question || "") : (qOrItem.text || "");
+
+        let questionHtml = `<div class="bg-slate-50 border-l-4 border-blue-500 p-3.5 sm:p-4 rounded-r-xl shadow-sm mb-4 text-left">
+            <div class="text-xs sm:text-sm font-bold text-blue-600 uppercase tracking-wider mb-1">Nội dung câu hỏi:</div>
+            <div class="text-slate-800 font-bold text-base sm:text-xl leading-relaxed safe-text">${questionText}</div>
+        </div>`;
+
+        if (type === 'single') {
+            isCorrect = (uAns === qOrItem.correct);
+            optionsHtml += `<div class="space-y-2 mb-4 mt-2">`;
+            qOrItem.options.forEach((opt, i) => {
+                let optBg = ''; let iconHtml = ''; let textStyle = 'font-medium';
+                if (qOrItem.correct === i) {
+                    optBg = 'bg-emerald-100 text-emerald-900 border-emerald-400 border-2 shadow-sm';
+                    iconHtml = '<div class="text-lg ml-auto pl-2 flex-shrink-0">✅</div>';
+                    textStyle = 'font-bold';
+                } else if (uAns === i && !isCorrect) {
+                    optBg = 'bg-red-50 text-red-900 border-red-300 border-2 opacity-85';
+                    iconHtml = '<div class="text-lg ml-auto pl-2 flex-shrink-0">❌</div>';
+                    textStyle = 'font-bold line-through decoration-red-500 decoration-2';
+                } else {
+                    optBg = 'bg-white text-slate-700 border border-slate-200';
+                }
+
+                let letterBg = (qOrItem.correct === i) ? 'bg-emerald-200 text-emerald-800' :
+                               ((uAns === i && !isCorrect) ? 'bg-red-200 text-red-800' : 'bg-slate-100');
+
+                optionsHtml += `<div class="p-3 rounded-xl ${optBg} flex items-start sm:items-center gap-2.5">
+                                    <div class="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-lg ${letterBg} text-xs sm:text-sm font-black shadow-sm flex-shrink-0 mt-0.5 sm:mt-0">${String.fromCharCode(65 + i)}</div>
+                                    <div class="${textStyle} flex-1 safe-text text-left text-base sm:text-lg leading-snug">${opt}</div>
+                                    ${iconHtml}
+                                </div>`;
+            });
+            optionsHtml += `</div>`;
+        } else if (type === 'tf') {
+            isCorrect = (uAns === qOrItem.correct);
+            let ansText = qOrItem.correct ? 'ĐÚNG' : 'SAI';
+            let uAnsText = uAns ? 'ĐÚNG' : 'SAI';
+            optionsHtml += `
+                <div class="p-3.5 sm:p-4 bg-white border-2 border-indigo-100 rounded-xl shadow-sm mb-4 mt-2 text-left">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-base font-bold text-gray-500">Em chọn: <span class="font-black uppercase ${isCorrect ? 'text-emerald-600' : 'text-red-500 line-through decoration-red-500 decoration-2'}">${uAnsText}</span></span>
+                        <span class="font-black text-base sm:text-lg text-emerald-600 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-200">ĐÁP ÁN: ${ansText}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        let emoji = isCorrect ? '🎉' : '💡';
+        let statusTitle = isCorrect ? 'Chính xác!' : 'Chưa chính xác!';
+        let headerColor = isCorrect ? 'text-emerald-600' : 'text-red-600';
+
+        header.innerHTML = `<div class="text-4xl sm:text-5xl mb-2">${emoji}</div><h3 class="text-xl sm:text-3xl font-black ${headerColor} uppercase tracking-wider">${statusTitle}</h3>`;
+
+        body.innerHTML = questionHtml + optionsHtml;
+        body.innerHTML += `<div class="mt-2"><div class="inline-block bg-blue-100 text-blue-800 px-3.5 py-1.5 rounded-t-xl font-black uppercase text-base sm:text-lg border-b-4 border-blue-500">📖 Giải thích khoa học:</div><div class="p-4 sm:p-5 bg-white border-2 border-blue-200 rounded-b-2xl rounded-tr-2xl shadow-sm text-black font-medium text-lg sm:text-xl leading-relaxed safe-text text-left">${explanation}</div></div>`;
+
+        document.body.style.overflow = 'hidden';
+        modal.classList.remove('hidden');
+        modal.scrollTop = 0;
+        void modal.offsetWidth;
+        content.classList.remove('translate-y-4', 'opacity-0');
+        content.classList.add('translate-y-0', 'opacity-100');
+    };
+
+    window.closeFeedbackModal = function() {
+        const modal = document.getElementById('feedback-modal');
+        const content = document.getElementById('feedback-modal-content');
+        if(!modal) return;
+        content.classList.remove('translate-y-0', 'opacity-100');
+        content.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => {
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+            if (window.autoAdvance && currentIdx < currentQuestions.length - 1) {
+                window.nextQuestion();
+            }
+        }, 160);
+    };
+
+    // HIỂN THỊ CÂU HỎI
+    window.renderQuestion = function(animate = false) {
+        if (!currentQuestions || currentQuestions.length === 0) return;
+        const q = currentQuestions[currentIdx];
+        const container = document.getElementById('question-container');
+        if(!container) return;
+
+        let html = `<div class="${animate ? 'soft-appear' : ''} w-full">`;
+
+        if (q.type === 'single') {
+            const hasAnswered = userAnswers[q.id] !== undefined;
+            const uAns = userAnswers[q.id];
+
+            html += `<div class="flex items-center gap-2.5 mb-4 border-b-2 border-blue-100 pb-2.5"><span class="bg-gradient-to-br from-blue-500 to-cyan-500 text-white w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-xl font-black text-base sm:text-lg shadow flex-shrink-0">I</span><h3 class="text-sm sm:text-xl font-black text-blue-700 tracking-wide uppercase">PHẦN I. TRẮC NGHIỆM 1 LỰA CHỌN</h3></div>`;
+            html += `<div class="mb-4"><div class="w-full safe-text"><p class="text-lg sm:text-xl font-bold text-red-600 leading-relaxed">${q.question}</p></div></div>`;
+            html += `<div class="space-y-3 sm:pl-3 mt-3">`;
+            q.options.forEach((opt, i) => {
+                const isChecked = (uAns === i) ? 'checked' : '';
+                const disabledClass = hasAnswered ? 'disabled-option' : '';
+                html += `<div class="flex items-center">
+                    <input type="radio" id="opt_${i}" name="q_${q.id}" value="${i}" class="hidden single-radio" ${isChecked} ${hasAnswered ? 'disabled' : ''} onchange="window.selectAnswer('${q.id}', ${i}, 'single')">
+                    <label for="opt_${i}" class="option-label ${disabledClass} w-full p-3.5 sm:p-4 border-2 border-gray-200 rounded-2xl flex items-start sm:items-center gap-3 sm:gap-4 bg-white shadow-sm font-bold text-base sm:text-lg cursor-pointer">
+                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border-2 border-gray-300 flex items-center justify-center text-sm sm:text-base font-black text-gray-500 flex-shrink-0 bg-gray-50 mt-0.5 sm:mt-0">${String.fromCharCode(65 + i)}</div>
+                        <div class="text-gray-800 leading-relaxed safe-text flex-1">${opt}</div>
+                    </label>
+                </div>`;
+            });
+            html += `</div>`;
+        }
+        else if (q.type === 'tf_cluster') {
+            html += `<div class="flex items-center gap-2.5 mb-4 border-b-2 border-purple-100 pb-2.5"><span class="bg-gradient-to-br from-indigo-500 to-purple-600 text-white w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-xl font-black text-base sm:text-lg shadow flex-shrink-0">II</span><h3 class="text-sm sm:text-xl font-black text-indigo-700 tracking-wide uppercase">PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI</h3></div>`;
+            html += `<div class="bg-red-50 text-red-800 p-3.5 sm:p-5 rounded-2xl font-bold mb-4 border-2 border-red-200 text-base sm:text-lg leading-relaxed safe-text">${q.context}</div>`;
+            html += `<div class="space-y-3.5 mt-3">`;
+            q.items.forEach((item) => {
+                const combinedId = q.id + '_' + item.id;
+                let ans = userAnswers[combinedId];
+                let hasAns = ans !== undefined;
+                let btnT = ans === true ? 'selected' : '';
+                let btnF = ans === false ? 'selected' : '';
+
+                html += `<div class="p-3.5 sm:p-5 border-2 border-gray-200 rounded-2xl bg-white shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3.5">
+                    <div class="font-bold text-gray-800 flex-1 text-base sm:text-lg leading-relaxed safe-text">${item.text}</div>
+                    <div class="grid grid-cols-2 md:flex gap-2.5 shrink-0 w-full md:w-auto">
+                        <button type="button" id="tf_t_${combinedId}" ${hasAns ? 'disabled' : ''} onclick="window.selectAnswer('${combinedId}', true, 'tf')" class="btn-tf w-full md:w-24 py-3 rounded-xl font-extrabold text-base ${btnT}">ĐÚNG</button>
+                        <button type="button" id="tf_f_${combinedId}" ${hasAns ? 'disabled' : ''} onclick="window.selectAnswer('${combinedId}', false, 'tf')" class="btn-tf w-full md:w-24 py-3 rounded-xl font-extrabold text-base ${btnF}">SAI</button>
+                    </div>
+                </div>`;
+            });
+            html += `</div>`;
+        }
+
+        html += `</div>`;
+        container.innerHTML = html;
+        window.updateNav();
+        window.updateProgress();
+        renderQuestionMap();
+    };
+
+    window.updateNav = function() {
+        const pBtn = document.getElementById('prev-btn');
+        const nBtn = document.getElementById('next-btn');
+        const sBtn = document.getElementById('submit-btn');
+        if(pBtn) pBtn.style.display = (currentIdx === 0) ? 'none' : 'block';
+        if(nBtn) nBtn.style.display = (currentIdx === currentQuestions.length - 1) ? 'none' : 'block';
+        if(sBtn) sBtn.style.display = (currentIdx === currentQuestions.length - 1) ? 'block' : 'none';
+    };
+
+    window.updateProgress = function() {
+        const answered = getAnsweredCount();
+        const total = getTotalScoreItems();
+        const pgText = document.getElementById('progress-text');
+        const pgFill = document.getElementById('progress-bar-fill');
+        if(pgText) pgText.innerText = `${answered}/${total} ý`;
+        if(pgFill) pgFill.style.width = `${Math.round((answered / total) * 100)}%`;
+    };
+
+    /*================================================================================================
+      PHÂN LOẠI CHUẨN 4 MỨC (ĐIỂM & PHẦN TRĂM)
+      - Dưới 5.0 (hoặc < 50%): Yếu
+      - Từ 5.0 đến 7.0 (hoặc 50% – 70%): Trung bình
+      - Trên 7.0 đến 8.9 (hoặc 71% – 89%): Khá giỏi
+      - Từ 9.0 trở lên (hoặc >= 90%): Xuất sắc
+    =================================================================================================*/
+    function classifyScoreLevel(score) {
+        if (score < 5.0) {
+            return {
+                code: 'yeu',
+                label: 'Yếu',
+                badgeText: 'YẾU 💪',
+                badgeClass: 'bg-red-100 text-red-700 border-red-300',
+                pillClass: 'bg-red-100 text-red-700 border-red-200',
+                barClass: 'bg-red-500',
+                textClass: 'text-red-600'
+            };
+        } else if (score <= 7.0) {
+            return {
+                code: 'trung_binh',
+                label: 'Trung bình',
+                badgeText: 'TRUNG BÌNH 📘',
+                badgeClass: 'bg-amber-100 text-amber-800 border-amber-300',
+                pillClass: 'bg-amber-100 text-amber-800 border-amber-200',
+                barClass: 'bg-amber-500',
+                textClass: 'text-amber-700'
+            };
+        } else if (score < 9.0) {
+            return {
+                code: 'kha_gioi',
+                label: 'Khá giỏi',
+                badgeText: 'KHÁ GIỎI 🎯',
+                badgeClass: 'bg-blue-100 text-blue-800 border-blue-300',
+                pillClass: 'bg-blue-100 text-blue-700 border-blue-200',
+                barClass: 'bg-blue-500',
+                textClass: 'text-blue-700'
+            };
+        } else {
+            return {
+                code: 'xuat_sac',
+                label: 'Xuất sắc',
+                badgeText: 'XUẤT SẮC 🌟',
+                badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+                pillClass: 'bg-emerald-100 text-emerald-700 border-emerald-200',
+                barClass: 'bg-emerald-500',
+                textClass: 'text-emerald-700'
+            };
+        }
+    }
+
+    function classifyPercentLevel(pct) {
+        if (pct < 50) {
+            return {
+                code: 'yeu',
+                label: 'Yếu',
+                pillClass: 'bg-red-100 text-red-700 border-red-200',
+                barClass: 'bg-red-500',
+                textClass: 'text-red-600'
+            };
+        } else if (pct <= 70) {
+            return {
+                code: 'trung_binh',
+                label: 'Trung bình',
+                pillClass: 'bg-amber-100 text-amber-800 border-amber-200',
+                barClass: 'bg-amber-500',
+                textClass: 'text-amber-700'
+            };
+        } else if (pct < 90) {
+            return {
+                code: 'kha_gioi',
+                label: 'Khá giỏi',
+                pillClass: 'bg-blue-100 text-blue-700 border-blue-200',
+                barClass: 'bg-blue-500',
+                textClass: 'text-blue-700'
+            };
+        } else {
+            return {
+                code: 'xuat_sac',
+                label: 'Xuất sắc',
+                pillClass: 'bg-emerald-100 text-emerald-700 border-emerald-200',
+                barClass: 'bg-emerald-500',
+                textClass: 'text-emerald-700'
+            };
+        }
+    }
+
+    /*================================================================================================
+      CHẤM ĐIỂM & AI PHÂN TÍCH KHOA HỌC
+    =================================================================================================*/
+    function calculateScoreBreakdown(questionsList, answersMap) {
+        let part1Score = 0;
+        let part1CorrectCount = 0;
+        let part1WrongCount = 0;
+        let part1BlankCount = 0;
+
+        let part2Score = 0;
+        let part2CorrectItems = 0;
+        let part2WrongItems = 0;
+        let part2BlankItems = 0;
+        let part2ClusterDetails = [];
+
+        const topicStats = {};
+        Object.keys(TOPIC_META).forEach(k => {
+            topicStats[k] = {
+                key: k,
+                name: TOPIC_META[k].name,
+                focus: TOPIC_META[k].focus,
+                total: 0,
+                correct: 0,
+                p1WrongNums: [],
+                p2WrongMap: {}
+            };
+        });
+
+        questionsList.forEach(q => {
+            if (q.type === 'single') {
+                const tKey = q.topic || 'concept';
+                topicStats[tKey].total++;
+                const uAns = answersMap ? answersMap[q.id] : undefined;
+                if (uAns === undefined) {
+                    part1BlankCount++;
+                    topicStats[tKey].p1WrongNums.push(q.num);
+                } else if (uAns === q.correct) {
+                    part1Score += 0.25;
+                    part1CorrectCount++;
+                    topicStats[tKey].correct++;
+                } else {
+                    part1WrongCount++;
+                    topicStats[tKey].p1WrongNums.push(q.num);
+                }
+            } else if (q.type === 'tf_cluster') {
+                let c = 0;
+                q.items.forEach(item => {
+                    const tKey = item.topic || 'concept';
+                    topicStats[tKey].total++;
+                    const uAns = answersMap ? answersMap[q.id + '_' + item.id] : undefined;
+                    if (uAns === undefined) {
+                        part2BlankItems++;
+                        if (!topicStats[tKey].p2WrongMap[q.num]) topicStats[tKey].p2WrongMap[q.num] = [];
+                        topicStats[tKey].p2WrongMap[q.num].push(item.id);
+                    } else if (uAns === item.correct) {
+                        c++;
+                        part2CorrectItems++;
+                        topicStats[tKey].correct++;
+                    } else {
+                        part2WrongItems++;
+                        if (!topicStats[tKey].p2WrongMap[q.num]) topicStats[tKey].p2WrongMap[q.num] = [];
+                        topicStats[tKey].p2WrongMap[q.num].push(item.id);
+                    }
+                });
+                let pts = 0;
+                if (c === 1) pts = 0.1;
+                else if (c === 2) pts = 0.25;
+                else if (c === 3) pts = 0.5;
+                else if (c === 4) pts = 1.0;
+                part2Score += pts;
+                part2ClusterDetails.push({ num: q.num, correct: c, total: q.items.length, pts: pts });
+            }
+        });
+
+        const total = +(part1Score + part2Score).toFixed(2);
+        return {
+            total,
+            part1Score: +part1Score.toFixed(2),
+            part1CorrectCount,
+            part1WrongCount,
+            part1BlankCount,
+            part2Score: +part2Score.toFixed(2),
+            part2CorrectItems,
+            part2WrongItems,
+            part2BlankItems,
+            part2ClusterDetails,
+            totalItems: 40,
+            totalCorrectItems: part1CorrectCount + part2CorrectItems,
+            totalWrongItems: part1WrongCount + part2WrongItems,
+            totalBlankItems: part1BlankCount + part2BlankItems,
+            topicStats: Object.values(topicStats)
+        };
+    }
+
+    function formatTopicMistakesHTML(t) {
+        const hasP1 = t.p1WrongNums.length > 0;
+        const p2Keys = Object.keys(t.p2WrongMap).sort((a, b) => Number(a) - Number(b));
+        const hasP2 = p2Keys.length > 0;
+
+        if (!hasP1 && !hasP2) {
+            return `<div class="text-sm sm:text-base text-emerald-600 font-bold mt-2">✨ Đạt độ chính xác 100% ở chuyên đề này!</div>`;
+        }
+
+        let lines = [];
+        if (hasP1) {
+            lines.push(`<div><span class="font-extrabold text-slate-700">• Phần 1:</span> <span class="font-bold text-red-600">Câu ${t.p1WrongNums.join(', ')}</span></div>`);
+        }
+        if (hasP2) {
+            const p2Text = p2Keys.map(num => `Câu ${num} (${t.p2WrongMap[num].join(', ')})`).join('; ');
+            lines.push(`<div><span class="font-extrabold text-slate-700">• Phần 2:</span> <span class="font-bold text-red-600">${p2Text}</span></div>`);
+        }
+
+        return `<div class="mt-2.5 pt-2 border-t border-slate-100 text-sm sm:text-base leading-relaxed space-y-1">
+            <div class="text-xs sm:text-sm font-bold text-slate-500 uppercase">Câu sai / chưa làm cần rà soát:</div>
+            ${lines.join('')}
+        </div>`;
+    }
+
+    function buildAIAnalysisHTML(studentName, breakdown) {
+        const score = breakdown.total;
+        const p1Acc = Math.round((breakdown.part1CorrectCount / 24) * 100);
+        const p2Acc = Math.round((breakdown.part2CorrectItems / 16) * 100);
+        const totalAcc = Math.round((breakdown.totalCorrectItems / breakdown.totalItems) * 100);
+
+        const overallLevel = classifyScoreLevel(score);
+        const p1Level = classifyPercentLevel(p1Acc);
+        const p2Level = classifyPercentLevel(p2Acc);
+        const totalAccLevel = classifyPercentLevel(totalAcc);
+
+        const sortedTopics = [...breakdown.topicStats]
+            .map(t => ({ ...t, pct: t.total > 0 ? Math.round((t.correct / t.total) * 100) : 0 }))
+            .sort((a, b) => b.pct - a.pct);
+
+        const strongestTopic = sortedTopics[0];
+        const weakestTopic = sortedTopics[sortedTopics.length - 1];
+
+        // 1. CHẨN ĐOÁN NĂNG LỰC RÕ RÀNG
+        let diagnosticNote = "";
+        let diagnosticBoxClass = "bg-blue-50/80 border-blue-200";
+
+        if (p1Level.code === 'yeu' && p2Level.code === 'yeu') {
+            diagnosticBoxClass = "bg-red-50/90 border-red-200";
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Mức Yếu cả 2 phần):</b> Hiện tại cả phần lí thuyết Trí tuệ nhân tạo (Phần 1: <b class="text-red-600">${p1Acc}% — Yếu</b>) lẫn kĩ năng phân tích tình huống ứng dụng &amp; đạo đức AI (Phần 2: <b class="text-red-600">${p2Acc}% — Yếu</b>) của em đều đang ở mức <b>Yếu</b>. Em cần hệ thống lại từ gốc 5 đặc trưng của AI, phân biệt AI hẹp/AI tổng quát và các cảnh báo rủi ro trước khi luyện đề tốc độ.`;
+        } else if (p1Level.code !== 'yeu' && p2Level.code === 'yeu') {
+            diagnosticBoxClass = "bg-amber-50/90 border-amber-200";
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Hổng kĩ năng xử lý tình huống Đúng/Sai):</b> Phần lí thuyết đơn lẻ của em đạt mức <b>${p1Level.label}</b> (Phần 1: <b>${p1Acc}%</b>), nhưng kĩ năng vận dụng đánh giá tình huống thực tế AI ở Phần 2 đang ở mức <b class="text-red-600">Yếu (${p2Acc}%)</b>. Em cần đọc kĩ từng từ khóa bẫy trong đề THPT như "tuyệt đối", "thay thế hoàn toàn", "đã có ý thức" hay "AI tổng quát".`;
+        } else if (p1Level.code === 'yeu' && p2Level.code !== 'yeu') {
+            diagnosticBoxClass = "bg-amber-50/90 border-amber-200";
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Hổng kiến thức lí thuyết nền):</b> Em phân tích tình huống thực tế ở Phần 2 đạt mức <b>${p2Level.label} (${p2Acc}%)</b>, nhưng Phần 1 lại đang ở mức <b class="text-red-600">Yếu (${p1Acc}%)</b>. Em cần ôn lại các mốc lịch sử (Dartmouth 1956, Turing), hệ thống tiêu biểu (MYCIN, AlphaGo, IBM Watson) và tên 5 đặc trưng AI để lấy trọn điểm Phần 1.`;
+        } else if (p1Level.code === 'xuat_sac' && p2Level.code === 'xuat_sac') {
+            diagnosticBoxClass = "bg-emerald-50/90 border-emerald-200";
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Xuất sắc đồng đều):</b> Em đạt mức <b class="text-emerald-700">Xuất sắc</b> ở cả phần lí thuyết (Phần 1: <b>${p1Acc}%</b>) lẫn phần vận dụng xử lý tình huống Đúng/Sai (Phần 2: <b>${p2Acc}%</b>). Em đã hoàn toàn sẵn sàng chinh phục trọn vẹn điểm chủ đề Trí tuệ nhân tạo trong kì thi Tốt nghiệp THPT!`;
+        } else if (p1Acc - p2Acc >= 15) {
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Lí thuyết tốt hơn tình huống thực tế):</b> Em nắm lí thuyết khá tốt (Phần 1: <b>${p1Acc}% — ${p1Level.label}</b>), cao hơn rõ rệt so với phân tích tình huống Đúng/Sai (Phần 2: <b>${p2Acc}% — ${p2Level.label}</b>). Hãy rèn kĩ năng soi từ khóa tuyệt đối hóa và phân biệt đúng giới hạn của AI hẹp ở Phần 2.`;
+        } else if (p2Acc - p1Acc >= 15) {
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Xử lý tình huống tốt hơn lí thuyết):</b> Tư duy đánh giá tình huống thực tế AI của em nổi trội (Phần 2: <b>${p2Acc}% — ${p2Level.label}</b>), cao hơn Phần 1 (<b>${p1Acc}% — ${p1Level.label}</b>). Rà nhanh phần tóm tắt kiến thức SGK bên dưới sẽ giúp em kéo điểm Phần 1 lên rất nhanh.`;
+        } else if (p1Level.code === 'trung_binh' && p2Level.code === 'trung_binh') {
+            diagnosticBoxClass = "bg-amber-50/80 border-amber-200";
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Mức Trung bình ở cả 2 phần):</b> Cả Phần 1 (<b>${p1Acc}% — Trung bình</b>) và Phần 2 (<b>${p2Acc}% — Trung bình</b>) đều dừng ở mức cơ bản. Em đã hiểu khái quát về AI nhưng còn nhầm lẫn giữa các đặc trưng (nhận thức – suy luận – học) và ranh giới AI hẹp/tổng quát — hãy củng cố các chuyên đề dưới 71% để bứt lên mức Khá giỏi.`;
+        } else {
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Tốt và cân đối):</b> Em nắm vững kiến thức ở mức tốt và khá đồng đều giữa lí thuyết (Phần 1: <b>${p1Acc}% — ${p1Level.label}</b>) và tình huống thực tế Đúng/Sai (Phần 2: <b>${p2Acc}% — ${p2Level.label}</b>). Chỉ cần hoàn thiện thêm các chuyên đề dưới 90% để chạm mốc Xuất sắc.`;
+        }
+
+        if (breakdown.totalBlankItems >= 4) {
+            diagnosticNote += `<br><span class="inline-block mt-2 text-red-700 font-bold">⏰ Lưu ý: Em còn bỏ trống ${breakdown.totalBlankItems}/${breakdown.totalItems} câu/ý nên điểm số bị kéo xuống đáng kể. Lần sau hãy đọc kĩ và hoàn thành hết các câu nhé!</span>`;
+        }
+
+        // 2. LỜI KHUYÊN CHÂN THÀNH + LỘ TRÌNH ÔN THI THPT CHỦ ĐỀ TRÍ TUỆ NHÂN TẠO
+        let adviceTitle = "";
+        let adviceBoxClass = "";
+        let adviceBodyHtml = "";
+
+        if (overallLevel.code === 'yeu') {
+            adviceTitle = `❤️ Lời nhắn chân thành & Động lực dành cho ${studentName} (Mức Yếu — ${score.toFixed(2)}đ):`;
+            adviceBoxClass = "bg-gradient-to-br from-rose-50 via-amber-50 to-orange-50 border-red-200";
+            adviceBodyHtml = `
+                <p class="mb-3">Kết quả <b>${score.toFixed(2)} điểm (Xếp loại Yếu)</b> lần này cho thấy em chưa nắm chắc các khái niệm trọng tâm của chủ đề Trí tuệ nhân tạo — nhưng <b>đừng nản lòng nhé ${studentName}!</b> Đây là phần kiến thức rất dễ "ăn trọn điểm" trong đề thi Tốt nghiệp THPT nếu ôn đúng trọng tâm.</p>
+                <div class="bg-white/90 border border-red-200 rounded-xl p-3.5 sm:p-4 space-y-2">
+                    <div class="font-black text-red-700 text-sm sm:text-base uppercase">🌱 3 bước nhỏ giúp em lấy lại gốc chủ đề AI ngay hôm nay:</div>
+                    <ul class="list-disc pl-5 space-y-1.5 text-slate-800">
+                        <li><b>Bước 1 — Nhớ chắc 5 đặc trưng AI:</b> <i>Học</i> (từ dữ liệu), <i>Suy luận</i> (từ tri thức/quy tắc), <i>Nhận thức</i> (qua camera/cảm biến), <i>Hiểu ngôn ngữ</i> (dịch/trò chuyện), <i>Giải quyết vấn đề</i> (ra quyết định hành động).</li>
+                        <li><b>Bước 2 — Nhớ nguyên tắc vàng phân loại AI:</b> Mọi hệ thống AI hiện có (Face ID, AlphaGo, ChatGPT, xe tự lái, phần mềm X-quang) đều là <b>AI hẹp</b>, chỉ hỗ trợ chứ không có ý thức hay thay thế hoàn toàn trách nhiệm con người.</li>
+                        <li><b>Bước 3 — Xem lại bài &amp; ôn lại lần 2:</b> Bấm <b>"Xem lại bài &amp; Giải thích"</b> để đọc kĩ các câu sai ở mảng yếu nhất (<b>${weakestTopic.name} — ${weakestTopic.pct}%</b>), rồi làm lại ngay. Chỉ 15 phút tập trung, điểm của em chắc chắn sẽ cải thiện rõ rệt!</li>
+                    </ul>
+                </div>
+            `;
+        } else if (overallLevel.code === 'trung_binh') {
+            adviceTitle = `📘 Lời khuyên củng cố dành cho ${studentName} (Mức Trung bình — ${score.toFixed(2)}đ):`;
+            adviceBoxClass = "bg-gradient-to-br from-amber-50 to-orange-50 border-amber-300";
+            adviceBodyHtml = `
+                <p class="mb-3"><b>${studentName}</b> đạt <b>${score.toFixed(2)} điểm (Xếp loại Trung bình)</b> — em đã nắm được các kiến thức cơ bản về Trí tuệ nhân tạo! Đây là bước đệm tốt để nâng điểm lên mức <b>Khá giỏi (trên 7.0)</b>.</p>
+                <div class="bg-white/90 border border-amber-200 rounded-xl p-3.5 sm:p-4 space-y-1.5">
+                    <div class="font-black text-amber-800 text-sm sm:text-base uppercase">🎯 Điểm cần tập trung để vượt mốc 7.0:</div>
+                    <ul class="list-disc pl-5 space-y-1.5 text-slate-800">
+                        <li>Ưu tiên củng cố chuyên đề còn thấp điểm nhất: <b>${weakestTopic.name} (${weakestTopic.pct}%)</b>.</li>
+                        <li>Phân biệt thật rõ các rủi ro AI hay xuất hiện trong đề THPT: <b>deepfake</b> (giả mạo mặt/giọng), <b>hộp đen</b> (thiếu minh bạch), <b>thiên vị dữ liệu</b> (định kiến từ tập huấn luyện) và <b>ảo giác AI</b> (tự tạo thông tin sai).</li>
+                        <li>Mở <b>"Xem lại bài &amp; Giải thích"</b> để rà lại 4 câu Đúng/Sai Phần 2 — chỉ cần tránh nhầm 1–2 ý mỗi câu là điểm đã tăng rất nhanh!</li>
+                    </ul>
+                </div>
+            `;
+        } else if (overallLevel.code === 'kha_gioi') {
+            adviceTitle = `🎯 Lời khuyên bứt phá dành cho ${studentName} (Mức Khá giỏi — ${score.toFixed(2)}đ):`;
+            adviceBoxClass = "bg-gradient-to-br from-blue-50 to-indigo-50 border-blue-300";
+            adviceBodyHtml = `
+                <p class="mb-3">Làm rất tốt, <b>${studentName}</b>! Với <b>${score.toFixed(2)} điểm (Xếp loại Khá giỏi)</b>, em đã làm chủ phần lớn kiến thức chuyên đề AI, nổi bật nhất ở mảng <b>"${strongestTopic.name}" (${strongestTopic.pct}%)</b>.</p>
+                <div class="bg-white/90 border border-blue-200 rounded-xl p-3.5 sm:p-4 space-y-1.5">
+                    <div class="font-black text-blue-800 text-sm sm:text-base uppercase">⚡ Bí quyết chạm mốc Xuất sắc (9.0 – 10):</div>
+                    <ul class="list-disc pl-5 space-y-1.5 text-slate-800">
+                        <li>Rà soát nhanh những lỗi nhỏ còn sót lại ở chuyên đề: <b>${weakestTopic.name} (${weakestTopic.pct}%)</b>.</li>
+                        <li>Khi làm câu Đúng/Sai Phần 2, chú ý 3 bẫy kinh điển của đề thi THPT: (1) Đánh đồng tốc độ xử lí nhanh với AI tổng quát; (2) Tin tuyệt đối vào trích dẫn AI tạo sinh mà không kiểm chứng; (3) Đề xuất cực đoan như "cấm hoàn toàn AI" hoặc "để AI chịu trách nhiệm pháp lý".</li>
+                        <li>Luyện thêm các đề tổng hợp kết hợp Trí tuệ nhân tạo với Mạng máy tính, HTML/CSS và Cơ sở dữ liệu để giữ phong độ ổn định!</li>
+                    </ul>
+                </div>
+            `;
+        } else {
+            adviceTitle = `🌟 Chúc mừng & Định hướng ôn thi cho ${studentName} (Mức Xuất sắc — ${score.toFixed(2)}đ):`;
+            adviceBoxClass = "bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 border-emerald-300";
+            adviceBodyHtml = `
+                <p class="mb-3">Tuyệt vời, <b>${studentName}</b>! Em đạt <b>${score.toFixed(2)} điểm (Xếp loại Xuất sắc)</b> — nắm cực kì vững vàng toàn bộ kiến thức chủ đề Trí tuệ nhân tạo (nổi bật nhất là <b>"${strongestTopic.name}" — ${strongestTopic.pct}%</b>). Em hoàn toàn đủ tự tin lấy trọn điểm phần AI trong đề thi Tốt nghiệp THPT!</p>
+                <div class="bg-white/90 border border-emerald-200 rounded-xl p-3.5 sm:p-4 space-y-2">
+                    <div class="font-black text-emerald-800 text-sm sm:text-base uppercase">🚀 Định hướng luyện thi nước rút &amp; vận dụng thực tế:</div>
+                    <ul class="list-disc pl-5 space-y-1.5 text-slate-800">
+                        <li><b>Chuyển sang luyện đề tổng hợp Tin học 12 (định hướng ICT):</b> Kết hợp phần AI với các chủ đề nặng kĩ năng hơn như Mạng máy tính, HTML/CSS và Cơ sở dữ liệu – SQL để đạt điểm 9+ toàn bài thi.</li>
+                        <li><b>Thực hành sử dụng AI an toàn, hiệu quả:</b> Áp dụng kĩ thuật đặt câu lệnh (prompting) rõ ràng để nhờ AI giải thích lỗi sai bài tập, đồng thời luôn kiểm chứng kết quả bằng sách giáo khoa và kiến thức nền.</li>
+                        <li><b>Cập nhật tư duy công dân số:</b> Chủ động chia sẻ kinh nghiệm nhận diện lừa đảo <code class=\"code-inline\">deepfake</code> và bảo vệ dữ liệu cá nhân cho người thân và bạn bè.</li>
+                    </ul>
+                </div>
+            `;
+        }
+
+        // 3. THANH MỨC ĐỘ TỪNG CHUYÊN ĐỀ
+        const topicBarsHtml = breakdown.topicStats.map(t => {
+            const pct = t.total > 0 ? Math.round((t.correct / t.total) * 100) : 0;
+            const lv = classifyPercentLevel(pct);
+
+            return `
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">
+                        <span class="font-extrabold text-slate-800 text-base sm:text-lg">${t.name}</span>
+                        <span class="text-sm sm:text-base font-black ${lv.textClass}">${t.correct}/${t.total} đúng (${pct}%)</span>
+                    </div>
+                    <div class="text-xs sm:text-sm font-medium text-slate-500 mb-2">${t.focus}</div>
+                    <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                        <div class="${lv.barClass} h-full rounded-full" style="width: ${pct}%"></div>
+                    </div>
+                    ${formatTopicMistakesHTML(t)}
+                </div>
+            `;
+        }).join('');
+
+        // 4. Ý CHÍNH CẦN ÔN TẬP
+        const needReviewTopics = [...breakdown.topicStats]
+            .map(t => ({ ...t, pct: t.total > 0 ? Math.round((t.correct / t.total) * 100) : 0 }))
+            .filter(t => t.pct < 90)
+            .sort((a, b) => a.pct - b.pct);
+
+        let studyCardsHtml = '';
+        if (needReviewTopics.length === 0) {
+            studyCardsHtml = `
+                <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4">
+                    <div class="font-black text-emerald-800 text-base sm:text-lg mb-2">🌟 Em đạt từ 90% trở lên ở tất cả 4 mảng kiến thức Trí tuệ nhân tạo!</div>
+                    <ul class="space-y-2 text-base sm:text-lg text-slate-800 font-medium leading-relaxed list-disc pl-5">
+                        <li>Em đã làm chủ hoàn toàn kiến thức ôn thi Tốt nghiệp THPT chủ đề AI: khái niệm, 5 đặc trưng, phân loại AI hẹp/tổng quát, ứng dụng tiêu biểu và các nguyên tắc an toàn – đạo đức AI.</li>
+                        <li>Hãy duy trì phong độ này và chinh phục tiếp các chuyên đề ôn tập tiếp theo nhé!</li>
+                    </ul>
+                </div>
+            `;
+        } else {
+            studyCardsHtml = needReviewTopics.map((t, idx) => {
+                const lv = classifyPercentLevel(t.pct);
+                const bulletsHtml = TOPIC_META[t.key].bullets
+                    .map(b => `<li class="leading-relaxed">${b}</li>`)
+                    .join('');
+                return `
+                    <div class="bg-slate-50/90 border border-indigo-100 rounded-2xl p-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-full bg-indigo-600 text-white text-sm font-black flex items-center justify-center flex-shrink-0">${idx + 1}</span>
+                                <h5 class="font-black text-indigo-800 text-base sm:text-lg">${t.name}</h5>
+                            </div>
+                            <span class="px-2.5 py-0.5 rounded-full border text-xs sm:text-sm font-extrabold ${lv.pillClass}">${t.pct}%</span>
+                        </div>
+                        <ul class="space-y-2 text-base sm:text-lg text-slate-800 font-medium list-disc pl-6">
+                            ${bulletsHtml}
+                        </ul>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        const p2MiniBadges = breakdown.part2ClusterDetails.map(d => {
+            const cls = d.correct === 4 ? 'bg-emerald-50 border-emerald-300 text-emerald-700'
+                      : (d.correct === 3 ? 'bg-blue-50 border-blue-200 text-blue-700'
+                      : (d.correct === 2 ? 'bg-amber-50 border-amber-300 text-amber-800' : 'bg-red-50 border-red-200 text-red-700'));
+            return `<span class="px-3 py-1.5 rounded-lg border text-sm sm:text-base font-extrabold ${cls}">Câu ${d.num}: ${d.correct}/4 ý (+${d.pts}đ)</span>`;
+        }).join('');
+
+        return `
+            <div class="mt-6 rounded-2xl sm:rounded-3xl border-2 border-indigo-200 bg-gradient-to-br from-indigo-50/90 via-white to-blue-50/90 p-4 sm:p-6 shadow-md text-left">
+                <div class="flex flex-wrap items-center justify-between gap-2.5 pb-4 border-b-2 border-indigo-100 mb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white flex items-center justify-center text-2xl shadow flex-shrink-0">🤖</div>
+                        <div>
+                            <h4 class="text-lg sm:text-2xl font-black text-indigo-800 uppercase tracking-wide leading-tight">AI Phân Tích Khoa Học &amp; Lộ Trình Ôn Tập</h4>
+                            <p class="text-sm sm:text-base font-semibold text-slate-500">Đánh giá chi tiết kết quả ôn thi THPT chủ đề Trí tuệ nhân tạo</p>
+                        </div>
+                    </div>
+                    <span class="px-3.5 py-1.5 rounded-full border-2 font-black text-sm sm:text-base ${overallLevel.badgeClass}">${overallLevel.badgeText}</span>
+                </div>
+
+                <!-- 1. Tóm tắt số câu đúng + Xếp loại từng phần -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-sm font-extrabold text-slate-600 uppercase">Phần 1 (1 lựa chọn)</span>
+                            <span class="px-2 py-0.5 rounded-md border text-xs font-black ${p1Level.pillClass}">${p1Level.label}</span>
+                        </div>
+                        <div class="text-2xl font-black text-slate-800 mt-1.5">${breakdown.part1CorrectCount} / 24 <span class="text-base font-extrabold ${p1Level.textClass}">(${p1Acc}%)</span></div>
+                        <div class="text-sm font-semibold text-slate-500 mt-1">Sai: ${breakdown.part1WrongCount} • Trống: ${breakdown.part1BlankCount}</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-sm font-extrabold text-slate-600 uppercase">Phần 2 (Đúng / Sai)</span>
+                            <span class="px-2 py-0.5 rounded-md border text-xs font-black ${p2Level.pillClass}">${p2Level.label}</span>
+                        </div>
+                        <div class="text-2xl font-black text-slate-800 mt-1.5">${breakdown.part2CorrectItems} / 16 <span class="text-base font-extrabold ${p2Level.textClass}">(${p2Acc}%)</span></div>
+                        <div class="text-sm font-semibold text-slate-500 mt-1">Sai: ${breakdown.part2WrongItems} • Trống: ${breakdown.part2BlankItems}</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-sm font-extrabold text-slate-600 uppercase">Tổng độ chính xác</span>
+                            <span class="px-2 py-0.5 rounded-md border text-xs font-black ${totalAccLevel.pillClass}">${totalAccLevel.label}</span>
+                        </div>
+                        <div class="text-2xl font-black text-slate-800 mt-1.5">${breakdown.totalCorrectItems} / ${breakdown.totalItems} <span class="text-base font-extrabold ${totalAccLevel.textClass}">(${totalAcc}%)</span></div>
+                        <div class="text-sm font-semibold text-slate-500 mt-1">Điểm: <b class="${overallLevel.textClass}">${breakdown.total.toFixed(2)} / 10 (${overallLevel.label})</b></div>
+                    </div>
+                </div>
+
+                <!-- Chẩn đoán năng lực -->
+                <div class="mb-5 border-2 rounded-2xl p-4 text-base sm:text-lg text-slate-800 font-medium leading-relaxed ${diagnosticBoxClass}">
+                    ${diagnosticNote}
+                </div>
+
+                <!-- Chi tiết Phần 2 -->
+                <div class="mb-5 bg-white p-4 rounded-2xl border border-indigo-100">
+                    <div class="text-base sm:text-lg font-extrabold text-indigo-700 uppercase mb-2.5">📌 Chi tiết Phần 2 (Đúng / Sai tình huống AI):</div>
+                    <div class="flex flex-wrap gap-2">${p2MiniBadges}</div>
+                </div>
+
+                <!-- 2. Phân tích từng chuyên đề -->
+                <div class="mb-5">
+                    <div class="text-base sm:text-lg font-black text-slate-700 uppercase tracking-wide mb-3">📊 Mức độ nắm vững theo từng chuyên đề:</div>
+                    <div class="space-y-3">${topicBarsHtml}</div>
+                </div>
+
+                <!-- 3. Ý chính cần ôn tập -->
+                <div class="mb-5 bg-white p-4 sm:p-5 rounded-2xl border-2 border-indigo-100 shadow-sm">
+                    <div class="text-base sm:text-lg font-black text-indigo-700 uppercase tracking-wide mb-3.5">📚 Ý chính cần ôn tập (Tóm tắt SGK Chủ đề AI):</div>
+                    <div class="space-y-3.5">${studyCardsHtml}</div>
+                </div>
+
+                <!-- 4. Lời khuyên chân thành & Định hướng ôn thi -->
+                <div class="border-2 rounded-2xl p-4 sm:p-5 ${adviceBoxClass}">
+                    <div class="text-base sm:text-lg font-black text-slate-800 uppercase tracking-wide mb-2.5">${adviceTitle}</div>
+                    <div class="text-base sm:text-lg text-slate-800 font-medium leading-relaxed">${adviceBodyHtml}</div>
+                </div>
+            </div>
+        `;
+    }
+
+    // XÁC NHẬN TRƯỚC KHI NỘP BÀI
+    window.requestSubmitQuiz = function() {
+        if (!isQuizStarted) return;
+        const answered = getAnsweredCount();
+        const total = getTotalScoreItems();
+        if (answered < total) {
+            const modal = document.getElementById('confirm-submit-modal');
+            const txt = document.getElementById('confirm-submit-text');
+            if (txt) {
+                txt.innerHTML = `Em mới trả lời <b>${answered}/${total} ý</b> (còn <span class="text-red-600 font-black">${total - answered} ý</span> chưa chọn). Em có chắc chắn muốn nộp bài ngay bây giờ không?`;
+            }
+            if (modal) modal.classList.remove('hidden');
+        } else {
+            window.submitQuiz();
+        }
+    };
+
+    window.closeConfirmSubmitModal = function() {
+        const modal = document.getElementById('confirm-submit-modal');
+        if (modal) modal.classList.add('hidden');
+    };
+
+    window.confirmAndSubmitQuiz = function() {
+        window.closeConfirmSubmitModal();
+        window.submitQuiz();
+    };
+
+    // NỘP BÀI SIÊU NHANH (ĐỒNG BỘ NGẦM LÊN CLOUDFLARE D1 QUA WORKER)
+    window.submitQuiz = function() {
+        if (!isQuizStarted) return;
+        isQuizStarted = false;
+        quizEndTime = new Date();
+        clearInterval(timerInterval);
+        document.body.style.overflow = '';
+        window.closeConfirmSubmitModal();
+
+        const result = calculateScoreBreakdown(currentQuestions, userAnswers);
+        const scoreStr = result.total.toFixed(2);
+
+        const recordId = 'sub_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
+        const recordPayload = {
+            hoTen: currentStudent.hoTen,
+            lop: currentStudent.lop,
+            maDe: currentStudent.maDe,
+            tenDe: currentStudent.tenDe,
+            diem: result.total,
+            diemP1: result.part1Score,
+            diemP2: result.part2Score,
+            soCauDungP1: result.part1CorrectCount,
+            soYDungP2: result.part2CorrectItems,
+            thoiGian: new Date().toISOString(),
+            deviceId: deviceId,
+            answers: JSON.parse(JSON.stringify(userAnswers))
+        };
+        const recordWithId = { ...recordPayload, id: recordId };
+
+        lastSubmittedId = recordId;
+        saveLocalScore(recordWithId);
+        allScores = mergeScoreLists(allScores, [recordWithId]);
+
+        window.showModalResult(scoreStr, result);
+
+        pushRemoteScoreFast(recordId, recordPayload, 6000)
+            .then(() => {
+                fetchRemoteScoresFast(5000)
+                    .then(remoteList => { allScores = mergeScoreLists(remoteList, getLocalScores()); })
+                    .catch(() => {});
+            })
+            .catch((err) => {
+                console.warn("Đồng bộ Cloudflare D1 chưa thành công:", err);
+            });
+    };
+
+    window.showModalResult = function(score, breakdown) {
+        showSection('result');
+        const aiHtml = buildAIAnalysisHTML(currentStudent.hoTen, breakdown);
+        const lv = classifyScoreLevel(breakdown.total);
+        const contentEl = document.getElementById('result-content');
+        if(contentEl) contentEl.innerHTML = `
+        <div class="flex items-center justify-between mb-4">
+            <button type="button" onclick="window.goHome()" class="px-3.5 py-2 bg-gray-100 text-gray-700 rounded-xl font-bold shadow-sm border border-gray-200 text-sm flex items-center gap-1.5">🏠 Trang chủ</button>
+            <span class="text-xs font-extrabold text-slate-400 uppercase">${currentStudent.tenDe}</span>
+        </div>
+        <div class="text-center">
+            <div class="text-5xl sm:text-6xl mb-2">${breakdown.total >= 5 ? '🎉' : '💪'}</div>
+            <h3 class="text-2xl sm:text-3xl font-black ${breakdown.total >= 5 ? 'text-emerald-600' : 'text-red-600'} mb-1">Hoàn thành bài ôn tập!</h3>
+            <p class="text-gray-600 mb-4 mt-1">
+                <span class="font-extrabold text-blue-700 text-lg sm:text-xl uppercase tracking-wider">${currentStudent.hoTen} - Lớp ${currentStudent.lop}</span>
+            </p>
+        </div>
+        <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl sm:rounded-3xl p-5 sm:p-6 mb-5 shadow-inner text-center">
+            <div class="text-xs sm:text-sm text-blue-600 font-extrabold mb-1 uppercase tracking-widest">TỔNG ĐIỂM CỦA EM</div>
+            <div class="text-5xl sm:text-6xl font-black ${lv.textClass} drop-shadow-sm">${score} <span class="text-2xl text-gray-400">/ 10</span></div>
+            <div class="mt-2">
+                <span class="inline-block px-4 py-1 rounded-full border-2 font-black text-sm sm:text-base ${lv.badgeClass}">Xếp loại: ${lv.badgeText}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 mt-4 max-w-md mx-auto">
+                <div class="bg-white rounded-2xl p-3 border border-blue-100 shadow-sm">
+                    <div class="text-xs font-bold text-gray-500 uppercase">Phần 1 (24 câu)</div>
+                    <div class="text-lg font-black text-blue-600">${breakdown.part1Score} điểm</div>
+                    <div class="text-xs sm:text-sm text-gray-500 font-semibold">Đúng ${breakdown.part1CorrectCount}/24 câu</div>
+                </div>
+                <div class="bg-white rounded-2xl p-3 border border-purple-100 shadow-sm">
+                    <div class="text-xs font-bold text-gray-500 uppercase">Phần 2 (Đúng/Sai)</div>
+                    <div class="text-lg font-black text-indigo-600">${breakdown.part2Score} điểm</div>
+                    <div class="text-xs sm:text-sm text-gray-500 font-semibold">Đúng ${breakdown.part2CorrectItems}/16 ý</div>
+                </div>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button type="button" onclick="window.reviewCurrentQuiz()" class="w-full py-3.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl font-extrabold shadow-md text-base sm:text-lg">👀 Xem lại bài &amp; Giải thích</button>
+            <button type="button" onclick="window.viewScoresAction()" class="w-full py-3.5 bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-xl font-extrabold shadow-md text-base sm:text-lg">🏆 Xem Bảng xếp hạng</button>
+        </div>
+        ${aiHtml}`;
+    };
+
+    // XEM LẠI BÀI VỪA LÀM
+    window.reviewCurrentQuiz = function() {
+        reviewReturnTarget = 'result';
+        const breakdown = calculateScoreBreakdown(currentQuestions, userAnswers);
+        renderReviewPage({
+            hoTen: currentStudent.hoTen,
+            lop: currentStudent.lop,
+            diem: breakdown.total,
+            diemP1: breakdown.part1Score,
+            diemP2: breakdown.part2Score,
+            thoiGian: new Date().toISOString()
+        }, currentQuestions, userAnswers);
+    };
+
+    // XEM LẠI BÀI TỪ BẢNG XẾP HẠNG
+    window.reviewFromLeaderboard = function(recordId) {
+        const rec = allScores.find(item => item.id === recordId);
+        if (!rec) return;
+        reviewReturnTarget = 'scores';
+        const qBank = testBanks[rec.maDe] || testBanks.ontap_ai;
+        const ansMap = rec.answers || {};
+        const breakdown = calculateScoreBreakdown(qBank, ansMap);
+        renderReviewPage({
+            hoTen: rec.hoTen,
+            lop: rec.lop,
+            diem: rec.diem,
+            diemP1: rec.diemP1 !== undefined ? rec.diemP1 : breakdown.part1Score,
+            diemP2: rec.diemP2 !== undefined ? rec.diemP2 : breakdown.part2Score,
+            thoiGian: rec.thoiGian,
+            ngayThiText: rec.ngayThiText
+        }, qBank, ansMap);
+    };
+
+    window.backFromReview = function() {
+        if (reviewReturnTarget === 'scores') showSection('scores');
+        else showSection('result');
+    };
+
+    // RENDER TRANG XEM LẠI
+    function renderReviewPage(studentMeta, questionsList, answersMap) {
+        showSection('review');
+        const backBtn = document.getElementById('review-back-btn');
+        if (backBtn) {
+            backBtn.innerText = (reviewReturnTarget === 'scores') ? "🔙 Quay lại BXH" : "🔙 Quay lại";
+        }
+
+        const banner = document.getElementById('review-summary-banner');
+        if (banner) {
+            const dateStr = studentMeta.thoiGian
+                ? new Date(studentMeta.thoiGian).toLocaleDateString('vi-VN')
+                : (studentMeta.ngayThiText || '--/--/----');
+            banner.innerHTML = `
+                <div class="bg-gradient-to-r from-indigo-50 via-blue-50 to-purple-50 border-2 border-indigo-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 shadow-sm">
+                    <div>
+                        <div class="text-xs font-extrabold text-indigo-500 uppercase tracking-wider">Bài làm của học sinh</div>
+                        <div class="text-lg sm:text-xl font-black text-slate-800 mt-0.5">${studentMeta.hoTen} <span class="text-blue-600">- Lớp ${studentMeta.lop}</span></div>
+                        <div class="text-xs sm:text-sm font-bold text-slate-500 mt-1">Ngày thi: ${dateStr}</div>
+                    </div>
+                    <div class="grid grid-cols-2 sm:flex items-center gap-2.5">
+                        <div class="bg-white px-4 py-2 rounded-xl border border-indigo-200 text-center shadow-sm">
+                            <div class="text-[11px] font-bold text-gray-500 uppercase">Tổng điểm</div>
+                            <div class="text-2xl font-black text-red-600">${Number(studentMeta.diem).toFixed(2)}</div>
+                        </div>
+                        <div class="bg-white px-3 py-2 rounded-xl border border-blue-200 text-center shadow-sm">
+                            <div class="text-[11px] font-bold text-gray-500 uppercase">Phần 1 / Phần 2</div>
+                            <div class="text-sm font-black text-blue-700 mt-1">${studentMeta.diemP1}đ / ${studentMeta.diemP2}đ</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        const container = document.getElementById('review-content');
+        if (!container) return;
+
+        const part1Questions = questionsList.filter(q => q.type === 'single');
+        const part2Questions = questionsList.filter(q => q.type === 'tf_cluster');
+
+        let html = '';
+
+        // ===== HEADER PHẦN 1 =====
+        html += `
+            <div class="flex items-center gap-3 p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-md">
+                <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center font-black text-xl flex-shrink-0">I</div>
+                <div>
+                    <h3 class="text-base sm:text-xl font-black uppercase tracking-wide">PHẦN 1. TRẮC NGHIỆM MỘT LỰA CHỌN</h3>
+                    <p class="text-xs sm:text-sm text-blue-100 font-semibold">Gồm 24 câu hỏi — Mỗi câu đúng được 0.25 điểm</p>
+                </div>
+            </div>
+        `;
+
+        part1Questions.forEach((q) => {
+            let uAns = answersMap[q.id];
+            let isCorrect = uAns === q.correct;
+            let borderColor = isCorrect ? 'border-emerald-300 bg-emerald-50/70' : 'border-red-300 bg-red-50/70';
+            let statusText = '';
+            let statusClass = '';
+
+            if (uAns === undefined) {
+                statusText = '⚠️ Chưa làm';
+                statusClass = 'text-orange-600 bg-orange-50 border-orange-300';
+                borderColor = 'border-orange-300 bg-orange-50/70';
+            } else if (isCorrect) {
+                statusText = '✅ Chính xác (+0.25đ)';
+                statusClass = 'text-emerald-700 bg-emerald-100 border-emerald-300';
+            } else {
+                statusText = '❌ Làm sai';
+                statusClass = 'text-red-700 bg-red-100 border-red-300';
+            }
+
+            html += `<div class="p-4 sm:p-6 border-2 rounded-2xl shadow-sm ${borderColor} relative mt-4 text-left">`;
+            html += `<div class="inline-block sm:absolute sm:-top-4 sm:right-4 mb-2.5 sm:mb-0 px-3 py-1 rounded-full border-2 ${statusClass} font-bold text-xs sm:text-sm shadow-sm">${statusText}</div>`;
+            html += `<div class="font-bold text-base sm:text-xl text-slate-800 mb-3.5 leading-relaxed safe-text">${q.question}</div>`;
+            html += `<div class="space-y-2">`;
+
+            q.options.forEach((opt, i) => {
+                let optBg = ''; let iconHtml = ''; let textStyle = 'font-medium';
+                if (q.correct === i) {
+                    optBg = 'bg-emerald-100 text-emerald-900 border-emerald-400 border-2 shadow-sm';
+                    iconHtml = '<div class="text-lg ml-auto pl-2 flex-shrink-0">✅</div>';
+                    textStyle = 'font-bold';
+                } else if (uAns === i && !isCorrect) {
+                    optBg = 'bg-red-50 text-red-900 border-red-300 border-2 opacity-85';
+                    iconHtml = '<div class="text-lg ml-auto pl-2 flex-shrink-0">❌</div>';
+                    textStyle = 'font-bold line-through decoration-red-500 decoration-2';
+                } else {
+                    optBg = 'bg-white text-slate-700 border border-slate-200';
+                }
+
+                let letterBg = (q.correct === i) ? 'bg-emerald-200 text-emerald-800' :
+                               ((uAns === i && !isCorrect) ? 'bg-red-200 text-red-800' : 'bg-slate-100');
+
+                html += `<div class="p-3 rounded-xl ${optBg} flex items-start sm:items-center gap-2.5">
+                            <div class="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-lg ${letterBg} text-xs sm:text-sm font-black shadow-sm flex-shrink-0 mt-0.5 sm:mt-0">${String.fromCharCode(65 + i)}</div>
+                            <div class="${textStyle} flex-1 safe-text text-left text-base sm:text-lg leading-snug">${opt}</div>
+                            ${iconHtml}
+                        </div>`;
+            });
+            html += `</div>`;
+            if (q.explanation) {
+                html += `<div class="mt-4 pt-3.5 border-t-2 border-gray-200/80"><p class="text-base sm:text-lg font-black uppercase tracking-wider text-blue-700 mb-1.5">💡 Giải thích:</p><p class="text-slate-800 font-medium text-lg sm:text-xl leading-relaxed safe-text">${q.explanation}</p></div>`;
+            }
+            html += `</div>`;
+        });
+
+        // ===== HEADER PHẦN 2 =====
+        html += `
+            <div class="my-8 border-t-4 border-dashed border-purple-300 pt-7">
+                <div class="flex items-center gap-3 p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md">
+                    <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center font-black text-xl flex-shrink-0">II</div>
+                    <div>
+                        <h3 class="text-base sm:text-xl font-black uppercase tracking-wide">PHẦN 2. PHẦN TRẢ LỜI ĐÚNG SAI</h3>
+                        <p class="text-xs sm:text-sm text-indigo-100 font-semibold">4 câu tình huống thực tế Trí tuệ nhân tạo — 1 ý: 0.1đ | 2 ý: 0.25đ | 3 ý: 0.5đ | 4 ý: 1.0đ</p>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        part2Questions.forEach((q) => {
+            let correctSubCount = 0;
+            q.items.forEach(it => {
+                if (answersMap[q.id + '_' + it.id] === it.correct) correctSubCount++;
+            });
+            let subPts = 0;
+            if (correctSubCount === 1) subPts = 0.1;
+            else if (correctSubCount === 2) subPts = 0.25;
+            else if (correctSubCount === 3) subPts = 0.5;
+            else if (correctSubCount === 4) subPts = 1.0;
+
+            html += `<div class="p-3.5 sm:p-6 border-2 border-indigo-300 bg-indigo-50/70 rounded-2xl shadow-sm mb-5 text-left">`;
+            html += `<div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-600 text-white">Câu hỏi Đúng / Sai</span>
+                        <span class="text-xs sm:text-sm font-black px-3 py-1 rounded-full bg-white border-2 border-indigo-200 text-indigo-700">Đúng ${correctSubCount}/4 ý (+${subPts}đ)</span>
+                     </div>`;
+            html += `<div class="font-bold text-base sm:text-xl text-indigo-950 mb-4 leading-relaxed safe-text">${q.context}</div>`;
+            html += `<div class="space-y-3.5">`;
+
+            q.items.forEach(item => {
+                let uAns = answersMap[q.id + '_' + item.id];
+                let isCorrect = uAns === item.correct;
+                let ansText = item.correct ? 'ĐÚNG' : 'SAI';
+                let statusText = '';
+                let statusColor = '';
+
+                if (uAns === undefined) {
+                    statusText = '⚠️ Chưa làm';
+                    statusColor = 'text-orange-600 border-orange-200 bg-orange-50';
+                } else if (isCorrect) {
+                    statusText = '✅ Chính xác';
+                    statusColor = 'text-emerald-700 border-emerald-200 bg-emerald-50';
+                } else {
+                    statusText = '❌ Làm sai';
+                    statusColor = 'text-red-700 border-red-200 bg-red-50';
+                }
+
+                html += `<div class="p-3.5 sm:p-5 bg-white border-2 border-indigo-100 rounded-xl shadow-sm">
+                    <div class="font-bold text-gray-800 safe-text mb-3 text-base sm:text-lg leading-relaxed">${item.text}</div>
+                    <div class="flex flex-wrap items-center justify-between border-b border-gray-100 pb-3 gap-2">
+                        <span class="text-sm sm:text-base font-bold text-gray-500">Đã chọn: <span class="${uAns === undefined ? 'text-gray-400' : (isCorrect ? 'text-emerald-600' : 'text-red-500 line-through decoration-2')} font-black uppercase">${uAns === undefined ? 'Chưa trả lời' : (uAns ? 'ĐÚNG' : 'SAI')}</span></span>
+                        <span class="font-black text-sm sm:text-base text-emerald-700 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-200">ĐÁP ÁN: ${ansText}</span>
+                        <span class="font-bold text-sm sm:text-base ${statusColor} px-3 py-1 rounded-lg border text-center">${statusText}</span>
+                    </div>
+                    <div class="mt-3 text-base sm:text-lg text-slate-800 font-medium leading-relaxed safe-text"><span class="text-indigo-700 font-extrabold uppercase">Giải thích:</span> ${item.expl}</div>
+                </div>`;
+            });
+            html += `</div></div>`;
+        });
+
+        container.innerHTML = html;
+        window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    /*================================================================================================
+      BẢNG XẾP HẠNG 1 DÒNG CHUẨN NHƯ MÁY TÍNH (VUỐT NGANG MƯỢT TRÊN ĐIỆN THOẠI)
+    =================================================================================================*/
+    function getVietnameseGivenName(fullName) {
+        if (!fullName) return '';
+        const parts = fullName.trim().split(/\s+/);
+        return parts[parts.length - 1] || '';
+    }
+
+    function compareByClassAndName(a, b) {
+        const classCmp = (a.lop || '').localeCompare(b.lop || '', 'vi', { numeric: true, sensitivity: 'base' });
+        if (classCmp !== 0) return classCmp;
+        const givenA = getVietnameseGivenName(a.hoTen);
+        const givenB = getVietnameseGivenName(b.hoTen);
+        const givenCmp = givenA.localeCompare(givenB, 'vi', { sensitivity: 'base' });
+        if (givenCmp !== 0) return givenCmp;
+        return (a.hoTen || '').localeCompare(b.hoTen || '', 'vi', { sensitivity: 'base' });
+    }
+
+    window.renderScores = function() {
+        const tbody = document.getElementById('scores-tbody');
+        const noScore = document.getElementById('no-scores');
+        const studentCard = document.getElementById('leaderboard-student-card');
+
+        if (!tbody) return;
+
+        const sortedList = [...allScores].sort((a, b) => {
+            if (b.diem !== a.diem) return b.diem - a.diem;
+            return compareByClassAndName(a, b);
+        });
+
+        const rankMap = {};
+        let currentRank = 0;
+        let prevScore = null;
+        sortedList.forEach((item, index) => {
+            if (prevScore === null || item.diem < prevScore) {
+                currentRank = index + 1;
+                prevScore = item.diem;
+            }
+            rankMap[item.id] = currentRank;
+        });
+
+        if (studentCard) {
+            let myRecord = null;
+            if (lastSubmittedId) {
+                myRecord = sortedList.find(s => s.id === lastSubmittedId);
+            }
+            if (!myRecord) {
+                const myRecords = sortedList.filter(s => s.deviceId === deviceId);
+                if (myRecords.length > 0) myRecord = myRecords[0];
+            }
+
+            const totalStudents = sortedList.length;
+            if (myRecord) {
+                studentCard.innerHTML = `
+                    <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-pink-50 via-rose-50 to-orange-50 border-2 border-pink-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+                        <div>
+                            <div class="text-xs font-extrabold text-pink-600 uppercase tracking-wider">👤 Học sinh thi</div>
+                            <div class="text-lg sm:text-2xl font-black text-slate-800 mt-0.5 leading-snug break-words">${myRecord.hoTen} <span class="text-blue-600 whitespace-nowrap">(${myRecord.lop})</span></div>
+                            <div class="text-sm sm:text-base font-bold text-slate-600 mt-1.5">
+                                Điểm: <span class="text-emerald-600 font-black text-base sm:text-lg">${Number(myRecord.diem).toFixed(2)}</span>
+                                <span class="mx-2 text-slate-300">|</span>
+                                Hạng: <span class="text-red-600 font-black text-base sm:text-lg">${rankMap[myRecord.id]} / ${totalStudents}</span>
+                            </div>
+                        </div>
+                        <button type="button" onclick="window.reviewFromLeaderboard('${myRecord.id}')" class="w-full sm:w-auto px-5 py-3 bg-indigo-600 hover:bg-indigo-700 text-white text-sm sm:text-base font-extrabold rounded-xl shadow-md flex-shrink-0">👀 Xem lại</button>
+                    </div>
+                `;
+            } else {
+                studentCard.innerHTML = '';
+            }
+        }
+
+        if (sortedList.length === 0) {
+            tbody.innerHTML = '';
+            if (noScore) noScore.classList.remove('hidden');
+            return;
+        }
+        if (noScore) noScore.classList.add('hidden');
+
+        tbody.innerHTML = sortedList.map((s, idx) => {
+            const isMine = (s.id === lastSubmittedId) || (s.deviceId === deviceId);
+            const dateDisplay = s.thoiGian
+                ? new Date(s.thoiGian).toLocaleDateString('vi-VN')
+                : (s.ngayThiText || '--/--/----');
+
+            return `
+            <tr class="${isMine ? 'my-score-row' : 'hover:bg-slate-50'} transition-colors border-b border-slate-100">
+                <td class="px-3 sm:px-4 py-3 sm:py-3.5 text-center font-black text-slate-600">${idx + 1}</td>
+                <td class="px-3 sm:px-4 py-3 sm:py-3.5 text-center font-black text-blue-600">${s.lop}</td>
+                <td class="px-3 sm:px-4 py-3 sm:py-3.5 font-extrabold text-slate-800">${s.hoTen} ${isMine ? '<span class="ml-1.5 bg-pink-500 text-white text-[11px] px-2 py-0.5 rounded-md">Em</span>' : ''}</td>
+                <td class="px-3 sm:px-4 py-3 sm:py-3.5 text-center"><span class="font-black text-base sm:text-lg ${s.diem >= 5 ? 'text-emerald-600' : 'text-red-600'}">${Number(s.diem).toFixed(2)}</span></td>
+                <td class="px-3 sm:px-4 py-3 sm:py-3.5 text-center text-sm text-slate-500 font-bold">${dateDisplay}</td>
+                <td class="px-3 sm:px-4 py-3 sm:py-3.5 text-center">
+                    <button type="button" onclick="window.reviewFromLeaderboard('${s.id}')" class="px-3 sm:px-3.5 py-1.5 bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200 rounded-lg font-extrabold text-xs sm:text-sm shadow-sm">👀 Xem lại</button>
+                </td>
+            </tr>`;
+        }).join('');
+    };
+
+    function showSection(id) {
+        ['login', 'quiz', 'scores', 'result', 'review'].forEach(s => {
+            const el = document.getElementById(s + '-section');
+            if(el) el.classList.add('hidden');
+        });
+        const tgt = document.getElementById(id + '-section');
+        if(tgt) tgt.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    function startTimer(seconds) {
+        clearInterval(timerInterval);
+        const display = document.getElementById('timer');
+        if(!display) return;
+        let remaining = seconds;
+        const m0 = Math.floor(remaining / 60).toString().padStart(2, '0');
+        const s0 = (remaining % 60).toString().padStart(2, '0');
+        display.innerText = `${m0}:${s0}`;
+        timerInterval = setInterval(() => {
+            remaining--;
+            const m = Math.floor(remaining / 60).toString().padStart(2, '0');
+            const s = (remaining % 60).toString().padStart(2, '0');
+            display.innerText = `${m}:${s}`;
+            if (remaining <= 0) window.submitQuiz();
+        }, 1000);
+    }
+
+    try {
+        if (!localStorage.getItem('deviceId')) localStorage.setItem('deviceId', 'dev_' + Math.random().toString(36).substr(2) + Date.now());
+        deviceId = localStorage.getItem('deviceId');
+    } catch (e) { deviceId = 'dev_temp_' + Math.random().toString(36).substr(2); }
+
+    function clearLoginFields() {
+        const h = document.getElementById('hoTen');
+        const l = document.getElementById('lop');
+        if (h) h.value = '';
+        if (l) l.value = '';
+    }
+    window.addEventListener('DOMContentLoaded', clearLoginFields);
+    window.addEventListener('pageshow', clearLoginFields);
+    setTimeout(clearLoginFields, 150);
+
+    prefetchScoresInBackground();
+  </script>
+  <script src="/ictspark-ai-helper.js"></script>
+  <script src="/ictspark-student-validator.js"></script>
+ </body>
+</html>
