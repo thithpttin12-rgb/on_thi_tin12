@@ -1734,121 +1734,126 @@
         </section>
 
         <!-- ===============================================================
-             PHÂN KHU 5: PHÒNG LAB CODE HTML/CSS
-<!-- ===============================================================
-             PHÂN KHU 5: PHÒNG LAB CODE TRỰC TUYẾN (ONLINE HTML/CSS EDITOR)
+   <!-- ===============================================================
+             PHÂN KHU 5: PHÒNG LAB CODE TRỰC TUYẾN (TÔ MÀU THẺ HTML/CSS - MOBILE)
              =============================================================== -->
         <section id="view-lab" class="tab-view">
           <style>
-            .labx-shell {
+            .labm-shell {
               background: #ffffff;
               border-radius: 14px;
               border: 1.5px solid #cbd5e1;
-              box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+              box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
               overflow: hidden;
               display: flex;
               flex-direction: column;
               font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
             }
 
-            .labx-shell.is-full {
+            .labm-shell.is-full {
               position: fixed;
               inset: 0;
               z-index: 9999;
               width: 100vw;
-              height: 100vh;
+              height: 100dvh;
               border-radius: 0;
               border: none;
             }
 
-            /* 1. Thanh công cụ chính phía trên */
-            .labx-topbar {
+            /* 1. Thanh tiêu đề & nút chạy code */
+            .labm-topbar {
               background: #0f172a;
-              color: #f8fafc;
-              padding: 10px 14px;
+              color: #ffffff;
+              padding: 10px 12px;
               display: flex;
               flex-wrap: wrap;
               align-items: center;
               justify-content: space-between;
-              gap: 10px;
+              gap: 8px;
               border-bottom: 1px solid #334155;
             }
 
-            .labx-title-group {
+            .labm-brand {
               display: flex;
               align-items: center;
-              gap: 10px;
+              gap: 8px;
+              font-size: 14.5px;
+              font-weight: 800;
+              letter-spacing: 0.2px;
             }
 
-            .labx-dots {
+            .labm-dots {
               display: inline-flex;
-              gap: 6px;
+              gap: 5px;
             }
-            .labx-dots span {
-              width: 11px;
-              height: 11px;
+            .labm-dots span {
+              width: 10px;
+              height: 10px;
               border-radius: 50%;
               display: inline-block;
             }
 
-            .labx-title {
-              font-size: 15px;
-              font-weight: 800;
-              color: #ffffff;
-            }
-
-            .labx-controls {
+            .labm-controls {
               display: flex;
               flex-wrap: wrap;
               align-items: center;
-              gap: 7px;
+              gap: 8px;
+              width: 100%;
             }
 
-            .labx-select {
+            .labm-select {
+              flex: 1;
+              min-width: 170px;
+              min-height: 44px;
               background: #1e293b;
               color: #ffffff;
               border: 1.5px solid #475569;
-              border-radius: 8px;
-              padding: 6px 10px;
-              font-size: 14px;
+              border-radius: 9px;
+              padding: 8px 10px;
+              font-size: 16px;
               font-weight: 700;
               outline: none;
-              min-height: 38px;
             }
 
-            .labx-btn {
+            .labm-btn {
               display: inline-flex;
               align-items: center;
               justify-content: center;
-              gap: 5px;
-              min-height: 38px;
-              padding: 6px 13px;
-              border-radius: 8px;
+              gap: 6px;
+              min-height: 44px;
+              padding: 8px 16px;
+              border-radius: 9px;
               border: 1px solid transparent;
-              font-size: 14px;
+              font-size: 15px;
               font-weight: 800;
               color: #ffffff;
               cursor: pointer;
-              transition: filter 0.15s ease, transform 0.1s ease;
+              white-space: nowrap;
+              transition: transform 0.1s ease, filter 0.15s ease;
             }
 
-            .labx-btn:hover { filter: brightness(1.08); }
-            .labx-btn:active { transform: scale(0.97); }
-            .labx-btn-run { background: #16a34a; }
-            .labx-btn-grade { background: #dc2626; }
-            .labx-btn-sub { background: #334155; border-color: #475569; color: #f1f5f9; }
+            .labm-btn:active { transform: scale(0.97); }
+            .labm-btn-run {
+              background: #16a34a;
+              box-shadow: 0 3px 10px rgba(22, 163, 74, 0.35);
+            }
+            .labm-btn-dark {
+              background: #334155;
+              border-color: #475569;
+              padding: 8px 12px;
+            }
 
-            /* 2. Thanh đề bài & Chèn nhanh thẻ */
-            .labx-infobar {
+            /* 2. Thanh hướng dẫn ngắn gọn */
+            .labm-infobar {
               background: #eff6ff;
               border-bottom: 1px solid #bfdbfe;
-              padding: 9px 14px;
-              font-size: 14.5px;
+              padding: 8px 12px;
+              font-size: 14px;
               color: #0f172a;
-              line-height: 1.5;
+              line-height: 1.45;
             }
 
-            .labx-infobar code {
+            .labm-infobar code {
               background: #dbeafe;
               color: #1e3a8a;
               padding: 1px 5px;
@@ -1858,207 +1863,150 @@
               font-size: 13.5px;
             }
 
-            .labx-toolbar {
+            /* 3. Thanh chèn nhanh thẻ phân màu theo nhóm (vuốt ngang 1 dòng trên điện thoại) */
+            .labm-snipbar {
               background: #f8fafc;
               border-bottom: 1px solid #cbd5e1;
-              padding: 7px 14px;
+              padding: 8px 10px;
               display: flex;
-              flex-wrap: wrap;
               align-items: center;
-              justify-content: space-between;
-              gap: 8px;
+              gap: 6px;
+              overflow-x: auto;
+              flex-wrap: nowrap;
+              -webkit-overflow-scrolling: touch;
             }
 
-            .labx-snips {
-              display: flex;
-              flex-wrap: wrap;
-              align-items: center;
-              gap: 5px;
-            }
+            .labm-snipbar::-webkit-scrollbar { height: 4px; }
+            .labm-snipbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
 
-            .labx-snips-label {
-              font-size: 13px;
-              font-weight: 700;
-              color: #475569;
-              margin-right: 2px;
-            }
-
-            .labx-chip {
-              background: #ffffff;
-              color: #1d4ed8;
-              border: 1.5px solid #93c5fd;
-              border-radius: 6px;
-              padding: 4px 8px;
-              font-family: Consolas, monospace;
-              font-size: 13px;
-              font-weight: 700;
-              cursor: pointer;
-            }
-
-            .labx-chip:hover {
-              background: #1d4ed8;
-              color: #ffffff;
-              border-color: #1d4ed8;
-            }
-
-            .labx-tools-right {
-              display: flex;
-              flex-wrap: wrap;
-              align-items: center;
-              gap: 8px;
-            }
-
-            .labx-mini-btn {
-              background: #ffffff;
-              color: #1e293b;
-              border: 1px solid #cbd5e1;
-              border-radius: 6px;
-              padding: 4px 9px;
-              font-size: 13px;
-              font-weight: 700;
-              cursor: pointer;
-            }
-
-            .labx-mini-btn:hover { background: #e2e8f0; }
-
-            .labx-check-label {
-              display: inline-flex;
-              align-items: center;
-              gap: 5px;
-              font-size: 13.5px;
-              font-weight: 700;
-              color: #334155;
-              user-select: none;
-            }
-
-            .labx-check-label input {
-              width: 16px;
-              height: 16px;
-              accent-color: #16a34a;
-            }
-
-            /* Bảng kết quả chấm điểm */
-            .labx-grade {
-              display: none;
-              padding: 11px 15px;
-              border-bottom: 1.5px solid #cbd5e1;
-              font-size: 14.5px;
-            }
-            .labx-grade.show { display: block; }
-            .labx-grade.ok { background: #f0fdf4; border-bottom-color: #22c55e; color: #14532d; }
-            .labx-grade.warn { background: #fffbeb; border-bottom-color: #f59e0b; color: #78350f; }
-
-            .labx-grade-head {
-              display: flex;
-              justify-content: space-between;
-              align-items: center;
+            .labm-snip-label {
+              font-size: 12.5px;
               font-weight: 800;
-              margin-bottom: 6px;
+              color: #475569;
+              white-space: nowrap;
+              flex-shrink: 0;
             }
 
-            .labx-grade-list {
-              list-style: none;
-              display: grid;
-              grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-              gap: 4px 14px;
+            .labm-chip {
+              flex-shrink: 0;
+              min-height: 38px;
+              padding: 6px 11px;
+              border-radius: 8px;
+              border: 1.5px solid;
+              font-family: Consolas, 'Courier New', monospace;
               font-size: 14px;
-              font-weight: 600;
+              font-weight: 800;
+              cursor: pointer;
+              transition: transform 0.1s ease, filter 0.15s ease;
             }
+            .labm-chip:active { transform: scale(0.95); filter: brightness(0.95); }
 
-            /* Nút chuyển tab trên điện thoại */
-            .labx-mobile-bar {
-              display: none;
+            /* Nhóm màu nút thẻ */
+            .chip-text  { background: #fef2f2; color: #dc2626; border-color: #fca5a5; }
+            .chip-media { background: #eff6ff; color: #1d4ed8; border-color: #93c5fd; }
+            .chip-list  { background: #f0fdf4; color: #15803d; border-color: #86efac; }
+            .chip-table { background: #fff7ed; color: #c2410c; border-color: #fdba74; }
+            .chip-form  { background: #faf5ff; color: #7e22ce; border-color: #d8b4fe; }
+            .chip-css   { background: #ecfeff; color: #0e7490; border-color: #67e8f9; }
+
+            /* 4. Thanh chuyển tab trên điện thoại */
+            .labm-mobtabs {
+              display: grid;
+              grid-template-columns: 1fr 1fr;
               background: #e2e8f0;
-              border-bottom: 1px solid #cbd5e1;
+              border-bottom: 1.5px solid #cbd5e1;
             }
 
-            .labx-mobile-bar button {
-              flex: 1;
-              padding: 11px;
+            .labm-mobtabs button {
+              min-height: 46px;
               border: none;
               background: #f1f5f9;
-              color: #334155;
-              font-size: 14.5px;
+              color: #475569;
+              font-size: 15px;
               font-weight: 800;
               border-bottom: 3px solid transparent;
             }
 
-            .labx-mobile-bar button.active {
+            .labm-mobtabs button.active {
               background: #ffffff;
               color: #1d4ed8;
               border-bottom-color: #1d4ed8;
             }
 
-            /* 3. Vùng chia đôi: Trái soạn code - Phải xem kết quả */
-            .labx-body {
+            /* 5. Khu vực làm việc (Mobile 1 cột, Máy tính 2 cột) */
+            .labm-body {
               display: grid;
-              grid-template-columns: 1fr 1fr;
-              height: 520px;
+              grid-template-columns: 1fr;
+              height: 440px;
               min-height: 0;
             }
 
-            .labx-shell.is-full .labx-body {
+            .labm-shell.is-full .labm-body {
               flex: 1;
               height: auto;
               min-height: 0;
             }
 
-            .labx-pane {
+            .labm-pane {
               display: flex;
               flex-direction: column;
               min-width: 0;
               min-height: 0;
             }
 
-            .labx-pane-left {
-              border-right: 2px solid #cbd5e1;
+            .labm-pane.mob-hide { display: none; }
+
+            .labm-pane-left {
               background: #1e293b;
             }
 
-            .labx-pane-head {
+            .labm-pane-head {
               display: flex;
               align-items: center;
               justify-content: space-between;
               gap: 8px;
-              padding: 8px 12px;
+              padding: 8px 10px;
               font-size: 13.5px;
               font-weight: 800;
               flex-shrink: 0;
             }
 
-            .labx-head-code {
+            .labm-head-code {
               background: #0f172a;
               color: #38bdf8;
               border-bottom: 1px solid #334155;
             }
 
-            .labx-head-preview {
+            .labm-head-prev {
               background: #f1f5f9;
               color: #1e293b;
               border-bottom: 1px solid #cbd5e1;
             }
 
-            .labx-code-actions {
+            .labm-mini-tools {
               display: flex;
-              gap: 10px;
               align-items: center;
+              gap: 6px;
+              flex-wrap: wrap;
             }
 
-            .labx-link {
-              background: none;
-              border: none;
+            .labm-mini-btn {
+              min-height: 32px;
+              padding: 3px 9px;
+              border-radius: 6px;
+              border: 1px solid #475569;
+              background: #1e293b;
+              color: #e2e8f0;
               font-size: 13px;
               font-weight: 700;
               cursor: pointer;
-              padding: 2px 4px;
             }
-            .labx-link:hover { text-decoration: underline; }
-            .labx-link-yellow { color: #facc15; }
-            .labx-link-red { color: #fca5a5; }
-            .labx-link-blue { color: #1d4ed8; }
 
-            /* Khung số dòng + khung nhập code */
-            .labx-editor-wrap {
+            .labm-mini-btn.danger { color: #fca5a5; border-color: #7f1d1d; }
+            .labm-mini-btn.warn { color: #fde047; border-color: #854d0e; }
+
+            /* Vùng số dòng + khung code tô màu 2 lớp (khớp từng pixel) */
+            .labm-editor-wrap {
               flex: 1;
               min-height: 0;
               display: flex;
@@ -2066,75 +2014,196 @@
               background: #1e293b;
             }
 
-            .labx-gutter {
-              width: 46px;
-              padding: 12px 8px 12px 0;
+            .labm-gutter {
+              width: 36px;
+              padding: 12px 6px 12px 0;
               background: #0f172a;
               color: #64748b;
               border-right: 1px solid #334155;
               text-align: right;
               font-family: Consolas, 'Courier New', monospace;
-              font-size: 15px;
-              line-height: 24px;
+              font-size: 16px;
+              line-height: 25px;
+              font-variant-ligatures: none;
               user-select: none;
               overflow: hidden;
               white-space: pre;
               flex-shrink: 0;
             }
 
-            .labx-textarea {
+            .labm-code-stack {
+              position: relative;
               flex: 1;
+              min-width: 0;
+              height: 100%;
+              overflow: hidden;
+              background: #1e293b;
+            }
+
+            .labm-highlight,
+            .labm-textarea {
+              position: absolute;
+              inset: 0;
               width: 100%;
               height: 100%;
+              margin: 0;
+              padding: 12px 10px;
               border: none;
+              font-family: Consolas, 'Courier New', monospace;
+              font-size: 16px;
+              line-height: 25px;
+              letter-spacing: 0;
+              word-spacing: 0;
+              font-variant-ligatures: none;
+              white-space: pre;
+              tab-size: 2;
+              box-sizing: border-box;
+            }
+
+            .labm-highlight {
+              z-index: 1;
+              pointer-events: none;
+              overflow: hidden;
+              color: #f8fafc;
+              background: transparent;
+            }
+
+            .labm-textarea {
+              z-index: 2;
               outline: none;
               resize: none;
-              padding: 12px;
-              background: #1e293b;
-              color: #f8fafc;
-              caret-color: #38bdf8;
-              font-family: Consolas, 'Courier New', monospace;
-              font-size: 15px;
-              line-height: 24px;
-              white-space: pre;
               overflow: auto;
-              tab-size: 2;
+              background: transparent;
+              color: transparent;
+              -webkit-text-fill-color: transparent;
+              caret-color: #38bdf8;
             }
 
-            /* Chế độ nền sáng cho khung code */
-            .labx-shell.is-light .labx-pane-left,
-            .labx-shell.is-light .labx-editor-wrap,
-            .labx-shell.is-light .labx-textarea {
+            .labm-textarea::placeholder {
+              color: #64748b;
+              -webkit-text-fill-color: #64748b;
+            }
+
+            .labm-textarea::selection {
+              background: rgba(56, 189, 248, 0.32);
+            }
+
+            /* === BẢNG MÀU CÚ PHÁP (NỀN TỐI - MẶC ĐỊNH) === */
+            .labm-highlight .hl-punc     { color: #94a3b8; }
+            .labm-highlight .hl-tag      { color: #ff7b72; font-weight: 700; }
+            .labm-highlight .hl-attr     { color: #fbbf24; }
+            .labm-highlight .hl-val      { color: #86efac; }
+            .labm-highlight .hl-com      { color: #64748b; font-style: italic; }
+            .labm-highlight .hl-doc      { color: #c084fc; font-weight: 700; }
+            .labm-highlight .hl-css-sel  { color: #fde047; font-weight: 700; }
+            .labm-highlight .hl-css-prop { color: #38bdf8; }
+            .labm-highlight .hl-css-val  { color: #fdba74; }
+
+            /* === CHẾ ĐỘ NỀN SÁNG & BẢNG MÀU CÚ PHÁP NỀN SÁNG === */
+            .labm-shell.is-light .labm-pane-left,
+            .labm-shell.is-light .labm-editor-wrap,
+            .labm-shell.is-light .labm-code-stack {
               background: #ffffff;
+            }
+            .labm-shell.is-light .labm-highlight {
               color: #0f172a;
+            }
+            .labm-shell.is-light .labm-textarea {
               caret-color: #1d4ed8;
             }
-
-            .labx-shell.is-light .labx-head-code {
+            .labm-shell.is-light .labm-textarea::selection {
+              background: rgba(29, 78, 216, 0.22);
+            }
+            .labm-shell.is-light .labm-head-code {
               background: #e2e8f0;
               color: #0f172a;
               border-bottom-color: #cbd5e1;
             }
-
-            .labx-shell.is-light .labx-gutter {
+            .labm-shell.is-light .labm-gutter {
               background: #f1f5f9;
               color: #64748b;
               border-right-color: #cbd5e1;
             }
+            .labm-shell.is-light .labm-mini-btn {
+              background: #ffffff;
+              color: #0f172a;
+              border-color: #cbd5e1;
+            }
+            .labm-shell.is-light .labm-mini-btn.danger { color: #dc2626; border-color: #fca5a5; }
+            .labm-shell.is-light .labm-mini-btn.warn { color: #b45309; border-color: #fcd34d; }
 
-            .labx-shell.is-light .labx-link-yellow { color: #b45309; }
-            .labx-shell.is-light .labx-link-red { color: #dc2626; }
+            .labm-shell.is-light .labm-highlight .hl-punc     { color: #64748b; }
+            .labm-shell.is-light .labm-highlight .hl-tag      { color: #dc2626; font-weight: 700; }
+            .labm-shell.is-light .labm-highlight .hl-attr     { color: #7c3aed; }
+            .labm-shell.is-light .labm-highlight .hl-val      { color: #15803d; }
+            .labm-shell.is-light .labm-highlight .hl-com      { color: #64748b; font-style: italic; }
+            .labm-shell.is-light .labm-highlight .hl-doc      { color: #9333ea; font-weight: 700; }
+            .labm-shell.is-light .labm-highlight .hl-css-sel  { color: #9333ea; font-weight: 700; }
+            .labm-shell.is-light .labm-highlight .hl-css-prop { color: #0284c7; }
+            .labm-shell.is-light .labm-highlight .hl-css-val  { color: #c2410c; }
 
-            /* Khung hiển thị kết quả */
-            .labx-preview-box {
+            /* Khu vực hiển thị kết quả hoặc báo lỗi */
+            .labm-output-area {
               flex: 1;
               min-height: 0;
               display: flex;
               flex-direction: column;
               background: #ffffff;
+              position: relative;
             }
 
-            .labx-iframe {
+            .labm-empty-state {
+              flex: 1;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+              text-align: center;
+              padding: 24px 18px;
+              color: #64748b;
+              font-size: 15px;
+              gap: 10px;
+            }
+
+            .labm-error-panel {
+              flex: 1;
+              overflow-y: auto;
+              padding: 16px 14px;
+              background: #fef2f2;
+              color: #991b1b;
+            }
+
+            .labm-error-title {
+              font-size: 16px;
+              font-weight: 900;
+              color: #dc2626;
+              margin-bottom: 10px;
+              display: flex;
+              align-items: center;
+              gap: 8px;
+            }
+
+            .labm-error-list {
+              list-style: none;
+              display: flex;
+              flex-direction: column;
+              gap: 8px;
+              margin-bottom: 14px;
+            }
+
+            .labm-error-list li {
+              background: #ffffff;
+              border-left: 4px solid #dc2626;
+              border-radius: 8px;
+              padding: 10px 12px;
+              font-size: 14.5px;
+              font-weight: 600;
+              color: #7f1d1d;
+              box-shadow: 0 2px 6px rgba(220, 38, 38, 0.08);
+              line-height: 1.45;
+            }
+
+            .labm-iframe {
               flex: 1;
               width: 100%;
               height: 100%;
@@ -2142,153 +2211,183 @@
               background: #ffffff;
             }
 
-            .labx-live-tag {
-              color: #15803d;
-              background: #dcfce7;
-              padding: 2px 9px;
+            .labm-badge {
+              padding: 3px 9px;
               border-radius: 999px;
               font-size: 12.5px;
               font-weight: 800;
             }
+            .labm-badge-wait { background: #e2e8f0; color: #475569; }
+            .labm-badge-ok { background: #dcfce7; color: #15803d; }
+            .labm-badge-err { background: #fee2e2; color: #dc2626; }
 
-            /* 4. Thanh trạng thái đáy */
-            .labx-status {
-              background: #0b4a9f;
-              color: #ffffff;
-              padding: 5px 14px;
-              font-size: 12.5px;
-              font-weight: 600;
+            /* Thanh nút nhanh dưới đáy trên điện thoại */
+            .labm-mob-footer {
+              padding: 8px 10px;
+              background: #f1f5f9;
+              border-top: 1px solid #cbd5e1;
               display: flex;
-              flex-wrap: wrap;
-              justify-content: space-between;
               gap: 8px;
               flex-shrink: 0;
             }
 
-            /* Responsive điện thoại */
-            @media (max-width: 880px) {
-              .labx-mobile-bar { display: flex; }
-              .labx-body {
-                grid-template-columns: 1fr;
-                height: 440px;
+            .labm-mob-footer button {
+              flex: 1;
+              min-height: 44px;
+              border-radius: 9px;
+              border: none;
+              font-size: 15px;
+              font-weight: 800;
+              cursor: pointer;
+            }
+
+            .labm-back-btn {
+              background: #1d4ed8;
+              color: #ffffff;
+            }
+
+            /* Giao diện máy tính (màn hình rộng >= 900px) */
+            @media (min-width: 900px) {
+              .labm-controls { width: auto; }
+              .labm-select { min-width: 230px; }
+              .labm-mobtabs { display: none; }
+              .labm-mob-footer { display: none; }
+              .labm-body {
+                grid-template-columns: 1fr 1fr;
+                height: 510px;
               }
-              .labx-pane-left { border-right: none; }
-              .labx-pane.mob-hide { display: none !important; }
-              .labx-title { font-size: 14px; }
+              .labm-pane.mob-hide { display: flex !important; }
+              .labm-pane-left { border-right: 2px solid #cbd5e1; }
+              .labm-gutter { width: 44px; }
             }
           </style>
 
-          <div class="labx-shell" id="labxShell">
-            <!-- 1. THANH TIÊU ĐỀ & NÚT ĐIỀU KHIỂN -->
-            <div class="labx-topbar">
-              <div class="labx-title-group">
-                <div class="labx-dots" aria-hidden="true">
+          <div class="labm-shell" id="labmShell">
+            <!-- 1. THANH ĐIỀU KHIỂN CHÍNH -->
+            <div class="labm-topbar">
+              <div class="labm-brand">
+                <div class="labm-dots" aria-hidden="true">
                   <span style="background:#ff5f56;"></span>
                   <span style="background:#ffbd2e;"></span>
                   <span style="background:#27c93f;"></span>
                 </div>
-                <span class="labx-title">PHÒNG LAB CODE TRỰC TUYẾN (HTML / CSS)</span>
+                <span>PHÒNG LAB CODE HTML/CSS</span>
               </div>
 
-              <div class="labx-controls">
-                <select id="labxSelect" class="labx-select" aria-label="Chọn bài thực hành">
-                  <option value="free">📝 Thực hành tự do</option>
+              <div class="labm-controls">
+                <select id="labmSelect" class="labm-select" aria-label="Chọn bài thực hành">
+                  <option value="free">📝 Thực hành tự do (Trống)</option>
                   <option value="bai1">📘 Bài 1: Bảng thời khóa biểu</option>
                   <option value="bai2">📘 Bài 2: Biểu mẫu CLB Tin học</option>
                   <option value="bai3">📘 Bài 3: Thẻ hồ sơ CSS</option>
-                  <option value="bai4">📘 Bài 4: Danh sách &amp; Liên kết</option>
                 </select>
-                <button type="button" id="labxRunBtn" class="labx-btn labx-btn-run" title="Phím tắt: Ctrl + Enter">▶ Chạy code</button>
-                <button type="button" id="labxGradeBtn" class="labx-btn labx-btn-grade">✔ Chấm bài</button>
-                <button type="button" id="labxDownloadBtn" class="labx-btn labx-btn-sub">⬇ Tải .html</button>
-                <button type="button" id="labxFullBtn" class="labx-btn labx-btn-sub">⛶ Toàn màn hình</button>
+                <button type="button" id="labmRunBtn" class="labm-btn labm-btn-run">▶ Chạy code</button>
+                <button type="button" id="labmFullBtn" class="labm-btn labm-btn-dark" title="Toàn màn hình">⛶</button>
               </div>
             </div>
 
-            <!-- 2. HƯỚNG DẪN / ĐỀ BÀI -->
-            <div class="labx-infobar" id="labxInfoBar"></div>
+            <!-- 2. ĐỀ BÀI / GỢI Ý -->
+            <div class="labm-infobar" id="labmInfoBar"></div>
 
-            <!-- 3. THANH CHÈN NHANH THẺ & TÙY CHỈNH -->
-            <div class="labx-toolbar">
-              <div class="labx-snips">
-                <span class="labx-snips-label">Chèn nhanh:</span>
-                <button type="button" class="labx-chip" data-tag="<h1>Tiêu đề lớn</h1>">&lt;h1&gt;</button>
-                <button type="button" class="labx-chip" data-tag="<p>Nội dung đoạn văn bản</p>">&lt;p&gt;</button>
-                <button type="button" class="labx-chip" data-tag='<a href="https://ictspark.io.vn" target="_blank">Mở liên kết</a>'>&lt;a&gt;</button>
-                <button type="button" class="labx-chip" data-tag='<img src="logo.png" alt="Hình ảnh" width="120">'>&lt;img&gt;</button>
-                <button type="button" class="labx-chip" data-tag="<ul>\n  <li>Mục 1</li>\n  <li>Mục 2</li>\n</ul>">&lt;ul&gt;</button>
-                <button type="button" class="labx-chip" data-tag="<table>\n  <tr>\n    <th>Cột 1</th>\n    <th>Cột 2</th>\n  </tr>\n  <tr>\n    <td>Ô 1</td>\n    <td>Ô 2</td>\n  </tr>\n</table>">&lt;table&gt;</button>
-                <button type="button" class="labx-chip" data-tag='<form>\n  <label>Họ tên:</label>\n  <input type="text" placeholder="Nhập tên">\n  <button type="submit">Gửi</button>\n</form>'>&lt;form&gt;</button>
-              </div>
-
-              <div class="labx-tools-right">
-                <button type="button" id="labxFontDown" class="labx-mini-btn" title="Giảm cỡ chữ">A-</button>
-                <button type="button" id="labxFontUp" class="labx-mini-btn" title="Tăng cỡ chữ">A+</button>
-                <button type="button" id="labxThemeBtn" class="labx-mini-btn">☀️ Nền sáng</button>
-                <label class="labx-check-label">
-                  <input type="checkbox" id="labxAutoRun" checked />
-                  <span>Tự chạy khi gõ</span>
-                </label>
-              </div>
+            <!-- 3. THANH CHÈN NHANH CHỈ GỒM THẺ (PHÂN MÀU THEO NHÓM, KHÔNG NỘI DUNG) -->
+            <div class="labm-snipbar" aria-label="Chèn nhanh thẻ HTML">
+              <span class="labm-snip-label">Chèn nhanh:</span>
+              <button type="button" class="labm-chip chip-text" data-open="<h1>" data-close="</h1>">&lt;h1&gt;</button>
+              <button type="button" class="labm-chip chip-text" data-open="<p>" data-close="</p>">&lt;p&gt;</button>
+              <button type="button" class="labm-chip chip-media" data-open='<a href="' data-close='"></a>'>&lt;a&gt;</button>
+              <button type="button" class="labm-chip chip-media" data-open='<img src="' data-close='" alt="">'>&lt;img&gt;</button>
+              <button type="button" class="labm-chip chip-list" data-open="<ul>" data-close="</ul>">&lt;ul&gt;</button>
+              <button type="button" class="labm-chip chip-list" data-open="<li>" data-close="</li>">&lt;li&gt;</button>
+              <button type="button" class="labm-chip chip-table" data-open="<table>" data-close="</table>">&lt;table&gt;</button>
+              <button type="button" class="labm-chip chip-table" data-open="<tr>" data-close="</tr>">&lt;tr&gt;</button>
+              <button type="button" class="labm-chip chip-table" data-open="<th>" data-close="</th>">&lt;th&gt;</button>
+              <button type="button" class="labm-chip chip-table" data-open="<td>" data-close="</td>">&lt;td&gt;</button>
+              <button type="button" class="labm-chip chip-form" data-open="<form>" data-close="</form>">&lt;form&gt;</button>
+              <button type="button" class="labm-chip chip-form" data-open='<input type="' data-close='">'>&lt;input&gt;</button>
+              <button type="button" class="labm-chip chip-css" data-open="<style>" data-close="</style>">&lt;style&gt;</button>
             </div>
 
-            <!-- KẾT QUẢ CHẤM TỰ ĐỘNG -->
-            <div class="labx-grade" id="labxGradeBox"></div>
-
-            <!-- CHUYỂN TAB TRÊN ĐIỆN THOẠI -->
-            <div class="labx-mobile-bar" id="labxMobBar">
-              <button type="button" class="active" data-mob="code">💻 Soạn code</button>
-              <button type="button" data-mob="preview">🌐 Kết quả hiển thị</button>
+            <!-- 4. CHUYỂN TAB TRÊN ĐIỆN THOẠI -->
+            <div class="labm-mobtabs" id="labmMobTabs">
+              <button type="button" class="active" data-mpane="code">💻 Nhập code</button>
+              <button type="button" data-mpane="preview">👁️ Xem kết quả</button>
             </div>
 
-            <!-- 4. KHU VỰC SOẠN THẢO & XEM TRỰC TIẾP -->
-            <div class="labx-body">
-              <!-- KHUNG TRÁI: SOẠN CODE -->
-              <div class="labx-pane labx-pane-left" id="labxPaneCode">
-                <div class="labx-pane-head labx-head-code">
-                  <span>📄 index.html (Gõ câu lệnh HTML/CSS vào đây)</span>
-                  <div class="labx-code-actions">
-                    <button type="button" id="labxClearBtn" class="labx-link labx-link-red">Xóa trắng</button>
-                    <button type="button" id="labxResetBtn" class="labx-link labx-link-yellow">Nạp lại mẫu</button>
+            <!-- 5. KHUNG SOẠN THẢO & KHUNG KẾT QUẢ -->
+            <div class="labm-body">
+              <!-- KHUNG TRÁI: NHẬP CODE CÓ TÔ MÀU THẺ -->
+              <div class="labm-pane labm-pane-left" id="labmPaneCode">
+                <div class="labm-pane-head labm-head-code">
+                  <span>📄 index.html</span>
+                  <div class="labm-mini-tools">
+                    <button type="button" id="labmFontDown" class="labm-mini-btn" title="Giảm cỡ chữ">A-</button>
+                    <button type="button" id="labmFontUp" class="labm-mini-btn" title="Tăng cỡ chữ">A+</button>
+                    <button type="button" id="labmThemeBtn" class="labm-mini-btn" title="Đổi nền">☀️</button>
+                    <button type="button" id="labmClearBtn" class="labm-mini-btn danger">Xóa</button>
+                    <button type="button" id="labmResetBtn" class="labm-mini-btn warn hidden">Mẫu</button>
                   </div>
                 </div>
-                <div class="labx-editor-wrap">
-                  <div class="labx-gutter" id="labxGutter" aria-hidden="true">1</div>
-                  <textarea
-                    id="labxEditor"
-                    class="labx-textarea"
-                    spellcheck="false"
-                    autocomplete="off"
-                    autocapitalize="off"
-                    placeholder="Nhập câu lệnh HTML/CSS của em tại đây rồi bấm Chạy code..."
-                  ></textarea>
+
+                <div class="labm-editor-wrap">
+                  <div class="labm-gutter" id="labmGutter" aria-hidden="true">1</div>
+                  <div class="labm-code-stack">
+                    <pre class="labm-highlight" id="labmHighlight" aria-hidden="true"></pre>
+                    <textarea
+                      id="labmEditor"
+                      class="labm-textarea"
+                      spellcheck="false"
+                      autocomplete="off"
+                      autocorrect="off"
+                      autocapitalize="off"
+                      placeholder="Gõ câu lệnh HTML/CSS của em vào đây rồi bấm ▶ Chạy code..."
+                    ></textarea>
+                  </div>
+                </div>
+
+                <!-- Nút Chạy code tiện chạm ngay dưới đáy khung nhập trên điện thoại -->
+                <div class="labm-mob-footer">
+                  <button type="button" id="labmMobRunBtn" class="labm-btn-run" style="color:#fff;">▶ Chạy code &amp; Xem kết quả</button>
                 </div>
               </div>
 
-              <!-- KHUNG PHẢI: HIỂN THỊ KẾT QUẢ TRỰC TIẾP -->
-              <div class="labx-pane mob-hide" id="labxPanePreview">
-                <div class="labx-pane-head labx-head-preview">
-                  <span>🌐 KẾT QUẢ HIỂN THỊ TRỰC TIẾP</span>
-                  <div style="display:flex;align-items:center;gap:10px;">
-                    <button type="button" id="labxOpenTabBtn" class="labx-link labx-link-blue">↗ Mở tab mới</button>
-                    <span class="labx-live-tag" id="labxLiveTag">● Live</span>
-                  </div>
+              <!-- KHUNG PHẢI: HIỂN THỊ KẾT QUẢ HOẶC BÁO LỖI CÚ PHÁP -->
+              <div class="labm-pane mob-hide" id="labmPanePrev">
+                <div class="labm-pane-head labm-head-prev">
+                  <span>🌐 KẾT QUẢ CHẠY CODE</span>
+                  <span class="labm-badge labm-badge-wait" id="labmStatusBadge">Chưa chạy</span>
                 </div>
-                <div class="labx-preview-box">
+
+                <div class="labm-output-area">
+                  <!-- Trạng thái chờ -->
+                  <div class="labm-empty-state" id="labmEmptyState">
+                    <div style="font-size:34px;">💻</div>
+                    <div><strong>Chưa có kết quả hiển thị.</strong></div>
+                    <div>Em hãy viết xong câu lệnh ở khung <strong>index.html</strong> rồi bấm nút <strong>▶ Chạy code</strong> để xem kết quả.</div>
+                  </div>
+
+                  <!-- Bảng báo lỗi cú pháp (khi viết sai câu lệnh) -->
+                  <div class="labm-error-panel hidden" id="labmErrorPanel">
+                    <div class="labm-error-title">❌ Câu lệnh bị lỗi cú pháp — Không thể hiển thị kết quả!</div>
+                    <ul class="labm-error-list" id="labmErrorList"></ul>
+                    <div style="font-size:13.5px; color:#7f1d1d;">
+                      💡 <strong>Gợi ý:</strong> Em hãy kiểm tra lại đúng số dòng báo lỗi ở trên, sửa lại cho đúng cú pháp rồi bấm <strong>▶ Chạy code</strong> lần nữa nhé!
+                    </div>
+                  </div>
+
+                  <!-- Khung hiển thị trang web (chỉ hiện khi code đúng cú pháp) -->
                   <iframe
-                    id="labxFrame"
-                    class="labx-iframe"
-                    title="Kết quả chạy HTML/CSS"
-                    sandbox="allow-scripts allow-forms allow-modals allow-popups"
+                    id="labmFrame"
+                    class="labm-iframe hidden"
+                    title="Kết quả HTML/CSS"
+                    sandbox="allow-scripts allow-forms allow-modals"
                   ></iframe>
                 </div>
-              </div>
-            </div>
 
-            <!-- 5. THANH TRẠNG THÁI ĐÁY -->
-            <div class="labx-status">
-              <span id="labxCursorInfo">Dòng 1, Cột 1 • Tổng 1 dòng</span>
-              <span>Phím Tab: Thụt lề • Ctrl + Enter: Chạy code • Esc: Thoát toàn màn hình</span>
+                <!-- Nút quay lại sửa code nhanh trên điện thoại -->
+                <div class="labm-mob-footer">
+                  <button type="button" id="labmBackCodeBtn" class="labm-back-btn">← Quay lại sửa code</button>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -2298,39 +2397,20 @@
 
               var EXERCISES = {
                 free: {
-                  info: '<strong>Chế độ thực hành tự do:</strong> Em hãy nhập bất kỳ câu lệnh HTML/CSS nào vào khung bên trái (hoặc bấm <strong>Xóa trắng</strong> để tự viết từ đầu). Kết quả sẽ hiện trực tiếp ở khung bên phải.',
-                  code: [
-                    '<!DOCTYPE html>',
-                    '<html lang="vi">',
-                    '<head>',
-                    '  <meta charset="UTF-8">',
-                    '  <style>',
-                    '    body { font-family: Arial, sans-serif; padding: 18px; background: #f8fafc; }',
-                    '    h1 { color: #1d4ed8; margin-top: 0; }',
-                    '    .box { background: #ffffff; border: 2px solid #0b4a9f; border-radius: 10px; padding: 14px; }',
-                    '  </style>',
-                    '</head>',
-                    '<body>',
-                    '  <div class="box">',
-                    '    <h1>Xin chào Phòng Lab Tin học 12!</h1>',
-                    '    <p>Em hãy thử sửa dòng chữ này hoặc gõ thêm thẻ <b>in đậm</b>, <i>in nghiêng</i>, bảng <code>&lt;table&gt;</code>...</p>',
-                    '  </div>',
-                    '</body>',
-                    '</html>'
-                  ].join('\n'),
-                  checks: null
+                  info: '<strong>Thực hành tự do:</strong> Em tự gõ câu lệnh HTML/CSS vào khung trống bên dưới. Viết xong bấm <strong>▶ Chạy code</strong> để kiểm tra và xem kết quả.',
+                  code: ''
                 },
                 bai1: {
-                  info: '<strong>Bài 1 (Bảng thời khóa biểu):</strong> Cần có thẻ <code>&lt;table&gt;</code>, ít nhất 2 hàng <code>&lt;tr&gt;</code>, ô tiêu đề <code>&lt;th&gt;</code>, ô dữ liệu <code>&lt;td&gt;</code> và thuộc tính gộp cột <code>colspan</code>.',
+                  info: '<strong>Bài 1 (Bảng thời khóa biểu):</strong> Dùng <code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code>, <code>&lt;td&gt;</code> và <code>colspan</code>.',
                   code: [
                     '<!DOCTYPE html>',
                     '<html lang="vi">',
                     '<head>',
                     '  <meta charset="UTF-8">',
                     '  <style>',
-                    '    body { font-family: Arial, sans-serif; padding: 16px; }',
+                    '    body { font-family: Arial, sans-serif; padding: 14px; }',
                     '    table { border-collapse: collapse; width: 100%; }',
-                    '    th, td { border: 1px solid #004a99; padding: 9px; text-align: center; }',
+                    '    th, td { border: 1px solid #004a99; padding: 8px; text-align: center; }',
                     '    th { background: #004a99; color: #ffffff; }',
                     '  </style>',
                     '</head>',
@@ -2353,37 +2433,30 @@
                     '  </table>',
                     '</body>',
                     '</html>'
-                  ].join('\n'),
-                  checks: [
-                    { label: 'Có thẻ bảng <table>', fn: function (d) { return !!d.querySelector('table'); } },
-                    { label: 'Có ít nhất 2 hàng <tr>', fn: function (d) { return d.querySelectorAll('tr').length >= 2; } },
-                    { label: 'Có ô tiêu đề <th>', fn: function (d) { return !!d.querySelector('th'); } },
-                    { label: 'Có ô dữ liệu <td>', fn: function (d) { return !!d.querySelector('td'); } },
-                    { label: 'Có thuộc tính gộp cột colspan', fn: function (d) { return !!d.querySelector('[colspan]'); } }
-                  ]
+                  ].join('\n')
                 },
                 bai2: {
-                  info: '<strong>Bài 2 (Biểu mẫu đăng ký CLB):</strong> Cần có thẻ <code>&lt;form&gt;</code>, nhãn <code>&lt;label&gt;</code>, ô nhập liệu <code>&lt;input&gt;</code>, danh sách chọn <code>&lt;select&gt;</code> và nút gửi <code>&lt;button&gt;</code>.',
+                  info: '<strong>Bài 2 (Biểu mẫu CLB):</strong> Dùng <code>&lt;form&gt;</code>, <code>&lt;label&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code> và <code>&lt;button&gt;</code>.',
                   code: [
                     '<!DOCTYPE html>',
                     '<html lang="vi">',
                     '<head>',
                     '  <meta charset="UTF-8">',
                     '  <style>',
-                    '    body { font-family: Arial, sans-serif; padding: 16px; background: #f8fafc; }',
-                    '    form { background: #fff; border: 2px solid #1d4ed8; border-radius: 10px; padding: 16px; max-width: 380px; }',
+                    '    body { font-family: Arial, sans-serif; padding: 14px; background: #f8fafc; }',
+                    '    form { background: #ffffff; border: 2px solid #1d4ed8; border-radius: 10px; padding: 14px; }',
                     '    label { display: block; font-weight: bold; margin-top: 10px; }',
                     '    input, select, button { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; }',
-                    '    button { background: #1d4ed8; color: #fff; border: none; border-radius: 6px; font-weight: bold; margin-top: 14px; cursor: pointer; }',
+                    '    button { background: #1d4ed8; color: #ffffff; border: none; border-radius: 6px; font-weight: bold; margin-top: 14px; }',
                     '  </style>',
                     '</head>',
                     '<body>',
                     '  <form onsubmit="alert(\'Đăng ký thành công!\'); return false;">',
-                    '    <h3 style="margin-top:0; color:#1d4ed8;">Đăng ký CLB Tin Học 12</h3>',
+                    '    <h3>Đăng ký CLB Tin Học 12</h3>',
                     '    <label for="ten">Họ và tên:</label>',
-                    '    <input id="ten" type="text" placeholder="Nhập họ tên của em" required>',
-                    '    <label for="nhom">Chọn phân ban:</label>',
-                    '    <select id="nhom">',
+                    '    <input id="ten" type="text" placeholder="Nhập họ tên">',
+                    '    <label for="ban">Chọn phân ban:</label>',
+                    '    <select id="ban">',
                     '      <option>Thiết kế Website (ICT)</option>',
                     '      <option>Lập trình HTML/CSS</option>',
                     '    </select>',
@@ -2391,32 +2464,25 @@
                     '  </form>',
                     '</body>',
                     '</html>'
-                  ].join('\n'),
-                  checks: [
-                    { label: 'Có thẻ biểu mẫu <form>', fn: function (d) { return !!d.querySelector('form'); } },
-                    { label: 'Có thẻ nhãn <label>', fn: function (d) { return !!d.querySelector('label'); } },
-                    { label: 'Có ô nhập <input>', fn: function (d) { return !!d.querySelector('input'); } },
-                    { label: 'Có danh sách <select>', fn: function (d) { return !!d.querySelector('select'); } },
-                    { label: 'Có nút bấm <button> hoặc submit', fn: function (d) { return !!(d.querySelector('button') || d.querySelector('input[type="submit"]')); } }
-                  ]
+                  ].join('\n')
                 },
                 bai3: {
-                  info: '<strong>Bài 3 (Thẻ hồ sơ CSS):</strong> Cần có thẻ <code>&lt;style&gt;</code>, thẻ <code>&lt;h1&gt;</code>, <code>&lt;p&gt;</code>, danh sách <code>&lt;ul&gt;&lt;li&gt;</code> cùng thuộc tính CSS <code>color</code> và <code>border</code>.',
+                  info: '<strong>Bài 3 (Thẻ hồ sơ CSS):</strong> Dùng <code>&lt;style&gt;</code>, bộ chọn <code>.class</code>, thẻ <code>&lt;h1&gt;</code>, <code>&lt;p&gt;</code> và danh sách <code>&lt;ul&gt;&lt;li&gt;</code>.',
                   code: [
                     '<!DOCTYPE html>',
                     '<html lang="vi">',
                     '<head>',
                     '  <meta charset="UTF-8">',
                     '  <style>',
-                    '    body { font-family: Arial, sans-serif; padding: 16px; }',
-                    '    .card { border: 2px solid #004a99; border-radius: 12px; padding: 16px; background: #f0f9ff; max-width: 380px; }',
-                    '    h1 { color: #d32f2f; font-size: 22px; margin-top: 0; }',
+                    '    body { font-family: Arial, sans-serif; padding: 14px; }',
+                    '    .card { border: 2px solid #004a99; border-radius: 12px; padding: 14px; background: #f0f9ff; }',
+                    '    h1 { color: #d32f2f; font-size: 20px; margin-top: 0; }',
                     '  </style>',
                     '</head>',
                     '<body>',
                     '  <div class="card">',
                     '    <h1>Hồ sơ học sinh lớp 12</h1>',
-                    '    <p>Mục tiêu: Đạt điểm cao kỳ thi Tốt nghiệp THPT môn Tin học!</p>',
+                    '    <p>Mục tiêu: Đạt điểm cao môn Tin học!</p>',
                     '    <ul>',
                     '      <li>HTML5 &amp; CSS3</li>',
                     '      <li>Mạng máy tính &amp; AI</li>',
@@ -2424,89 +2490,597 @@
                     '  </div>',
                     '</body>',
                     '</html>'
-                  ].join('\n'),
-                  checks: [
-                    { label: 'Có thẻ <style>', fn: function (d) { return !!d.querySelector('style'); } },
-                    { label: 'Có thẻ tiêu đề <h1>', fn: function (d) { return !!d.querySelector('h1'); } },
-                    { label: 'Có thẻ đoạn văn <p>', fn: function (d) { return !!d.querySelector('p'); } },
-                    { label: 'Có danh sách <ul> và <li>', fn: function (d) { return !!(d.querySelector('ul') && d.querySelector('li')); } },
-                    { label: 'Có CSS color và border', fn: function (d, raw) { return /color\s*:/i.test(raw) && /border\s*:/i.test(raw); } }
-                  ]
-                },
-                bai4: {
-                  info: '<strong>Bài 4 (Danh sách &amp; Liên kết):</strong> Cần có danh sách <code>&lt;ul&gt;</code> hoặc <code>&lt;ol&gt;</code> chứa ít nhất 2 mục <code>&lt;li&gt;</code> và thẻ liên kết <code>&lt;a href="..."&gt;</code>.',
-                  code: [
-                    '<!DOCTYPE html>',
-                    '<html lang="vi">',
-                    '<head>',
-                    '  <meta charset="UTF-8">',
-                    '  <style>',
-                    '    body { font-family: Arial, sans-serif; padding: 16px; line-height: 1.7; }',
-                    '    a { color: #1d4ed8; font-weight: bold; }',
-                    '  </style>',
-                    '</head>',
-                    '<body>',
-                    '  <h2>Tài nguyên ôn thi Tin học 12</h2>',
-                    '  <ul>',
-                    '    <li><a href="https://ictspark.io.vn" target="_blank">Cổng học tập ICT Spark</a></li>',
-                    '    <li>Ôn tập HTML5 &amp; CSS3 cơ bản</li>',
-                    '    <li>Luyện đề thi thử Tốt nghiệp THPT</li>',
-                    '  </ul>',
-                    '</body>',
-                    '</html>'
-                  ].join('\n'),
-                  checks: [
-                    { label: 'Có danh sách <ul> hoặc <ol>', fn: function (d) { return !!(d.querySelector('ul') || d.querySelector('ol')); } },
-                    { label: 'Có ít nhất 2 mục <li>', fn: function (d) { return d.querySelectorAll('li').length >= 2; } },
-                    { label: 'Có thẻ liên kết <a href="...">', fn: function (d) { return !!d.querySelector('a[href]'); } }
-                  ]
+                  ].join('\n')
                 }
               };
 
-              var shell = document.getElementById('labxShell');
-              var selectEl = document.getElementById('labxSelect');
-              var infoBar = document.getElementById('labxInfoBar');
-              var gradeBox = document.getElementById('labxGradeBox');
-              var editor = document.getElementById('labxEditor');
-              var gutter = document.getElementById('labxGutter');
-              var frame = document.getElementById('labxFrame');
-              var liveTag = document.getElementById('labxLiveTag');
-              var cursorInfo = document.getElementById('labxCursorInfo');
-              var autoRunChk = document.getElementById('labxAutoRun');
-              var paneCode = document.getElementById('labxPaneCode');
-              var panePreview = document.getElementById('labxPanePreview');
-              var mobBtns = document.querySelectorAll('#labxMobBar button');
+              var shell = document.getElementById('labmShell');
+              var selectEl = document.getElementById('labmSelect');
+              var infoBar = document.getElementById('labmInfoBar');
+              var editor = document.getElementById('labmEditor');
+              var highlightEl = document.getElementById('labmHighlight');
+              var gutter = document.getElementById('labmGutter');
+              var resetBtn = document.getElementById('labmResetBtn');
+              var paneCode = document.getElementById('labmPaneCode');
+              var panePrev = document.getElementById('labmPanePrev');
+              var mobBtns = document.querySelectorAll('#labmMobTabs button');
+              var statusBadge = document.getElementById('labmStatusBadge');
+              var emptyState = document.getElementById('labmEmptyState');
+              var errorPanel = document.getElementById('labmErrorPanel');
+              var errorList = document.getElementById('labmErrorList');
+              var frame = document.getElementById('labmFrame');
 
               var currentKey = 'free';
-              var fontSize = 15;
-              var autoTimer = null;
+              var fontSize = 16;
 
-              function updateGutter() {
-                var lines = editor.value.split('\n').length;
-                var arr = [];
-                for (var i = 1; i <= lines; i++) arr.push(i);
-                gutter.textContent = arr.join('\n');
-                gutter.scrollTop = editor.scrollTop;
-                updateCursor(lines);
+              function escapeHtml(s) {
+                return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
               }
 
-              function updateCursor(totalLines) {
-                var before = editor.value.substring(0, editor.selectionStart);
-                var parts = before.split('\n');
-                var row = parts.length;
-                var col = parts[parts.length - 1].length + 1;
-                var total = totalLines || editor.value.split('\n').length;
-                cursorInfo.textContent = 'Dòng ' + row + ', Cột ' + col + ' • Tổng ' + total + ' dòng';
-              }
+              /* ===========================================================
+                 BỘ TÔ MÀU CÚ PHÁP HTML & CSS THEO THỜI GIAN THỰC
+                 =========================================================== */
+              function highlightCss(css) {
+                var out = '';
+                var i = 0;
+                var len = css.length;
+                var inBlock = false;
+                var afterColon = false;
 
-              function renderPreview() {
-                var code = editor.value || '';
-                if (!/<html[\s>]/i.test(code)) {
-                  code = '<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><style>body{font-family:Arial,sans-serif;padding:14px;}</style></head><body>' + code + '</body></html>';
+                while (i < len) {
+                  var ch = css.charAt(i);
+
+                  // Ghi chú CSS /* ... */
+                  if (ch === '/' && css.charAt(i + 1) === '*') {
+                    var endCom = css.indexOf('*/', i + 2);
+                    var comEndIdx = endCom === -1 ? len : endCom + 2;
+                    out += '<span class="hl-com">' + escapeHtml(css.substring(i, comEndIdx)) + '</span>';
+                    i = comEndIdx;
+                    continue;
+                  }
+
+                  if (ch === '{') {
+                    inBlock = true;
+                    afterColon = false;
+                    out += '<span class="hl-punc">{</span>';
+                    i++;
+                    continue;
+                  }
+
+                  if (ch === '}') {
+                    inBlock = false;
+                    afterColon = false;
+                    out += '<span class="hl-punc">}</span>';
+                    i++;
+                    continue;
+                  }
+
+                  if (inBlock) {
+                    if (ch === ':' && !afterColon) {
+                      afterColon = true;
+                      out += '<span class="hl-punc">:</span>';
+                      i++;
+                      continue;
+                    }
+                    if (ch === ';') {
+                      afterColon = false;
+                      out += '<span class="hl-punc">;</span>';
+                      i++;
+                      continue;
+                    }
+                    if (ch === '\n' || ch === ' ' || ch === '\t' || ch === '\r') {
+                      out += ch;
+                      i++;
+                      continue;
+                    }
+                    if (!afterColon) {
+                      var pStart = i;
+                      while (i < len && !/[:;{}\s]/.test(css.charAt(i)) && !(css.charAt(i) === '/' && css.charAt(i + 1) === '*')) {
+                        i++;
+                      }
+                      out += '<span class="hl-css-prop">' + escapeHtml(css.substring(pStart, i)) + '</span>';
+                      continue;
+                    } else {
+                      var vStart = i;
+                      while (i < len && css.charAt(i) !== ';' && css.charAt(i) !== '}' && css.charAt(i) !== '\n' && !(css.charAt(i) === '/' && css.charAt(i + 1) === '*')) {
+                        i++;
+                      }
+                      out += '<span class="hl-css-val">' + escapeHtml(css.substring(vStart, i)) + '</span>';
+                      continue;
+                    }
+                  } else {
+                    if (ch === '\n' || ch === ' ' || ch === '\t' || ch === '\r') {
+                      out += ch;
+                      i++;
+                      continue;
+                    }
+                    var sStart = i;
+                    while (i < len && css.charAt(i) !== '{' && css.charAt(i) !== '}' && css.charAt(i) !== '\n' && !(css.charAt(i) === '/' && css.charAt(i + 1) === '*')) {
+                      i++;
+                    }
+                    out += '<span class="hl-css-sel">' + escapeHtml(css.substring(sStart, i)) + '</span>';
+                  }
                 }
-                frame.srcdoc = code;
-                var t = new Date().toTimeString().slice(0, 8);
-                liveTag.textContent = '● Đã chạy (' + t + ')';
+                return out;
+              }
+
+              function highlightTagInner(inner) {
+                var out = '';
+                var i = 0;
+                var len = inner.length;
+
+                // Dấu '/' của thẻ đóng
+                if (inner.charAt(i) === '/') {
+                  out += '<span class="hl-punc">/</span>';
+                  i++;
+                }
+
+                // Tên thẻ HTML
+                var nameStart = i;
+                while (i < len && /[a-zA-Z0-9-]/.test(inner.charAt(i))) i++;
+                if (i > nameStart) {
+                  out += '<span class="hl-tag">' + escapeHtml(inner.substring(nameStart, i)) + '</span>';
+                }
+
+                // Các thuộc tính và giá trị bên trong thẻ
+                while (i < len) {
+                  var c = inner.charAt(i);
+                  if (/\s/.test(c)) {
+                    out += c;
+                    i++;
+                  } else if (c === '=' || c === '/') {
+                    out += '<span class="hl-punc">' + escapeHtml(c) + '</span>';
+                    i++;
+                  } else if (c === '"' || c === "'") {
+                    var q = c;
+                    var qStart = i;
+                    i++;
+                    while (i < len && inner.charAt(i) !== q) i++;
+                    if (i < len && inner.charAt(i) === q) i++;
+                    out += '<span class="hl-val">' + escapeHtml(inner.substring(qStart, i)) + '</span>';
+                  } else {
+                    var aStart = i;
+                    while (i < len && !/[\s=/"']/.test(inner.charAt(i))) i++;
+                    out += '<span class="hl-attr">' + escapeHtml(inner.substring(aStart, i)) + '</span>';
+                  }
+                }
+
+                return out;
+              }
+
+              function highlightHtml(code) {
+                var out = '';
+                var i = 0;
+                var len = code.length;
+
+                while (i < len) {
+                  var ch = code.charAt(i);
+
+                  if (ch === '<') {
+                    // Ghi chú HTML <!-- ... -->
+                    if (code.substr(i, 4) === '<!--') {
+                      var endCom = code.indexOf('-->', i + 4);
+                      var comStop = endCom === -1 ? len : endCom + 3;
+                      out += '<span class="hl-com">' + escapeHtml(code.substring(i, comStop)) + '</span>';
+                      i = comStop;
+                      continue;
+                    }
+
+                    // <!DOCTYPE html>
+                    if (/^<!doctype\b/i.test(code.substr(i, 12))) {
+                      var endDoc = code.indexOf('>', i);
+                      var docStop = endDoc === -1 ? len : endDoc + 1;
+                      out += '<span class="hl-doc">' + escapeHtml(code.substring(i, docStop)) + '</span>';
+                      i = docStop;
+                      continue;
+                    }
+
+                    // Thẻ HTML mở hoặc đóng
+                    var nextCh = code.charAt(i + 1);
+                    if (/[a-zA-Z/]/.test(nextCh)) {
+                      var j = i + 1;
+                      var inQ = null;
+                      var closed = false;
+
+                      while (j < len) {
+                        var c = code.charAt(j);
+                        if (inQ) {
+                          if (c === inQ) inQ = null;
+                        } else {
+                          if (c === '"' || c === "'") inQ = c;
+                          else if (c === '<') break;
+                          else if (c === '>') { closed = true; break; }
+                        }
+                        j++;
+                      }
+
+                      var inner = code.substring(i + 1, j);
+                      out += '<span class="hl-punc">&lt;</span>' + highlightTagInner(inner) + (closed ? '<span class="hl-punc">&gt;</span>' : '');
+                      i = closed ? j + 1 : j;
+
+                      // Nếu là thẻ mở <style>, tô màu phần CSS bên trong
+                      if (closed && /^style(?:\s|$)/i.test(inner.trim()) && !/\/\s*$/.test(inner)) {
+                        var closeRel = code.slice(i).search(/<\/style\b/i);
+                        var cssEnd = closeRel === -1 ? len : i + closeRel;
+                        out += highlightCss(code.substring(i, cssEnd));
+                        i = cssEnd;
+                      }
+                      continue;
+                    }
+
+                    out += '&lt;';
+                    i++;
+                    continue;
+                  }
+
+                  // Nội dung văn bản thường
+                  var nextLt = code.indexOf('<', i);
+                  var textEnd = nextLt === -1 ? len : nextLt;
+                  out += escapeHtml(code.substring(i, textEnd));
+                  i = textEnd;
+                }
+
+                // Giữ đồng bộ chiều cao khi dòng cuối trống
+                return out + '\n ';
+              }
+
+              function syncScroll() {
+                gutter.scrollTop = editor.scrollTop;
+                highlightEl.scrollTop = editor.scrollTop;
+                highlightEl.scrollLeft = editor.scrollLeft;
+              }
+
+              function updateEditorView() {
+                var val = editor.value;
+                var lines = val.split('\n').length;
+                var nums = [];
+                for (var i = 1; i <= lines; i++) nums.push(i);
+                gutter.textContent = nums.join('\n');
+                highlightEl.innerHTML = highlightHtml(val);
+                syncScroll();
+              }
+
+              function setFontSize(sz) {
+                fontSize = Math.max(13, Math.min(22, sz));
+                var lh = Math.round(fontSize * 1.56);
+                editor.style.fontSize = fontSize + 'px';
+                editor.style.lineHeight = lh + 'px';
+                highlightEl.style.fontSize = fontSize + 'px';
+                highlightEl.style.lineHeight = lh + 'px';
+                gutter.style.fontSize = fontSize + 'px';
+                gutter.style.lineHeight = lh + 'px';
+                syncScroll();
+              }
+
+              function switchMobPane(target) {
+                for (var i = 0; i < mobBtns.length; i++) {
+                  mobBtns[i].classList.toggle('active', mobBtns[i].getAttribute('data-mpane') === target);
+                }
+                if (target === 'code') {
+                  paneCode.classList.remove('mob-hide');
+                  panePrev.classList.add('mob-hide');
+                } else {
+                  paneCode.classList.add('mob-hide');
+                  panePrev.classList.remove('mob-hide');
+                }
+              }
+
+              function showWaitingState() {
+                emptyState.classList.remove('hidden');
+                errorPanel.classList.add('hidden');
+                frame.classList.add('hidden');
+                frame.srcdoc = '';
+                statusBadge.className = 'labm-badge labm-badge-wait';
+                statusBadge.textContent = 'Chưa chạy';
+              }
+
+              /* ===========================================================
+                 BỘ KIỂM TRA CÚ PHÁP HTML / CSS NGHIÊM NGẶT
+                 (Viết sai câu lệnh -> báo lỗi rõ dòng, KHÔNG hiển thị kết quả)
+                 =========================================================== */
+              function getLineAt(str, idx) {
+                var ln = 1;
+                for (var p = 0; p < idx && p < str.length; p++) {
+                  if (str.charAt(p) === '\n') ln++;
+                }
+                return ln;
+              }
+
+              function validateCssBlock(cssText, startLine, errors) {
+                var cleaned = cssText.replace(/\/\*[\s\S]*?\*\//g, function (m) {
+                  return m.replace(/[^\n]/g, ' ');
+                });
+
+                var openBraces = [];
+                for (var i = 0; i < cleaned.length; i++) {
+                  var c = cleaned.charAt(i);
+                  if (c === '{') {
+                    openBraces.push(startLine + getLineAt(cleaned, i) - 1);
+                  } else if (c === '}') {
+                    if (openBraces.length === 0) {
+                      errors.push('Dòng ' + (startLine + getLineAt(cleaned, i) - 1) + ' (CSS): Thừa dấu đóng ngoặc "}".');
+                    } else {
+                      openBraces.pop();
+                    }
+                  }
+                }
+                while (openBraces.length > 0) {
+                  errors.push('Dòng ' + openBraces.pop() + ' (CSS): Thiếu dấu đóng ngoặc nhọn "}".');
+                }
+                if (errors.length > 0) return;
+
+                var ruleRegex = /([^{}]+)\{([^{}]*)\}/g;
+                var match;
+                while ((match = ruleRegex.exec(cleaned)) !== null) {
+                  var selector = match[1].trim();
+                  var body = match[2];
+                  var blockLine = startLine + getLineAt(cleaned, match.index) - 1;
+
+                  if (!selector) {
+                    errors.push('Dòng ' + blockLine + ' (CSS): Thiếu tên bộ chọn (ví dụ: h1, p, .card) trước dấu "{".');
+                    continue;
+                  }
+
+                  var decls = body.split(';');
+                  for (var d = 0; d < decls.length; d++) {
+                    var item = decls[d].trim();
+                    if (!item) continue;
+                    var colonIdx = item.indexOf(':');
+                    if (colonIdx === -1) {
+                      errors.push('Dòng ' + blockLine + ' (CSS): Khai báo "' + item + '" thiếu dấu hai chấm (:).');
+                      continue;
+                    }
+                    var prop = item.substring(0, colonIdx).trim();
+                    var val = item.substring(colonIdx + 1).trim();
+                    if (!/^[a-zA-Z-]+$/.test(prop)) {
+                      errors.push('Dòng ' + blockLine + ' (CSS): Tên thuộc tính "' + prop + '" không hợp lệ.');
+                    } else if (!val) {
+                      errors.push('Dòng ' + blockLine + ' (CSS): Thuộc tính "' + prop + '" chưa có giá trị sau dấu hai chấm (:).');
+                    } else if (val.indexOf(':') !== -1 && !/https?:|data:/i.test(val)) {
+                      errors.push('Dòng ' + blockLine + ' (CSS): Khai báo "' + item + '" có thể đang thiếu dấu chấm phẩy (;) giữa 2 thuộc tính.');
+                    }
+                  }
+                }
+              }
+
+              function validateHtmlCss(rawCode) {
+                var errors = [];
+                var trimmed = rawCode.trim();
+
+                if (!trimmed) {
+                  return ['Khung soạn thảo đang trống. Em hãy gõ câu lệnh HTML/CSS trước khi bấm Chạy code nhé!'];
+                }
+
+                if (!/<[a-zA-Z!]/.test(trimmed)) {
+                  return ['Chưa có thẻ HTML hợp lệ nào. Câu lệnh HTML phải bắt đầu bằng dấu "<" và kết thúc bằng dấu ">" (ví dụ: <h1>Xin chào</h1>).'];
+                }
+
+                var voidTags = {
+                  area: 1, base: 1, br: 1, col: 1, embed: 1, hr: 1,
+                  img: 1, input: 1, link: 1, meta: 1, param: 1,
+                  source: 1, track: 1, wbr: 1
+                };
+
+                var validTags = {
+                  html: 1, head: 1, title: 1, base: 1, link: 1, meta: 1, style: 1, script: 1, noscript: 1,
+                  body: 1, header: 1, nav: 1, main: 1, section: 1, article: 1, aside: 1, footer: 1,
+                  h1: 1, h2: 1, h3: 1, h4: 1, h5: 1, h6: 1, p: 1, hr: 1, pre: 1, blockquote: 1,
+                  ol: 1, ul: 1, li: 1, dl: 1, dt: 1, dd: 1, figure: 1, figcaption: 1, div: 1,
+                  a: 1, em: 1, strong: 1, small: 1, s: 1, cite: 1, q: 1, abbr: 1, time: 1,
+                  code: 1, sub: 1, sup: 1, i: 1, b: 1, u: 1, mark: 1, span: 1, br: 1, wbr: 1, ins: 1, del: 1,
+                  img: 1, iframe: 1, embed: 1, object: 1, video: 1, audio: 1, source: 1, track: 1, canvas: 1, picture: 1,
+                  table: 1, caption: 1, colgroup: 1, col: 1, tbody: 1, thead: 1, tfoot: 1, tr: 1, td: 1, th: 1,
+                  form: 1, label: 1, input: 1, button: 1, select: 1, optgroup: 1, option: 1,
+                  textarea: 1, fieldset: 1, legend: 1, details: 1, summary: 1, center: 1, font: 1
+                };
+
+                var stack = [];
+                var i = 0;
+                var len = rawCode.length;
+
+                while (i < len) {
+                  var ch = rawCode.charAt(i);
+
+                  if (ch === '>') {
+                    var prev = rawCode.slice(Math.max(0, i - 16), i);
+                    if (/(?:^|\s)\/?[a-zA-Z][a-zA-Z0-9]*$/.test(prev)) {
+                      errors.push('Dòng ' + getLineAt(rawCode, i) + ': Có dấu ">" nhưng thiếu dấu mở thẻ "<" ở phía trước.');
+                    }
+                    i++;
+                    continue;
+                  }
+
+                  if (ch === '<') {
+                    var lineNum = getLineAt(rawCode, i);
+
+                    if (rawCode.substr(i, 4) === '<!--') {
+                      var endCom = rawCode.indexOf('-->', i + 4);
+                      if (endCom === -1) {
+                        errors.push('Dòng ' + lineNum + ': Chưa đóng ghi chú "<!--" bằng "-->".');
+                        break;
+                      }
+                      i = endCom + 3;
+                      continue;
+                    }
+
+                    if (/^<!doctype\b/i.test(rawCode.substr(i, 12))) {
+                      var endDoc = rawCode.indexOf('>', i);
+                      if (endDoc === -1) {
+                        errors.push('Dòng ' + lineNum + ': Thẻ <!DOCTYPE html> bị thiếu dấu ">".');
+                        break;
+                      }
+                      i = endDoc + 1;
+                      continue;
+                    }
+
+                    var j = i + 1;
+                    var inQuote = null;
+                    var foundClose = false;
+                    var nestedOpen = false;
+
+                    while (j < len) {
+                      var c = rawCode.charAt(j);
+                      if (inQuote) {
+                        if (c === inQuote) inQuote = null;
+                      } else {
+                        if (c === '"' || c === "'") {
+                          inQuote = c;
+                        } else if (c === '<') {
+                          nestedOpen = true;
+                          break;
+                        } else if (c === '>') {
+                          foundClose = true;
+                          break;
+                        }
+                      }
+                      j++;
+                    }
+
+                    if (inQuote) {
+                      errors.push('Dòng ' + lineNum + ': Thiếu dấu nháy đóng (' + inQuote + ') trong thuộc tính thẻ.');
+                      break;
+                    }
+
+                    if (!foundClose || nestedOpen) {
+                      var part = rawCode.substring(i, Math.min(j, i + 26)).replace(/\n/g, ' ').trim();
+                      errors.push('Dòng ' + lineNum + ': Thẻ "' + part + '" bị thiếu dấu đóng ">".');
+                      if (nestedOpen) { i = j; continue; }
+                      break;
+                    }
+
+                    var inside = rawCode.substring(i + 1, j).trim();
+                    if (!inside) {
+                      errors.push('Dòng ' + lineNum + ': Cặp dấu "<>" đang bị rỗng, chưa ghi tên thẻ.');
+                      i = j + 1;
+                      continue;
+                    }
+
+                    var isClosing = inside.charAt(0) === '/';
+                    var isSelfClosing = /\/\s*$/.test(inside);
+                    var nameMatch = isClosing
+                      ? inside.match(/^\/\s*([a-zA-Z][a-zA-Z0-9-]*)\s*$/)
+                      : inside.match(/^([a-zA-Z][a-zA-Z0-9-]*)(?:\s|\/|$)/);
+
+                    if (!nameMatch) {
+                      errors.push('Dòng ' + lineNum + ': Cú pháp thẻ <' + inside + '> không đúng.');
+                      i = j + 1;
+                      continue;
+                    }
+
+                    var tagName = nameMatch[1].toLowerCase();
+                    if (!validTags[tagName]) {
+                      errors.push('Dòng ' + lineNum + ': Sai tên thẻ <' + (isClosing ? '/' : '') + tagName + '> (thẻ này không có trong HTML).');
+                      i = j + 1;
+                      continue;
+                    }
+
+                    if (!isClosing) {
+                      if (tagName === 'style' && !isSelfClosing) {
+                        var closeStyle = rawCode.slice(j + 1).search(/<\/style\s*>/i);
+                        if (closeStyle === -1) {
+                          errors.push('Dòng ' + lineNum + ': Thiếu thẻ đóng </style>.');
+                          i = j + 1;
+                          continue;
+                        }
+                        var cssText = rawCode.substring(j + 1, j + 1 + closeStyle);
+                        validateCssBlock(cssText, getLineAt(rawCode, j + 1), errors);
+                        i = rawCode.indexOf('>', j + 1 + closeStyle) + 1;
+                        continue;
+                      }
+
+                      if (tagName === 'script' && !isSelfClosing) {
+                        var closeScript = rawCode.slice(j + 1).search(/<\/script\s*>/i);
+                        if (closeScript === -1) {
+                          errors.push('Dòng ' + lineNum + ': Thiếu thẻ đóng </script>.');
+                          i = j + 1;
+                          continue;
+                        }
+                        i = rawCode.indexOf('>', j + 1 + closeScript) + 1;
+                        continue;
+                      }
+
+                      if (!voidTags[tagName] && !isSelfClosing) {
+                        stack.push({ tag: tagName, line: lineNum });
+                      }
+                    } else {
+                      if (voidTags[tagName]) {
+                        errors.push('Dòng ' + lineNum + ': Thẻ <' + tagName + '> là thẻ đơn, không có thẻ đóng </' + tagName + '>.');
+                      } else if (stack.length === 0) {
+                        errors.push('Dòng ' + lineNum + ': Dư thẻ đóng </' + tagName + '> (chưa có thẻ mở <' + tagName + '> ở trên).');
+                      } else {
+                        var top = stack[stack.length - 1];
+                        if (top.tag === tagName) {
+                          stack.pop();
+                        } else {
+                          var foundIdx = -1;
+                          for (var s = stack.length - 1; s >= 0; s--) {
+                            if (stack[s].tag === tagName) { foundIdx = s; break; }
+                          }
+                          if (foundIdx !== -1) {
+                            while (stack.length - 1 > foundIdx) {
+                              var unclosed = stack.pop();
+                              errors.push('Dòng ' + unclosed.line + ': Thiếu thẻ đóng </' + unclosed.tag + '> trước thẻ </' + tagName + '> (dòng ' + lineNum + ').');
+                            }
+                            stack.pop();
+                          } else {
+                            errors.push('Dòng ' + lineNum + ': Thẻ đóng </' + tagName + '> không khớp với thẻ mở <' + top.tag + '> ở dòng ' + top.line + '.');
+                          }
+                        }
+                      }
+                    }
+
+                    i = j + 1;
+                    continue;
+                  }
+
+                  i++;
+                }
+
+                while (stack.length > 0) {
+                  var rem = stack.pop();
+                  errors.push('Dòng ' + rem.line + ': Thiếu thẻ đóng </' + rem.tag + '> cho thẻ mở <' + rem.tag + '>.');
+                }
+
+                return errors;
+              }
+
+              // Thực thi chạy code (chỉ hiển thị kết quả khi 0 lỗi cú pháp)
+              function runCodeNow() {
+                var raw = editor.value || '';
+                var errors = validateHtmlCss(raw);
+
+                if (errors.length > 0) {
+                  emptyState.classList.add('hidden');
+                  frame.classList.add('hidden');
+                  frame.srcdoc = '';
+                  errorPanel.classList.remove('hidden');
+
+                  var htmlErr = '';
+                  for (var e = 0; e < errors.length; e++) {
+                    htmlErr += '<li>' + escapeHtml(errors[e]) + '</li>';
+                  }
+                  errorList.innerHTML = htmlErr;
+
+                  statusBadge.className = 'labm-badge labm-badge-err';
+                  statusBadge.textContent = 'Lỗi (' + errors.length + ')';
+                } else {
+                  emptyState.classList.add('hidden');
+                  errorPanel.classList.add('hidden');
+                  frame.classList.remove('hidden');
+
+                  var out = raw;
+                  if (!/<html[\s>]/i.test(out)) {
+                    out = '<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><style>body{font-family:Arial,sans-serif;padding:14px;}</style></head><body>' + out + '</body></html>';
+                  }
+                  frame.srcdoc = out;
+
+                  statusBadge.className = 'labm-badge labm-badge-ok';
+                  statusBadge.textContent = '✔ Hợp lệ';
+                }
+
+                if (window.innerWidth < 900) {
+                  switchMobPane('preview');
+                }
               }
 
               function loadExercise(key) {
@@ -2514,101 +3088,22 @@
                 var ex = EXERCISES[key] || EXERCISES.free;
                 infoBar.innerHTML = ex.info;
                 editor.value = ex.code;
-                gradeBox.className = 'labx-grade';
-                gradeBox.innerHTML = '';
-                updateGutter();
-                renderPreview();
-              }
-
-              function gradeExercise() {
-                renderPreview();
-                var ex = EXERCISES[currentKey];
-                var raw = editor.value;
-                var doc = new DOMParser().parseFromString(raw, 'text/html');
-
-                if (!ex.checks) {
-                  var hasContent = raw.trim().length > 0;
-                  var tags = ['table', 'form', 'div', 'ul', 'ol', 'h1', 'p'];
-                  var warnings = [];
-                  for (var i = 0; i < tags.length; i++) {
-                    var tg = tags[i];
-                    var openCnt = (raw.match(new RegExp('<' + tg + '(\\s|>)', 'gi')) || []).length;
-                    var closeCnt = (raw.match(new RegExp('</' + tg + '>', 'gi')) || []).length;
-                    if (openCnt !== closeCnt) {
-                      warnings.push('<li>⚠ Thẻ &lt;' + tg + '&gt; mở (' + openCnt + ') chưa khớp thẻ đóng (' + closeCnt + ')</li>');
-                    }
-                  }
-                  var isOk = hasContent && warnings.length === 0;
-                  gradeBox.className = 'labx-grade show ' + (isOk ? 'ok' : 'warn');
-                  gradeBox.innerHTML =
-                    '<div class="labx-grade-head"><span>' +
-                    (isOk ? '✅ Mã nguồn hợp lệ và đang hiển thị tốt!' : (hasContent ? '⚠ Phát hiện lỗi đóng/mở thẻ:' : '⚠ Khung soạn thảo đang trống!')) +
-                    '</span><button type="button" class="labx-link" onclick="this.closest(\'.labx-grade\').classList.remove(\'show\')">✖ Đóng</button></div>' +
-                    (warnings.length ? '<ul class="labx-grade-list">' + warnings.join('') + '</ul>' : '');
-                  return;
-                }
-
-                var passed = 0;
-                var listHtml = '';
-                for (var c = 0; c < ex.checks.length; c++) {
-                  var ok = Boolean(ex.checks[c].fn(doc, raw));
-                  if (ok) passed++;
-                  listHtml += '<li>' + (ok ? '✅ ' : '❌ ') + ex.checks[c].label.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</li>';
-                }
-                var score = Math.round((passed / ex.checks.length) * 100) / 10;
-                var full = passed === ex.checks.length;
-                gradeBox.className = 'labx-grade show ' + (full ? 'ok' : 'warn');
-                gradeBox.innerHTML =
-                  '<div class="labx-grade-head"><span>' +
-                  (full ? '🎉 Xuất sắc!' : '📝 Cần bổ sung thêm:') +
-                  ' Đạt ' + passed + '/' + ex.checks.length + ' tiêu chí (' + score + '/10 điểm)</span>' +
-                  '<button type="button" class="labx-link" onclick="this.closest(\'.labx-grade\').classList.remove(\'show\')">✖ Đóng</button></div>' +
-                  '<ul class="labx-grade-list">' + listHtml + '</ul>';
-              }
-
-              function switchMob(target) {
-                for (var i = 0; i < mobBtns.length; i++) {
-                  mobBtns[i].classList.toggle('active', mobBtns[i].getAttribute('data-mob') === target);
-                }
-                if (target === 'code') {
-                  paneCode.classList.remove('mob-hide');
-                  panePreview.classList.add('mob-hide');
-                } else {
-                  paneCode.classList.add('mob-hide');
-                  panePreview.classList.remove('mob-hide');
-                  renderPreview();
+                resetBtn.classList.toggle('hidden', key === 'free');
+                updateEditorView();
+                showWaitingState();
+                if (window.innerWidth < 900) {
+                  switchMobPane('code');
                 }
               }
 
-              function setEditorFontSize(sz) {
-                fontSize = Math.max(12, Math.min(24, sz));
-                var lh = Math.round(fontSize * 1.6);
-                editor.style.fontSize = fontSize + 'px';
-                editor.style.lineHeight = lh + 'px';
-                gutter.style.fontSize = fontSize + 'px';
-                gutter.style.lineHeight = lh + 'px';
-              }
-
-              // Sự kiện nhập liệu & phím tắt
-              editor.addEventListener('scroll', function () {
-                gutter.scrollTop = editor.scrollTop;
-              });
-
-              editor.addEventListener('input', function () {
-                updateGutter();
-                if (autoRunChk.checked) {
-                  clearTimeout(autoTimer);
-                  autoTimer = setTimeout(renderPreview, 350);
-                }
-              });
-
-              editor.addEventListener('click', function () { updateCursor(); });
-              editor.addEventListener('keyup', function () { updateCursor(); });
+              // Sự kiện soạn thảo & đồng bộ cuộn tô màu
+              editor.addEventListener('scroll', syncScroll);
+              editor.addEventListener('input', updateEditorView);
 
               editor.addEventListener('keydown', function (e) {
                 if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
                   e.preventDefault();
-                  renderPreview();
+                  runCodeNow();
                   return;
                 }
                 if (e.key === 'Tab') {
@@ -2617,110 +3112,74 @@
                   var en = editor.selectionEnd;
                   editor.value = editor.value.substring(0, s) + '  ' + editor.value.substring(en);
                   editor.selectionStart = editor.selectionEnd = s + 2;
-                  updateGutter();
-                } else if (e.key === 'Enter') {
-                  var start = editor.selectionStart;
-                  var lineStart = editor.value.lastIndexOf('\n', start - 1) + 1;
-                  var match = editor.value.substring(lineStart, start).match(/^(\s+)/);
-                  if (match) {
-                    e.preventDefault();
-                    var ins = '\n' + match[1];
-                    editor.value = editor.value.substring(0, start) + ins + editor.value.substring(editor.selectionEnd);
-                    editor.selectionStart = editor.selectionEnd = start + ins.length;
-                    updateGutter();
-                  }
+                  updateEditorView();
                 }
               });
 
-              // Nút điều khiển
+              // Nút chèn nhanh chỉ chèn thẻ rỗng và đặt con trỏ vào giữa thẻ
+              var chips = document.querySelectorAll('.labm-chip');
+              for (var k = 0; k < chips.length; k++) {
+                chips[k].addEventListener('click', function () {
+                  var openPart = this.getAttribute('data-open') || '';
+                  var closePart = this.getAttribute('data-close') || '';
+                  var s = editor.selectionStart;
+                  var en = editor.selectionEnd;
+                  var selectedText = editor.value.substring(s, en);
+                  editor.value = editor.value.substring(0, s) + openPart + selectedText + closePart + editor.value.substring(en);
+                  var caretPos = s + openPart.length + selectedText.length;
+                  editor.focus();
+                  editor.selectionStart = editor.selectionEnd = caretPos;
+                  updateEditorView();
+                });
+              }
+
+              // Các nút điều khiển
               selectEl.addEventListener('change', function () { loadExercise(selectEl.value); });
-
-              document.getElementById('labxRunBtn').addEventListener('click', function () {
-                renderPreview();
-                if (window.innerWidth <= 880) switchMob('preview');
-              });
-
-              document.getElementById('labxGradeBtn').addEventListener('click', gradeExercise);
-
-              document.getElementById('labxClearBtn').addEventListener('click', function () {
-                editor.value = '';
-                gradeBox.className = 'labx-grade';
-                updateGutter();
-                renderPreview();
+              document.getElementById('labmRunBtn').addEventListener('click', runCodeNow);
+              document.getElementById('labmMobRunBtn').addEventListener('click', runCodeNow);
+              document.getElementById('labmBackCodeBtn').addEventListener('click', function () {
+                switchMobPane('code');
                 editor.focus();
               });
 
-              document.getElementById('labxResetBtn').addEventListener('click', function () {
+              document.getElementById('labmClearBtn').addEventListener('click', function () {
+                editor.value = '';
+                updateEditorView();
+                showWaitingState();
+                editor.focus();
+              });
+
+              resetBtn.addEventListener('click', function () {
                 loadExercise(currentKey);
               });
 
-              document.getElementById('labxFontUp').addEventListener('click', function () { setEditorFontSize(fontSize + 2); });
-              document.getElementById('labxFontDown').addEventListener('click', function () { setEditorFontSize(fontSize - 2); });
+              document.getElementById('labmFontUp').addEventListener('click', function () { setFontSize(fontSize + 2); });
+              document.getElementById('labmFontDown').addEventListener('click', function () { setFontSize(fontSize - 2); });
 
-              var themeBtn = document.getElementById('labxThemeBtn');
+              var themeBtn = document.getElementById('labmThemeBtn');
               themeBtn.addEventListener('click', function () {
                 var isLight = shell.classList.toggle('is-light');
-                themeBtn.textContent = isLight ? '🌙 Nền tối' : '☀️ Nền sáng';
+                themeBtn.textContent = isLight ? '🌙' : '☀️';
               });
 
-              document.getElementById('labxDownloadBtn').addEventListener('click', function () {
-                var blob = new Blob([editor.value], { type: 'text/html;charset=utf-8' });
-                var url = URL.createObjectURL(blob);
-                var a = document.createElement('a');
-                a.href = url;
-                a.download = 'thuchanh_html12.html';
-                a.click();
-                URL.revokeObjectURL(url);
-              });
-
-              document.getElementById('labxOpenTabBtn').addEventListener('click', function () {
-                var code = editor.value || '';
-                var blob = new Blob([code], { type: 'text/html;charset=utf-8' });
-                var url = URL.createObjectURL(blob);
-                window.open(url, '_blank');
-              });
-
-              var fullBtn = document.getElementById('labxFullBtn');
+              var fullBtn = document.getElementById('labmFullBtn');
               function toggleFull() {
                 var isFull = shell.classList.toggle('is-full');
-                fullBtn.textContent = isFull ? '✖ Thu nhỏ' : '⛶ Toàn màn hình';
+                fullBtn.textContent = isFull ? '✖' : '⛶';
               }
               fullBtn.addEventListener('click', toggleFull);
               document.addEventListener('keydown', function (e) {
                 if (e.key === 'Escape' && shell.classList.contains('is-full')) toggleFull();
               });
 
-              // Nút chèn nhanh thẻ
-              var chips = document.querySelectorAll('.labx-chip');
-              for (var k = 0; k < chips.length; k++) {
-                chips[k].addEventListener('click', function () {
-                  var snippet = this.getAttribute('data-tag').replace(/\\n/g, '\n');
-                  var s = editor.selectionStart;
-                  var en = editor.selectionEnd;
-                  editor.value = editor.value.substring(0, s) + snippet + editor.value.substring(en);
-                  editor.selectionStart = editor.selectionEnd = s + snippet.length;
-                  editor.focus();
-                  updateGutter();
-                  if (autoRunChk.checked) renderPreview();
-                });
-              }
-
-              // Chuyển tab mobile
+              // Nút chuyển tab trên điện thoại
               for (var m = 0; m < mobBtns.length; m++) {
                 mobBtns[m].addEventListener('click', function () {
-                  switchMob(this.getAttribute('data-mob'));
+                  switchMobPane(this.getAttribute('data-mpane'));
                 });
               }
 
-              // Khi bấm vào tab PHÒNG LAB CODE trên menu chính thì tự vẽ lại khung kết quả
-              var tabLab = document.getElementById('tab-lab');
-              if (tabLab) {
-                tabLab.addEventListener('change', function () {
-                  if (tabLab.checked) setTimeout(renderPreview, 50);
-                });
-              }
-
-              // Khởi tạo mặc định
+              // Khởi tạo mặc định: Thực hành tự do (khung trống)
               loadExercise('free');
             })();
           </script>
