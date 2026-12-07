@@ -7,13 +7,13 @@
   <meta name="theme-color" content="#2563eb">
   <title>Đề thi Tốt nghiệp THPT năm 2026 - Môn Tin học - Mã đề 0528 | ICT Spark</title>
   <meta name="robots" content="index, follow">
-  <meta name="description" content="Đề thi chính thức Kỳ thi Tốt nghiệp THPT năm 2026 môn Tin học (định hướng ICT) - Mã đề 0528 có chấm điểm tự động, giải thích chi tiết và AI phân tích.">
+  <meta name="description" content="Đề thi chính thức Kỳ thi Tốt nghiệp THPT năm 2026 môn Tin học (ICT & Khoa học máy tính) - Mã đề 0528 có chấm điểm tự động, giải thích chạy tay chi tiết và phân tích khoa học.">
   <link rel="canonical" href="https://ictspark.io.vn/dethi/tn-thpt-2026-ma-0528.html">
 
   <!-- Hiển thị đẹp khi gửi link qua Zalo, Facebook cho học sinh -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Đề thi Tốt nghiệp THPT năm 2026 - Môn Tin học - Mã đề 0528 | ICT Spark">
-  <meta property="og:description" content="Luyện tập Đề thi Tốt nghiệp THPT năm 2026 môn Tin học (ICT) - Mã đề 0528 có chấm điểm tự động, giải thích chi tiết và bảng xếp hạng.">
+  <meta property="og:description" content="Luyện tập Đề thi Tốt nghiệp THPT năm 2026 môn Tin học (Chọn định hướng ICT hoặc KHMT) - Mã đề 0528 có chấm điểm tự động, giải thích chi tiết và bảng xếp hạng.">
   <meta property="og:url" content="https://ictspark.io.vn/dethi/tn-thpt-2026-ma-0528.html">
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -70,7 +70,6 @@
       }
     }
 
-    /* Chống tự động phóng to trên Safari iOS khi bấm ô nhập liệu */
     input, select, textarea {
       font-size: 16px !important;
     }
@@ -116,14 +115,14 @@
       }
     }
 
-    input[type="radio"].de-radio:checked + .de-label {
-      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-      border-color: #0ea5e9;
-      box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.25);
+    input[type="radio"].track-radio:checked + .track-label {
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
     }
-    input[type="radio"].de-radio:checked + .de-label .de-icon {
-      background: linear-gradient(135deg, #0ea5e9, #3b82f6);
-      color: white;
+    input[type="radio"].track-radio:checked + .track-label .track-badge {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
     }
 
     input[type="radio"].single-radio:checked + .option-label {
@@ -202,10 +201,10 @@
       word-wrap: break-word;
     }
 
-    /* TẤT CẢ MÃ CSS / HTML: NỀN XANH NHẠT & CHỮ BLUE — GỌN GÀNG TRÊN ĐIỆN THOẠI */
+    /* TẤT CẢ MÃ HTML / CSS / PYTHON / C++: CẤU TRÚC RÕ RÀNG, THẺ MÀU ĐỎ, THUỘC TÍNH TÍM, GIÁ TRỊ XANH */
     .code-inline {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      background-color: #e0f2fe;
+      background-color: #f0f9ff;
       color: #1d4ed8;
       border: 1.5px solid #93c5fd;
       border-radius: 7px;
@@ -217,35 +216,44 @@
       -webkit-box-decoration-break: clone;
       overflow-wrap: anywhere;
       word-break: break-word;
-      line-height: 1.6;
+      line-height: 1.65;
     }
+    .code-inline .hl-tag { color: #dc2626; font-weight: 800; }
+    .code-inline .hl-attr { color: #7c3aed; font-weight: 700; }
+    .code-inline .hl-val { color: #059669; font-weight: 700; }
+    .code-inline .hl-punc { color: #0284c7; font-weight: 700; }
+    .code-inline .hl-prop { color: #1d4ed8; font-weight: 700; }
+    .code-inline .hl-cval { color: #b45309; font-weight: 700; }
+
     .code-block {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      background-color: #e0f2fe;
+      background-color: #f8fafc;
       color: #0f172a;
       border: 2px solid #93c5fd;
+      border-left: 5px solid #2563eb;
       border-radius: 14px;
       padding: 14px 16px;
       margin-top: 10px;
+      margin-bottom: 6px;
       font-size: 0.95rem;
       font-weight: 600;
-      line-height: 1.7;
+      line-height: 1.75;
       text-align: left;
       max-width: 100%;
       overflow-x: auto;
       touch-action: pan-x pan-y;
-      white-space: pre-wrap;
-      word-break: break-word;
-      box-shadow: inset 0 1px 3px rgba(29, 78, 216, 0.08);
+      white-space: pre;
+      box-shadow: inset 0 1px 3px rgba(29, 78, 216, 0.06);
     }
-    .code-block .hl-punc { color: #0369a1; font-weight: 700; }
-    .code-block .hl-tag { color: #be123c; font-weight: 800; }
-    .code-block .hl-attr { color: #6d28d9; font-weight: 700; }
-    .code-block .hl-val { color: #166534; font-weight: 700; }
+    .code-block .hl-punc { color: #0284c7; font-weight: 800; }
+    .code-block .hl-tag { color: #dc2626; font-weight: 800; }
+    .code-block .hl-attr { color: #7c3aed; font-weight: 700; }
+    .code-block .hl-val { color: #059669; font-weight: 700; }
     .code-block .hl-prop { color: #1d4ed8; font-weight: 700; }
     .code-block .hl-cval { color: #c2410c; font-weight: 700; }
-    .code-block .hl-imp { color: #b45309; background-color: #fef3c7; padding: 0 4px; border-radius: 4px; font-weight: 800; }
-    .code-block .hl-comment { color: #475569; font-style: italic; }
+    .code-block .hl-kw { color: #2563eb; font-weight: 800; }
+    .code-block .hl-num { color: #0d9488; font-weight: 800; }
+    .code-block .hl-comment { color: #64748b; font-style: italic; }
 
     .q-pill {
       transition: background-color 0.14s ease, border-color 0.14s ease;
@@ -254,7 +262,6 @@
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.45);
     }
 
-    /* Thanh trên ghim gọn, không chiếm chỗ nội dung */
     .sticky-quiz-header {
       position: sticky;
       top: 0;
@@ -274,21 +281,18 @@
   </style>
  </head>
 
-
-
-
  <body>
  <div id="app" class="p-0 sm:p-4 md:p-8 pb-12 sm:pb-10">
 
    <!-- TRANG ĐĂNG NHẬP -->
-   <div id="login-section" class="w-full max-w-md mx-auto flex flex-col justify-center flex-grow">
+   <div id="login-section" class="w-full max-w-lg mx-auto flex flex-col justify-center flex-grow">
     <div class="glass-card rounded-none sm:rounded-3xl p-5 sm:p-8 flex flex-col justify-center min-h-screen sm:min-h-0 border-t-8 border-blue-600 bg-white relative">
-     <div class="text-center mb-6">
-      <div class="flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-3.5 rounded-full border-4 border-yellow-400 bg-red-600 shadow-lg">
+     <div class="text-center mb-5">
+      <div class="flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-3 rounded-full border-4 border-yellow-400 bg-red-600 shadow-lg">
           <span class="text-white font-black text-3xl sm:text-4xl tracking-tighter">HS</span>
       </div>
       <h1 class="text-2xl sm:text-3xl font-black text-red-600 mb-1 leading-tight">ĐỀ THI TỐT NGHIỆP THPT NĂM 2026</h1>
-      <p class="text-sm sm:text-base font-extrabold text-blue-700">Môn: TIN HỌC (ICT) • Mã đề: 0528 • 50 phút</p>
+      <p class="text-sm sm:text-base font-extrabold text-blue-700">Môn: TIN HỌC • Mã đề: 0528 • Thời gian: 50 phút</p>
      </div>
 
      <form id="login-form" autocomplete="off" onsubmit="event.preventDefault(); window.startQuizAction();" class="space-y-4">
@@ -305,14 +309,30 @@
           </div>
       </div>
 
+      <!-- CHỌN 1 TRONG 2 ĐỊNH HƯỚNG PHẦN RIÊNG (B1: KHMT hoặc B2: ICT) -->
       <div class="pt-1 pb-1">
-        <label class="block text-sm font-bold text-red-600 mb-2">📚 Đề kiểm tra áp dụng:</label>
-        <div class="grid grid-cols-1 gap-3">
+        <label class="block text-sm font-bold text-red-600 mb-1.5">📚 Chọn định hướng Phần II (Thí sinh chỉ chọn 1 trong 2 phần):</label>
+        <p class="text-xs font-semibold text-slate-500 mb-2.5 leading-relaxed">Phần I (24 câu) và Phần II (Câu 1, Câu 2) là chung. Phần riêng chọn một nhánh:</p>
+        <div class="grid grid-cols-1 gap-2.5">
             <label class="cursor-pointer">
-                <input type="radio" name="chonDe" value="ma_0528_2026" class="hidden de-radio" checked>
-                <div class="de-label flex items-center p-3.5 sm:p-4 border-2 border-gray-200 rounded-2xl transition-all w-full bg-white shadow-sm">
-                    <div class="de-icon w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 text-white flex items-center justify-center font-black text-lg mr-3.5 shadow flex-shrink-0 text-sm sm:text-base">0528</div>
-                    <div class="de-text text-gray-800 font-extrabold text-base sm:text-xl tracking-wide leading-snug">ĐỀ CHÍNH THỨC THPT 2026 - MÃ ĐỀ 0528<br><span class="text-xs font-semibold text-gray-500">Phần I (24 câu) &amp; Phần II (Câu 1, 2, 5, 6 - ICT)</span></div>
+                <input type="radio" name="chonDinhHuong" value="ICT" class="hidden track-radio" checked>
+                <div class="track-label flex items-center p-3.5 border-2 border-gray-200 rounded-2xl transition-all w-full bg-white shadow-sm">
+                    <div class="track-badge w-12 h-12 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center font-black text-sm mr-3.5 shadow-sm flex-shrink-0">ICT</div>
+                    <div class="text-gray-800 font-extrabold text-sm sm:text-base leading-snug">
+                        B2. Định hướng Tin học ứng dụng (ICT)
+                        <div class="text-xs font-semibold text-gray-500 mt-0.5">Làm Câu 5 (Tạo trang web) &amp; Câu 6 (Cơ sở dữ liệu)</div>
+                    </div>
+                </div>
+            </label>
+
+            <label class="cursor-pointer">
+                <input type="radio" name="chonDinhHuong" value="CS" class="hidden track-radio">
+                <div class="track-label flex items-center p-3.5 border-2 border-gray-200 rounded-2xl transition-all w-full bg-white shadow-sm">
+                    <div class="track-badge w-12 h-12 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center font-black text-sm mr-3.5 shadow-sm flex-shrink-0">KHMT</div>
+                    <div class="text-gray-800 font-extrabold text-sm sm:text-base leading-snug">
+                        B1. Định hướng Khoa học máy tính (CS)
+                        <div class="text-xs font-semibold text-gray-500 mt-0.5">Làm Câu 3 (Học máy tim mạch) &amp; Câu 4 (Thuật toán mảng)</div>
+                    </div>
                 </div>
             </label>
         </div>
@@ -329,7 +349,7 @@
     </div>
    </div>
 
-   <!-- PHẦN LÀM BÀI THI (CÂU HỎI VÀ NÚT ĐIỀU HƯỚNG GẮN LIỀN THÀNH MỘT KHỐI, CUỘN TỰ NHIÊN 100%) -->
+   <!-- PHẦN LÀM BÀI THI -->
    <div id="quiz-section" class="w-full max-w-4xl mx-auto hidden">
     <div class="glass-card rounded-none sm:rounded-3xl border-t-4 sm:border-t-8 border-blue-600 bg-white">
 
@@ -370,12 +390,12 @@
       </div>
      </div>
 
-     <!-- NỘI DUNG CÂU HỎI + NÚT CÂU TRƯỚC / TIẾP THEO GẮN CHẶT NGAY BÊN DƯỚI -->
+     <!-- NỘI DUNG CÂU HỎI + NÚT CÂU TRƯỚC / TIẾP THEO -->
      <div class="p-4 sm:p-8 pb-8 sm:pb-8">
       <div id="question-container" class="w-full max-w-full"></div>
       <div id="network-error" class="hidden bg-red-100 text-red-700 p-4 rounded-xl mt-4 text-center font-bold text-sm border-2 border-red-300 shadow-sm"></div>
 
-      <!-- THANH ĐIỀU HƯỚNG GẮN LIỀN NGAY DƯỚI ĐÁP ÁN CUỐI -->
+      <!-- THANH ĐIỀU HƯỚNG -->
       <div id="nav-buttons" class="mt-6 pt-5 border-t-2 border-slate-100 flex gap-2.5 sm:gap-4">
         <button type="button" id="prev-btn" onclick="window.prevQuestion()" class="flex-1 py-3.5 sm:py-4 bg-slate-500 text-white font-extrabold text-base sm:text-xl rounded-2xl shadow hidden">⬅ Câu trước</button>
         <button type="button" id="next-btn" onclick="window.nextQuestion()" class="flex-1 py-3.5 sm:py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-extrabold text-base sm:text-xl rounded-2xl shadow">Tiếp theo ➔</button>
@@ -399,7 +419,7 @@
        </div>
    </div>
 
-   <!-- POPUP GIẢI THÍCH TỨC THÌ (GẮN CHẶT NÚT ĐÃ HIỂU & TIẾP TỤC VÀO CÙNG MỘT KHỐI LIỀN MẠCH) -->
+   <!-- POPUP GIẢI THÍCH TỨC THÌ -->
    <div id="feedback-modal" class="fixed inset-0 hidden overflow-y-auto overscroll-contain bg-black/65 p-3 sm:p-5 z-50" style="-webkit-overflow-scrolling: touch;">
        <div class="min-h-full flex items-center justify-center py-2">
            <div class="bg-blue-50 border-4 border-blue-400 rounded-3xl w-full max-w-3xl shadow-2xl transform translate-y-4 opacity-0 p-4 sm:p-7 modal-bottom-safe" id="feedback-modal-content">
@@ -412,7 +432,7 @@
        </div>
    </div>
 
-   <!-- TRANG KẾT QUẢ + AI PHÂN TÍCH -->
+   <!-- TRANG KẾT QUẢ + PHÂN TÍCH KHOA HỌC -->
    <div id="result-section" class="w-full max-w-4xl mx-auto hidden">
     <div class="glass-card rounded-none sm:rounded-3xl p-4 sm:p-8 border-t-8 border-green-500 bg-white relative" id="result-content"></div>
    </div>
@@ -433,7 +453,7 @@
     </div>
    </div>
 
-   <!-- TRANG BẢNG XẾP HẠNG (1 DÒNG CHUẨN NHƯ MÁY TÍNH, VUỐT NGANG MƯỢT TRÊN ĐIỆN THOẠI) -->
+   <!-- TRANG BẢNG XẾP HẠNG -->
    <div id="scores-section" class="w-full max-w-5xl mx-auto hidden">
     <div class="glass-card rounded-none sm:rounded-3xl p-4 sm:p-8 border-t-8 border-orange-500 bg-white w-full max-w-full relative">
 
@@ -471,9 +491,8 @@
  </div>
 
   <script>
-    // CẤU HÌNH KẾT NỐI CLOUDFLARE D1 QUA WORKER (BẢO MẬT, TỰ ĐỘNG TÁCH DỮ LIỆU THEO TỪNG FILE BÀI HỌC)
+    // CẤU HÌNH KẾT NỐI CLOUDFLARE D1 QUA WORKER
     const WORKER_D1_URL = "https://api-diem-thi.thithpttin12.workers.dev";
-    // LƯU CỐ ĐỊNH ĐÚNG TÊN ĐỀ, NĂM VÀ MÃ ĐỀ ĐỂ DỄ DÀNG TÌM KIẾM DỮ LIỆU TRÊN CLOUDFLARE D1
     const D1_QUIZ_KEY = "TN_THPT_2026_MaDe_0528";
     const LOCAL_STORAGE_KEY = "local_bxh_" + D1_QUIZ_KEY;
     const CACHE_STORAGE_KEY = "cached_bxh_" + D1_QUIZ_KEY;
@@ -484,561 +503,710 @@
     let isQuizStarted = false;
 
     /*================================================================================================
-      Ý CHÍNH KHOA HỌC THEO SGK TIN HỌC 12 (KẾT NỐI TRI THỨC) — PHỤC VỤ AI PHÂN TÍCH ÔN TẬP
+      TÔ MÀU CÚ PHÁP TỰ ĐỘNG CHO HTML / CSS / PYTHON / C++ (THẺ ĐỎ, THUỘC TÍNH TÍM, GIÁ TRỊ XANH)
+    =================================================================================================*/
+    function highlightSyntax(rootEl) {
+        if (!rootEl) return;
+        const blocks = rootEl.querySelectorAll('.code-block, .code-inline');
+        blocks.forEach(el => {
+            if (el.dataset.hlDone === '1') return;
+            const rawText = el.textContent;
+            let html = rawText
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+
+            const isHtmlLike = /&lt;\/?[a-zA-Z!]/.test(html);
+            const isCssOnly = !isHtmlLike && /\{[^}]*:[^}]*\}/.test(html) && !/\b(int|for|while|if|else|def|return)\b/.test(html);
+
+            if (isHtmlLike) {
+                html = html.replace(/(&lt;style&gt;)([\s\S]*?)(&lt;\/style&gt;)/gi, function(_, openT, cssBody, closeT) {
+                    const coloredOpen = '<span class="hl-punc">&lt;</span><span class="hl-tag">style</span><span class="hl-punc">&gt;</span>';
+                    const coloredClose = '<span class="hl-punc">&lt;/</span><span class="hl-tag">style</span><span class="hl-punc">&gt;</span>';
+                    const coloredCss = cssBody.replace(/([a-zA-Z\-]+)\s*:\s*([^;\}]+)(;?)/g, function(__, prop, val, semi) {
+                        return `<span class="hl-prop">${prop}</span>: <span class="hl-cval">${val}</span>${semi}`;
+                    });
+                    return coloredOpen + coloredCss + coloredClose;
+                });
+
+                html = html.replace(/&lt;(\/?)([a-zA-Z0-9\-]+)((?:[^&]|&(?!gt;))*?)(\/?)&gt;/g, function(_, slash, tagName, attrs, selfClose) {
+                    if (tagName.toLowerCase() === 'style' && !attrs.trim()) {
+                        return `<span class="hl-punc">&lt;${slash}</span><span class="hl-tag">${tagName}</span><span class="hl-punc">&gt;</span>`;
+                    }
+                    const coloredAttrs = attrs.replace(/([a-zA-Z\-:]+)(\s*=\s*)("[^"]*"|'[^']*')/g, function(__, aName, eq, aVal) {
+                        return `<span class="hl-attr">${aName}</span>${eq}<span class="hl-val">${aVal}</span>`;
+                    });
+                    return `<span class="hl-punc">&lt;${slash}</span><span class="hl-tag">${tagName}</span>${coloredAttrs}<span class="hl-punc">${selfClose}&gt;</span>`;
+                });
+            } else if (isCssOnly) {
+                html = html.replace(/([a-zA-Z\-]+)\s*:\s*([^;\}]+)(;?)/g, function(_, prop, val, semi) {
+                    return `<span class="hl-prop">${prop}</span>: <span class="hl-cval">${val}</span>${semi}`;
+                });
+            } else {
+                html = html.replace(/\b(def|return|for|in|range|while|if|else|and|or|not|print|int|void|cout)\b/g, '<span class="hl-kw">$1</span>');
+                html = html.replace(/\b(\d+)\b/g, '<span class="hl-num">$1</span>');
+            }
+
+            el.innerHTML = html;
+            el.dataset.hlDone = '1';
+        });
+    }
+
+    /*================================================================================================
+      Ý CHÍNH KHOA HỌC THEO SGK TIN HỌC 12 — PHỤC VỤ PHÂN TÍCH KHOA HỌC SAU KHI NỘP BÀI
     =================================================================================================*/
     const TOPIC_META = {
         "html_css": {
-                "name": "HTML, CSS & Thiết kế Website",
-                "focus": "Thẻ chèn ảnh (<img>), danh sách (<ol start>), tiêu đề (<title>), bảng (table border), bộ chọn CSS (.class, #id), biểu mẫu (<form>, radio) và phần mềm tạo trang web.",
-                "bullets": [
-                        "<b>Thẻ HTML cơ bản:</b> Chèn ảnh dùng <code class=\"code-inline\">&lt;img src=\"tenanh.jpg\" width=\"800\" height=\"300\"&gt;</code>; tiêu đề trang web khai báo bằng <code class=\"code-inline\">&lt;title&gt;</code>; danh sách <code class=\"code-inline\">&lt;ol start=\"5\"&gt;</code> đánh số nguyên bắt đầu từ 5.",
-                        "<b>CSS &amp; Bộ chọn:</b> <code class=\"code-inline\">#id</code> khớp thuộc tính <code class=\"code-inline\">id</code>, <code class=\"code-inline\">.class</code> khớp thuộc tính <code class=\"code-inline\">class</code>; <code class=\"code-inline\">table {border: 1px solid red;}</code> chỉ tạo viền ngoài cho bảng (không tự kế thừa sang các ô <code class=\"code-inline\">&lt;td&gt;</code>).",
-                        "<b>Biểu mẫu HTML:</b> <code class=\"code-inline\">&lt;input type=\"text\"&gt;</code> nhập 1 dòng; nhãn nút gửi quy định bởi thuộc tính <code class=\"code-inline\">value</code>; các nút <code class=\"code-inline\">type=\"radio\"</code> có cùng <code class=\"code-inline\">name</code> chỉ cho phép chọn 1 mục.",
-                        "<b>Phần mềm tạo trang web:</b> Chèn trực tiếp ảnh (.jpg, .png), hỗ trợ tạo biểu mẫu, cần xuất bản lại sau khi thêm nội dung mới và nên tối ưu độ phân giải ảnh để tải nhanh trên điện thoại."
-                ]
+            "name": "HTML, CSS & Thiết kế Website",
+            "focus": "Thẻ chèn ảnh (<code class=\"code-inline\">&lt;img&gt;</code>), danh sách (<code class=\"code-inline\">&lt;ol start&gt;</code>), tiêu đề (<code class=\"code-inline\">&lt;title&gt;</code>), bảng (<code class=\"code-inline\">table border</code>), bộ chọn CSS (<code class=\"code-inline\">.class</code>, <code class=\"code-inline\">#id</code>), biểu mẫu (<code class=\"code-inline\">&lt;form&gt;</code>, <code class=\"code-inline\">radio</code>) và phần mềm tạo trang web.",
+            "bullets": [
+                "<b>Thẻ HTML cơ bản:</b> Chèn ảnh dùng <code class=\"code-inline\">&lt;img src=\"tenanh.jpg\" width=\"800\" height=\"300\"&gt;</code>; tiêu đề trang web khai báo bằng <code class=\"code-inline\">&lt;title&gt;</code>; danh sách <code class=\"code-inline\">&lt;ol start=\"5\"&gt;</code> đánh số nguyên bắt đầu từ 5.",
+                "<b>CSS &amp; Bộ chọn:</b> <code class=\"code-inline\">#id</code> khớp thuộc tính <code class=\"code-inline\">id</code>, <code class=\"code-inline\">.class</code> khớp thuộc tính <code class=\"code-inline\">class</code>; <code class=\"code-inline\">table {border: 1px solid red;}</code> chỉ tạo viền ngoài cho bảng (không tự kế thừa sang các ô <code class=\"code-inline\">&lt;td&gt;</code>).",
+                "<b>Biểu mẫu HTML:</b> <code class=\"code-inline\">&lt;input type=\"text\"&gt;</code> nhập 1 dòng; nhãn nút gửi quy định bởi thuộc tính <code class=\"code-inline\">value</code>; các nút <code class=\"code-inline\">type=\"radio\"</code> có cùng <code class=\"code-inline\">name</code> chỉ cho phép chọn 1 mục.",
+                "<b>Phần mềm tạo trang web (Câu 5):</b> Chèn trực tiếp ảnh (.jpg, .png), hỗ trợ tạo biểu mẫu, cần xuất bản lại sau khi thêm nội dung mới và nên tối ưu độ phân giải ảnh để tải nhanh trên điện thoại."
+            ]
         },
         "network_ai": {
-                "name": "Mạng máy tính, Trí tuệ nhân tạo & Đạo đức số",
-                "focus": "Giao thức TCP/IP, HTTPS, DNS, Access Point, chia sẻ thư mục LAN, đơn vị bộ nhớ, lĩnh vực AI, AI tạo sinh và ứng xử an toàn trên không gian mạng.",
-                "bullets": [
-                        "<b>Mạng &amp; Giao thức:</b> Giao thức <code class=\"code-inline\">TCP</code> chia gói, đánh số thứ tự và đảm bảo truyền tin cậy (định tuyến là việc của <code class=\"code-inline\">IP</code>); <code class=\"code-inline\">HTTPS</code> là giao thức Web bảo mật; <b>Access Point</b> phát sóng Wi-Fi từ hạ tầng mạng có dây.",
-                        "<b>Chia sẻ mạng LAN &amp; Bộ nhớ:</b> Chia sẻ thư mục gồm: Mở ứng dụng quản lí tệp → Tìm và chọn thư mục → Chọn người dùng/nhóm → Thiết lập quyền đọc. Thứ tự tăng dần đơn vị bộ nhớ: <code class=\"code-inline\">MB &lt; GB &lt; TB</code>.",
-                        "<b>Trí tuệ nhân tạo (AI):</b> <code class=\"code-inline\">Gemini</code> là chatbot AI; <b>Xử lí ngôn ngữ tự nhiên (NLP)</b> giúp máy tính hiểu ngôn ngữ con người; AI tạo sinh tạo nội dung mới; AI thúc đẩy tự động hóa công việc lặp lại.",
-                        "<b>An toàn &amp; Nhân văn trên mạng:</b> Không chuyển tiền/nộp thuế theo yêu cầu cuộc gọi lạ chưa xác minh; tìm hiểu kĩ nguồn tin trước khi quyên góp từ thiện."
-                ]
+            "name": "Mạng máy tính, Trí tuệ nhân tạo & Đạo đức số",
+            "focus": "Giao thức TCP/IP, HTTPS, DNS, Access Point, chia sẻ thư mục LAN, đơn vị bộ nhớ, lĩnh vực Trí tuệ nhân tạo và ứng xử an toàn trên không gian mạng.",
+            "bullets": [
+                "<b>Mạng &amp; Giao thức:</b> Giao thức <code class=\"code-inline\">TCP</code> chia gói, đánh số thứ tự và đảm bảo truyền tin cậy (định tuyến là việc của <code class=\"code-inline\">IP</code>); <code class=\"code-inline\">HTTPS</code> là giao thức Web bảo mật; <b>Access Point</b> phát sóng Wi-Fi từ hạ tầng mạng có dây.",
+                "<b>Chia sẻ mạng LAN &amp; Bộ nhớ:</b> Chia sẻ thư mục gồm: Mở ứng dụng quản lí tệp → Tìm và chọn thư mục → Chọn người dùng/nhóm → Thiết lập quyền đọc. Thứ tự tăng dần đơn vị bộ nhớ: <code class=\"code-inline\">MB &lt; GB &lt; TB</code>.",
+                "<b>Trí tuệ nhân tạo (AI):</b> <code class=\"code-inline\">Gemini</code> là chatbot sử dụng Trí tuệ nhân tạo; <b>Xử lí ngôn ngữ tự nhiên (NLP)</b> giúp máy tính hiểu ngôn ngữ con người; công nghệ tạo sinh tạo nội dung mới; tự động hóa các công việc lặp lại.",
+                "<b>An toàn &amp; Nhân văn trên mạng:</b> Không chuyển tiền/nộp thuế theo yêu cầu cuộc gọi lạ chưa xác minh; tìm hiểu kĩ nguồn tin trước khi quyên góp từ thiện."
+            ]
         },
         "db_career": {
-                "name": "Cơ sở dữ liệu (ICT) & Hướng nghiệp CNTT",
-                "focus": "Phân biệt cập nhật và khai thác CSDL, khóa chính/khóa ngoài, liên kết bảng trong truy vấn và các nhóm nghề CNTT.",
-                "bullets": [
-                        "<b>Cập nhật vs Khai thác CSDL:</b> <b>Cập nhật</b> gồm thêm mới, chỉnh sửa, xóa bỏ bản ghi; <b>Khai thác</b> gồm tìm kiếm, lọc, thống kê, tính trung bình.",
-                        "<b>Thiết kế &amp; Truy vấn CSDL:</b> Nhập dữ liệu bảng cha (<code class=\"code-inline\">HANH_KHACH</code>, <code class=\"code-inline\">XE</code>) trước bảng con (<code class=\"code-inline\">VE_XE</code>); trường kiểu chuỗi như biển số xe không thể đặt tự động tăng; khi truy vấn phải liên kết đúng cặp bảng có chung khóa (<code class=\"code-inline\">VE_XE</code> và <code class=\"code-inline\">XE</code> qua <code class=\"code-inline\">maXe</code>).",
-                        "<b>Nhóm nghề CNTT:</b> Quản trị CSDL thực hiện phân quyền truy cập dữ liệu; Lập trình viên cần thiết kế và cài đặt thuật toán; <i>Sửa chữa và bảo trì máy tính</i> thuộc nhóm nghề dịch vụ với công việc chính là lắp đặt, sửa chữa phần cứng máy tính."
-                ]
+            "name": "Cơ sở dữ liệu (ICT) & Hướng nghiệp CNTT",
+            "focus": "Phân biệt cập nhật và khai thác CSDL, khóa chính/khóa ngoài, liên kết bảng trong truy vấn và các nhóm nghề CNTT.",
+            "bullets": [
+                "<b>Cập nhật vs Khai thác CSDL:</b> <b>Cập nhật</b> gồm thêm mới, chỉnh sửa, xóa bỏ bản ghi; <b>Khai thác</b> gồm tìm kiếm, lọc, thống kê, tính trung bình.",
+                "<b>Thiết kế &amp; Truy vấn CSDL (Câu 6):</b> Nhập dữ liệu bảng cha (<code class=\"code-inline\">HANH_KHACH</code>, <code class=\"code-inline\">XE</code>) trước bảng con (<code class=\"code-inline\">VE_XE</code>); trường kiểu chuỗi như biển số xe không thể đặt tự động tăng; khi truy vấn phải liên kết đúng cặp bảng có chung khóa (<code class=\"code-inline\">VE_XE</code> và <code class=\"code-inline\">XE</code> qua <code class=\"code-inline\">maXe</code>).",
+                "<b>Nhóm nghề CNTT:</b> Quản trị CSDL thực hiện phân quyền truy cập dữ liệu; Lập trình viên cần thiết kế và cài đặt thuật toán; <i>Sửa chữa và bảo trì máy tính</i> thuộc nhóm nghề dịch vụ với công việc chính là lắp đặt, sửa chữa phần cứng máy tính."
+            ]
+        },
+        "cs_ml": {
+            "name": "Khoa học máy tính: Học máy & Thuật toán mảng",
+            "focus": "Quy trình huấn luyện – đánh giá mô hình Học máy có giám sát chẩn đoán bệnh tim (Câu 3) và thuật toán phân hoạch phần tử chẵn/lẻ trong mảng (Câu 4).",
+            "bullets": [
+                "<b>Học máy có giám sát (Câu 3):</b> Dữ liệu 20 000 hồ sơ bệnh án đã có sẵn kết luận chẩn đoán của bác sĩ (đây chính là <b>nhãn dữ liệu</b>) nên dùng <b>học máy có giám sát</b>.",
+                "<b>Phân chia tập dữ liệu &amp; Phạm vi dự đoán:</b> Phải tách riêng <b>tập huấn luyện (train)</b> và <b>tập kiểm thử/đánh giá (test)</b> độc lập; mô hình nhị phân (có/không bệnh tim) không tự phân loại chi tiết từng loại bệnh tim nếu chưa được huấn luyện nhãn đa lớp tương ứng.",
+                "<b>Thuật toán hàm F(A, n) (Câu 4):</b> Hàm có <b>2 tham số</b> (<code class=\"code-inline\">A</code> và <code class=\"code-inline\">n</code>), dùng kỹ thuật hai con trỏ (<code class=\"code-inline\">i</code> duyệt mảng, <code class=\"code-inline\">j</code> đánh dấu biên chẵn/lẻ) để đưa toàn bộ số chẵn về đầu mảng và số lẻ về cuối mảng, sau đó trả về <code class=\"code-inline\">A[0] + A[n-1]</code>."
+            ]
         },
         "prog": {
-                "name": "Lập trình cơ bản (Python / C++)",
-                "focus": "Truy vết vòng lặp while với điều kiện logic or (||), vòng lặp for với phép chia nguyên và vòng lặp for lồng nhau.",
-                "bullets": [
-                        "<b>Điều kiện dừng vòng lặp <code class=\"code-inline\">while</code>:</b> <code class=\"code-inline\">while (n % a != 0 or n % b != 0)</code> chỉ dừng khi <code class=\"code-inline\">n</code> chia hết cho <b>cả <code class=\"code-inline\">a</code> và <code class=\"code-inline\">b</code></b> (bội chung nhỏ nhất).",
-                        "<b>Vòng lặp <code class=\"code-inline\">for</code> và phép chia nguyên:</b> Theo dõi chặt biến <code class=\"code-inline\">x</code> theo từng giá trị <code class=\"code-inline\">i</code> trong <code class=\"code-inline\">range(a, b)</code> (chạy từ <code class=\"code-inline\">a</code> đến <code class=\"code-inline\">b - 1</code>).",
-                        "<b>Vòng lặp lồng nhau:</b> Chú ý vị trí khởi tạo <code class=\"code-inline\">k = 1</code> đặt bên trong vòng <code class=\"code-inline\">for i</code> và lệnh đổi dấu <code class=\"code-inline\">k = -1 * k</code> đặt bên trong vòng <code class=\"code-inline\">for j</code>."
-                ]
+            "name": "Lập trình cơ bản (Python / C++)",
+            "focus": "Truy vết vòng lặp for với phép chia nguyên, vòng lặp for lồng nhau đổi dấu và vòng lặp while với điều kiện logic or (||).",
+            "bullets": [
+                "<b>Vòng lặp <code class=\"code-inline\">for</code> và phép chia nguyên (Câu 1):</b> Theo dõi chặt biến <code class=\"code-inline\">x</code> theo từng giá trị <code class=\"code-inline\">i</code> trong <code class=\"code-inline\">range(a, b)</code> (chạy từ <code class=\"code-inline\">a</code> đến <code class=\"code-inline\">b - 1</code>).",
+                "<b>Vòng lặp lồng nhau (Câu 17):</b> Chú ý vị trí khởi tạo <code class=\"code-inline\">k = 1</code> đặt bên trong vòng <code class=\"code-inline\">for i</code> và lệnh đổi dấu <code class=\"code-inline\">k = -1 * k</code> đặt bên trong vòng <code class=\"code-inline\">for j</code>.",
+                "<b>Điều kiện dừng vòng lặp <code class=\"code-inline\">while</code> (Câu 20):</b> <code class=\"code-inline\">while (n % a != 0 or n % b != 0)</code> chỉ dừng khi <code class=\"code-inline\">n</code> chia hết cho <b>cả <code class=\"code-inline\">a</code> và <code class=\"code-inline\">b</code></b> (bội chung nhỏ nhất)."
+            ]
         }
-};
+    };
 
     /*================================================================================================
-      NGÂN HÀNG CÂU HỎI: TIN HỌC 12 - ĐỀ TN THPT 2026 - MÃ 0528: ĐỊNH DẠNG VĂN BẢN BẰNG CSS
-      (ĐÁP ÁN PHÂN BỐ NGẪU NHIÊN ĐỀU 6A - 6B - 6C - 6D, KHÔNG TRỘN ĐỀ)
+      NGÂN HÀNG CÂU HỎI ĐỀ TN THPT 2026 - MÃ ĐỀ 0528 (ĐẦY ĐỦ PHẦN CHUNG + CẢ 2 PHẦN RIÊNG CS & ICT)
     =================================================================================================*/
-    const ma_0528_2026_data = [
+    const SHARED_PART1_DATA = [
         {
-                "id": "0528_1",
-                "num": 1,
-                "type": "single",
-                "topic": "prog",
-                "question": "Câu 1. Lựa chọn ngôn ngữ lập trình Python hoặc C++ để tìm hiểu đoạn chương trình sau:<div class=\"grid grid-cols-1 md:grid-cols-2 gap-3 mt-3\"><div><div class=\"text-xs font-black uppercase text-blue-700 mb-1\">🐍 Python</div><pre class=\"code-block !mt-0 text-sm sm:text-base\">x, a, b = 1, 2, 6\nfor i in range(a, b):\n    if (x &lt; i): x = x * i\n    else: x = x // i\nprint(x)</pre></div><div><div class=\"text-xs font-black uppercase text-indigo-700 mb-1\">💻 C++</div><pre class=\"code-block !mt-0 text-sm sm:text-base\">int x = 1, a = 2, b = 6;\nfor (int i = a; i &lt; b; i++) {\n    if (x &lt; i) x = x * i;\n    else x = x / i;\n}\ncout &lt;&lt; x;</pre></div></div><div class=\"mt-3\">Sau khi thực hiện đoạn chương trình trên, giá trị nào sau đây được hiển thị trên màn hình?</div>",
-                "options": [
-                        "2.",
-                        "5.",
-                        "6.",
-                        "1."
-                ],
-                "correct": 1,
-                "explanation": "Truy vết với <code class=\"code-inline\">x = 1</code> và <code class=\"code-inline\">i</code> chạy lần lượt từ 2 đến 5:<br>• <code class=\"code-inline\">i = 2</code>: <code class=\"code-inline\">1 &lt; 2</code> đúng → <code class=\"code-inline\">x = 1 * 2 = 2</code>.<br>• <code class=\"code-inline\">i = 3</code>: <code class=\"code-inline\">2 &lt; 3</code> đúng → <code class=\"code-inline\">x = 2 * 3 = 6</code>.<br>• <code class=\"code-inline\">i = 4</code>: <code class=\"code-inline\">6 &lt; 4</code> sai → <code class=\"code-inline\">x = 6 // 4 = 1</code>.<br>• <code class=\"code-inline\">i = 5</code>: <code class=\"code-inline\">1 &lt; 5</code> đúng → <code class=\"code-inline\">x = 1 * 5 = 5</code>.<br>Giá trị hiển thị trên màn hình là <b>5</b>."
+            "id": "0528_1",
+            "num": 1,
+            "type": "single",
+            "topic": "prog",
+            "question": "Câu 1. Lựa chọn ngôn ngữ lập trình Python hoặc C++ để tìm hiểu đoạn chương trình sau:<div class=\"grid grid-cols-1 md:grid-cols-2 gap-3 mt-3\"><div><div class=\"text-xs font-black uppercase text-blue-700 mb-1\">🐍 Python</div><pre class=\"code-block !mt-0 text-sm sm:text-base\">x, a, b = 1, 2, 6\nfor i in range(a, b):\n    if (x &lt; i): x = x * i\n    else: x = x // i\nprint(x)</pre></div><div><div class=\"text-xs font-black uppercase text-indigo-700 mb-1\">💻 C++</div><pre class=\"code-block !mt-0 text-sm sm:text-base\">int x = 1, a = 2, b = 6;\nfor (int i = a; i &lt; b; i++) {\n    if (x &lt; i) x = x * i;\n    else x = x / i;\n}\ncout &lt;&lt; x;</pre></div></div><div class=\"mt-3\">Sau khi thực hiện đoạn chương trình trên, giá trị nào sau đây được hiển thị trên màn hình?</div>",
+            "options": [
+                "2.",
+                "5.",
+                "6.",
+                "1."
+            ],
+            "correct": 1,
+            "explanation": "<div class=\"space-y-2\"><div><b>Chạy tay từng bước (truy vết vòng lặp <code class=\"code-inline\">for</code>):</b></div><div>• <b>Khởi tạo ban đầu:</b> <code class=\"code-inline\">x = 1</code>, <code class=\"code-inline\">a = 2</code>, <code class=\"code-inline\">b = 6</code>. Hàm <code class=\"code-inline\">range(2, 6)</code> cho biến <code class=\"code-inline\">i</code> nhận lần lượt các giá trị <code class=\"code-inline\">2, 3, 4, 5</code>.</div><div>• <b>Bước 1 (Lần lặp 1 — <code class=\"code-inline\">i = 2</code>):</b><br>&nbsp;&nbsp;- Kiểm tra <code class=\"code-inline\">x &lt; i</code>: <code class=\"code-inline\">1 &lt; 2</code> (Đúng) → thực hiện <code class=\"code-inline\">x = x * i = 1 * 2 = 2</code>.</div><div>• <b>Bước 2 (Lần lặp 2 — <code class=\"code-inline\">i = 3</code>):</b><br>&nbsp;&nbsp;- Kiểm tra <code class=\"code-inline\">x &lt; i</code>: <code class=\"code-inline\">2 &lt; 3</code> (Đúng) → thực hiện <code class=\"code-inline\">x = x * i = 2 * 3 = 6</code>.</div><div>• <b>Bước 3 (Lần lặp 3 — <code class=\"code-inline\">i = 4</code>):</b><br>&nbsp;&nbsp;- Kiểm tra <code class=\"code-inline\">x &lt; i</code>: <code class=\"code-inline\">6 &lt; 4</code> (Sai) → vào nhánh <code class=\"code-inline\">else</code>, thực hiện chia lấy phần nguyên: <code class=\"code-inline\">x = 6 // 4 = 1</code>.</div><div>• <b>Bước 4 (Lần lặp 4 — <code class=\"code-inline\">i = 5</code>):</b><br>&nbsp;&nbsp;- Kiểm tra <code class=\"code-inline\">x &lt; i</code>: <code class=\"code-inline\">1 &lt; 5</code> (Đúng) → thực hiện <code class=\"code-inline\">x = x * i = 1 * 5 = 5</code>.</div><div>• <b>Bước 5 (Kết thúc):</b> Hết giá trị trong <code class=\"code-inline\">range(2, 6)</code>, in ra <code class=\"code-inline\">x = 5</code>.</div><div>👉 <b>Kết luận:</b> Giá trị hiển thị trên màn hình là <b>5</b>.</div></div>"
         },
         {
-                "id": "0528_2",
-                "num": 2,
-                "type": "single",
-                "topic": "network_ai",
-                "question": "Câu 2. Nhận định nào sau đây đúng khi nói về tác động của Trí tuệ nhân tạo (AI) đối với thị trường lao động?",
-                "options": [
-                        "AI thúc đẩy tự động hóa các công việc có tính lặp lại.",
-                        "AI quyết định độ tuổi lao động của con người.",
-                        "Lao động phổ thông bị AI thay thế hoàn toàn.",
-                        "Các công việc đòi hỏi sự thấu hiểu cảm xúc bị AI thay thế."
-                ],
-                "correct": 0,
-                "explanation": "Một tác động nổi bật của AI đối với thị trường lao động là <b>thúc đẩy tự động hóa các công việc có tính lặp lại</b>, đồng thời tạo ra nhiều nghề nghiệp mới gắn với công nghệ."
+            "id": "0528_2",
+            "num": 2,
+            "type": "single",
+            "topic": "network_ai",
+            "question": "Câu 2. Nhận định nào sau đây đúng khi nói về tác động của Trí tuệ nhân tạo (AI) đối với thị trường lao động?",
+            "options": [
+                "AI thúc đẩy tự động hóa các công việc có tính lặp lại.",
+                "AI quyết định độ tuổi lao động của con người.",
+                "Lao động phổ thông bị AI thay thế hoàn toàn.",
+                "Các công việc đòi hỏi sự thấu hiểu cảm xúc bị AI thay thế."
+            ],
+            "correct": 0,
+            "explanation": "Một tác động nổi bật của AI đối với thị trường lao động là <b>thúc đẩy tự động hóa các công việc có tính lặp lại</b>, đồng thời tạo ra nhiều nghề nghiệp mới gắn với công nghệ."
         },
         {
-                "id": "0528_3",
-                "num": 3,
-                "type": "single",
-                "topic": "network_ai",
-                "question": "Câu 3. Việc chia sẻ một thư mục trên máy tính với quyền đọc cho một hoặc một nhóm người dùng trên các máy tính khác trong cùng mạng LAN có các thao tác sau:<br>(1) Thiết lập quyền đọc cho người dùng.<br>(2) Tìm và chọn thư mục cần chia sẻ trên máy tính.<br>(3) Mở ứng dụng quản lí tệp.<br>(4) Chọn tên một hoặc nhóm người dùng cần được chia sẻ.<br>Phương án nào sau đây nêu đúng thứ tự thực hiện các thao tác trên?",
-                "options": [
-                        "(1), (4), (2), (3).",
-                        "(3), (2), (4), (1).",
-                        "(3), (1), (2), (4).",
-                        "(1), (2), (3), (4)."
-                ],
-                "correct": 1,
-                "explanation": "Thứ tự chuẩn khi chia sẻ thư mục trong mạng LAN là: <b>(3)</b> Mở ứng dụng quản lí tệp → <b>(2)</b> Tìm và chọn thư mục cần chia sẻ → <b>(4)</b> Chọn tên một hoặc nhóm người dùng được chia sẻ → <b>(1)</b> Thiết lập quyền đọc cho người dùng."
+            "id": "0528_3",
+            "num": 3,
+            "type": "single",
+            "topic": "network_ai",
+            "question": "Câu 3. Việc chia sẻ một thư mục trên máy tính với quyền đọc cho một hoặc một nhóm người dùng trên các máy tính khác trong cùng mạng LAN có các thao tác sau:<div class=\"mt-2 space-y-1.5 pl-2 border-l-4 border-blue-200\"><div>(1) Thiết lập quyền đọc cho người dùng.</div><div>(2) Tìm và chọn thư mục cần chia sẻ trên máy tính.</div><div>(3) Mở ứng dụng quản lí tệp.</div><div>(4) Chọn tên một hoặc nhóm người dùng cần được chia sẻ.</div></div><div class=\"mt-2.5\">Phương án nào sau đây nêu đúng thứ tự thực hiện các thao tác trên?</div>",
+            "options": [
+                "(1), (4), (2), (3).",
+                "(3), (2), (4), (1).",
+                "(3), (1), (2), (4).",
+                "(1), (2), (3), (4)."
+            ],
+            "correct": 1,
+            "explanation": "Thứ tự chuẩn khi chia sẻ thư mục trong mạng LAN:<br>• <b>(3)</b> Mở ứng dụng quản lí tệp.<br>• <b>(2)</b> Tìm và chọn thư mục cần chia sẻ trên máy tính.<br>• <b>(4)</b> Chọn tên một hoặc nhóm người dùng cần được chia sẻ.<br>• <b>(1)</b> Thiết lập quyền đọc cho người dùng."
         },
         {
-                "id": "0528_4",
-                "num": 4,
-                "type": "single",
-                "topic": "html_css",
-                "question": "Câu 4. Tiêu đề của một trang web được khai báo bởi phần tử HTML nào sau đây?",
-                "options": [
-                        "<code class=\"code-inline\">h1</code>",
-                        "<code class=\"code-inline\">head</code>",
-                        "<code class=\"code-inline\">th</code>",
-                        "<code class=\"code-inline\">title</code>"
-                ],
-                "correct": 3,
-                "explanation": "Phần tử <code class=\"code-inline\">&lt;title&gt;</code> (đặt trong <code class=\"code-inline\">&lt;head&gt;</code>) dùng để khai báo tiêu đề của trang web hiển thị trên thanh tiêu đề/tab trình duyệt."
+            "id": "0528_4",
+            "num": 4,
+            "type": "single",
+            "topic": "html_css",
+            "question": "Câu 4. Tiêu đề của một trang web được khai báo bởi phần tử HTML nào sau đây?",
+            "options": [
+                "<code class=\"code-inline\">h1</code>",
+                "<code class=\"code-inline\">head</code>",
+                "<code class=\"code-inline\">th</code>",
+                "<code class=\"code-inline\">title</code>"
+            ],
+            "correct": 3,
+            "explanation": "Phần tử <code class=\"code-inline\">&lt;title&gt;</code> (đặt trong <code class=\"code-inline\">&lt;head&gt;</code>) dùng để khai báo tiêu đề của trang web hiển thị trên thanh tiêu đề/tab trình duyệt."
         },
         {
-                "id": "0528_5",
-                "num": 5,
-                "type": "single",
-                "topic": "db_career",
-                "question": "Câu 5. Bảng dữ liệu lưu trữ thông tin nhập hàng của một cửa hàng có các cột sau: <i>Mã hóa đơn, Mã hàng, Ngày nhập, Số lượng, Giá nhập</i>. Cần cập nhật dữ liệu cho bảng này trong trường hợp nào sau đây?",
-                "options": [
-                        "Thống kê số lượng mã hàng được nhập trước ngày 20/11/2025.",
-                        "Bổ sung các mặt hàng được nhập vào ngày 20/11/2025.",
-                        "Tìm các mã hàng có giá nhập bằng một giá trị cho trước.",
-                        "Tính và đưa ra giá nhập trung bình của các mặt hàng."
-                ],
-                "correct": 1,
-                "explanation": "<b>Cập nhật dữ liệu</b> bao gồm các thao tác thêm mới (bổ sung), chỉnh sửa và xóa bản ghi. Do đó <b>bổ sung các mặt hàng được nhập vào ngày 20/11/2025</b> là thao tác cập nhật dữ liệu (A, C, D là khai thác dữ liệu)."
+            "id": "0528_5",
+            "num": 5,
+            "type": "single",
+            "topic": "db_career",
+            "question": "Câu 5. Bảng dữ liệu lưu trữ thông tin nhập hàng của một cửa hàng có các cột sau:<div class=\"my-2 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-indigo-800\">Mã hóa đơn, Mã hàng, Ngày nhập, Số lượng, Giá nhập</div>Cần cập nhật dữ liệu cho bảng này trong trường hợp nào sau đây?",
+            "options": [
+                "Thống kê số lượng mã hàng được nhập trước ngày 20/11/2025.",
+                "Bổ sung các mặt hàng được nhập vào ngày 20/11/2025.",
+                "Tìm các mã hàng có giá nhập bằng một giá trị cho trước.",
+                "Tính và đưa ra giá nhập trung bình của các mặt hàng."
+            ],
+            "correct": 1,
+            "explanation": "• <b>Cập nhật dữ liệu</b> bao gồm các thao tác thêm mới (bổ sung), chỉnh sửa và xóa bản ghi.<br>• Do đó <b>bổ sung các mặt hàng được nhập vào ngày 20/11/2025</b> là thao tác cập nhật dữ liệu (các phương án A, C, D là khai thác dữ liệu)."
         },
         {
-                "id": "0528_6",
-                "num": 6,
-                "type": "single",
-                "topic": "db_career",
-                "question": "Câu 6. Phương án nào sau đây chỉ ra một thao tác khai thác cơ sở dữ liệu?",
-                "options": [
-                        "Chỉnh sửa.",
-                        "Thêm mới.",
-                        "Tìm kiếm.",
-                        "Xóa bỏ."
-                ],
-                "correct": 2,
-                "explanation": "<b>Tìm kiếm</b> (truy vấn, sắp xếp, kết xuất báo cáo) là thao tác <b>khai thác cơ sở dữ liệu</b>; còn chỉnh sửa, thêm mới, xóa bỏ là thao tác cập nhật dữ liệu."
+            "id": "0528_6",
+            "num": 6,
+            "type": "single",
+            "topic": "db_career",
+            "question": "Câu 6. Phương án nào sau đây chỉ ra một thao tác khai thác cơ sở dữ liệu?",
+            "options": [
+                "Chỉnh sửa.",
+                "Thêm mới.",
+                "Tìm kiếm.",
+                "Xóa bỏ."
+            ],
+            "correct": 2,
+            "explanation": "<b>Tìm kiếm</b> (truy vấn, sắp xếp, kết xuất báo cáo) là thao tác <b>khai thác cơ sở dữ liệu</b>; còn chỉnh sửa, thêm mới, xóa bỏ là thao tác cập nhật dữ liệu."
         },
         {
-                "id": "0528_7",
-                "num": 7,
-                "type": "single",
-                "topic": "html_css",
-                "question": "Câu 7. Phương án nào sau đây nêu đúng đoạn mã HTML dùng để chèn ảnh từ tệp <i>anhtotnghiep.jpg</i> với chiều rộng và chiều cao tương ứng là 800 và 300 pixel vào một trang web, biết rằng tệp ảnh nằm trong cùng thư mục với tệp HTML?",
-                "options": [
-                        "<code class=\"code-inline\">&lt;img href=\"anhtotnghiep\" width=\"800\" height=\"300\"&gt;</code>",
-                        "<code class=\"code-inline\">&lt;img src=\"anhtotnghiep\" width=\"800px\" height=\"300px\"&gt;</code>",
-                        "<code class=\"code-inline\">&lt;img href=\"anhtotnghiep.jpg\" width=\"800px\" height=\"300px\"&gt;</code>",
-                        "<code class=\"code-inline\">&lt;img src=\"anhtotnghiep.jpg\" width=\"800\" height=\"300\"&gt;</code>"
-                ],
-                "correct": 3,
-                "explanation": "Thẻ <code class=\"code-inline\">&lt;img&gt;</code> sử dụng thuộc tính <code class=\"code-inline\">src</code> kèm đầy đủ tên tệp và phần mở rộng (<code class=\"code-inline\">anhtotnghiep.jpg</code>), cùng thuộc tính <code class=\"code-inline\">width=\"800\" height=\"300\"</code> (đơn vị mặc định là pixel, không ghi thêm <code class=\"code-inline\">px</code>)."
+            "id": "0528_7",
+            "num": 7,
+            "type": "single",
+            "topic": "html_css",
+            "question": "Câu 7. Phương án nào sau đây nêu đúng đoạn mã HTML dùng để chèn ảnh từ tệp <i>anhtotnghiep.jpg</i> với chiều rộng và chiều cao tương ứng là 800 và 300 pixel vào một trang web, biết rằng tệp ảnh nằm trong cùng thư mục với tệp HTML?",
+            "options": [
+                "<code class=\"code-inline\">&lt;img href=\"anhtotnghiep\" width=\"800\" height=\"300\"&gt;</code>",
+                "<code class=\"code-inline\">&lt;img src=\"anhtotnghiep\" width=\"800px\" height=\"300px\"&gt;</code>",
+                "<code class=\"code-inline\">&lt;img href=\"anhtotnghiep.jpg\" width=\"800px\" height=\"300px\"&gt;</code>",
+                "<code class=\"code-inline\">&lt;img src=\"anhtotnghiep.jpg\" width=\"800\" height=\"300\"&gt;</code>"
+            ],
+            "correct": 3,
+            "explanation": "• Thẻ <code class=\"code-inline\">&lt;img&gt;</code> sử dụng thuộc tính <code class=\"code-inline\">src</code> (không dùng <code class=\"code-inline\">href</code>) kèm đầy đủ tên tệp và phần mở rộng (<code class=\"code-inline\">anhtotnghiep.jpg</code>).<br>• Thuộc tính kích thước viết là <code class=\"code-inline\">width=\"800\" height=\"300\"</code> (đơn vị mặc định là pixel, không ghi thêm <code class=\"code-inline\">px</code>)."
         },
         {
-                "id": "0528_8",
-                "num": 8,
-                "type": "single",
-                "topic": "network_ai",
-                "question": "Câu 8. Chị B nhận được cuộc điện thoại từ một người tự xưng là nhân viên hải quan. Người này thông báo có một món quà giá trị cao được gửi cho chị từ nước ngoài, đồng thời yêu cầu chị nộp thuế bằng cách chuyển ngay cho hải quan theo số tài khoản được cung cấp để nhận món quà đó. Để ứng xử an toàn trong tình huống này, chị B <b>không</b> nên thực hiện hành động nào sau đây?",
-                "options": [
-                        "Thanh toán thuế theo yêu cầu mà không xác minh thông tin.",
-                        "Chia sẻ thông tin về cuộc gọi và xin tư vấn từ người thân.",
-                        "Liên lạc trực tiếp với cơ quan hải quan để xác minh thông tin.",
-                        "Chất vấn người gọi một cách thận trọng về món quà tặng."
-                ],
-                "correct": 0,
-                "explanation": "Đây là kịch bản lừa đảo mạo danh cơ quan chức năng phổ biến. Để an toàn, chị B tuyệt đối <b>không nên thanh toán thuế theo yêu cầu mà không xác minh thông tin</b>."
+            "id": "0528_8",
+            "num": 8,
+            "type": "single",
+            "topic": "network_ai",
+            "question": "Câu 8. Chị B nhận được cuộc điện thoại từ một người tự xưng là nhân viên hải quan. Người này thông báo có một món quà giá trị cao được gửi cho chị từ nước ngoài, đồng thời yêu cầu chị nộp thuế bằng cách chuyển ngay cho hải quan theo số tài khoản được cung cấp để nhận món quà đó. Để ứng xử an toàn trong tình huống này, chị B <b>không</b> nên thực hiện hành động nào sau đây?",
+            "options": [
+                "Thanh toán thuế theo yêu cầu mà không xác minh thông tin.",
+                "Chia sẻ thông tin về cuộc gọi và xin tư vấn từ người thân.",
+                "Liên lạc trực tiếp với cơ quan hải quan để xác minh thông tin.",
+                "Chất vấn người gọi một cách thận trọng về món quà tặng."
+            ],
+            "correct": 0,
+            "explanation": "Đây là kịch bản lừa đảo mạo danh cơ quan chức năng phổ biến. Để an toàn, chị B tuyệt đối <b>không nên thanh toán thuế theo yêu cầu mà không xác minh thông tin</b>."
         },
         {
-                "id": "0528_9",
-                "num": 9,
-                "type": "single",
-                "topic": "html_css",
-                "question": "Câu 9. Cho các bộ chọn CSS sau:<pre class=\"code-block\">.dong {font-size: 30px; color: green; border-style: dotted;}\n#doan {font-size: 30px; color: green; border-style: solid;}</pre>Đoạn mã HTML nào sau đây áp dụng một bộ chọn CSS trên để định dạng dòng chữ \"Chúc em thi tốt!\" với cỡ chữ 30 pixel, màu xanh lá cây và đường viền nét liền bao quanh?",
-                "options": [
-                        "<code class=\"code-inline\">&lt;p class=\"doan\"&gt;Chúc em thi tốt!&lt;/p&gt;</code>",
-                        "<code class=\"code-inline\">&lt;p class=\"dong\"&gt;Chúc em thi tốt!&lt;/p&gt;</code>",
-                        "<code class=\"code-inline\">&lt;p id=\"dong\"&gt;Chúc em thi tốt!&lt;/p&gt;</code>",
-                        "<code class=\"code-inline\">&lt;p id=\"doan\"&gt;Chúc em thi tốt!&lt;/p&gt;</code>"
-                ],
-                "correct": 3,
-                "explanation": "Đường viền nét liền tương ứng với <code class=\"code-inline\">border-style: solid;</code> thuộc bộ chọn định danh <code class=\"code-inline\">#doan</code>. Do đó thẻ <code class=\"code-inline\">&lt;p&gt;</code> cần gắn thuộc tính <code class=\"code-inline\">id=\"doan\"</code>."
+            "id": "0528_9",
+            "num": 9,
+            "type": "single",
+            "topic": "html_css",
+            "question": "Câu 9. Cho các bộ chọn CSS sau:<pre class=\"code-block\">.dong {font-size: 30px; color: green; border-style: dotted;}\n#doan {font-size: 30px; color: green; border-style: solid;}</pre><div class=\"mt-2\">Đoạn mã HTML nào sau đây áp dụng một bộ chọn CSS trên để định dạng dòng chữ \"Chúc em thi tốt!\" với cỡ chữ 30 pixel, màu xanh lá cây và đường viền nét liền bao quanh?</div>",
+            "options": [
+                "<code class=\"code-inline\">&lt;p class=\"doan\"&gt;Chúc em thi tốt!&lt;/p&gt;</code>",
+                "<code class=\"code-inline\">&lt;p class=\"dong\"&gt;Chúc em thi tốt!&lt;/p&gt;</code>",
+                "<code class=\"code-inline\">&lt;p id=\"dong\"&gt;Chúc em thi tốt!&lt;/p&gt;</code>",
+                "<code class=\"code-inline\">&lt;p id=\"doan\"&gt;Chúc em thi tốt!&lt;/p&gt;</code>"
+            ],
+            "correct": 3,
+            "explanation": "• Đường viền nét liền tương ứng với <code class=\"code-inline\">border-style: solid;</code> thuộc bộ chọn định danh <code class=\"code-inline\">#doan</code>.<br>• Bộ chọn bắt đầu bằng dấu <code class=\"code-inline\">#</code> khớp với thuộc tính <code class=\"code-inline\">id=\"doan\"</code> trong thẻ <code class=\"code-inline\">&lt;p&gt;</code>."
         },
         {
-                "id": "0528_10",
-                "num": 10,
-                "type": "single",
-                "topic": "network_ai",
-                "question": "Câu 10. Lĩnh vực nào sau đây có nhiệm vụ giúp máy tính hiểu và xử lí được ngôn ngữ tự nhiên của con người?",
-                "options": [
-                        "Điều khiển rô-bốt.",
-                        "Thị giác máy tính.",
-                        "Học máy.",
-                        "Xử lí ngôn ngữ tự nhiên."
-                ],
-                "correct": 3,
-                "explanation": "<b>Xử lí ngôn ngữ tự nhiên (Natural Language Processing – NLP)</b> là lĩnh vực của Trí tuệ nhân tạo giúp máy tính hiểu, phân tích và tạo sinh ngôn ngữ của con người."
+            "id": "0528_10",
+            "num": 10,
+            "type": "single",
+            "topic": "network_ai",
+            "question": "Câu 10. Lĩnh vực nào sau đây có nhiệm vụ giúp máy tính hiểu và xử lí được ngôn ngữ tự nhiên của con người?",
+            "options": [
+                "Điều khiển rô-bốt.",
+                "Thị giác máy tính.",
+                "Học máy.",
+                "Xử lí ngôn ngữ tự nhiên."
+            ],
+            "correct": 3,
+            "explanation": "<b>Xử lí ngôn ngữ tự nhiên (Natural Language Processing – NLP)</b> là lĩnh vực của Trí tuệ nhân tạo giúp máy tính hiểu, phân tích và tạo sinh ngôn ngữ của con người."
         },
         {
-                "id": "0528_11",
-                "num": 11,
-                "type": "single",
-                "topic": "network_ai",
-                "question": "Câu 11. Phương án nào sau đây chỉ ra ưu điểm của giao tiếp trên không gian mạng?",
-                "options": [
-                        "Tạo cơ hội mở rộng các mối quan hệ xã hội.",
-                        "Không phụ thuộc vào thiết bị công nghệ.",
-                        "Đảm bảo tin cậy và bảo mật thông tin tuyệt đối.",
-                        "Luôn quan sát được thái độ của người nói."
-                ],
-                "correct": 0,
-                "explanation": "Giao tiếp trên không gian mạng vượt qua rào cản không gian, thời gian và <b>tạo cơ hội mở rộng các mối quan hệ xã hội</b>."
+            "id": "0528_11",
+            "num": 11,
+            "type": "single",
+            "topic": "network_ai",
+            "question": "Câu 11. Phương án nào sau đây chỉ ra ưu điểm của giao tiếp trên không gian mạng?",
+            "options": [
+                "Tạo cơ hội mở rộng các mối quan hệ xã hội.",
+                "Không phụ thuộc vào thiết bị công nghệ.",
+                "Đảm bảo tin cậy và bảo mật thông tin tuyệt đối.",
+                "Luôn quan sát được thái độ của người nói."
+            ],
+            "correct": 0,
+            "explanation": "Giao tiếp trên không gian mạng vượt qua rào cản không gian, thời gian và <b>tạo cơ hội mở rộng các mối quan hệ xã hội</b>."
         },
         {
-                "id": "0528_12",
-                "num": 12,
-                "type": "single",
-                "topic": "html_css",
-                "question": "Câu 12. Cho đoạn mã HTML sau:<pre class=\"code-block\">&lt;ol start=\"5\"&gt;&lt;li&gt; Khoa học máy tính &lt;/li&gt;&lt;li&gt; Tin học ứng dụng &lt;/li&gt;&lt;/ol&gt;</pre>Phương án nào sau đây mô tả đúng cách đánh thứ tự của danh sách được tạo bởi đoạn mã trên?",
-                "options": [
-                        "Kiểu số nguyên, bắt đầu từ 5.",
-                        "Kiểu số La Mã in hoa, bắt đầu từ V.",
-                        "Kiểu chữ cái in hoa, bắt đầu từ E.",
-                        "Kiểu số La Mã in thường, bắt đầu từ v."
-                ],
-                "correct": 0,
-                "explanation": "Thẻ danh sách có thứ tự <code class=\"code-inline\">&lt;ol&gt;</code> mặc định đánh số theo <b>kiểu số nguyên</b> (<code class=\"code-inline\">1, 2, 3...</code>). Thuộc tính <code class=\"code-inline\">start=\"5\"</code> quy định đánh số <b>bắt đầu từ 5</b>."
+            "id": "0528_12",
+            "num": 12,
+            "type": "single",
+            "topic": "html_css",
+            "question": "Câu 12. Cho đoạn mã HTML sau:<pre class=\"code-block\">&lt;ol start=\"5\"&gt;\n  &lt;li&gt; Khoa học máy tính &lt;/li&gt;\n  &lt;li&gt; Tin học ứng dụng &lt;/li&gt;\n&lt;/ol&gt;</pre><div class=\"mt-2\">Phương án nào sau đây mô tả đúng cách đánh thứ tự của danh sách được tạo bởi đoạn mã trên?</div>",
+            "options": [
+                "Kiểu số nguyên, bắt đầu từ 5.",
+                "Kiểu số La Mã in hoa, bắt đầu từ V.",
+                "Kiểu chữ cái in hoa, bắt đầu từ E.",
+                "Kiểu số La Mã in thường, bắt đầu từ v."
+            ],
+            "correct": 0,
+            "explanation": "Thẻ danh sách có thứ tự <code class=\"code-inline\">&lt;ol&gt;</code> mặc định đánh số theo <b>kiểu số nguyên</b> (<code class=\"code-inline\">1, 2, 3...</code>).<br>Thuộc tính <code class=\"code-inline\">start=\"5\"</code> quy định đánh số <b>bắt đầu từ 5</b>."
         },
         {
-                "id": "0528_13",
-                "num": 13,
-                "type": "single",
-                "topic": "network_ai",
-                "question": "Câu 13. Phương án nào sau đây liệt kê đơn vị đo dung lượng bộ nhớ theo thứ tự tăng dần?",
-                "options": [
-                        "Terabyte, Megabyte, Gigabyte.",
-                        "Gigabyte, Megabyte, Terabyte.",
-                        "Megabyte, Gigabyte, Terabyte.",
-                        "Megabyte, Terabyte, Gigabyte."
-                ],
-                "correct": 2,
-                "explanation": "Thứ tự tăng dần của các đơn vị đo dung lượng bộ nhớ là: <b>Megabyte (MB) &lt; Gigabyte (GB) &lt; Terabyte (TB)</b>."
+            "id": "0528_13",
+            "num": 13,
+            "type": "single",
+            "topic": "network_ai",
+            "question": "Câu 13. Phương án nào sau đây liệt kê đơn vị đo dung lượng bộ nhớ theo thứ tự tăng dần?",
+            "options": [
+                "Terabyte, Megabyte, Gigabyte.",
+                "Gigabyte, Megabyte, Terabyte.",
+                "Megabyte, Gigabyte, Terabyte.",
+                "Megabyte, Terabyte, Gigabyte."
+            ],
+            "correct": 2,
+            "explanation": "Thứ tự tăng dần của các đơn vị đo dung lượng bộ nhớ từ nhỏ đến lớn là:<br><b>Megabyte (MB) &lt; Gigabyte (GB) &lt; Terabyte (TB)</b>."
         },
         {
-                "id": "0528_14",
-                "num": 14,
-                "type": "single",
-                "topic": "network_ai",
-                "question": "Câu 14. Giao thức TCP <b>không</b> có vai trò nào sau đây?",
-                "options": [
-                        "Qui định cách thức định tuyến cho gói tin khi truyền.",
-                        "Đảm bảo dữ liệu được truyền tải tin cậy và chính xác.",
-                        "Cung cấp cơ chế phát hiện và xử lí sai sót khi truyền dữ liệu.",
-                        "Qui định việc phân chia và đánh số thứ tự các gói tin."
-                ],
-                "correct": 0,
-                "explanation": "<b>Định tuyến cho gói tin</b> (chọn đường đi qua các mạng) là vai trò của giao thức <b>IP</b>, không phải của giao thức TCP."
+            "id": "0528_14",
+            "num": 14,
+            "type": "single",
+            "topic": "network_ai",
+            "question": "Câu 14. Giao thức TCP <b>không</b> có vai trò nào sau đây?",
+            "options": [
+                "Qui định cách thức định tuyến cho gói tin khi truyền.",
+                "Đảm bảo dữ liệu được truyền tải tin cậy và chính xác.",
+                "Cung cấp cơ chế phát hiện và xử lí sai sót khi truyền dữ liệu.",
+                "Qui định việc phân chia và đánh số thứ tự các gói tin."
+            ],
+            "correct": 0,
+            "explanation": "<b>Định tuyến cho gói tin</b> (chọn đường đi qua các mạng) là vai trò của giao thức <b>IP</b>, không phải của giao thức TCP."
         },
         {
-                "id": "0528_15",
-                "num": 15,
-                "type": "single",
-                "topic": "network_ai",
-                "question": "Câu 15. Ứng dụng nào sau đây là một Chatbot có sử dụng Trí tuệ nhân tạo?",
-                "options": [
-                        "Unikey.",
-                        "Notepad.",
-                        "Gemini.",
-                        "Calculator."
-                ],
-                "correct": 2,
-                "explanation": "<b>Gemini</b> là Chatbot/trợ lí sử dụng Trí tuệ nhân tạo. Unikey là bộ gõ tiếng Việt, Notepad là trình soạn thảo văn bản thuần, Calculator là máy tính bỏ túi."
+            "id": "0528_15",
+            "num": 15,
+            "type": "single",
+            "topic": "network_ai",
+            "question": "Câu 15. Ứng dụng nào sau đây là một Chatbot có sử dụng Trí tuệ nhân tạo?",
+            "options": [
+                "Unikey.",
+                "Notepad.",
+                "Gemini.",
+                "Calculator."
+            ],
+            "correct": 2,
+            "explanation": "<b>Gemini</b> là Chatbot/trợ lí sử dụng Trí tuệ nhân tạo.<br>• Unikey: bộ gõ tiếng Việt.<br>• Notepad: trình soạn thảo văn bản thuần.<br>• Calculator: máy tính bỏ túi."
         },
         {
-                "id": "0528_16",
-                "num": 16,
-                "type": "single",
-                "topic": "network_ai",
-                "question": "Câu 16. Nếu thấy bài đăng trên mạng xã hội kêu gọi cộng đồng quyên góp để ủng hộ một hoàn cảnh khó khăn, hành động nào sau đây vừa đảm bảo an toàn vừa có tính nhân văn?",
-                "options": [
-                        "Xem qua và không quan tâm bài đăng.",
-                        "Tìm hiểu kĩ nguồn tin trước khi quyên góp.",
-                        "Lập tức chia sẻ bài đăng lên trang cá nhân.",
-                        "Bình luận không ủng hộ người đăng tin."
-                ],
-                "correct": 1,
-                "explanation": "Để tránh bị lợi dụng lòng tốt bởi tin giả lừa đảo từ thiện đồng thời giúp đỡ đúng hoàn cảnh khó khăn, hành động vừa an toàn vừa nhân văn là <b>tìm hiểu kĩ nguồn tin trước khi quyên góp</b>."
+            "id": "0528_16",
+            "num": 16,
+            "type": "single",
+            "topic": "network_ai",
+            "question": "Câu 16. Nếu thấy bài đăng trên mạng xã hội kêu gọi cộng đồng quyên góp để ủng hộ một hoàn cảnh khó khăn, hành động nào sau đây vừa đảm bảo an toàn vừa có tính nhân văn?",
+            "options": [
+                "Xem qua và không quan tâm bài đăng.",
+                "Tìm hiểu kĩ nguồn tin trước khi quyên góp.",
+                "Lập tức chia sẻ bài đăng lên trang cá nhân.",
+                "Bình luận không ủng hộ người đăng tin."
+            ],
+            "correct": 1,
+            "explanation": "Để tránh bị lợi dụng lòng tốt bởi tin giả lừa đảo từ thiện đồng thời giúp đỡ đúng hoàn cảnh khó khăn, hành động vừa an toàn vừa nhân văn là <b>tìm hiểu kĩ nguồn tin trước khi quyên góp</b>."
         },
         {
-                "id": "0528_17",
-                "num": 17,
-                "type": "single",
-                "topic": "prog",
-                "question": "Câu 17. Lựa chọn ngôn ngữ lập trình Python hoặc C++ để tìm hiểu đoạn chương trình sau:<div class=\"grid grid-cols-1 md:grid-cols-2 gap-3 mt-3\"><div><div class=\"text-xs font-black uppercase text-blue-700 mb-1\">🐍 Python</div><pre class=\"code-block !mt-0 text-sm sm:text-base\">L = [4, 6, 2]\nn, T = 3, 0\nfor i in range(0, n):\n    k = 1\n    for j in range(0, i + 1):\n        T = T + k * L[j]\n        k = -1 * k</pre></div><div><div class=\"text-xs font-black uppercase text-indigo-700 mb-1\">💻 C++</div><pre class=\"code-block !mt-0 text-sm sm:text-base\">int n = 3, T = 0, L[] = {4, 6, 2};\nfor (int i = 0; i &lt; n; i++) {\n    int k = 1;\n    for (int j = 0; j &lt; i + 1; j++) {\n        T = T + k * L[j];\n        k = -1 * k;\n    }\n}</pre></div></div><div class=\"mt-3\">Sau khi thực hiện đoạn chương trình trên, biến <i>T</i> có giá trị nào sau đây?</div>",
-                "options": [
-                        "-4.",
-                        "2.",
-                        "-2.",
-                        "4."
-                ],
-                "correct": 1,
-                "explanation": "Truy vết với <code class=\"code-inline\">L = [4, 6, 2]</code>, ban đầu <code class=\"code-inline\">T = 0</code>:<br>• <code class=\"code-inline\">i = 0</code>: cộng <code class=\"code-inline\">+L[0] = +4</code> → <code class=\"code-inline\">T = 4</code>.<br>• <code class=\"code-inline\">i = 1</code>: cộng <code class=\"code-inline\">+L[0] - L[1] = 4 - 6 = -2</code> → <code class=\"code-inline\">T = 4 - 2 = 2</code>.<br>• <code class=\"code-inline\">i = 2</code>: cộng <code class=\"code-inline\">+L[0] - L[1] + L[2] = 4 - 6 + 2 = 0</code> → <code class=\"code-inline\">T = 2 + 0 = 2</code>.<br>Vậy giá trị cuối cùng của <code class=\"code-inline\">T</code> là <b>2</b>."
+            "id": "0528_17",
+            "num": 17,
+            "type": "single",
+            "topic": "prog",
+            "question": "Câu 17. Lựa chọn ngôn ngữ lập trình Python hoặc C++ để tìm hiểu đoạn chương trình sau:<div class=\"grid grid-cols-1 md:grid-cols-2 gap-3 mt-3\"><div><div class=\"text-xs font-black uppercase text-blue-700 mb-1\">🐍 Python</div><pre class=\"code-block !mt-0 text-sm sm:text-base\">L = [4, 6, 2]\nn, T = 3, 0\nfor i in range(0, n):\n    k = 1\n    for j in range(0, i + 1):\n        T = T + k * L[j]\n        k = -1 * k</pre></div><div><div class=\"text-xs font-black uppercase text-indigo-700 mb-1\">💻 C++</div><pre class=\"code-block !mt-0 text-sm sm:text-base\">int n = 3, T = 0, L[] = {4, 6, 2};\nfor (int i = 0; i &lt; n; i++) {\n    int k = 1;\n    for (int j = 0; j &lt; i + 1; j++) {\n        T = T + k * L[j];\n        k = -1 * k;\n    }\n}</pre></div></div><div class=\"mt-3\">Sau khi thực hiện đoạn chương trình trên, biến <i>T</i> có giá trị nào sau đây?</div>",
+            "options": [
+                "-4.",
+                "2.",
+                "-2.",
+                "4."
+            ],
+            "correct": 1,
+            "explanation": "<div class=\"space-y-2\"><div><b>Chạy tay từng bước (truy vết vòng lặp lồng nhau):</b></div><div>• <b>Khởi tạo ban đầu:</b> Mảng <code class=\"code-inline\">L = [4, 6, 2]</code> (chỉ số <code class=\"code-inline\">L[0]=4, L[1]=6, L[2]=2</code>), <code class=\"code-inline\">n = 3</code>, <code class=\"code-inline\">T = 0</code>.</div><div>• <b>Bước 1 — Vòng lặp ngoài <code class=\"code-inline\">i = 0</code> (<code class=\"code-inline\">0 &lt; 3</code> đúng):</b><br>&nbsp;&nbsp;- Đặt lại <code class=\"code-inline\">k = 1</code>.<br>&nbsp;&nbsp;- Vòng lặp trong <code class=\"code-inline\">j</code> chạy với <code class=\"code-inline\">j = 0</code>:<br>&nbsp;&nbsp;&nbsp;&nbsp;+ <code class=\"code-inline\">T = 0 + 1 * L[0] = 0 + 1 * 4 = 4</code>; đổi <code class=\"code-inline\">k = -1</code>.</div><div>• <b>Bước 2 — Vòng lặp ngoài <code class=\"code-inline\">i = 1</code> (<code class=\"code-inline\">1 &lt; 3</code> đúng):</b><br>&nbsp;&nbsp;- Đặt lại <code class=\"code-inline\">k = 1</code>.<br>&nbsp;&nbsp;- Vòng lặp trong <code class=\"code-inline\">j</code> chạy từ <code class=\"code-inline\">0</code> đến <code class=\"code-inline\">1</code>:<br>&nbsp;&nbsp;&nbsp;&nbsp;+ Với <code class=\"code-inline\">j = 0</code>: <code class=\"code-inline\">T = 4 + 1 * L[0] = 4 + 4 = 8</code>; đổi <code class=\"code-inline\">k = -1</code>.<br>&nbsp;&nbsp;&nbsp;&nbsp;+ Với <code class=\"code-inline\">j = 1</code>: <code class=\"code-inline\">T = 8 + (-1) * L[1] = 8 - 6 = 2</code>; đổi <code class=\"code-inline\">k = 1</code>.</div><div>• <b>Bước 3 — Vòng lặp ngoài <code class=\"code-inline\">i = 2</code> (<code class=\"code-inline\">2 &lt; 3</code> đúng):</b><br>&nbsp;&nbsp;- Đặt lại <code class=\"code-inline\">k = 1</code>.<br>&nbsp;&nbsp;- Vòng lặp trong <code class=\"code-inline\">j</code> chạy từ <code class=\"code-inline\">0</code> đến <code class=\"code-inline\">2</code>:<br>&nbsp;&nbsp;&nbsp;&nbsp;+ Với <code class=\"code-inline\">j = 0</code>: <code class=\"code-inline\">T = 2 + 1 * L[0] = 2 + 4 = 6</code>; đổi <code class=\"code-inline\">k = -1</code>.<br>&nbsp;&nbsp;&nbsp;&nbsp;+ Với <code class=\"code-inline\">j = 1</code>: <code class=\"code-inline\">T = 6 + (-1) * L[1] = 6 - 6 = 0</code>; đổi <code class=\"code-inline\">k = 1</code>.<br>&nbsp;&nbsp;&nbsp;&nbsp;+ Với <code class=\"code-inline\">j = 2</code>: <code class=\"code-inline\">T = 0 + 1 * L[2] = 0 + 2 = 2</code>; đổi <code class=\"code-inline\">k = -1</code>.</div><div>• <b>Bước 4 — Kiểm tra <code class=\"code-inline\">i = 3</code>:</b> Điều kiện <code class=\"code-inline\">3 &lt; 3</code> sai → Dừng vòng lặp.</div><div>👉 <b>Kết luận:</b> Giá trị cuối cùng của biến <code class=\"code-inline\">T</code> là <b>2</b>.</div></div>"
         },
         {
-                "id": "0528_18",
-                "num": 18,
-                "type": "single",
-                "topic": "html_css",
-                "question": "Câu 18. Cho đoạn mã HTML và CSS sau:<pre class=\"code-block\">&lt;head&gt; &lt;style&gt; table {border: 1px solid red;}&lt;/style&gt;&lt;/head&gt;\n&lt;body&gt;&lt;table&gt;\n    &lt;tr&gt; &lt;td&gt; Sản phẩm &lt;/td&gt; &lt;td&gt; Đơn giá (VNĐ) &lt;/td&gt; &lt;/tr&gt;\n    &lt;tr&gt; &lt;td&gt; Máy tính xách tay &lt;/td&gt; &lt;td&gt; 7 000 000 &lt;/td&gt; &lt;/tr&gt;\n&lt;/table&gt;&lt;/body&gt;</pre>Bảng được tạo bởi đoạn mã trên có đặc điểm nào sau đây?",
-                "options": [
-                        "Viền của bảng có màu đỏ.",
-                        "Viền của dòng tiêu đề có màu đỏ.",
-                        "Viền của các ô có màu đỏ.",
-                        "Viền của bảng và ô đều có màu đỏ."
-                ],
-                "correct": 0,
-                "explanation": "Quy tắc <code class=\"code-inline\">table {border: 1px solid red;}</code> chỉ áp dụng cho khung viền ngoài của thẻ <code class=\"code-inline\">&lt;table&gt;</code>; thuộc tính <code class=\"code-inline\">border</code> không tự động kế thừa sang các ô <code class=\"code-inline\">&lt;td&gt;</code>. Vì vậy chỉ <b>viền của bảng có màu đỏ</b>."
+            "id": "0528_18",
+            "num": 18,
+            "type": "single",
+            "topic": "html_css",
+            "question": "Câu 18. Cho đoạn mã HTML và CSS sau:<pre class=\"code-block\">&lt;head&gt;\n  &lt;style&gt;\n    table {border: 1px solid red;}\n  &lt;/style&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;table&gt;\n    &lt;tr&gt;\n      &lt;td&gt; Sản phẩm &lt;/td&gt;\n      &lt;td&gt; Đơn giá (VNĐ) &lt;/td&gt;\n    &lt;/tr&gt;\n    &lt;tr&gt;\n      &lt;td&gt; Máy tính xách tay &lt;/td&gt;\n      &lt;td&gt; 7 000 000 &lt;/td&gt;\n    &lt;/tr&gt;\n  &lt;/table&gt;\n&lt;/body&gt;</pre><div class=\"mt-2\">Bảng được tạo bởi đoạn mã trên có đặc điểm nào sau đây?</div>",
+            "options": [
+                "Viền của bảng có màu đỏ.",
+                "Viền của dòng tiêu đề có màu đỏ.",
+                "Viền của các ô có màu đỏ.",
+                "Viền của bảng và ô đều có màu đỏ."
+            ],
+            "correct": 0,
+            "explanation": "Quy tắc <code class=\"code-inline\">table {border: 1px solid red;}</code> chỉ áp dụng cho khung viền ngoài của thẻ <code class=\"code-inline\">&lt;table&gt;</code>; thuộc tính <code class=\"code-inline\">border</code> không tự động kế thừa sang các ô <code class=\"code-inline\">&lt;td&gt;</code>.<br>Vì vậy chỉ <b>viền của bảng có màu đỏ</b>."
         },
         {
-                "id": "0528_19",
-                "num": 19,
-                "type": "single",
-                "topic": "network_ai",
-                "question": "Câu 19. Phương án nào sau đây mô tả đặc trưng của Trí tuệ nhân tạo tạo sinh?",
-                "options": [
-                        "Tìm kiếm và trả về thông tin có sẵn từ cơ sở dữ liệu lớn.",
-                        "Xác thực danh tính người dùng thông qua sinh trắc học.",
-                        "Tạo ra các nội dung mới như văn bản, hình ảnh, mã nguồn.",
-                        "Phân tích dữ liệu để đưa ra dự đoán hoặc phân loại đối tượng."
-                ],
-                "correct": 2,
-                "explanation": "Đặc trưng cốt lõi của Trí tuệ nhân tạo tạo sinh (Generative AI) là khả năng <b>tạo ra các nội dung mới như văn bản, hình ảnh, âm thanh, video, mã nguồn</b>."
+            "id": "0528_19",
+            "num": 19,
+            "type": "single",
+            "topic": "network_ai",
+            "question": "Câu 19. Phương án nào sau đây mô tả đặc trưng của Trí tuệ nhân tạo tạo sinh?",
+            "options": [
+                "Tìm kiếm và trả về thông tin có sẵn từ cơ sở dữ liệu lớn.",
+                "Xác thực danh tính người dùng thông qua sinh trắc học.",
+                "Tạo ra các nội dung mới như văn bản, hình ảnh, mã nguồn.",
+                "Phân tích dữ liệu để đưa ra dự đoán hoặc phân loại đối tượng."
+            ],
+            "correct": 2,
+            "explanation": "Đặc trưng cốt lõi của Trí tuệ nhân tạo tạo sinh (Generative AI) là khả năng <b>tạo ra các nội dung mới như văn bản, hình ảnh, âm thanh, video, mã nguồn</b>."
         },
         {
-                "id": "0528_20",
-                "num": 20,
-                "type": "single",
-                "topic": "prog",
-                "question": "Câu 20. Lựa chọn ngôn ngữ lập trình Python hoặc C++ để tìm hiểu đoạn chương trình sau:<div class=\"grid grid-cols-1 md:grid-cols-2 gap-3 mt-3\"><div><div class=\"text-xs font-black uppercase text-blue-700 mb-1\">🐍 Python</div><pre class=\"code-block !mt-0 text-sm sm:text-base\">n = 1\nwhile n % a != 0 or n % b != 0:\n    n = n + 1</pre></div><div><div class=\"text-xs font-black uppercase text-indigo-700 mb-1\">💻 C++</div><pre class=\"code-block !mt-0 text-sm sm:text-base\">int n = 1;\nwhile (n % a != 0 || n % b != 0)\n    n = n + 1;</pre></div></div><div class=\"mt-3\">Giả sử <i>a</i> và <i>b</i> là hai số nguyên dương khác nhau, sau khi thực hiện đoạn chương trình trên, <i>n</i> là số nguyên dương thỏa mãn tính chất nào sau đây?</div>",
-                "options": [
-                        "Nhỏ nhất và chia hết cho <i>a</i> hoặc <i>b</i>.",
-                        "Lớn nhất và là ước số của cả <i>a</i> và <i>b</i>.",
-                        "Lớn nhất và là ước số của <i>a</i> hoặc <i>b</i>.",
-                        "Nhỏ nhất và chia hết cho cả <i>a</i> và <i>b</i>."
-                ],
-                "correct": 3,
-                "explanation": "Vòng lặp tiếp tục tăng <code class=\"code-inline\">n</code> từ 1 chừng nào <code class=\"code-inline\">n</code> chưa chia hết cho <code class=\"code-inline\">a</code> <b>hoặc</b> chưa chia hết cho <code class=\"code-inline\">b</code>. Do đó vòng lặp chỉ dừng lại tại số nguyên dương đầu tiên (<b>nhỏ nhất</b>) <b>chia hết cho cả <i>a</i> và <i>b</i></b> (bội chung nhỏ nhất)."
+            "id": "0528_20",
+            "num": 20,
+            "type": "single",
+            "topic": "prog",
+            "question": "Câu 20. Lựa chọn ngôn ngữ lập trình Python hoặc C++ để tìm hiểu đoạn chương trình sau:<div class=\"grid grid-cols-1 md:grid-cols-2 gap-3 mt-3\"><div><div class=\"text-xs font-black uppercase text-blue-700 mb-1\">🐍 Python</div><pre class=\"code-block !mt-0 text-sm sm:text-base\">n = 1\nwhile n % a != 0 or n % b != 0:\n    n = n + 1</pre></div><div><div class=\"text-xs font-black uppercase text-indigo-700 mb-1\">💻 C++</div><pre class=\"code-block !mt-0 text-sm sm:text-base\">int n = 1;\nwhile (n % a != 0 || n % b != 0)\n    n = n + 1;</pre></div></div><div class=\"mt-3\">Giả sử <i>a</i> và <i>b</i> là hai số nguyên dương khác nhau, sau khi thực hiện đoạn chương trình trên, <i>n</i> là số nguyên dương thỏa mãn tính chất nào sau đây?</div>",
+            "options": [
+                "Nhỏ nhất và chia hết cho <i>a</i> hoặc <i>b</i>.",
+                "Lớn nhất và là ước số của cả <i>a</i> và <i>b</i>.",
+                "Lớn nhất và là ước số của <i>a</i> hoặc <i>b</i>.",
+                "Nhỏ nhất và chia hết cho cả <i>a</i> và <i>b</i>."
+            ],
+            "correct": 3,
+            "explanation": "<div class=\"space-y-2\"><div><b>Phân tích và chạy thử từng bước:</b></div><div>• <b>Bước 1 (Ý nghĩa điều kiện lặp):</b><br>&nbsp;&nbsp;- <code class=\"code-inline\">n % a != 0</code> nghĩa là <code class=\"code-inline\">n</code> <b>không</b> chia hết cho <code class=\"code-inline\">a</code>.<br>&nbsp;&nbsp;- <code class=\"code-inline\">n % b != 0</code> nghĩa là <code class=\"code-inline\">n</code> <b>không</b> chia hết cho <code class=\"code-inline\">b</code>.<br>&nbsp;&nbsp;- Toán tử <code class=\"code-inline\">or</code> (<code class=\"code-inline\">||</code>) chỉ cần 1 trong 2 điều kiện đúng thì vòng lặp vẫn tiếp tục tăng <code class=\"code-inline\">n</code> lên <code class=\"code-inline\">1</code>.</div><div>• <b>Bước 2 (Điều kiện dừng):</b><br>&nbsp;&nbsp;- Vòng lặp chỉ dừng khi cả 2 điều kiện cùng sai, tức là <code class=\"code-inline\">n % a == 0</code> <b>và</b> <code class=\"code-inline\">n % b == 0</code>.</div><div>• <b>Bước 3 (Chạy thử ví dụ cụ thể <code class=\"code-inline\">a = 2, b = 3</code>):</b><br>&nbsp;&nbsp;- <code class=\"code-inline\">n = 1</code>: <code class=\"code-inline\">1%2!=0</code> (Đúng) → <code class=\"code-inline\">n = 2</code>.<br>&nbsp;&nbsp;- <code class=\"code-inline\">n = 2</code>: <code class=\"code-inline\">2%2!=0</code> (Sai), <code class=\"code-inline\">2%3!=0</code> (Đúng) → <code class=\"code-inline\">n = 3</code>.<br>&nbsp;&nbsp;- <code class=\"code-inline\">n = 3</code>: <code class=\"code-inline\">3%2!=0</code> (Đúng) → <code class=\"code-inline\">n = 4</code>.<br>&nbsp;&nbsp;- <code class=\"code-inline\">n = 4</code>: <code class=\"code-inline\">4%3!=0</code> (Đúng) → <code class=\"code-inline\">n = 5</code>.<br>&nbsp;&nbsp;- <code class=\"code-inline\">n = 5</code>: <code class=\"code-inline\">5%2!=0</code> (Đúng) → <code class=\"code-inline\">n = 6</code>.<br>&nbsp;&nbsp;- <code class=\"code-inline\">n = 6</code>: <code class=\"code-inline\">6%2!=0</code> (Sai) và <code class=\"code-inline\">6%3!=0</code> (Sai) → Dừng ngay tại <code class=\"code-inline\">n = 6</code>!</div><div>👉 <b>Kết luận:</b> Vì <code class=\"code-inline\">n</code> xuất phát từ <code class=\"code-inline\">1</code> và tăng dần từng đơn vị nên giá trị dừng đầu tiên chính là số nguyên dương <b>nhỏ nhất và chia hết cho cả <i>a</i> và <i>b</i></b> (bội chung nhỏ nhất).</div></div>"
         },
         {
-                "id": "0528_21",
-                "num": 21,
-                "type": "single",
-                "topic": "db_career",
-                "question": "Câu 21. Người quản trị cơ sở dữ liệu cần làm công việc nào sau đây để xác định quyền truy cập đối với từng nhóm người dùng khác nhau?",
-                "options": [
-                        "Điều chỉnh cấu trúc cơ sở dữ liệu.",
-                        "Sao lưu dự phòng dữ liệu.",
-                        "Phân quyền truy cập dữ liệu.",
-                        "Tìm kiếm dữ liệu theo yêu cầu."
-                ],
-                "correct": 2,
-                "explanation": "Để xác định ai được xem, thêm, sửa, xóa dữ liệu nào, người quản trị CSDL thực hiện công việc <b>phân quyền truy cập dữ liệu</b>."
+            "id": "0528_21",
+            "num": 21,
+            "type": "single",
+            "topic": "db_career",
+            "question": "Câu 21. Người quản trị cơ sở dữ liệu cần làm công việc nào sau đây để xác định quyền truy cập đối với từng nhóm người dùng khác nhau?",
+            "options": [
+                "Điều chỉnh cấu trúc cơ sở dữ liệu.",
+                "Sao lưu dự phòng dữ liệu.",
+                "Phân quyền truy cập dữ liệu.",
+                "Tìm kiếm dữ liệu theo yêu cầu."
+            ],
+            "correct": 2,
+            "explanation": "Để xác định ai được xem, thêm, sửa, xóa dữ liệu nào, người quản trị CSDL thực hiện công việc <b>phân quyền truy cập dữ liệu</b>."
         },
         {
-                "id": "0528_22",
-                "num": 22,
-                "type": "single",
-                "topic": "db_career",
-                "question": "Câu 22. Người làm nghề lập trình nhất thiết phải có khả năng nào sau đây?",
-                "options": [
-                        "Phân tích số liệu thống kê.",
-                        "Bảo trì cơ sở dữ liệu.",
-                        "Bảo trì mạng máy tính.",
-                        "Thiết kế và cài đặt thuật toán."
-                ],
-                "correct": 3,
-                "explanation": "Kĩ năng cốt lõi bắt buộc đối với người làm nghề lập trình là <b>thiết kế và cài đặt thuật toán</b> bằng ngôn ngữ lập trình để xây dựng phần mềm."
+            "id": "0528_22",
+            "num": 22,
+            "type": "single",
+            "topic": "db_career",
+            "question": "Câu 22. Người làm nghề lập trình nhất thiết phải có khả năng nào sau đây?",
+            "options": [
+                "Phân tích số liệu thống kê.",
+                "Bảo trì cơ sở dữ liệu.",
+                "Bảo trì mạng máy tính.",
+                "Thiết kế và cài đặt thuật toán."
+            ],
+            "correct": 3,
+            "explanation": "Kĩ năng cốt lõi bắt buộc đối với người làm nghề lập trình là <b>thiết kế và cài đặt thuật toán</b> bằng ngôn ngữ lập trình để xây dựng phần mềm."
         },
         {
-                "id": "0528_23",
-                "num": 23,
-                "type": "single",
-                "topic": "db_career",
-                "question": "Câu 23. Phương án nào sau đây nêu đúng công việc chính của người làm nghề sửa chữa và bảo trì máy tính?",
-                "options": [
-                        "Quản lí và duy trì một hệ thống thông tin.",
-                        "Xây dựng, phát triển hệ thống mạng máy tính.",
-                        "Cải thiện hiệu suất hoạt động hệ thống mạng.",
-                        "Lắp đặt, sửa chữa phần cứng máy tính."
-                ],
-                "correct": 3,
-                "explanation": "Công việc chính của người làm nghề <b>sửa chữa và bảo trì máy tính</b> là <b>lắp đặt, sửa chữa phần cứng máy tính</b>, cài đặt và khắc phục sự cố phần mềm máy tính."
+            "id": "0528_23",
+            "num": 23,
+            "type": "single",
+            "topic": "db_career",
+            "question": "Câu 23. Phương án nào sau đây nêu đúng công việc chính của người làm nghề sửa chữa và bảo trì máy tính?",
+            "options": [
+                "Quản lí và duy trì một hệ thống thông tin.",
+                "Xây dựng, phát triển hệ thống mạng máy tính.",
+                "Cải thiện hiệu suất hoạt động hệ thống mạng.",
+                "Lắp đặt, sửa chữa phần cứng máy tính."
+            ],
+            "correct": 3,
+            "explanation": "Công việc chính của người làm nghề <b>sửa chữa và bảo trì máy tính</b> là <b>lắp đặt, sửa chữa phần cứng máy tính</b>, cài đặt và khắc phục sự cố phần mềm máy tính."
         },
         {
-                "id": "0528_24",
-                "num": 24,
-                "type": "single",
-                "topic": "db_career",
-                "question": "Câu 24. Nghề nào sau đây thuộc nhóm nghề dịch vụ trong ngành Công nghệ thông tin?",
-                "options": [
-                        "Sửa chữa và bảo trì máy tính.",
-                        "Bảo mật hệ thống thông tin.",
-                        "Quản trị cơ sở dữ liệu.",
-                        "Quản trị mạng máy tính."
-                ],
-                "correct": 0,
-                "explanation": "<b>Sửa chữa và bảo trì máy tính</b> thuộc <b>nhóm nghề dịch vụ</b> trong ngành CNTT (Bảo mật hệ thống thông tin, Quản trị CSDL, Quản trị mạng máy tính thuộc nhóm nghề quản trị)."
-        },
-        {
-                "id": "0528_II_1",
-                "num": 1,
-                "type": "tf_cluster",
-                "context": "<div class=\"text-xs font-black uppercase text-indigo-700 mb-1\">A. Phần chung dành cho tất cả các thí sinh</div>Câu 1. Một nhóm sinh viên của trường đại học A được cử đến một xã miền núi để thực hiện các hoạt động thiện nguyện. Xã này đã được trang bị đầy đủ hệ thống cáp quang và hạ tầng kết nối Internet. Trước ngày lên đường, Ban giám hiệu giao cho trưởng nhóm hai nhiệm vụ về hoạt động của nhóm: (1) gửi báo cáo vào cuối mỗi ngày đến địa chỉ email <i>baocao@dha.edu.vn</i>; (2) ba ngày một lần, đăng các bài viết vào mục được phân công trên website của trường tại địa chỉ <i>https://dha.edu.vn</i>. Khi tìm hiểu tình huống trên, có những nhận định sau:",
-                "items": [
-                        {
-                                "id": "a",
-                                "topic": "network_ai",
-                                "text": "a) <i>https</i> trong địa chỉ website <i>https://dha.edu.vn</i> là giao thức gửi thư điện tử.",
-                                "correct": false,
-                                "expl": "<b>SAI.</b> <code class=\"code-inline\">HTTPS</code> là giao thức truyền tải siêu văn bản bảo mật dành cho Web, không phải giao thức gửi thư điện tử (SMTP)."
-                        },
-                        {
-                                "id": "b",
-                                "topic": "network_ai",
-                                "text": "b) Tên miền website của trường đại học A đóng vai trò là một địa chỉ thay thế cho địa chỉ IP của máy chủ web.",
-                                "correct": true,
-                                "expl": "<b>ĐÚNG.</b> Tên miền (<code class=\"code-inline\">dha.edu.vn</code>) đóng vai trò địa chỉ dễ nhớ thay thế cho địa chỉ IP của máy chủ web thông qua hệ thống phân giải tên miền DNS."
-                        },
-                        {
-                                "id": "c",
-                                "topic": "network_ai",
-                                "text": "c) Trong trường hợp máy chủ web của trường đại học A thay đổi địa chỉ IP, trưởng nhóm vẫn có thể đăng bài viết thành công lên website của trường.",
-                                "correct": true,
-                                "expl": "<b>ĐÚNG.</b> Khi máy chủ web đổi địa chỉ IP, quản trị viên chỉ cần cập nhật bản ghi DNS trỏ tên miền <code class=\"code-inline\">dha.edu.vn</code> sang IP mới thì trưởng nhóm vẫn truy cập và đăng bài bình thường."
-                        },
-                        {
-                                "id": "d",
-                                "topic": "network_ai",
-                                "text": "d) Trong trường hợp nơi cư trú của nhóm chỉ được trang bị hạ tầng kết nối Internet có dây, nếu trưởng nhóm muốn sử dụng máy tính xách tay để gửi báo cáo và đăng bài lên website thông qua mạng Wi-Fi thì cần lắp đặt thêm Access Point.",
-                                "correct": true,
-                                "expl": "<b>ĐÚNG.</b> Thiết bị điểm truy cập không dây (<b>Access Point</b>) kết nối với mạng Internet có dây để phát sóng Wi-Fi, cho phép máy tính xách tay kết nối không dây."
-                        }
-                ]
-        },
-        {
-                "id": "0528_II_2",
-                "num": 2,
-                "type": "tf_cluster",
-                "context": "<div class=\"text-xs font-black uppercase text-indigo-700 mb-1\">A. Phần chung dành cho tất cả các thí sinh</div>Câu 2. Câu lạc bộ Thiết kế đồ họa của một trường trung học phổ thông muốn xây dựng một trang web để quảng bá hoạt động, trong đó có biểu mẫu cho các bạn học sinh đăng kí tham gia. Biểu mẫu được tạo bởi đoạn mã HTML sau:<pre class=\"code-block\">&lt;form action=\"dangki.php\"&gt; &lt;h3&gt; Đăng kí thành viên Câu lạc bộ Thiết kế đồ họa &lt;/h3&gt;\n  Họ tên: &lt;input type=\"text\" name=\"ten\"&gt; &lt;br&gt;\n  Bạn muốn đăng kí:\n  &lt;input type=\"radio\" name=\"optban\" value=\"thietke\"&gt; Ban thiết kế\n  &lt;input type=\"radio\" name=\"optban\" value=\"truyenthong\"&gt; Ban truyền thông &lt;br&gt;\n  &lt;input type=\"submit\" name=\"gui\" value=\"Gửi\"&gt; &lt;/form&gt;</pre>Có một số ý kiến về đoạn mã HTML trên như sau:",
-                "items": [
-                        {
-                                "id": "a",
-                                "topic": "html_css",
-                                "text": "a) Biểu mẫu trên có sử dụng một ô nhập văn bản chỉ cho phép nhập một dòng.",
-                                "correct": true,
-                                "expl": "<b>ĐÚNG.</b> Thẻ <code class=\"code-inline\">&lt;input type=\"text\" name=\"ten\"&gt;</code> tạo một ô nhập văn bản một dòng."
-                        },
-                        {
-                                "id": "b",
-                                "topic": "html_css",
-                                "text": "b) Nhãn của nút lệnh được tạo bởi đoạn mã HTML trên là <i>gui</i>.",
-                                "correct": false,
-                                "expl": "<b>SAI.</b> Nhãn hiển thị trên nút gửi được quy định bởi thuộc tính <code class=\"code-inline\">value=\"Gửi\"</code> (tức là <b>Gửi</b>), còn <code class=\"code-inline\">gui</code> chỉ là tên biến (<code class=\"code-inline\">name</code>)."
-                        },
-                        {
-                                "id": "c",
-                                "topic": "html_css",
-                                "text": "c) Trong các mục chọn của biểu mẫu trên, chỉ được lựa chọn một mục để đăng kí tham gia vào một ban của câu lạc bộ.",
-                                "correct": true,
-                                "expl": "<b>ĐÚNG.</b> Hai nút chọn <code class=\"code-inline\">type=\"radio\"</code> có <b>cùng thuộc tính <code class=\"code-inline\">name=\"optban\"</code></b> nên học sinh chỉ được chọn một trong hai ban."
-                        },
-                        {
-                                "id": "d",
-                                "topic": "html_css",
-                                "text": "d) Để dòng chữ trong thẻ <i>&lt;h3&gt;</i> hiển thị trên trình duyệt web có chữ màu vàng và nền màu đỏ thì phần đầu của đoạn mã HTML đã cho cần khai báo bộ chọn CSS sau:<pre class=\"code-block\">&lt;style&gt; h3.header{color: yellow; background-color: red;} &lt;/style&gt;</pre>",
-                                "correct": false,
-                                "expl": "<b>SAI.</b> Trong đoạn mã HTML đã cho, thẻ <code class=\"code-inline\">&lt;h3&gt;</code> không có thuộc tính <code class=\"code-inline\">class=\"header\"</code> nên bộ chọn <code class=\"code-inline\">h3.header</code> không áp dụng được. Phải dùng bộ chọn <code class=\"code-inline\">h3</code> hoặc bổ sung <code class=\"code-inline\">class=\"header\"</code> vào thẻ <code class=\"code-inline\">&lt;h3&gt;</code>."
-                        }
-                ]
-        },
-        {
-                "id": "0528_II_5",
-                "num": 5,
-                "type": "tf_cluster",
-                "context": "<div class=\"text-xs font-black uppercase text-emerald-700 mb-1\">B2. Phần riêng — Tin học ứng dụng (ICT)</div>Câu 5. Khoa Mắt của một bệnh viện muốn xây dựng một trang web để giới thiệu các gói phẫu thuật tật khúc xạ mắt. Trang web này cần có một thư viện đa phương tiện gồm ảnh các trang thiết bị hỗ trợ phẫu thuật và video phỏng vấn bệnh nhân đã phục hồi thị lực. Ngoài ra, trang web cũng cần có một biểu mẫu đặt lịch khám trực tuyến để người dùng nhập họ tên, số điện thoại và ngày giờ muốn khám. Phòng công nghệ thông tin của bệnh viện dự định sử dụng một phần mềm để tạo trang web này. Có một số nhận xét sau:",
-                "items": [
-                        {
-                                "id": "a",
-                                "topic": "html_css",
-                                "text": "a) Để chèn hình ảnh các trang thiết bị y tế vào trang web, tệp ảnh đó bắt buộc phải được chuyển đổi sang tệp có phần mở rộng là <i>.html</i>.",
-                                "correct": false,
-                                "expl": "<b>SAI.</b> Hình ảnh được chèn trực tiếp bằng các định dạng ảnh phổ biến như <code class=\"code-inline\">.jpg</code>, <code class=\"code-inline\">.png</code>, <code class=\"code-inline\">.webp</code>..., không chuyển đổi sang tệp <code class=\"code-inline\">.html</code>."
-                        },
-                        {
-                                "id": "b",
-                                "topic": "html_css",
-                                "text": "b) Các phần mềm tạo trang web cung cấp công cụ để thiết kế được biểu mẫu đặt lịch khám với các thông tin đã nêu.",
-                                "correct": true,
-                                "expl": "<b>ĐÚNG.</b> Các phần mềm tạo trang web đều hỗ trợ khối/công cụ tạo biểu mẫu (Form) với các trường văn bản, số điện thoại, ngày giờ để người dùng đăng kí trực tuyến."
-                        },
-                        {
-                                "id": "c",
-                                "topic": "html_css",
-                                "text": "c) Sau khi xuất bản, nếu bổ sung thêm các video mới mà không xuất bản lại thì nội dung của trang web vẫn không thay đổi.",
-                                "correct": true,
-                                "expl": "<b>ĐÚNG.</b> Mọi chỉnh sửa hoặc nội dung bổ sung sau lần xuất bản trước chỉ được cập nhật lên trang web công khai sau khi người quản trị thực hiện xuất bản lại."
-                        },
-                        {
-                                "id": "d",
-                                "topic": "html_css",
-                                "text": "d) Để trang web tải nhanh ảnh khi xem bằng điện thoại di động, nên sử dụng phần mềm xử lí ảnh chuyên dụng để giảm độ phân giải của ảnh trước khi tải lên thư viện đa phương tiện của trang web.",
-                                "correct": true,
-                                "expl": "<b>ĐÚNG.</b> Giảm độ phân giải ảnh về mức phù hợp với màn hình web giúp giảm dung lượng tệp ảnh đáng kể, từ đó tăng tốc độ tải trang trên thiết bị di động."
-                        }
-                ]
-        },
-        {
-                "id": "0528_II_6",
-                "num": 6,
-                "type": "tf_cluster",
-                "context": "<div class=\"text-xs font-black uppercase text-emerald-700 mb-1\">B2. Phần riêng — Tin học ứng dụng (ICT)</div>Câu 6. Một công ty vận tải đường bộ quản lí dữ liệu vận chuyển hành khách với cơ sở dữ liệu gồm các bảng sau:<br>• <code class=\"code-inline\">HANH_KHACH(maHK, tenHK)</code> lưu mã hành khách, tên hành khách; Mỗi mã hành khách xác định duy nhất một hành khách.<br>• <code class=\"code-inline\">XE(maXe, bienSo, soLuongGhe)</code> lưu mã xe, biển số xe, số lượng ghế của xe; Mỗi mã xe xác định duy nhất một xe. Mỗi xe có một biển số duy nhất được cấp bởi cơ quan có thẩm quyền.<br>• <code class=\"code-inline\">VE_XE(maVe, maHK, maXe, soGhe, ngayDi, gioDi, diemDon, diemTra)</code> lưu mã vé, mã hành khách, mã xe, số ghế, ngày đi, giờ đi, điểm đón, điểm trả khách; Mỗi hành khách đi xe cần mua một vé, mỗi vé có mã duy nhất. Với mỗi vé, hành khách được xếp một ghế ngồi trên xe.<br>Có một số nhận xét như sau về việc sử dụng phần mềm để tạo và khai thác cơ sở dữ liệu trên:",
-                "items": [
-                        {
-                                "id": "a",
-                                "topic": "db_career",
-                                "text": "a) Để tạo cấu trúc bảng HANH_KHACH, có các thao tác sau cần thực hiện: Tạo bảng mới; Đặt tên bảng; Tạo và xác định kiểu dữ liệu cho các trường; Thiết lập khóa chính.",
-                                "correct": true,
-                                "expl": "<b>ĐÚNG.</b> Đây là đầy đủ các thao tác chuẩn khi tạo cấu trúc bảng trong hệ quản trị CSDL quan hệ."
-                        },
-                        {
-                                "id": "b",
-                                "topic": "db_career",
-                                "text": "b) Để đảm bảo tính nhất quán của dữ liệu, trước khi nhập dữ liệu cho bảng VE_XE, cần nhập dữ liệu cho bảng HANH_KHACH và XE.",
-                                "correct": true,
-                                "expl": "<b>ĐÚNG.</b> Bảng <code class=\"code-inline\">VE_XE</code> chứa các khóa ngoài <code class=\"code-inline\">maHK</code> và <code class=\"code-inline\">maXe</code> tham chiếu tới khóa chính của <code class=\"code-inline\">HANH_KHACH</code> và <code class=\"code-inline\">XE</code>, nên phải nhập dữ liệu ở hai bảng cha trước."
-                        },
-                        {
-                                "id": "c",
-                                "topic": "db_career",
-                                "text": "c) Trong bảng XE, không thể thiết lập <i>bienSo</i> làm khóa chính và tự động tăng.",
-                                "correct": true,
-                                "expl": "<b>ĐÚNG.</b> Trường <code class=\"code-inline\">bienSo</code> (ví dụ <code class=\"code-inline\">\"10A-123.45\"</code>) là chuỗi kí tự do cơ quan có thẩm quyền cấp, không phải kiểu số nguyên tuần tự nên <b>không thể</b> thiết lập thuộc tính tự động tăng (<code class=\"code-inline\">AUTO_INCREMENT</code>)."
-                        },
-                        {
-                                "id": "d",
-                                "topic": "db_career",
-                                "text": "d) Để đưa ra thông tin gồm tên và số ghế của hành khách đi xe có biển số \"10A-123.45\" và có điểm trả là \"Hà Nội\", cần thực hiện truy vấn với các thành phần sau:<br>• Các trường và bảng được chọn: <code class=\"code-inline\">HANH_KHACH.tenHK</code>, <code class=\"code-inline\">VE_XE.soGhe</code>.<br>• Các cặp bảng được liên kết qua khóa tương ứng: <code class=\"code-inline\">HANH_KHACH</code> và <code class=\"code-inline\">VE_XE</code> qua <i>maHK</i>; <code class=\"code-inline\">HANH_KHACH</code> và <code class=\"code-inline\">XE</code> qua <i>maXe</i>.<br>• Điều kiện truy vấn: <code class=\"code-inline\">XE.bienSo = \"10A-123.45\"</code> và <code class=\"code-inline\">VE_XE.diemTra = \"Hà Nội\"</code>.",
-                                "correct": false,
-                                "expl": "<b>SAI.</b> Bảng <code class=\"code-inline\">HANH_KHACH</code> không chứa trường <code class=\"code-inline\">maXe</code> nên không thể liên kết <code class=\"code-inline\">HANH_KHACH</code> và <code class=\"code-inline\">XE</code> qua <code class=\"code-inline\">maXe</code>. Cặp bảng đúng phải là <b><code class=\"code-inline\">VE_XE</code> và <code class=\"code-inline\">XE</code> qua <code class=\"code-inline\">maXe</code></b>."
-                        }
-                ]
+            "id": "0528_24",
+            "num": 24,
+            "type": "single",
+            "topic": "db_career",
+            "question": "Câu 24. Nghề nào sau đây thuộc nhóm nghề dịch vụ trong ngành Công nghệ thông tin?",
+            "options": [
+                "Sửa chữa và bảo trì máy tính.",
+                "Bảo mật hệ thống thông tin.",
+                "Quản trị cơ sở dữ liệu.",
+                "Quản trị mạng máy tính."
+            ],
+            "correct": 0,
+            "explanation": "<b>Sửa chữa và bảo trì máy tính</b> thuộc <b>nhóm nghề dịch vụ</b> trong ngành CNTT (Bảo mật hệ thống thông tin, Quản trị CSDL, Quản trị mạng máy tính thuộc nhóm nghề quản trị)."
         }
-];
+    ];
 
-    const testBanks = { ma_0528_2026: ma_0528_2026_data };
+    const SHARED_PART2_DATA = [
+        {
+            "id": "0528_II_1",
+            "num": 1,
+            "type": "tf_cluster",
+            "context": "<div class=\"text-xs font-black uppercase text-indigo-700 mb-1.5\">A. Phần chung dành cho tất cả các thí sinh</div><div><b>Câu 1.</b> Một nhóm sinh viên của trường đại học A được cử đến một xã miền núi để thực hiện các hoạt động thiện nguyện. Xã này đã được trang bị đầy đủ hệ thống cáp quang và hạ tầng kết nối Internet.</div><div class=\"mt-1.5\">Trước ngày lên đường, Ban giám hiệu giao cho trưởng nhóm hai nhiệm vụ về hoạt động của nhóm:</div><div class=\"mt-1 space-y-1 pl-3 border-l-4 border-red-300\"><div>• <b>Nhiệm vụ (1):</b> Gửi báo cáo vào cuối mỗi ngày đến địa chỉ email <i>baocao@dha.edu.vn</i>;</div><div>• <b>Nhiệm vụ (2):</b> Ba ngày một lần, đăng các bài viết vào mục được phân công trên website của trường tại địa chỉ <i>https://dha.edu.vn</i>.</div></div><div class=\"mt-2\">Khi tìm hiểu tình huống trên, có những nhận định sau:</div>",
+            "items": [
+                {
+                    "id": "a",
+                    "topic": "network_ai",
+                    "text": "a) <i>https</i> trong địa chỉ website <i>https://dha.edu.vn</i> là giao thức gửi thư điện tử.",
+                    "correct": false,
+                    "expl": "<b>SAI.</b> <code class=\"code-inline\">HTTPS</code> là giao thức truyền tải siêu văn bản bảo mật dành cho Web, không phải giao thức gửi thư điện tử (SMTP)."
+                },
+                {
+                    "id": "b",
+                    "topic": "network_ai",
+                    "text": "b) Tên miền website của trường đại học A đóng vai trò là một địa chỉ thay thế cho địa chỉ IP của máy chủ web.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Tên miền (<code class=\"code-inline\">dha.edu.vn</code>) đóng vai trò địa chỉ dễ nhớ thay thế cho địa chỉ IP của máy chủ web thông qua hệ thống phân giải tên miền DNS."
+                },
+                {
+                    "id": "c",
+                    "topic": "network_ai",
+                    "text": "c) Trong trường hợp máy chủ web của trường đại học A thay đổi địa chỉ IP, trưởng nhóm vẫn có thể đăng bài viết thành công lên website của trường.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Khi máy chủ web đổi địa chỉ IP, quản trị viên chỉ cần cập nhật bản ghi DNS trỏ tên miền <code class=\"code-inline\">dha.edu.vn</code> sang IP mới thì trưởng nhóm vẫn truy cập và đăng bài bình thường."
+                },
+                {
+                    "id": "d",
+                    "topic": "network_ai",
+                    "text": "d) Trong trường hợp nơi cư trú của nhóm chỉ được trang bị hạ tầng kết nối Internet có dây, nếu trưởng nhóm muốn sử dụng máy tính xách tay để gửi báo cáo và đăng bài lên website thông qua mạng Wi-Fi thì cần lắp đặt thêm Access Point.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Thiết bị điểm truy cập không dây (<b>Access Point</b>) kết nối với mạng Internet có dây để phát sóng Wi-Fi, cho phép máy tính xách tay kết nối không dây."
+                }
+            ]
+        },
+        {
+            "id": "0528_II_2",
+            "num": 2,
+            "type": "tf_cluster",
+            "context": "<div class=\"text-xs font-black uppercase text-indigo-700 mb-1.5\">A. Phần chung dành cho tất cả các thí sinh</div><div><b>Câu 2.</b> Câu lạc bộ Thiết kế đồ họa của một trường trung học phổ thông muốn xây dựng một trang web để quảng bá hoạt động, trong đó có biểu mẫu cho các bạn học sinh đăng kí tham gia. Biểu mẫu được tạo bởi đoạn mã HTML sau:</div><pre class=\"code-block\">&lt;form action=\"dangki.php\"&gt;\n  &lt;h3&gt; Đăng kí thành viên Câu lạc bộ Thiết kế đồ họa &lt;/h3&gt;\n  Họ tên: &lt;input type=\"text\" name=\"ten\"&gt; &lt;br&gt;\n  Bạn muốn đăng kí:\n  &lt;input type=\"radio\" name=\"optban\" value=\"thietke\"&gt; Ban thiết kế\n  &lt;input type=\"radio\" name=\"optban\" value=\"truyenthong\"&gt; Ban truyền thông &lt;br&gt;\n  &lt;input type=\"submit\" name=\"gui\" value=\"Gửi\"&gt;\n&lt;/form&gt;</pre><div class=\"mt-2\">Có một số ý kiến về đoạn mã HTML trên như sau:</div>",
+            "items": [
+                {
+                    "id": "a",
+                    "topic": "html_css",
+                    "text": "a) Biểu mẫu trên có sử dụng một ô nhập văn bản chỉ cho phép nhập một dòng.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Thẻ <code class=\"code-inline\">&lt;input type=\"text\" name=\"ten\"&gt;</code> tạo một ô nhập văn bản chỉ cho phép nhập một dòng."
+                },
+                {
+                    "id": "b",
+                    "topic": "html_css",
+                    "text": "b) Nhãn của nút lệnh được tạo bởi đoạn mã HTML trên là <i>gui</i>.",
+                    "correct": false,
+                    "expl": "<b>SAI.</b> Nhãn hiển thị trên nút gửi được quy định bởi thuộc tính <code class=\"code-inline\">value=\"Gửi\"</code> (tức là <b>Gửi</b>), còn <code class=\"code-inline\">gui</code> chỉ là tên biến (<code class=\"code-inline\">name</code>) gửi lên máy chủ."
+                },
+                {
+                    "id": "c",
+                    "topic": "html_css",
+                    "text": "c) Trong các mục chọn của biểu mẫu trên, chỉ được lựa chọn một mục để đăng kí tham gia vào một ban của câu lạc bộ.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Hai nút chọn <code class=\"code-inline\">type=\"radio\"</code> có <b>cùng thuộc tính <code class=\"code-inline\">name=\"optban\"</code></b> nên học sinh chỉ được chọn một trong hai ban."
+                },
+                {
+                    "id": "d",
+                    "topic": "html_css",
+                    "text": "d) Để dòng chữ trong thẻ <i>&lt;h3&gt;</i> hiển thị trên trình duyệt web có chữ màu vàng và nền màu đỏ thì phần đầu của đoạn mã HTML đã cho cần khai báo bộ chọn CSS sau:<pre class=\"code-block\">&lt;style&gt;\n  h3.header {color: yellow; background-color: red;}\n&lt;/style&gt;</pre>",
+                    "correct": false,
+                    "expl": "<b>SAI.</b> Trong đoạn mã HTML đã cho, thẻ <code class=\"code-inline\">&lt;h3&gt;</code> không có thuộc tính <code class=\"code-inline\">class=\"header\"</code> nên bộ chọn <code class=\"code-inline\">h3.header</code> không áp dụng được.<br>Để áp dụng được thì phải viết bộ chọn thẻ <code class=\"code-inline\">h3 {color: yellow; background-color: red;}</code> hoặc bổ sung <code class=\"code-inline\">class=\"header\"</code> vào thẻ <code class=\"code-inline\">&lt;h3&gt;</code>."
+                }
+            ]
+        }
+    ];
+
+    /* B1. PHẦN RIÊNG — KHOA HỌC MÁY TÍNH (CÂU 3: HỌC MÁY TIM MẠCH & CÂU 4: THUẬT TOÁN MẢNG) */
+    const CS_PART2_DATA = [
+        {
+            "id": "0528_II_3",
+            "num": 3,
+            "type": "tf_cluster",
+            "context": "<div class=\"text-xs font-black uppercase text-purple-700 mb-1.5\">B1. Phần riêng — Khoa học máy tính (CS)</div><div><b>Câu 3.</b> Khoa Tim mạch của một bệnh viện đa khoa lưu trữ hồ sơ của 20 000 người đến khám bệnh trong 5 năm gần nhất.</div><div class=\"mt-1.5\">Hồ sơ của mỗi người đến khám bệnh có các thông tin gồm: mã hồ sơ, tuổi, giới tính, các triệu chứng lâm sàng, các chỉ số xét nghiệm máu, điện tâm đồ và kết luận chẩn đoán <i>có bệnh tim</i> hoặc <i>không có bệnh tim</i> của bác sĩ.</div><div class=\"mt-1.5\">Lãnh đạo bệnh viện muốn sử dụng mô hình học máy để xây dựng một hệ thống tự động sàng lọc người đến khám bệnh tim trong tương lai. Khi xây dựng hệ thống, có một số nhận định như sau:</div>",
+            "items": [
+                {
+                    "id": "a",
+                    "topic": "cs_ml",
+                    "text": "a) Bệnh viện nên sử dụng mô hình học máy có giám sát để xây dựng hệ thống này.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Tập dữ liệu 20 000 hồ sơ đã có sẵn đầu ra mục tiêu là kết luận <i>có bệnh tim</i> hoặc <i>không có bệnh tim</i> của bác sĩ nên bài toán thuộc <b>học máy có giám sát (Supervised Learning)</b>."
+                },
+                {
+                    "id": "b",
+                    "topic": "cs_ml",
+                    "text": "b) Kết luận chẩn đoán của bác sĩ đối với mỗi hồ sơ khám bệnh nêu trên là nhãn của dữ liệu.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Trong học máy có giám sát, giá trị đầu ra cần dự đoán (kết luận <i>có bệnh tim</i> / <i>không có bệnh tim</i> của bác sĩ) chính là <b>nhãn (label)</b> của từng mẫu dữ liệu."
+                },
+                {
+                    "id": "c",
+                    "topic": "cs_ml",
+                    "text": "c) Sử dụng toàn bộ 20 000 hồ sơ nói trên để tạo tập dữ liệu huấn luyện mô hình học máy, sau đó sử dụng một phần tập dữ liệu này để đánh giá mô hình.",
+                    "correct": false,
+                    "expl": "<b>SAI.</b> Nếu dùng toàn bộ 20 000 hồ sơ để huấn luyện rồi lấy lại chính dữ liệu đã học để đánh giá sẽ gây rò rỉ dữ liệu (học vẹt / overfitting), không phản ánh đúng khả năng dự đoán trên bệnh nhân mới. Phải chia 20 000 hồ sơ thành <b>tập huấn luyện (train)</b> và <b>tập kiểm thử/đánh giá (test) tách biệt</b>."
+                },
+                {
+                    "id": "d",
+                    "topic": "cs_ml",
+                    "text": "d) Trong trường hợp hệ thống dự đoán một người đến khám là có bệnh tim, bác sĩ có thể tiếp tục sử dụng hệ thống để xác định loại bệnh tim (bệnh van tim, bệnh cơ tim,...) của người đó.",
+                    "correct": false,
+                    "expl": "<b>SAI.</b> Dữ liệu huấn luyện chỉ có 2 nhãn nhị phân là <i>có bệnh tim</i> hoặc <i>không có bệnh tim</i>, không có thông tin phân loại chi tiết từng loại bệnh tim (van tim, cơ tim...) nên hệ thống không thể xác định được loại bệnh cụ thể."
+                }
+            ]
+        },
+        {
+            "id": "0528_II_4",
+            "num": 4,
+            "type": "tf_cluster",
+            "context": "<div class=\"text-xs font-black uppercase text-purple-700 mb-1.5\">B1. Phần riêng — Khoa học máy tính (CS)</div><div><b>Câu 4.</b> Cho hàm sau đây được viết bằng ngôn ngữ lập trình Python và C++, trong đó <i>A</i> là một mảng gồm <i>n</i> số nguyên dương:</div><div class=\"grid grid-cols-1 md:grid-cols-2 gap-3 mt-2.5\"><div><div class=\"text-xs font-black uppercase text-blue-700 mb-1\">🐍 Python</div><pre class=\"code-block !mt-0 text-sm sm:text-base\">def F(A, n):\n    j = 0\n    for i in range(n):\n        if A[i] % 2 == 0:\n            if A[j] % 2 != 0:\n                t = A[i]\n                A[i] = A[j]\n                A[j] = t\n            j = j + 1\n    return A[0] + A[n - 1]</pre></div><div><div class=\"text-xs font-black uppercase text-indigo-700 mb-1\">💻 C++</div><pre class=\"code-block !mt-0 text-sm sm:text-base\">int F(int A[], int n) {\n    int j = 0;\n    for (int i = 0; i &lt; n; i++) {\n        if (A[i] % 2 == 0) {\n            if (A[j] % 2 != 0) {\n                int t = A[i];\n                A[i] = A[j];\n                A[j] = t;\n            }\n            j = j + 1;\n        }\n    }\n    return A[0] + A[n - 1];\n}</pre></div></div><div class=\"mt-2.5\">Sau khi chọn một trong hai ngôn ngữ lập trình Python hoặc C++ để tìm hiểu hàm trên, có các ý kiến sau:</div>",
+            "items": [
+                {
+                    "id": "a",
+                    "topic": "cs_ml",
+                    "text": "a) Hàm F có đúng một tham số.",
+                    "correct": false,
+                    "expl": "<b>SAI.</b> Quan sát dòng khai báo hàm <code class=\"code-inline\">def F(A, n):</code> (hoặc <code class=\"code-inline\">int F(int A[], int n)</code>), hàm <code class=\"code-inline\">F</code> có <b>hai tham số</b> là mảng <code class=\"code-inline\">A</code> và số nguyên <code class=\"code-inline\">n</code>."
+                },
+                {
+                    "id": "b",
+                    "topic": "cs_ml",
+                    "text": "b) Sau khi thực hiện hàm F, mảng A không tồn tại phần tử có giá trị chẵn nào có chỉ số lớn hơn chỉ số của phần tử có giá trị lẻ.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Biến <code class=\"code-inline\">j</code> luôn trỏ tới vị trí đầu tiên của vùng chứa số lẻ. Mỗi khi gặp số chẵn <code class=\"code-inline\">A[i]</code>, nếu <code class=\"code-inline\">A[j]</code> đang là số lẻ thì hàm hoán đổi <code class=\"code-inline\">A[i]</code> với <code class=\"code-inline\">A[j]</code> rồi tăng <code class=\"code-inline\">j</code> lên 1. Sau khi kết thúc vòng lặp, <b>toàn bộ số chẵn nằm ở đầu mảng (từ <code class=\"code-inline\">0</code> đến <code class=\"code-inline\">j-1</code>)</b> và <b>toàn bộ số lẻ nằm ở cuối mảng (từ <code class=\"code-inline\">j</code> đến <code class=\"code-inline\">n-1</code>)</b> nên không có số chẵn nào đứng sau số lẻ."
+                },
+                {
+                    "id": "c",
+                    "topic": "cs_ml",
+                    "text": "c) Nếu nhận vào hai đối số, mảng A là (5, 6, 7, 4, 2, 3, 1) và n = 7, thì hàm F trả về giá trị 7.",
+                    "correct": true,
+                    "expl": "<div class=\"space-y-1.5\"><div><b>ĐÚNG. Chạy tay từng bước với <code class=\"code-inline\">A = [5, 6, 7, 4, 2, 3, 1]</code>, <code class=\"code-inline\">n = 7</code>, ban đầu <code class=\"code-inline\">j = 0</code>:</b></div><div>• <b>Bước 1 (<code class=\"code-inline\">i = 0</code>):</b> <code class=\"code-inline\">A[0] = 5</code> là số lẻ → bỏ qua (<code class=\"code-inline\">j = 0</code>).</div><div>• <b>Bước 2 (<code class=\"code-inline\">i = 1</code>):</b> <code class=\"code-inline\">A[1] = 6</code> chẵn, <code class=\"code-inline\">A[j] = A[0] = 5</code> lẻ → đổi chỗ <code class=\"code-inline\">A[1]</code> và <code class=\"code-inline\">A[0]</code>, tăng <code class=\"code-inline\">j = 1</code>.<br>&nbsp;&nbsp;→ Mảng trở thành: <code class=\"code-inline\">[6, 5, 7, 4, 2, 3, 1]</code>.</div><div>• <b>Bước 3 (<code class=\"code-inline\">i = 2</code>):</b> <code class=\"code-inline\">A[2] = 7</code> là số lẻ → bỏ qua (<code class=\"code-inline\">j = 1</code>).</div><div>• <b>Bước 4 (<code class=\"code-inline\">i = 3</code>):</b> <code class=\"code-inline\">A[3] = 4</code> chẵn, <code class=\"code-inline\">A[j] = A[1] = 5</code> lẻ → đổi chỗ <code class=\"code-inline\">A[3]</code> và <code class=\"code-inline\">A[1]</code>, tăng <code class=\"code-inline\">j = 2</code>.<br>&nbsp;&nbsp;→ Mảng trở thành: <code class=\"code-inline\">[6, 4, 7, 5, 2, 3, 1]</code>.</div><div>• <b>Bước 5 (<code class=\"code-inline\">i = 4</code>):</b> <code class=\"code-inline\">A[4] = 2</code> chẵn, <code class=\"code-inline\">A[j] = A[2] = 7</code> lẻ → đổi chỗ <code class=\"code-inline\">A[4]</code> và <code class=\"code-inline\">A[2]</code>, tăng <code class=\"code-inline\">j = 3</code>.<br>&nbsp;&nbsp;→ Mảng trở thành: <code class=\"code-inline\">[6, 4, 2, 5, 7, 3, 1]</code>.</div><div>• <b>Bước 6 (<code class=\"code-inline\">i = 5</code> và <code class=\"code-inline\">i = 6</code>):</b> <code class=\"code-inline\">A[5] = 3</code> và <code class=\"code-inline\">A[6] = 1</code> đều lẻ → giữ nguyên mảng.</div><div>• <b>Bước 7 (Trả về kết quả):</b> <code class=\"code-inline\">A[0] + A[6] = 6 + 1 = 7</code>.</div></div>"
+                },
+                {
+                    "id": "d",
+                    "topic": "cs_ml",
+                    "text": "d) Với mảng A bất kì, giả sử mảng B được tạo ra bằng cách sao chép mảng A rồi hoán đổi vị trí của một số phần tử thì kết quả trả về của hai lần gọi hàm F(A, n) và F(B, n) là bằng nhau.",
+                    "correct": false,
+                    "expl": "<b>SAI.</b> Hàm trả về <code class=\"code-inline\">A[0] + A[n-1]</code> (tổng của phần tử chẵn đầu tiên và phần tử lẻ cuối cùng sau khi gom nhóm). Khi hoán đổi thứ tự phần tử ban đầu ở mảng <code class=\"code-inline\">B</code>, phần tử chẵn đứng đầu hoặc phần tử lẻ đứng cuối có thể thay đổi.<br><i>Ví dụ phản chứng:</i> <code class=\"code-inline\">A = [2, 4, 1, 3]</code> thì <code class=\"code-inline\">F(A, 4) = 2 + 3 = 5</code>; nhưng nếu <code class=\"code-inline\">B = [4, 2, 1, 3]</code> thì <code class=\"code-inline\">F(B, 4) = 4 + 3 = 7 ≠ 5</code>."
+                }
+            ]
+        }
+    ];
+
+    /* B2. PHẦN RIÊNG — TIN HỌC ỨNG DỤNG ICT (CÂU 5: TRANG WEB KHOA MẮT & CÂU 6: CSDL VẬN TẢI) */
+    const ICT_PART2_DATA = [
+        {
+            "id": "0528_II_5",
+            "num": 5,
+            "type": "tf_cluster",
+            "context": "<div class=\"text-xs font-black uppercase text-emerald-700 mb-1.5\">B2. Phần riêng — Tin học ứng dụng (ICT)</div><div><b>Câu 5.</b> Khoa Mắt của một bệnh viện muốn xây dựng một trang web để giới thiệu các gói phẫu thuật tật khúc xạ mắt.</div><div class=\"mt-1.5 space-y-1 pl-3 border-l-4 border-emerald-400\"><div>• Trang web cần có một thư viện đa phương tiện gồm ảnh các trang thiết bị hỗ trợ phẫu thuật và video phỏng vấn bệnh nhân đã phục hồi thị lực.</div><div>• Trang web cũng cần có một biểu mẫu đặt lịch khám trực tuyến để người dùng nhập họ tên, số điện thoại và ngày giờ muốn khám.</div></div><div class=\"mt-1.5\">Phòng công nghệ thông tin của bệnh viện dự định sử dụng một phần mềm để tạo trang web này. Có một số nhận xét sau:</div>",
+            "items": [
+                {
+                    "id": "a",
+                    "topic": "html_css",
+                    "text": "a) Để chèn hình ảnh các trang thiết bị y tế vào trang web, tệp ảnh đó bắt buộc phải được chuyển đổi sang tệp có phần mở rộng là <i>.html</i>.",
+                    "correct": false,
+                    "expl": "<b>SAI.</b> Hình ảnh được chèn trực tiếp bằng các định dạng ảnh phổ biến như <code class=\"code-inline\">.jpg</code>, <code class=\"code-inline\">.png</code>, <code class=\"code-inline\">.webp</code>..., không chuyển đổi sang tệp <code class=\"code-inline\">.html</code>."
+                },
+                {
+                    "id": "b",
+                    "topic": "html_css",
+                    "text": "b) Các phần mềm tạo trang web cung cấp công cụ để thiết kế được biểu mẫu đặt lịch khám với các thông tin đã nêu.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Các phần mềm tạo trang web đều hỗ trợ khối/công cụ tạo biểu mẫu (Form) với các trường văn bản, số điện thoại, ngày giờ để người dùng đăng kí trực tuyến."
+                },
+                {
+                    "id": "c",
+                    "topic": "html_css",
+                    "text": "c) Sau khi xuất bản, nếu bổ sung thêm các video mới mà không xuất bản lại thì nội dung của trang web vẫn không thay đổi.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Mọi chỉnh sửa hoặc nội dung bổ sung sau lần xuất bản trước chỉ được cập nhật lên trang web công khai sau khi người quản trị thực hiện thao tác xuất bản lại."
+                },
+                {
+                    "id": "d",
+                    "topic": "html_css",
+                    "text": "d) Để trang web tải nhanh ảnh khi xem bằng điện thoại di động, nên sử dụng phần mềm xử lí ảnh chuyên dụng để giảm độ phân giải của ảnh trước khi tải lên thư viện đa phương tiện của trang web.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Giảm độ phân giải ảnh về mức phù hợp với màn hình web giúp giảm dung lượng tệp ảnh đáng kể, từ đó tăng tốc độ tải trang trên thiết bị di động."
+                }
+            ]
+        },
+        {
+            "id": "0528_II_6",
+            "num": 6,
+            "type": "tf_cluster",
+            "context": "<div class=\"text-xs font-black uppercase text-emerald-700 mb-1.5\">B2. Phần riêng — Tin học ứng dụng (ICT)</div><div><b>Câu 6.</b> Một công ty vận tải đường bộ quản lí dữ liệu vận chuyển hành khách với cơ sở dữ liệu gồm các bảng sau:</div><div class=\"mt-2 space-y-2 pl-3 border-l-4 border-emerald-400\"><div>• <code class=\"code-inline\">HANH_KHACH(maHK, tenHK)</code>: lưu mã hành khách, tên hành khách. Mỗi mã hành khách xác định duy nhất một hành khách.</div><div>• <code class=\"code-inline\">XE(maXe, bienSo, soLuongGhe)</code>: lưu mã xe, biển số xe, số lượng ghế của xe. Mỗi mã xe xác định duy nhất một xe. Mỗi xe có một biển số duy nhất được cấp bởi cơ quan có thẩm quyền.</div><div>• <code class=\"code-inline\">VE_XE(maVe, maHK, maXe, soGhe, ngayDi, gioDi, diemDon, diemTra)</code>: lưu mã vé, mã hành khách, mã xe, số ghế, ngày đi, giờ đi, điểm đón, điểm trả khách. Mỗi hành khách đi xe cần mua một vé, mỗi vé có mã duy nhất. Với mỗi vé, hành khách được xếp một ghế ngồi trên xe.</div></div><div class=\"mt-2.5\">Có một số nhận xét như sau về việc sử dụng phần mềm để tạo và khai thác cơ sở dữ liệu trên:</div>",
+            "items": [
+                {
+                    "id": "a",
+                    "topic": "db_career",
+                    "text": "a) Để tạo cấu trúc bảng HANH_KHACH, có các thao tác sau cần thực hiện: Tạo bảng mới; Đặt tên bảng; Tạo và xác định kiểu dữ liệu cho các trường; Thiết lập khóa chính.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Đây là đầy đủ các thao tác chuẩn khi tạo cấu trúc bảng trong hệ quản trị CSDL quan hệ."
+                },
+                {
+                    "id": "b",
+                    "topic": "db_career",
+                    "text": "b) Để đảm bảo tính nhất quán của dữ liệu, trước khi nhập dữ liệu cho bảng VE_XE, cần nhập dữ liệu cho bảng HANH_KHACH và XE.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Bảng <code class=\"code-inline\">VE_XE</code> chứa các khóa ngoài <code class=\"code-inline\">maHK</code> và <code class=\"code-inline\">maXe</code> tham chiếu tới khóa chính của <code class=\"code-inline\">HANH_KHACH</code> và <code class=\"code-inline\">XE</code>, nên phải nhập dữ liệu ở hai bảng cha trước để đảm bảo toàn vẹn tham chiếu."
+                },
+                {
+                    "id": "c",
+                    "topic": "db_career",
+                    "text": "c) Trong bảng XE, không thể thiết lập <i>bienSo</i> làm khóa chính và tự động tăng.",
+                    "correct": true,
+                    "expl": "<b>ĐÚNG.</b> Trường <code class=\"code-inline\">bienSo</code> (ví dụ <code class=\"code-inline\">\"10A-123.45\"</code>) là chuỗi kí tự do cơ quan có thẩm quyền cấp, không phải kiểu số nguyên tuần tự nên <b>không thể</b> thiết lập thuộc tính tự động tăng (<code class=\"code-inline\">AUTO_INCREMENT</code>)."
+                },
+                {
+                    "id": "d",
+                    "topic": "db_career",
+                    "text": "d) Để đưa ra thông tin gồm tên và số ghế của hành khách đi xe có biển số \"10A-123.45\" và có điểm trả là \"Hà Nội\", cần thực hiện truy vấn với các thành phần sau:<div class=\"mt-1.5 space-y-1 pl-3 border-l-2 border-slate-300\"><div>• Các trường và bảng được chọn: <code class=\"code-inline\">HANH_KHACH.tenHK</code>, <code class=\"code-inline\">VE_XE.soGhe</code>.</div><div>• Các cặp bảng được liên kết qua khóa tương ứng: <code class=\"code-inline\">HANH_KHACH</code> và <code class=\"code-inline\">VE_XE</code> qua <i>maHK</i>; <code class=\"code-inline\">HANH_KHACH</code> và <code class=\"code-inline\">XE</code> qua <i>maXe</i>.</div><div>• Điều kiện truy vấn: <code class=\"code-inline\">XE.bienSo = \"10A-123.45\"</code> và <code class=\"code-inline\">VE_XE.diemTra = \"Hà Nội\"</code>.</div></div>",
+                    "correct": false,
+                    "expl": "<b>SAI.</b> Bảng <code class=\"code-inline\">HANH_KHACH</code> chỉ có 2 trường (<code class=\"code-inline\">maHK, tenHK</code>), không chứa trường <code class=\"code-inline\">maXe</code> nên không thể liên kết <code class=\"code-inline\">HANH_KHACH</code> và <code class=\"code-inline\">XE</code> qua <code class=\"code-inline\">maXe</code>.<br>Cặp bảng liên kết đúng phải là <b><code class=\"code-inline\">VE_XE</code> và <code class=\"code-inline\">XE</code> qua <code class=\"code-inline\">maXe</code></b>."
+                }
+            ]
+        }
+    ];
+
+    function buildQuestionsForTrack(track) {
+        const electivePart2 = (track === 'CS') ? CS_PART2_DATA : ICT_PART2_DATA;
+        return JSON.parse(JSON.stringify([
+            ...SHARED_PART1_DATA,
+            ...SHARED_PART2_DATA,
+            ...electivePart2
+        ]));
+    }
+
     let currentQuestions = [];
     let deviceId = '';
     let allScores = [];
@@ -1136,7 +1304,7 @@
     }
 
     /*================================================================================================
-      ĐỒNG BỘ DỮ LIỆU AN TOÀN VỚI CLOUDFLARE D1 QUA WORKER (+ CACHE HIỂN THỊ TỨC THÌ 0ms)
+      ĐỒNG BỘ DỮ LIỆU AN TOÀN VỚI CLOUDFLARE D1 QUA WORKER
     =================================================================================================*/
     function getLocalScores() {
         try {
@@ -1201,6 +1369,7 @@
                         hoTen: row.HO_TEN,
                         lop: row.LOP,
                         maDe: extra.maDe || 'ma_0528_2026',
+                        track: extra.track || 'ICT',
                         tenDe: extra.tenDe || 'Đề thi Tốt nghiệp THPT 2026 - Mã đề 0528',
                         diem: Number(row.DIEM),
                         diemP1: extra.diemP1,
@@ -1237,6 +1406,7 @@
                     baiLam: {
                         recordId: recordId,
                         maDe: payload.maDe,
+                        track: payload.track,
                         tenDe: payload.tenDe,
                         diemP1: payload.diemP1,
                         diemP2: payload.diemP2,
@@ -1295,30 +1465,37 @@
                 document.activeElement.blur();
             }
 
-            const checkedRadio = document.querySelector('input[name="chonDe"]:checked');
-            if (checkedRadio) {
-                const maDe = checkedRadio.value;
-                const tenDe = "Đề thi Tốt nghiệp THPT 2026 - Mã đề 0528";
-                currentStudent = { hoTen: check.hoTen, lop: check.lop, maDe: maDe, tenDe: tenDe };
-                currentQuestions = JSON.parse(JSON.stringify(testBanks[maDe]));
-                quizStartTime = new Date();
-                isQuizStarted = true;
+            const trackRadio = document.querySelector('input[name="chonDinhHuong"]:checked');
+            const track = trackRadio ? trackRadio.value : 'ICT';
+            const trackLabel = (track === 'CS') ? 'Khoa học máy tính (CS)' : 'Tin học ứng dụng (ICT)';
+            const tenDe = `Đề TN THPT 2026 - Mã 0528 (${trackLabel})`;
 
-                isMapOpen = window.innerWidth >= 640;
-                applyQuestionMapState();
+            currentStudent = {
+                hoTen: check.hoTen,
+                lop: check.lop,
+                maDe: 'ma_0528_2026',
+                track: track,
+                trackLabel: trackLabel,
+                tenDe: tenDe
+            };
+            currentQuestions = buildQuestionsForTrack(track);
+            quizStartTime = new Date();
+            isQuizStarted = true;
 
-                showSection('quiz');
+            isMapOpen = window.innerWidth >= 640;
+            applyQuestionMapState();
 
-                const titleEl = document.getElementById('quiz-title');
-                const infoEl = document.getElementById('student-info');
-                if (titleEl) titleEl.innerText = currentStudent.tenDe;
-                if (infoEl) infoEl.innerText = `${currentStudent.hoTen} • Lớp ${currentStudent.lop}`;
+            showSection('quiz');
 
-                currentIdx = 0;
-                userAnswers = {};
-                window.renderQuestion(true);
-                startTimer(50 * 60);
-            }
+            const titleEl = document.getElementById('quiz-title');
+            const infoEl = document.getElementById('student-info');
+            if (titleEl) titleEl.innerText = currentStudent.tenDe;
+            if (infoEl) infoEl.innerText = `${currentStudent.hoTen} • Lớp ${currentStudent.lop} • Định hướng ${track === 'CS' ? 'KHMT' : 'ICT'}`;
+
+            currentIdx = 0;
+            userAnswers = {};
+            window.renderQuestion(true);
+            startTimer(50 * 60);
         } catch (error) {
             console.error(error);
         }
@@ -1390,7 +1567,7 @@
         mapEl.innerHTML = html;
     }
 
-    // MỞ BẢNG XẾP HẠNG TỨC THÌ (0ms) + TỰ ĐỘNG CẬP NHẬT DỮ LIỆU MỚI NHẤT TỪ CLOUDFLARE D1
+    // MỞ BẢNG XẾP HẠNG TỨC THÌ
     window.viewScoresAction = function() {
         allScores = mergeScoreLists(allScores.length ? allScores : getCachedRemoteScores(), getLocalScores());
         window.renderScores();
@@ -1436,7 +1613,7 @@
         return Object.keys(userAnswers).length;
     }
 
-    // CHỌN ĐÁP ÁN PHẦN I VÀ PHẦN II (GIỮ NGUYÊN VỊ TRÍ CUỘN KHI BẤM Ý a, b, c, d)
+    // CHỌN ĐÁP ÁN PHẦN I VÀ PHẦN II
     window.selectAnswer = function(qId, val, type) {
         const savedScrollY = window.scrollY;
         if (type === 'tf') {
@@ -1472,7 +1649,7 @@
         }
     };
 
-    // POPUP PHẢN HỒI LỜI GIẢI CHI TIẾT (NÚT TIẾP TỤC GẮN CHẶT TRONG CÙNG MỘT KHỐI)
+    // POPUP PHẢN HỒI LỜI GIẢI CHI TIẾT
     window.showFeedbackModal = function(qOrItem, uAns, type = 'single') {
         const modal = document.getElementById('feedback-modal');
         const content = document.getElementById('feedback-modal-content');
@@ -1543,6 +1720,8 @@
         body.innerHTML = questionHtml + optionsHtml;
         body.innerHTML += `<div class="mt-2"><div class="inline-block bg-blue-100 text-blue-800 px-3.5 py-1.5 rounded-t-xl font-black uppercase text-base sm:text-lg border-b-4 border-blue-500">📖 Giải thích khoa học:</div><div class="p-4 sm:p-5 bg-white border-2 border-blue-200 rounded-b-2xl rounded-tr-2xl shadow-sm text-black font-medium text-lg sm:text-xl leading-relaxed safe-text text-left">${explanation}</div></div>`;
 
+        highlightSyntax(body);
+
         document.body.style.overflow = 'hidden';
         modal.classList.remove('hidden');
         modal.scrollTop = 0;
@@ -1580,7 +1759,7 @@
             const uAns = userAnswers[q.id];
 
             html += `<div class="flex items-center gap-2.5 mb-4 border-b-2 border-blue-100 pb-2.5"><span class="bg-gradient-to-br from-blue-500 to-cyan-500 text-white w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-xl font-black text-base sm:text-lg shadow flex-shrink-0">I</span><h3 class="text-sm sm:text-xl font-black text-blue-700 tracking-wide uppercase">PHẦN I. TRẮC NGHIỆM 1 LỰA CHỌN</h3></div>`;
-            html += `<div class="mb-4"><div class="w-full safe-text"><p class="text-lg sm:text-xl font-bold text-red-600 leading-relaxed">${q.question}</p></div></div>`;
+            html += `<div class="mb-4"><div class="w-full safe-text"><div class="text-lg sm:text-xl font-bold text-red-600 leading-relaxed">${q.question}</div></div></div>`;
             html += `<div class="space-y-3 sm:pl-3 mt-3">`;
             q.options.forEach((opt, i) => {
                 const isChecked = (uAns === i) ? 'checked' : '';
@@ -1597,7 +1776,7 @@
         }
         else if (q.type === 'tf_cluster') {
             html += `<div class="flex items-center gap-2.5 mb-4 border-b-2 border-purple-100 pb-2.5"><span class="bg-gradient-to-br from-indigo-500 to-purple-600 text-white w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-xl font-black text-base sm:text-lg shadow flex-shrink-0">II</span><h3 class="text-sm sm:text-xl font-black text-indigo-700 tracking-wide uppercase">PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI</h3></div>`;
-            html += `<div class="bg-red-50 text-red-800 p-3.5 sm:p-5 rounded-2xl font-bold mb-4 border-2 border-red-200 text-base sm:text-lg leading-relaxed safe-text">${q.context}</div>`;
+            html += `<div class="bg-red-50 text-red-900 p-3.5 sm:p-5 rounded-2xl font-bold mb-4 border-2 border-red-200 text-base sm:text-lg leading-relaxed safe-text">${q.context}</div>`;
             html += `<div class="space-y-3.5 mt-3">`;
             q.items.forEach((item) => {
                 const combinedId = q.id + '_' + item.id;
@@ -1619,6 +1798,7 @@
 
         html += `</div>`;
         container.innerHTML = html;
+        highlightSyntax(container);
         window.updateNav();
         window.updateProgress();
         renderQuestionMap();
@@ -1644,10 +1824,6 @@
 
     /*================================================================================================
       PHÂN LOẠI CHUẨN 4 MỨC (ĐIỂM & PHẦN TRĂM)
-      - Dưới 5.0 (hoặc < 50%): Yếu
-      - Từ 5.0 đến 7.0 (hoặc 50% – 70%): Trung bình
-      - Trên 7.0 đến 8.9 (hoặc 71% – 89%): Khá giỏi
-      - Từ 9.0 trở lên (hoặc >= 90%): Xuất sắc
     =================================================================================================*/
     function classifyScoreLevel(score) {
         if (score < 5.0) {
@@ -1730,7 +1906,7 @@
     }
 
     /*================================================================================================
-      CHẤM ĐIỂM & AI PHÂN TÍCH KHOA HỌC
+      CHẤM ĐIỂM & PHÂN TÍCH KHOA HỌC CHUYÊN SÂU (ĐÃ XÓA BỎ HOÀN TOÀN CHỮ AI)
     =================================================================================================*/
     function calculateScoreBreakdown(questionsList, answersMap) {
         let part1Score = 0;
@@ -1804,6 +1980,8 @@
         });
 
         const total = +(part1Score + part2Score).toFixed(2);
+        const activeTopicStats = Object.values(topicStats).filter(t => t.total > 0);
+
         return {
             total,
             part1Score: +part1Score.toFixed(2),
@@ -1819,7 +1997,7 @@
             totalCorrectItems: part1CorrectCount + part2CorrectItems,
             totalWrongItems: part1WrongCount + part2WrongItems,
             totalBlankItems: part1BlankCount + part2BlankItems,
-            topicStats: Object.values(topicStats)
+            topicStats: activeTopicStats
         };
     }
 
@@ -1847,7 +2025,7 @@
         </div>`;
     }
 
-    function buildAIAnalysisHTML(studentName, breakdown) {
+    function buildScientificAnalysisHTML(studentName, track, breakdown) {
         const score = breakdown.total;
         const p1Acc = Math.round((breakdown.part1CorrectCount / 24) * 100);
         const p2Acc = Math.round((breakdown.part2CorrectItems / 16) * 100);
@@ -1864,25 +2042,26 @@
 
         const strongestTopic = sortedTopics[0];
         const weakestTopic = sortedTopics[sortedTopics.length - 1];
+        const isCS = (track === 'CS');
+        const trackTitleShort = isCS ? 'Khoa học máy tính (B1: Câu 3, 4)' : 'Tin học ứng dụng ICT (B2: Câu 5, 6)';
 
-        // 1. CHẨN ĐOÁN TƯ DUY RÕ RÀNG (KHÔNG NÓI CÂN BẰNG/ĐỒNG ĐỀU KHI ĐANG YẾU)
         let diagnosticNote = "";
         let diagnosticBoxClass = "bg-blue-50/80 border-blue-200";
 
         if (p1Level.code === 'yeu' && p2Level.code === 'yeu') {
             diagnosticBoxClass = "bg-red-50/90 border-red-200";
-            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Mức Yếu cả 2 phần):</b> Hiện tại cả phần trắc nghiệm nhiều lựa chọn (Phần 1: <b class="text-red-600">${p1Acc}% — Yếu</b>) lẫn kĩ năng phân tích tình huống Đúng/Sai thực tế (Phần 2: <b class="text-red-600">${p2Acc}% — Yếu</b>) của em đều đang ở mức <b>Yếu</b>. Em cần ôn lại chắc kiến thức nền theo từng mảng (HTML/CSS, Mạng &amp; AI, CSDL, Lập trình) trước khi luyện tốc độ làm đề.`;
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Mức Yếu cả 2 phần):</b> Hiện tại cả phần trắc nghiệm nhiều lựa chọn (Phần 1: <b class="text-red-600">${p1Acc}% — Yếu</b>) lẫn kĩ năng phân tích tình huống Đúng/Sai thực tế (Phần 2: <b class="text-red-600">${p2Acc}% — Yếu</b>) của em đều đang ở mức <b>Yếu</b>. Em cần củng cố chắc kiến thức nền theo từng chuyên đề trước khi luyện tốc độ làm đề.`;
         } else if (p1Level.code !== 'yeu' && p2Level.code === 'yeu') {
             diagnosticBoxClass = "bg-amber-50/90 border-amber-200";
-            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Hổng kĩ năng phân tích tình huống Đúng/Sai):</b> Phần 1 của em đạt mức <b>${p1Level.label} (${p1Acc}%)</b>, nhưng Phần 2 đang ở mức <b class="text-red-600">Yếu (${p2Acc}%)</b>. Em cần rèn cách đọc kĩ từng dữ kiện trong tình huống thực tế (mạng/DNS/Access Point, biểu mẫu HTML, thiết kế web và liên kết khóa ngoài CSDL).`;
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Hổng kĩ năng phân tích tình huống Đúng/Sai):</b> Phần 1 của em đạt mức <b>${p1Level.label} (${p1Acc}%)</b>, nhưng Phần 2 đang ở mức <b class="text-red-600">Yếu (${p2Acc}%)</b>. Em cần rèn cách đọc kĩ từng dữ kiện trong tình huống thực tế (${isCS ? 'mạng/DNS, biểu mẫu HTML, mô hình học máy tim mạch và thuật toán mảng' : 'mạng/DNS, biểu mẫu HTML, thiết kế web và truy vấn liên kết khóa ngoài CSDL'}).`;
         } else if (p1Level.code === 'yeu' && p2Level.code !== 'yeu') {
             diagnosticBoxClass = "bg-amber-50/90 border-amber-200";
-            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Hổng kiến thức lí thuyết nền):</b> Em xử lí tình huống ở Phần 2 đạt mức <b>${p2Level.label} (${p2Acc}%)</b>, nhưng Phần 1 lại đang ở mức <b class="text-red-600">Yếu (${p1Acc}%)</b>. Em cần hệ thống lại nhanh các khái niệm cơ bản về thẻ HTML/CSS, giao thức TCP/IP, AI, hướng nghiệp CNTT và truy vết vòng lặp.`;
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Hổng kiến thức lí thuyết nền):</b> Em xử lí tình huống ở Phần 2 đạt mức <b>${p2Level.label} (${p2Acc}%)</b>, nhưng Phần 1 lại đang ở mức <b class="text-red-600">Yếu (${p1Acc}%)</b>. Em cần hệ thống lại nhanh các khái niệm cơ bản về thẻ HTML (<code class="code-inline">&lt;img&gt;</code>, <code class="code-inline">&lt;ol&gt;</code>, <code class="code-inline">&lt;title&gt;</code>), giao thức TCP/IP, hướng nghiệp CNTT và chạy tay vòng lặp.`;
         } else if (p1Level.code === 'xuat_sac' && p2Level.code === 'xuat_sac') {
             diagnosticBoxClass = "bg-emerald-50/90 border-emerald-200";
-            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Xuất sắc đồng đều):</b> Em đạt mức <b class="text-emerald-700">Xuất sắc</b> ở cả Phần 1 (<b>${p1Acc}%</b>) lẫn Phần 2 Đúng/Sai theo định hướng ICT (<b>${p2Acc}%</b>). Nền tảng ôn thi Tốt nghiệp THPT môn Tin học của em rất chắc chắn!`;
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Xuất sắc đồng đều):</b> Em đạt mức <b class="text-emerald-700">Xuất sắc</b> ở cả Phần 1 (<b>${p1Acc}%</b>) lẫn Phần 2 Đúng/Sai định hướng ${isCS ? 'KHMT' : 'ICT'} (<b>${p2Acc}%</b>). Nền tảng ôn thi Tốt nghiệp THPT môn Tin học của em rất vững vàng!`;
         } else if (p1Acc - p2Acc >= 15) {
-            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Phần 1 tốt hơn Phần 2):</b> Em nắm kiến thức trắc nghiệm đơn lẻ khá tốt (Phần 1: <b>${p1Acc}% — ${p1Level.label}</b>), cao hơn rõ rệt so với phân tích tình huống Đúng/Sai (Phần 2: <b>${p2Acc}% — ${p2Level.label}</b>). Hãy đọc thật kĩ bẫy từ khóa ở Phần 2 để không mất điểm đáng tiếc.`;
+            diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Phần 1 tốt hơn Phần 2):</b> Em nắm kiến thức trắc nghiệm đơn lẻ khá tốt (Phần 1: <b>${p1Acc}% — ${p1Level.label}</b>), cao hơn rõ rệt so với phân tích tình huống Đúng/Sai (Phần 2: <b>${p2Acc}% — ${p2Level.label}</b>). Hãy đọc thật kĩ bẫy từ khóa ở Phần 2 để không mất điểm đáng tiếc (sai 1 ý mất ngay 0.5đ).`;
         } else if (p2Acc - p1Acc >= 15) {
             diagnosticNote = `🔎 <b>Chẩn đoán năng lực (Phần 2 tốt hơn Phần 1):</b> Khả năng phân tích tình huống thực tế ở Phần 2 của em rất tốt (<b>${p2Acc}% — ${p2Level.label}</b>), vượt trội hơn Phần 1 (<b>${p1Acc}% — ${p1Level.label}</b>). Ôn nhanh các câu lí thuyết ngắn và truy vết code sẽ giúp em nâng điểm rất nhanh.`;
         } else if (p1Level.code === 'trung_binh' && p2Level.code === 'trung_binh') {
@@ -1896,49 +2075,48 @@
             diagnosticNote += `<br><span class="inline-block mt-2 text-red-700 font-bold">⏰ Lưu ý: Em còn bỏ trống ${breakdown.totalBlankItems}/${breakdown.totalItems} câu/ý nên điểm số bị kéo xuống đáng kể. Lần sau hãy phân bổ thời gian 50 phút hợp lí và hoàn thành hết các câu nhé!</span>`;
         }
 
-        // 2. LỜI KHUYÊN CHÂN THÀNH + LỘ TRÌNH PHÙ HỢP TỪNG NHÓM HỌC SINH
         let adviceTitle = "";
         let adviceBoxClass = "";
         let adviceBodyHtml = "";
 
         if (overallLevel.code === 'yeu') {
-            adviceTitle = `❤️ Lời nhắn chân thành & Động lực dành cho ${studentName} (Mức Yếu — ${score.toFixed(2)}đ):`;
+            adviceTitle = `❤️ Lời nhắn & Lộ trình cải thiện dành cho ${studentName} (Mức Yếu — ${score.toFixed(2)}đ):`;
             adviceBoxClass = "bg-gradient-to-br from-rose-50 via-amber-50 to-orange-50 border-red-200";
             adviceBodyHtml = `
                 <p class="mb-3">Kết quả <b>${score.toFixed(2)} điểm (Xếp loại Yếu)</b> ở Đề TN THPT 2026 – Mã 0528 cho thấy em còn hổng một số kiến thức nền, nhưng <b>đừng nản lòng nhé ${studentName}!</b> Thi thử chính là cách tốt nhất để phát hiện lỗ hổng sớm và sửa triệt để trước kì thi thật.</p>
                 <div class="bg-white/90 border border-red-200 rounded-xl p-3.5 sm:p-4 space-y-2">
                     <div class="font-black text-red-700 text-sm sm:text-base uppercase">🌱 3 bước giúp em kéo điểm tăng nhanh:</div>
                     <ul class="list-disc pl-5 space-y-1.5 text-slate-800">
-                        <li><b>Bước 1 — Chắc điểm các câu nhận biết:</b> Ôn lại các thẻ HTML cơ bản (<code class="code-inline">&lt;img&gt;</code>, <code class="code-inline">&lt;title&gt;</code>, <code class="code-inline">&lt;ol&gt;</code>), đơn vị bộ nhớ, nhóm nghề dịch vụ/quản trị CNTT và phân biệt cập nhật – khai thác CSDL.</li>
-                        <li><b>Bước 2 — Chú ý mảng yếu nhất:</b> Tập trung xem kĩ lời giải các câu sai ở chuyên đề <b>${weakestTopic.name} (${weakestTopic.pct}%)</b>.</li>
-                        <li><b>Bước 3 — Xem lại bài &amp; luyện lại:</b> Bấm <b>"Xem lại bài &amp; Giải thích"</b> để đọc kĩ từng câu sai rồi tự tin làm lại đề này lần 2 nhé!</li>
+                        <li><b>Bước 1 — Chắc điểm các câu nhận biết:</b> Ôn lại các thẻ HTML cơ bản (<code class="code-inline">&lt;img src="..."&gt;</code>, <code class="code-inline">&lt;title&gt;</code>, <code class="code-inline">&lt;ol start="5"&gt;</code>), đơn vị bộ nhớ tăng dần, nhóm nghề dịch vụ/quản trị CNTT và phân biệt cập nhật – khai thác CSDL.</li>
+                        <li><b>Bước 2 — Khắc phục chuyên đề yếu nhất:</b> Tập trung xem kĩ lời giải các câu sai ở chuyên đề <b>${weakestTopic.name} (${weakestTopic.pct}%)</b>.</li>
+                        <li><b>Bước 3 — Xem lại bài &amp; luyện lại:</b> Bấm <b>"Xem lại bài &amp; Giải thích"</b> để đọc kĩ từng bước giải rồi tự tin làm lại đề này lần 2 nhé!</li>
                     </ul>
                 </div>
             `;
         } else if (overallLevel.code === 'trung_binh') {
-            adviceTitle = `📘 Lời khuyên củng cố dành cho ${studentName} (Mức Trung bình — ${score.toFixed(2)}đ):`;
+            adviceTitle = `📘 Kế hoạch bứt phá dành cho ${studentName} (Mức Trung bình — ${score.toFixed(2)}đ):`;
             adviceBoxClass = "bg-gradient-to-br from-amber-50 to-orange-50 border-amber-300";
             adviceBodyHtml = `
-                <p class="mb-3"><b>${studentName}</b> đạt <b>${score.toFixed(2)} điểm (Xếp loại Trung bình)</b> — em đã nắm được khung kiến thức cơ bản của đề thi Tốt nghiệp THPT môn Tin học (ICT)! Đây là nền tảng tốt để em bứt phá lên mức <b>Khá giỏi (trên 7.0)</b>.</p>
+                <p class="mb-3"><b>${studentName}</b> đạt <b>${score.toFixed(2)} điểm (Xếp loại Trung bình)</b> — em đã nắm được khung kiến thức cơ bản của đề thi Tốt nghiệp THPT môn Tin học! Đây là nền tảng tốt để em bứt phá lên mức <b>Khá giỏi (trên 7.0)</b>.</p>
                 <div class="bg-white/90 border border-amber-200 rounded-xl p-3.5 sm:p-4 space-y-1.5">
-                    <div class="font-black text-amber-800 text-sm sm:text-base uppercase">🎯 Điểm cần tập trung để vượt mốc 7.0:</div>
+                    <div class="font-black text-amber-800 text-sm sm:text-base uppercase">🎯 Trọng tâm cần luyện để vượt mốc 7.0:</div>
                     <ul class="list-disc pl-5 space-y-1.5 text-slate-800">
                         <li>Ưu tiên củng cố chuyên đề thấp điểm nhất: <b>${weakestTopic.name} (${weakestTopic.pct}%)</b>.</li>
-                        <li>Luyện truy vết cẩn thận từng vòng lặp ở 3 câu lập trình Python/C++ (Câu 1, 17, 20) bằng cách kẻ bảng nháp giá trị biến.</li>
-                        <li>Mở <b>"Xem lại bài &amp; Giải thích"</b>, kiểm tra kĩ các ý bị mất điểm ở Phần 2 Đúng/Sai để tránh rơi vào bẫy từ khóa như <code class="code-inline">name</code> vs <code class="code-inline">value</code> hay cặp bảng liên kết khóa ngoài.</li>
+                        <li>Luyện chạy tay từng vòng lặp ở 3 câu lập trình Python/C++ (Câu 1, 17, 20) bằng cách ghi rõ giá trị từng biến sau mỗi vòng lặp.</li>
+                        <li>Mở <b>"Xem lại bài &amp; Giải thích"</b>, kiểm tra kĩ các ý bị mất điểm ở Phần 2 Đúng/Sai để tránh rơi vào bẫy như thuộc tính <code class="code-inline">name</code> vs <code class="code-inline">value</code> hay ${isCS ? 'chia tập train/test trong học máy' : 'cặp bảng liên kết khóa ngoài'}.</li>
                     </ul>
                 </div>
             `;
         } else if (overallLevel.code === 'kha_gioi') {
-            adviceTitle = `🎯 Lời khuyên bứt phá dành cho ${studentName} (Mức Khá giỏi — ${score.toFixed(2)}đ):`;
+            adviceTitle = `🎯 Chiến lược chạm mốc Xuất sắc dành cho ${studentName} (Mức Khá giỏi — ${score.toFixed(2)}đ):`;
             adviceBoxClass = "bg-gradient-to-br from-blue-50 to-indigo-50 border-blue-300";
             adviceBodyHtml = `
                 <p class="mb-3">Làm rất tốt, <b>${studentName}</b>! Với <b>${score.toFixed(2)} điểm (Xếp loại Khá giỏi)</b>, em đã làm chủ phần lớn kiến thức đề TN THPT 2026 – Mã 0528, nổi bật nhất là chuyên đề <b>"${strongestTopic.name}" (${strongestTopic.pct}%)</b>.</p>
                 <div class="bg-white/90 border border-blue-200 rounded-xl p-3.5 sm:p-4 space-y-1.5">
-                    <div class="font-black text-blue-800 text-sm sm:text-base uppercase">⚡ Bí quyết chạm mốc Xuất sắc (9.0 – 10):</div>
+                    <div class="font-black text-blue-800 text-sm sm:text-base uppercase">⚡ Bí quyết đạt điểm 9.0 – 10:</div>
                     <ul class="list-disc pl-5 space-y-1.5 text-slate-800">
                         <li>Rà soát nhanh những lỗi nhỏ còn sót ở chuyên đề <b>${weakestTopic.name} (${weakestTopic.pct}%)</b>.</li>
-                        <li>Ở Phần 2 Đúng/Sai, mỗi câu chỉ cần sai 1 ý là mất ngay 0.5 điểm — hãy đọc chậm từng cụm từ phủ định và kiểm tra đúng tên trường/tên bảng trước khi chốt đáp án.</li>
+                        <li>Ở Phần 2 Đúng/Sai, mỗi câu chỉ cần sai 1 ý là mất ngay 0.5 điểm — hãy đọc chậm từng cụm từ phủ định và kiểm tra kĩ điều kiện trước khi chốt đáp án.</li>
                         <li>Tiếp tục bấm giờ 50 phút luyện thêm các mã đề khác để giữ tâm lí vững vàng cho kì thi chính thức!</li>
                     </ul>
                 </div>
@@ -1947,18 +2125,17 @@
             adviceTitle = `🌟 Chúc mừng & Định hướng duy trì phong độ cho ${studentName} (Mức Xuất sắc — ${score.toFixed(2)}đ):`;
             adviceBoxClass = "bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 border-emerald-300";
             adviceBodyHtml = `
-                <p class="mb-3">Tuyệt vời, <b>${studentName}</b>! Em đạt <b>${score.toFixed(2)} điểm (Xếp loại Xuất sắc)</b> ở Đề TN THPT 2026 – Mã 0528 — nắm cực kì chắc kiến thức ở cả 4 mảng (nổi bật nhất là <b>"${strongestTopic.name}" — ${strongestTopic.pct}%</b>).</p>
+                <p class="mb-3">Tuyệt vời, <b>${studentName}</b>! Em đạt <b>${score.toFixed(2)} điểm (Xếp loại Xuất sắc)</b> ở Đề TN THPT 2026 – Mã 0528 — nắm cực kì chắc kiến thức ở các chuyên đề (nổi bật nhất là <b>"${strongestTopic.name}" — ${strongestTopic.pct}%</b>).</p>
                 <div class="bg-white/90 border border-emerald-200 rounded-xl p-3.5 sm:p-4 space-y-2">
                     <div class="font-black text-emerald-800 text-sm sm:text-base uppercase">🚀 Chiến lược giữ vững điểm 9–10 trong kì thi Tốt nghiệp THPT:</div>
                     <ul class="list-disc pl-5 space-y-1.5 text-slate-800">
-                        <li>Duy trì thói quen rà soát lại các câu dễ bẫy ở Phần 2 (biểu mẫu HTML, bộ chọn CSS, quan hệ khóa chính – khóa ngoài trong truy vấn CSDL).</li>
-                        <li>Thử sức thêm với các mã đề khác (như Mã đề 0525, 0526...) với áp lực thời gian 50 phút để tối ưu tốc độ và độ chính xác tuyệt đối!</li>
+                        <li>Duy trì thói quen rà soát lại các câu dễ bẫy ở Phần 2 (biểu mẫu HTML, bộ chọn CSS, ${isCS ? 'phân tách dữ liệu train/test và thuật toán con trỏ mảng' : 'quan hệ khóa chính – khóa ngoài trong truy vấn CSDL'}).</li>
+                        <li>Thử sức thêm với các mã đề khác với áp lực thời gian 50 phút để tối ưu tốc độ và độ chính xác tuyệt đối!</li>
                     </ul>
                 </div>
             `;
         }
 
-        // 3. THANH MỨC ĐỘ TỪNG CHUYÊN ĐỀ (CHỈ HIỂN THỊ SỐ CÂU ĐÚNG & %, KHÔNG GHI NHÃN YẾU/TB...)
         const topicBarsHtml = breakdown.topicStats.map(t => {
             const pct = t.total > 0 ? Math.round((t.correct / t.total) * 100) : 0;
             const lv = classifyPercentLevel(pct);
@@ -1969,7 +2146,7 @@
                         <span class="font-extrabold text-slate-800 text-base sm:text-lg">${t.name}</span>
                         <span class="text-sm sm:text-base font-black ${lv.textClass}">${t.correct}/${t.total} đúng (${pct}%)</span>
                     </div>
-                    <div class="text-xs sm:text-sm font-medium text-slate-500 mb-2">${t.focus}</div>
+                    <div class="text-xs sm:text-sm font-medium text-slate-500 mb-2 leading-relaxed">${t.focus}</div>
                     <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
                         <div class="${lv.barClass} h-full rounded-full" style="width: ${pct}%"></div>
                     </div>
@@ -1978,7 +2155,6 @@
             `;
         }).join('');
 
-        // 4. Ý CHÍNH CẦN ÔN TẬP (ƯU TIÊN CÁC CHUYÊN ĐỀ CHƯA ĐẠT >= 90%, SẮP XẾP TỪ THẤP NHẤT LÊN)
         const needReviewTopics = [...breakdown.topicStats]
             .map(t => ({ ...t, pct: t.total > 0 ? Math.round((t.correct / t.total) * 100) : 0 }))
             .filter(t => t.pct < 90)
@@ -1988,9 +2164,9 @@
         if (needReviewTopics.length === 0) {
             studyCardsHtml = `
                 <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4">
-                    <div class="font-black text-emerald-800 text-base sm:text-lg mb-2">🌟 Em đạt từ 90% trở lên ở tất cả 4 mảng kiến thức của Đề TN THPT 2026 - Mã 0528!</div>
+                    <div class="font-black text-emerald-800 text-base sm:text-lg mb-2">🌟 Em đạt từ 90% trở lên ở tất cả các chuyên đề của Đề TN THPT 2026 - Mã 0528!</div>
                     <ul class="space-y-2 text-base sm:text-lg text-slate-800 font-medium leading-relaxed list-disc pl-5">
-                        <li>Em đã làm chủ toàn diện các mảng kiến thức thi Tốt nghiệp THPT Tin học (ICT): HTML/CSS &amp; thiết kế web, Mạng/AI &amp; đạo đức số, CSDL &amp; hướng nghiệp, và Lập trình cơ bản.</li>
+                        <li>Em đã làm chủ toàn diện các mảng kiến thức thi Tốt nghiệp THPT Tin học theo định hướng <b>${trackTitleShort}</b>.</li>
                         <li>Hãy tiếp tục luyện thêm các mã đề Tốt nghiệp THPT khác để giữ vững phong độ và tối ưu tốc độ làm bài trong 50 phút nhé!</li>
                     </ul>
                 </div>
@@ -2029,10 +2205,10 @@
             <div class="mt-6 rounded-2xl sm:rounded-3xl border-2 border-indigo-200 bg-gradient-to-br from-indigo-50/90 via-white to-blue-50/90 p-4 sm:p-6 shadow-md text-left">
                 <div class="flex flex-wrap items-center justify-between gap-2.5 pb-4 border-b-2 border-indigo-100 mb-4">
                     <div class="flex items-center gap-3">
-                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white flex items-center justify-center text-2xl shadow flex-shrink-0">🤖</div>
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white flex items-center justify-center text-2xl shadow flex-shrink-0">📊</div>
                         <div>
-                            <h4 class="text-lg sm:text-2xl font-black text-indigo-800 uppercase tracking-wide leading-tight">AI Phân Tích Khoa Học &amp; Lộ Trình Học</h4>
-                            <p class="text-sm sm:text-base font-semibold text-slate-500">Đánh giá chi tiết kết quả &amp; lộ trình ôn thi TN THPT 2026 (Mã đề 0528)</p>
+                            <h4 class="text-lg sm:text-2xl font-black text-indigo-800 uppercase tracking-wide leading-tight">Phân Tích Khoa Học &amp; Lộ Trình Ôn Tập</h4>
+                            <p class="text-sm sm:text-base font-semibold text-slate-500">Đánh giá chi tiết kết quả &amp; định hướng ${trackTitleShort}</p>
                         </div>
                     </div>
                     <span class="px-3.5 py-1.5 rounded-full border-2 font-black text-sm sm:text-base ${overallLevel.badgeClass}">${overallLevel.badgeText}</span>
@@ -2073,13 +2249,13 @@
 
                 <!-- Chi tiết Phần 2 -->
                 <div class="mb-5 bg-white p-4 rounded-2xl border border-indigo-100">
-                    <div class="text-base sm:text-lg font-extrabold text-indigo-700 uppercase mb-2.5">📌 Chi tiết Phần 2 (Đúng / Sai — Câu 1, 2, 5, 6 ICT):</div>
+                    <div class="text-base sm:text-lg font-extrabold text-indigo-700 uppercase mb-2.5">📌 Chi tiết Phần 2 (${isCS ? 'Câu 1, 2 chung &amp; Câu 3, 4 KHMT' : 'Câu 1, 2 chung &amp; Câu 5, 6 ICT'}):</div>
                     <div class="flex flex-wrap gap-2">${p2MiniBadges}</div>
                 </div>
 
                 <!-- 2. Phân tích từng chuyên đề -->
                 <div class="mb-5">
-                    <div class="text-base sm:text-lg font-black text-slate-700 uppercase tracking-wide mb-3">📊 Mức độ nắm vững theo từng chuyên đề:</div>
+                    <div class="text-base sm:text-lg font-black text-slate-700 uppercase tracking-wide mb-3">📈 Mức độ nắm vững theo từng chuyên đề:</div>
                     <div class="space-y-3">${topicBarsHtml}</div>
                 </div>
 
@@ -2089,7 +2265,7 @@
                     <div class="space-y-3.5">${studyCardsHtml}</div>
                 </div>
 
-                <!-- 4. Lời khuyên chân thành & Định hướng phát triển -->
+                <!-- 4. Lời khuyên & Lộ trình phát triển -->
                 <div class="border-2 rounded-2xl p-4 sm:p-5 ${adviceBoxClass}">
                     <div class="text-base sm:text-lg font-black text-slate-800 uppercase tracking-wide mb-2.5">${adviceTitle}</div>
                     <div class="text-base sm:text-lg text-slate-800 font-medium leading-relaxed">${adviceBodyHtml}</div>
@@ -2125,7 +2301,7 @@
         window.submitQuiz();
     };
 
-    // NỘP BÀI SIÊU NHANH (ĐỒNG BỘ NGẦM LÊN CLOUDFLARE D1 QUA WORKER)
+    // NỘP BÀI SIÊU NHANH
     window.submitQuiz = function() {
         if (!isQuizStarted) return;
         isQuizStarted = false;
@@ -2142,6 +2318,7 @@
             hoTen: currentStudent.hoTen,
             lop: currentStudent.lop,
             maDe: currentStudent.maDe,
+            track: currentStudent.track,
             tenDe: currentStudent.tenDe,
             diem: result.total,
             diemP1: result.part1Score,
@@ -2173,45 +2350,48 @@
 
     window.showModalResult = function(score, breakdown) {
         showSection('result');
-        const aiHtml = buildAIAnalysisHTML(currentStudent.hoTen, breakdown);
+        const analysisHtml = buildScientificAnalysisHTML(currentStudent.hoTen, currentStudent.track, breakdown);
         const lv = classifyScoreLevel(breakdown.total);
         const contentEl = document.getElementById('result-content');
-        if(contentEl) contentEl.innerHTML = `
-        <div class="flex items-center justify-between mb-4">
-            <button type="button" onclick="window.goHome()" class="px-3.5 py-2 bg-gray-100 text-gray-700 rounded-xl font-bold shadow-sm border border-gray-200 text-sm flex items-center gap-1.5">🏠 Trang chủ</button>
-            <span class="text-xs font-extrabold text-slate-400 uppercase">${currentStudent.tenDe}</span>
-        </div>
-        <div class="text-center">
-            <div class="text-5xl sm:text-6xl mb-2">${breakdown.total >= 5 ? '🎉' : '💪'}</div>
-            <h3 class="text-2xl sm:text-3xl font-black ${breakdown.total >= 5 ? 'text-emerald-600' : 'text-red-600'} mb-1">Hoàn thành bài kiểm tra!</h3>
-            <p class="text-gray-600 mb-4 mt-1">
-                <span class="font-extrabold text-blue-700 text-lg sm:text-xl uppercase tracking-wider">${currentStudent.hoTen} - Lớp ${currentStudent.lop}</span>
-            </p>
-        </div>
-        <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl sm:rounded-3xl p-5 sm:p-6 mb-5 shadow-inner text-center">
-            <div class="text-xs sm:text-sm text-blue-600 font-extrabold mb-1 uppercase tracking-widest">TỔNG ĐIỂM CỦA EM</div>
-            <div class="text-5xl sm:text-6xl font-black ${lv.textClass} drop-shadow-sm">${score} <span class="text-2xl text-gray-400">/ 10</span></div>
-            <div class="mt-2">
-                <span class="inline-block px-4 py-1 rounded-full border-2 font-black text-sm sm:text-base ${lv.badgeClass}">Xếp loại: ${lv.badgeText}</span>
+        if(contentEl) {
+            contentEl.innerHTML = `
+            <div class="flex items-center justify-between mb-4">
+                <button type="button" onclick="window.goHome()" class="px-3.5 py-2 bg-gray-100 text-gray-700 rounded-xl font-bold shadow-sm border border-gray-200 text-sm flex items-center gap-1.5">🏠 Trang chủ</button>
+                <span class="text-xs font-extrabold text-slate-400 uppercase">${currentStudent.tenDe}</span>
             </div>
-            <div class="grid grid-cols-2 gap-3 mt-4 max-w-md mx-auto">
-                <div class="bg-white rounded-2xl p-3 border border-blue-100 shadow-sm">
-                    <div class="text-xs font-bold text-gray-500 uppercase">Phần 1 (24 câu)</div>
-                    <div class="text-lg font-black text-blue-600">${breakdown.part1Score} điểm</div>
-                    <div class="text-xs sm:text-sm text-gray-500 font-semibold">Đúng ${breakdown.part1CorrectCount}/24 câu</div>
+            <div class="text-center">
+                <div class="text-5xl sm:text-6xl mb-2">${breakdown.total >= 5 ? '🎉' : '💪'}</div>
+                <h3 class="text-2xl sm:text-3xl font-black ${breakdown.total >= 5 ? 'text-emerald-600' : 'text-red-600'} mb-1">Hoàn thành bài kiểm tra!</h3>
+                <p class="text-gray-600 mb-4 mt-1">
+                    <span class="font-extrabold text-blue-700 text-lg sm:text-xl uppercase tracking-wider">${currentStudent.hoTen} - Lớp ${currentStudent.lop}</span>
+                </p>
+            </div>
+            <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl sm:rounded-3xl p-5 sm:p-6 mb-5 shadow-inner text-center">
+                <div class="text-xs sm:text-sm text-blue-600 font-extrabold mb-1 uppercase tracking-widest">TỔNG ĐIỂM CỦA EM</div>
+                <div class="text-5xl sm:text-6xl font-black ${lv.textClass} drop-shadow-sm">${score} <span class="text-2xl text-gray-400">/ 10</span></div>
+                <div class="mt-2">
+                    <span class="inline-block px-4 py-1 rounded-full border-2 font-black text-sm sm:text-base ${lv.badgeClass}">Xếp loại: ${lv.badgeText}</span>
                 </div>
-                <div class="bg-white rounded-2xl p-3 border border-purple-100 shadow-sm">
-                    <div class="text-xs font-bold text-gray-500 uppercase">Phần 2 (Đúng/Sai)</div>
-                    <div class="text-lg font-black text-indigo-600">${breakdown.part2Score} điểm</div>
-                    <div class="text-xs sm:text-sm text-gray-500 font-semibold">Đúng ${breakdown.part2CorrectItems}/16 ý</div>
+                <div class="grid grid-cols-2 gap-3 mt-4 max-w-md mx-auto">
+                    <div class="bg-white rounded-2xl p-3 border border-blue-100 shadow-sm">
+                        <div class="text-xs font-bold text-gray-500 uppercase">Phần 1 (24 câu)</div>
+                        <div class="text-lg font-black text-blue-600">${breakdown.part1Score} điểm</div>
+                        <div class="text-xs sm:text-sm text-gray-500 font-semibold">Đúng ${breakdown.part1CorrectCount}/24 câu</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-3 border border-purple-100 shadow-sm">
+                        <div class="text-xs font-bold text-gray-500 uppercase">Phần 2 (Đúng/Sai)</div>
+                        <div class="text-lg font-black text-indigo-600">${breakdown.part2Score} điểm</div>
+                        <div class="text-xs sm:text-sm text-gray-500 font-semibold">Đúng ${breakdown.part2CorrectItems}/16 ý</div>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <button type="button" onclick="window.reviewCurrentQuiz()" class="w-full py-3.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl font-extrabold shadow-md text-base sm:text-lg">👀 Xem lại bài &amp; Giải thích</button>
-            <button type="button" onclick="window.viewScoresAction()" class="w-full py-3.5 bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-xl font-extrabold shadow-md text-base sm:text-lg">🏆 Xem Bảng xếp hạng</button>
-        </div>
-        ${aiHtml}`;
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button type="button" onclick="window.reviewCurrentQuiz()" class="w-full py-3.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl font-extrabold shadow-md text-base sm:text-lg">👀 Xem lại bài &amp; Giải thích</button>
+                <button type="button" onclick="window.viewScoresAction()" class="w-full py-3.5 bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-xl font-extrabold shadow-md text-base sm:text-lg">🏆 Xem Bảng xếp hạng</button>
+            </div>
+            ${analysisHtml}`;
+            highlightSyntax(contentEl);
+        }
     };
 
     // XEM LẠI BÀI VỪA LÀM
@@ -2221,6 +2401,7 @@
         renderReviewPage({
             hoTen: currentStudent.hoTen,
             lop: currentStudent.lop,
+            track: currentStudent.track,
             diem: breakdown.total,
             diemP1: breakdown.part1Score,
             diemP2: breakdown.part2Score,
@@ -2233,12 +2414,14 @@
         const rec = allScores.find(item => item.id === recordId);
         if (!rec) return;
         reviewReturnTarget = 'scores';
-        const qBank = testBanks[rec.maDe] || testBanks.ma_0528_2026;
         const ansMap = rec.answers || {};
+        const detectedTrack = rec.track || ((ansMap['0528_II_3_a'] !== undefined || ansMap['0528_II_4_a'] !== undefined) ? 'CS' : 'ICT');
+        const qBank = buildQuestionsForTrack(detectedTrack);
         const breakdown = calculateScoreBreakdown(qBank, ansMap);
         renderReviewPage({
             hoTen: rec.hoTen,
             lop: rec.lop,
+            track: detectedTrack,
             diem: rec.diem,
             diemP1: rec.diemP1 !== undefined ? rec.diemP1 : breakdown.part1Score,
             diemP2: rec.diemP2 !== undefined ? rec.diemP2 : breakdown.part2Score,
@@ -2260,6 +2443,9 @@
             backBtn.innerText = (reviewReturnTarget === 'scores') ? "🔙 Quay lại BXH" : "🔙 Quay lại";
         }
 
+        const isCS = (studentMeta.track === 'CS');
+        const trackName = isCS ? 'Khoa học máy tính (Câu 3, 4)' : 'Tin học ứng dụng ICT (Câu 5, 6)';
+
         const banner = document.getElementById('review-summary-banner');
         if (banner) {
             const dateStr = studentMeta.thoiGian
@@ -2268,7 +2454,7 @@
             banner.innerHTML = `
                 <div class="bg-gradient-to-r from-indigo-50 via-blue-50 to-purple-50 border-2 border-indigo-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 shadow-sm">
                     <div>
-                        <div class="text-xs font-extrabold text-indigo-500 uppercase tracking-wider">Bài làm của học sinh</div>
+                        <div class="text-xs font-extrabold text-indigo-500 uppercase tracking-wider">Bài làm của học sinh • Định hướng ${trackName}</div>
                         <div class="text-lg sm:text-xl font-black text-slate-800 mt-0.5">${studentMeta.hoTen} <span class="text-blue-600">- Lớp ${studentMeta.lop}</span></div>
                         <div class="text-xs sm:text-sm font-bold text-slate-500 mt-1">Ngày thi: ${dateStr}</div>
                     </div>
@@ -2354,7 +2540,7 @@
             });
             html += `</div>`;
             if (q.explanation) {
-                html += `<div class="mt-4 pt-3.5 border-t-2 border-gray-200/80"><p class="text-base sm:text-lg font-black uppercase tracking-wider text-blue-700 mb-1.5">💡 Giải thích:</p><p class="text-slate-800 font-medium text-lg sm:text-xl leading-relaxed safe-text">${q.explanation}</p></div>`;
+                html += `<div class="mt-4 pt-3.5 border-t-2 border-gray-200/80"><div class="text-base sm:text-lg font-black uppercase tracking-wider text-blue-700 mb-1.5">💡 Giải thích:</div><div class="text-slate-800 font-medium text-lg sm:text-xl leading-relaxed safe-text">${q.explanation}</div></div>`;
             }
             html += `</div>`;
         });
@@ -2366,7 +2552,7 @@
                     <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center font-black text-xl flex-shrink-0">II</div>
                     <div>
                         <h3 class="text-base sm:text-xl font-black uppercase tracking-wide">PHẦN 2. PHẦN TRẢ LỜI ĐÚNG SAI</h3>
-                        <p class="text-xs sm:text-sm text-indigo-100 font-semibold">4 câu tình huống (Câu 1, 2 chung &amp; Câu 5, 6 ICT) — 1 ý: 0.1đ | 2 ý: 0.25đ | 3 ý: 0.5đ | 4 ý: 1.0đ</p>
+                        <p class="text-xs sm:text-sm text-indigo-100 font-semibold">4 câu tình huống (${isCS ? 'Câu 1, 2 chung &amp; Câu 3, 4 KHMT' : 'Câu 1, 2 chung &amp; Câu 5, 6 ICT'}) — 1 ý: 0.1đ | 2 ý: 0.25đ | 3 ý: 0.5đ | 4 ý: 1.0đ</p>
                     </div>
                 </div>
             </div>
@@ -2423,11 +2609,12 @@
         });
 
         container.innerHTML = html;
+        highlightSyntax(container);
         window.scrollTo({ top: 0, behavior: 'auto' });
     }
 
     /*================================================================================================
-      BẢNG XẾP HẠNG 1 DÒNG CHUẨN NHƯ MÁY TÍNH (VUỐT NGANG MƯỢT TRÊN ĐIỆN THOẠI)
+      BẢNG XẾP HẠNG
     =================================================================================================*/
     function getVietnameseGivenName(fullName) {
         if (!fullName) return '';
@@ -2570,10 +2757,6 @@
 
     prefetchScoresInBackground();
   </script>
-  <script src="/ictspark-ai-helper.js"></script>
   <script src="/ictspark-student-validator.js"></script>
  </body>
-
-
-
 </html>
