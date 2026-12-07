@@ -1736,74 +1736,717 @@
         <!-- ===============================================================
              PHÂN KHU 5: PHÒNG LAB CODE HTML/CSS
              =============================================================== -->
-        <section id="view-lab" class="tab-view">
-          <div class="panel-white lab-workspace">
-            <h2 class="panel-title">PHÒNG LAB CODE HTML/CSS</h2>
-            <p class="panel-sub">Trình soạn thảo trực tiếp trên web, chia đôi màn hình (hoặc chuyển tab gọn trên điện thoại) kèm chấm cấu trúc thẻ tự động.</p>
+     <!-- ===== BẮT ĐẦU PHẦN PHÒNG LAB CODE HTML/CSS ===== -->
+<style>
+  .lab-section {
+    max-width: 1180px;
+    margin: 24px auto;
+    padding: 28px 24px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    box-sizing: border-box;
+  }
 
-            <div class="chip-row">
-              <button type="button" class="chip-btn active" data-lab="timetable">1. Thời khóa biểu</button>
-              <button type="button" class="chip-btn" data-lab="clubform">2. Biểu mẫu CLB</button>
-              <button type="button" class="chip-btn" data-lab="profile">3. Thẻ hồ sơ CSS</button>
-              <button type="button" id="labRunBtn" class="btn btn-blue btn-sm" style="margin-left:auto;">Chạy code</button>
-              <button type="button" id="labGradeBtn" class="btn btn-red btn-sm">Chấm tự động</button>
-            </div>
+  .lab-section * {
+    box-sizing: border-box;
+  }
 
-            <div id="labTaskNote" class="lab-task-note">
-              <strong>Bài 1 (Bảng thời khóa biểu):</strong> Cần có <code>&lt;table&gt;</code>, ít nhất 2 hàng <code>&lt;tr&gt;</code>, ô tiêu đề <code>&lt;th&gt;</code>, ô dữ liệu <code>&lt;td&gt;</code> và thuộc tính <code>colspan</code>.
-            </div>
-            <div id="labGradeBox" class="lab-grade-box hidden"></div>
+  .lab-header {
+    text-align: center;
+    margin-bottom: 22px;
+  }
 
-            <input type="radio" name="lab-mobile" id="lab-tab-code" class="sr-radio" checked />
-            <input type="radio" name="lab-mobile" id="lab-tab-prev" class="sr-radio" />
-            <div class="lab-mobile-switch">
-              <label for="lab-tab-code" class="lab-switch-btn">Viết Code</label>
-              <label for="lab-tab-prev" class="lab-switch-btn" id="labPrevTabLabel">Xem Kết Quả</label>
-            </div>
+  .lab-header h2 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    font-weight: 800;
+    color: #d62828;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
 
-            <div class="lab-split">
-              <div class="lab-pane lab-pane-code">
-                <div class="lab-pane-head">
-                  <span>index.html</span>
-                  <button type="button" id="labResetBtn" style="background:none;border:none;color:#ffeb3b;font-weight:700;font-size:14px;">Nạp lại mẫu</button>
-                </div>
-                <textarea id="labEditor" class="lab-editor" spellcheck="false">&lt;!DOCTYPE html&gt;
-&lt;html lang="vi"&gt;
-&lt;head&gt;
-  &lt;style&gt;
+  .lab-header p {
+    margin: 0 auto;
+    max-width: 680px;
+    font-size: 15px;
+    color: #475569;
+    line-height: 1.5;
+  }
+
+  /* Thanh chọn bài & nút điều khiển */
+  .lab-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .lab-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .lab-tab-btn {
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .lab-tab-btn:hover {
+    border-color: #1d4ed8;
+    color: #1d4ed8;
+  }
+
+  .lab-tab-btn.active {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    color: #ffffff;
+    box-shadow: 0 3px 10px rgba(29, 78, 216, 0.28);
+  }
+
+  .lab-actions {
+    display: flex;
+    gap: 10px;
+  }
+
+  .lab-btn {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+    cursor: pointer;
+    transition: transform 0.15s ease, opacity 0.2s ease;
+  }
+
+  .lab-btn:active {
+    transform: scale(0.97);
+  }
+
+  .lab-btn-run {
+    background: #1d4ed8;
+  }
+
+  .lab-btn-run:hover {
+    background: #1e40af;
+  }
+
+  .lab-btn-grade {
+    background: #dc2626;
+  }
+
+  .lab-btn-grade:hover {
+    background: #b91c1c;
+  }
+
+  /* Khung đề bài */
+  .lab-prompt {
+    background: #f1f5f9;
+    border-left: 5px solid #1d4ed8;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    font-size: 15px;
+    color: #0f172a;
+    line-height: 1.55;
+  }
+
+  .lab-prompt code {
+    background: #e2e8f0;
+    color: #0f172a;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 14px;
+  }
+
+  /* Khung kết quả chấm tự động */
+  .lab-grade-box {
+    display: none;
+    margin-bottom: 16px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    font-size: 14.5px;
+  }
+
+  .lab-grade-box.show {
+    display: block;
+  }
+
+  .lab-grade-box.pass {
+    border-color: #16a34a;
+    background: #f0fdf4;
+  }
+
+  .lab-grade-box.fail {
+    border-color: #f59e0b;
+    background: #fffbeb;
+  }
+
+  .lab-grade-title {
+    font-weight: 800;
+    font-size: 16px;
+    margin-bottom: 8px;
+    color: #0f172a;
+  }
+
+  .lab-grade-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 6px 14px;
+  }
+
+  .lab-grade-list li {
+    font-size: 14px;
+    color: #1e293b;
+  }
+
+  /* Nút chuyển tab gọn trên điện thoại */
+  .lab-mobile-switch {
+    display: none;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1.5px solid #1d4ed8;
+  }
+
+  .lab-mobile-switch button {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    background: #ffffff;
+    color: #1d4ed8;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .lab-mobile-switch button.active {
+    background: #1d4ed8;
+    color: #ffffff;
+  }
+
+  /* Khu vực chia đôi màn hình */
+  .lab-workspace {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    min-height: 460px;
+  }
+
+  .lab-pane {
+    display: flex;
+    flex-direction: column;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+  }
+
+  /* Khung soạn thảo code */
+  .lab-editor-pane {
+    border-color: #1e293b;
+    background: #1e293b;
+  }
+
+  .lab-pane-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .lab-editor-header {
+    background: #0f172a;
+    color: #38bdf8;
+    border-bottom: 1px solid #334155;
+  }
+
+  .lab-editor-tools {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .lab-link-btn {
+    background: none;
+    border: none;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 2px 4px;
+  }
+
+  .lab-btn-reset {
+    color: #facc15;
+  }
+
+  .lab-btn-clear {
+    color: #fca5a5;
+  }
+
+  .lab-link-btn:hover {
+    text-decoration: underline;
+  }
+
+  #labCodeEditor {
+    flex: 1;
+    width: 100%;
+    min-height: 410px;
+    padding: 16px;
+    border: none;
+    outline: none;
+    resize: vertical;
+    background: #1e293b;
+    color: #f8fafc;
+    font-family: Consolas, 'Fira Code', 'Courier New', monospace;
+    font-size: 15px;
+    line-height: 1.6;
+    tab-size: 2;
+  }
+
+  /* Khung hiển thị kết quả trực tiếp */
+  .lab-preview-header {
+    background: #f8fafc;
+    color: #1e293b;
+    border-bottom: 1px solid #e2e8f0;
+    text-transform: uppercase;
+    font-size: 13.5px;
+    letter-spacing: 0.3px;
+  }
+
+  .lab-live-badge {
+    color: #16a34a;
+    font-weight: 700;
+    text-transform: none;
+    font-size: 14px;
+  }
+
+  #labPreviewFrame {
+    flex: 1;
+    width: 100%;
+    min-height: 410px;
+    border: none;
+    background: #ffffff;
+  }
+
+  /* Giao diện tối ưu cho điện thoại */
+  @media (max-width: 820px) {
+    .lab-section {
+      padding: 18px 14px;
+      margin: 12px;
+    }
+
+    .lab-header h2 {
+      font-size: 22px;
+    }
+
+    .lab-actions {
+      width: 100%;
+    }
+
+    .lab-btn {
+      flex: 1;
+    }
+
+    .lab-mobile-switch {
+      display: flex;
+    }
+
+    .lab-workspace {
+      grid-template-columns: 1fr;
+    }
+
+    .lab-pane.mobile-hidden {
+      display: none;
+    }
+
+    #labCodeEditor,
+    #labPreviewFrame {
+      min-height: 340px;
+      font-size: 14.5px;
+    }
+  }
+</style>
+
+<section class="lab-section" id="phong-lab-code">
+  <div class="lab-header">
+    <h2>PHÒNG LAB CODE HTML/CSS</h2>
+    <p>
+      Trình soạn thảo trực tiếp trên web, chia đôi màn hình (hoặc chuyển tab gọn trên điện thoại) kèm chấm cấu trúc thẻ tự động.
+    </p>
+  </div>
+
+  <!-- Chọn bài tập & nút thao tác -->
+  <div class="lab-toolbar">
+    <div class="lab-tabs" id="labTabs">
+      <button class="lab-tab-btn active" data-ex="1">1. Thời khóa biểu</button>
+      <button class="lab-tab-btn" data-ex="2">2. Biểu mẫu CLB</button>
+      <button class="lab-tab-btn" data-ex="3">3. Thẻ hồ sơ CSS</button>
+      <button class="lab-tab-btn" data-ex="4">4. Thực hành tự do</button>
+    </div>
+
+    <div class="lab-actions">
+      <button class="lab-btn lab-btn-run" id="btnRunCode">Chạy code</button>
+      <button class="lab-btn lab-btn-grade" id="btnGradeCode">Chấm tự động</button>
+    </div>
+  </div>
+
+  <!-- Yêu cầu bài tập -->
+  <div class="lab-prompt" id="labPrompt"></div>
+
+  <!-- Bảng hiển thị kết quả chấm -->
+  <div class="lab-grade-box" id="labGradeBox"></div>
+
+  <!-- Nút chuyển tab trên điện thoại -->
+  <div class="lab-mobile-switch" id="labMobileSwitch">
+    <button type="button" class="active" data-pane="editor">Soạn code (index.html)</button>
+    <button type="button" data-pane="preview">Kết quả hiển thị</button>
+  </div>
+
+  <!-- Không gian chia đôi màn hình -->
+  <div class="lab-workspace">
+    <!-- Trái: Trình soạn thảo -->
+    <div class="lab-pane lab-editor-pane" id="paneEditor">
+      <div class="lab-pane-header lab-editor-header">
+        <span>index.html</span>
+        <div class="lab-editor-tools">
+          <button type="button" class="lab-link-btn lab-btn-clear" id="btnClearCode">Xóa trắng</button>
+          <button type="button" class="lab-link-btn lab-btn-reset" id="btnResetCode">Nạp lại mẫu</button>
+        </div>
+      </div>
+      <textarea
+        id="labCodeEditor"
+        spellcheck="false"
+        placeholder="Nhập câu lệnh HTML/CSS của em tại đây..."
+      ></textarea>
+    </div>
+
+    <!-- Phải: Khung xem kết quả -->
+    <div class="lab-pane mobile-hidden" id="panePreview">
+      <div class="lab-pane-header lab-preview-header">
+        <span>KẾT QUẢ HIỂN THỊ TRỰC TIẾP</span>
+        <span class="lab-live-badge" id="liveIndicator">● Live</span>
+      </div>
+      <iframe
+        id="labPreviewFrame"
+        title="Kết quả HTML/CSS trực tiếp"
+        sandbox="allow-scripts allow-forms"
+      ></iframe>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    const EXERCISES = {
+      1: {
+        prompt:
+          '<strong>Bài 1 (Bảng thời khóa biểu):</strong> Cần có <code>&lt;table&gt;</code>, ít nhất 2 hàng <code>&lt;tr&gt;</code>, ô tiêu đề <code>&lt;th&gt;</code>, ô dữ liệu <code>&lt;td&gt;</code> và thuộc tính <code>colspan</code>.',
+        template: `<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <style>
     body { font-family: Arial, sans-serif; padding: 12px; }
     table { border-collapse: collapse; width: 100%; }
     th, td { border: 1px solid #004a99; padding: 8px; text-align: center; }
     th { background: #004a99; color: #fff; }
-  &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-  &lt;h3&gt;Thời khóa biểu ôn thi Tin 12&lt;/h3&gt;
-  &lt;table&gt;
-    &lt;tr&gt;
-      &lt;th colspan="3"&gt;LỊCH ÔN THI TỐT NGHIỆP&lt;/th&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;th&gt;Tiết&lt;/th&gt;&lt;th&gt;Thứ 2&lt;/th&gt;&lt;th&gt;Thứ 4&lt;/th&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;Tiết 1&lt;/td&gt;&lt;td&gt;HTML &amp;amp; CSS&lt;/td&gt;&lt;td&gt;Mạng máy tính&lt;/td&gt;
-    &lt;/tr&gt;
-  &lt;/table&gt;
-&lt;/body&gt;
-&lt;/html&gt;</textarea>
-              </div>
-              <div class="lab-pane lab-pane-prev">
-                <div class="lab-pane-head light">
-                  <span>KẾT QUẢ HIỂN THỊ TRỰC TIẾP</span>
-                  <span style="color:#15803d;">● Live</span>
-                </div>
-                <iframe id="labPreview" class="lab-preview" title="Kết quả HTML/CSS" sandbox="allow-scripts"></iframe>
-              </div>
-            </div>
-          </div>
-        </section>
+  </style>
+</head>
+<body>
+  <h3>Thời khóa biểu ôn thi Tin 12</h3>
+  <table>
+    <tr>
+      <th colspan="3">LỊCH ÔN THI TỐT NGHIỆP</th>
+    </tr>
+    <tr>
+      <th>Tiết</th>
+      <th>Thứ 2</th>
+      <th>Thứ 4</th>
+    </tr>
+    <tr>
+      <td>Tiết 1</td>
+      <td>HTML &amp; CSS</td>
+      <td>Mạng máy tính</td>
+    </tr>
+  </table>
+</body>
+</html>`,
+        checks: [
+          { label: 'Có thẻ bảng <table>', test: (doc) => doc.querySelectorAll('table').length >= 1 },
+          { label: 'Có ít nhất 2 hàng <tr>', test: (doc) => doc.querySelectorAll('tr').length >= 2 },
+          { label: 'Có ô tiêu đề <th>', test: (doc) => doc.querySelectorAll('th').length >= 1 },
+          { label: 'Có ô dữ liệu <td>', test: (doc) => doc.querySelectorAll('td').length >= 1 },
+          { label: 'Có sử dụng thuộc tính colspan', test: (doc) => doc.querySelector('[colspan]') !== null }
+        ]
+      },
+      2: {
+        prompt:
+          '<strong>Bài 2 (Biểu mẫu đăng ký CLB):</strong> Cần có thẻ <code>&lt;form&gt;</code>, nhãn <code>&lt;label&gt;</code>, ô nhập liệu <code>&lt;input&gt;</code>, danh sách chọn <code>&lt;select&gt;</code> và nút gửi <code>&lt;button&gt;</code> (hoặc <code>input type="submit"</code>).',
+        template: `<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 14px; background: #f8fafc; }
+    form { background: #fff; padding: 16px; border-radius: 10px; border: 1px solid #cbd5e1; max-width: 420px; }
+    label { display: block; font-weight: bold; margin: 10px 0 4px; color: #1e293b; }
+    input, select { width: 100%; padding: 8px; border: 1px solid #94a3b8; border-radius: 6px; box-sizing: border-box; }
+    button { margin-top: 14px; width: 100%; padding: 10px; background: #1d4ed8; color: #fff; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <form onsubmit="alert('Đăng ký thành công!'); return false;">
+    <h3 style="margin-top:0; color:#1d4ed8;">Đăng ký Câu lạc bộ Tin học</h3>
+    <label for="hoten">Họ và tên:</label>
+    <input type="text" id="hoten" placeholder="Nhập họ tên của em" required>
 
+    <label for="clb">Chọn phân ban:</label>
+    <select id="clb">
+      <option>Thiết kế Web HTML/CSS</option>
+      <option>Trí tuệ nhân tạo (AI)</option>
+      <option>Thiết kế đồ họa</option>
+    </select>
+
+    <button type="submit">Gửi đăng ký</button>
+  </form>
+</body>
+</html>`,
+        checks: [
+          { label: 'Có thẻ biểu mẫu <form>', test: (doc) => doc.querySelector('form') !== null },
+          { label: 'Có nhãn <label>', test: (doc) => doc.querySelectorAll('label').length >= 1 },
+          { label: 'Có ô nhập liệu <input>', test: (doc) => doc.querySelectorAll('input').length >= 1 },
+          { label: 'Có danh sách chọn <select> và <option>', test: (doc) => doc.querySelector('select option') !== null },
+          {
+            label: 'Có nút gửi (<button> hoặc input submit)',
+            test: (doc) => doc.querySelector('button, input[type="submit"]') !== null
+          }
+        ]
+      },
+      3: {
+        prompt:
+          '<strong>Bài 3 (Thẻ hồ sơ CSS):</strong> Cần có thẻ <code>&lt;style&gt;</code>, định dạng bằng bộ chọn lớp (<code>.class</code>), sử dụng thuộc tính <code>border-radius</code> và <code>background</code>, kèm nội dung trong <code>&lt;div&gt;</code>.',
+        template: `<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 16px; background: #eef2ff; }
+    .card {
+      max-width: 340px;
+      margin: auto;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+      border-top: 6px solid #d62828;
+    }
+    .badge {
+      display: inline-block;
+      background: #1d4ed8;
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2 style="margin: 6px 0; color: #0f172a;">Nguyễn Minh Anh</h2>
+    <p class="badge">Học sinh lớp 12 - Tin học ứng dụng</p>
+    <p style="color: #475569;">Mục tiêu: Đạt điểm cao kỳ thi Tốt nghiệp THPT môn Tin học!</p>
+  </div>
+</body>
+</html>`,
+        checks: [
+          { label: 'Có thẻ định dạng <style>', test: (doc) => doc.querySelector('style') !== null },
+          { label: 'Có sử dụng thuộc tính class trong HTML', test: (doc) => doc.querySelector('[class]') !== null },
+          { label: 'Có bộ chọn lớp (.ten-lop) trong CSS', test: (doc, raw) => /\.[a-zA-Z_-][\w-]*\s*\{/.test(raw) },
+          { label: 'Có thuộc tính bo góc border-radius', test: (doc, raw) => /border-radius\s*:/i.test(raw) },
+          { label: 'Có thuộc tính màu nền background', test: (doc, raw) => /background(-color)?\s*:/i.test(raw) }
+        ]
+      },
+      4: {
+        prompt:
+          '<strong>Bài 4 (Thực hành tự do):</strong> Em hãy tự nhập bất kỳ câu lệnh HTML/CSS nào vào khung bên trái. Trang sẽ tự động cập nhật kết quả bên phải hoặc em bấm <strong>Chạy code</strong>.',
+        template: `<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 16px; }
+    h1 { color: #1d4ed8; }
+  </style>
+</head>
+<body>
+  <h1>Xin chào Phòng Lab Tin học 12!</h1>
+  <p>Hãy thử sửa dòng chữ này hoặc thêm thẻ <b>in đậm</b>, <i>in nghiêng</i>, danh sách <code>&lt;ul&gt;</code>...</p>
+</body>
+</html>`,
+        checks: [
+          { label: 'Có nội dung HTML được nhập', test: (doc, raw) => raw.trim().length > 0 },
+          { label: 'Có ít nhất 1 thẻ hiển thị trong phần nội dung', test: (doc) => doc.body && doc.body.children.length >= 1 }
+        ]
+      }
+    };
+
+    let currentEx = '1';
+    let liveTimer = null;
+
+    const editor = document.getElementById('labCodeEditor');
+    const previewFrame = document.getElementById('labPreviewFrame');
+    const promptBox = document.getElementById('labPrompt');
+    const gradeBox = document.getElementById('labGradeBox');
+    const liveIndicator = document.getElementById('liveIndicator');
+    const tabButtons = document.querySelectorAll('.lab-tab-btn');
+    const paneEditor = document.getElementById('paneEditor');
+    const panePreview = document.getElementById('panePreview');
+    const mobileBtns = document.querySelectorAll('#labMobileSwitch button');
+
+    // Chạy code và đẩy vào iframe
+    function runCode() {
+      previewFrame.srcdoc = editor.value;
+      liveIndicator.textContent = '● Đã cập nhật';
+      setTimeout(() => {
+        liveIndicator.textContent = '● Live';
+      }, 900);
+    }
+
+    // Nạp bài tập theo mã
+    function loadExercise(exId) {
+      currentEx = exId;
+      const ex = EXERCISES[exId];
+      promptBox.innerHTML = ex.prompt;
+      editor.value = ex.template;
+      gradeBox.className = 'lab-grade-box';
+      gradeBox.innerHTML = '';
+
+      tabButtons.forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.ex === exId);
+      });
+
+      runCode();
+    }
+
+    // Chấm cấu trúc thẻ tự động bằng DOMParser
+    function gradeCode() {
+      const rawCode = editor.value;
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(rawCode, 'text/html');
+      const checks = EXERCISES[currentEx].checks;
+
+      let passed = 0;
+      const itemsHtml = checks
+        .map((item) => {
+          const ok = Boolean(item.test(doc, rawCode));
+          if (ok) passed++;
+          return `<li>${ok ? '✅' : '❌'} ${item.label}</li>`;
+        })
+        .join('');
+
+      const score = Math.round((passed / checks.length) * 10 * 10) / 10;
+      const isFull = passed === checks.length;
+
+      gradeBox.className = 'lab-grade-box show ' + (isFull ? 'pass' : 'fail');
+      gradeBox.innerHTML = `
+        <div class="lab-grade-title">
+          ${isFull ? '🎉 Xuất sắc!' : '📝 Cần bổ sung thêm:'} Đạt ${passed}/${checks.length} tiêu chí (${score}/10 điểm)
+        </div>
+        <ul class="lab-grade-list">${itemsHtml}</ul>
+      `;
+    }
+
+    // Chuyển tab trên điện thoại
+    function switchMobilePane(target) {
+      mobileBtns.forEach((btn) => btn.classList.toggle('active', btn.dataset.pane === target));
+      if (target === 'editor') {
+        paneEditor.classList.remove('mobile-hidden');
+        panePreview.classList.add('mobile-hidden');
+      } else {
+        paneEditor.classList.add('mobile-hidden');
+        panePreview.classList.remove('mobile-hidden');
+      }
+    }
+
+    // Sự kiện chọn bài tập
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => loadExercise(btn.dataset.ex));
+    });
+
+    // Nút Chạy code (trên điện thoại sẽ tự chuyển sang tab kết quả)
+    document.getElementById('btnRunCode').addEventListener('click', () => {
+      runCode();
+      if (window.innerWidth <= 820) {
+        switchMobilePane('preview');
+      }
+    });
+
+    // Nút Chấm tự động
+    document.getElementById('btnGradeCode').addEventListener('click', () => {
+      runCode();
+      gradeCode();
+    });
+
+    // Nút Nạp lại mẫu
+    document.getElementById('btnResetCode').addEventListener('click', () => {
+      editor.value = EXERCISES[currentEx].template;
+      gradeBox.className = 'lab-grade-box';
+      runCode();
+    });
+
+    // Nút Xóa trắng để học sinh tự gõ từ đầu
+    document.getElementById('btnClearCode').addEventListener('click', () => {
+      editor.value = '';
+      gradeBox.className = 'lab-grade-box';
+      runCode();
+      editor.focus();
+    });
+
+    // Nút chuyển tab Mobile
+    mobileBtns.forEach((btn) => {
+      btn.addEventListener('click', () => switchMobilePane(btn.dataset.pane));
+    });
+
+    // Tự động chạy trực tiếp sau khi học sinh ngừng gõ 0.45 giây
+    editor.addEventListener('input', () => {
+      clearTimeout(liveTimer);
+      liveTimer = setTimeout(runCode, 450);
+    });
+
+    // Hỗ trợ nhấn phím Tab để thụt đầu dòng trong trình soạn thảo
+    editor.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        const start = editor.selectionStart;
+        const end = editor.selectionEnd;
+        editor.value = editor.value.substring(0, start) + '  ' + editor.value.substring(end);
+        editor.selectionStart = editor.selectionEnd = start + 2;
+      }
+    });
+
+    // Khởi tạo bài 1 khi mở trang
+    loadExercise('1');
+  })();
+</script>
+<!-- ===== KẾT THÚC PHẦN PHÒNG LAB CODE HTML/CSS ===== -->
         <!-- ===============================================================
              PHÂN KHU 6: SỔ TAY THẺ HTML & THUẬT NGỮ
              =============================================================== -->
