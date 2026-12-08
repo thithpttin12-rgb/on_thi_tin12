@@ -271,6 +271,21 @@
       -webkit-overflow-scrolling: touch;
       touch-action: pan-x pan-y;
     }
+
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+   
   </style>
  </head>
 
@@ -288,7 +303,9 @@
           <span class="text-white font-black text-3xl sm:text-4xl tracking-tighter">HS</span>
       </div>
       <h1 class="text-2xl sm:text-3xl font-black text-red-600 mb-1.5 leading-tight">BÀI 1: LÀM QUEN VỚI TRÍ TUỆ NHÂN TẠO</h1>
-     </div>
+
+      <p class="sr-only">Bài tập trắc nghiệm Tin học 12. Bài 1: Làm quen với Trí tuệ nhân tạo (khái niệm AI, đặc trưng, phân loại và các ứng dụng tiêu biểu của AI) có chấm điểm tự động.</p>
+   
 
      <form id="login-form" autocomplete="off" onsubmit="event.preventDefault(); window.startQuizAction();" class="space-y-4">
       <input type="text" name="fake_user_trap" tabindex="-1" aria-hidden="true" autocomplete="username" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;">
