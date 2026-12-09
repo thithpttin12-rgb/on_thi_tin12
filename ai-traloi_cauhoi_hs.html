@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, interactive-widget=resizes-content" />
+  <title>Trợ Lý AI Tin Học 12 — ictspark.io.vn</title>
+  <style>
+    :root {
+      --blue-dark: #1e3a8a;
+      --blue-main: #1d4ed8;
+      --blue-light: #eff6ff;
+      --red-main: #dc2626;
+      --red-dark: #b91c1c;
+      --red-light: #fef2f2;
+      --red-border: #fca5a5;
+      --yellow-main: #facc15;
+      --green-main: #16a34a;
+      --green-dark: #15803d;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --border-soft: #cbd5e1;
+      --border-blue: #93c5fd;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #e2e8f0;
+      color: var(--text-dark);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, textarea {
+      font-family: inherit;
+    }
+
+    /* KHUNG CHAT CHÍNH — VIỀN NGOÀI 4PX */
+    .chat-box {
+      width: 100%;
+      max-width: 720px;
+      height: min(94dvh, 820px);
+      background: var(--white);
+      border-radius: 18px;
+      border: 4px solid var(--blue-main);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* TIÊU ĐỀ KHUNG CHAT */
+    .chat-header {
+      background: linear-gradient(135deg, var(--blue-dark), var(--blue-main));
+      color: var(--white);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 3px solid var(--yellow-main);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .hs-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--red-main);
+      border: 2.5px solid var(--yellow-main);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 17.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 13px;
+      color: #dbeafe;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-home {
+      background: var(--yellow-main);
+      color: var(--text-dark);
+      border: 1.5px solid var(--white);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s;
+    }
+
+    .btn-home:hover,
+    .btn-home:active {
+      background: #fde047;
+    }
+
+    /* VÙNG HIỂN THỊ TIN NHẮN */
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 14px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* GIAO DIỆN BAN ĐẦU — VIỀN BÊN TRONG THANH MẢNH 1.5PX */
+    .start-screen {
+      margin: auto 0;
+      background: var(--white);
+      border: 1.5px solid var(--border-blue);
+      border-radius: 16px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 2px 10px rgba(30, 58, 138, 0.05);
+    }
+
+    .start-intro {
+      text-align: center;
+    }
+
+    .start-intro h2 {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--blue-dark);
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+
+    .start-intro p {
+      font-size: 15.5px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .suggest-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* 3 CÂU HỎI GỢI Ý BAN ĐẦU — CHỮ MÀU ĐỎ */
+    .suggest-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      width: 100%;
+      background: var(--white);
+      color: var(--red-dark);
+      border: 1.5px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.4;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .suggest-btn:hover,
+    .suggest-btn:active {
+      background: var(--red-light);
+      border-color: var(--red-main);
+      color: var(--red-main);
+    }
+
+    .suggest-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--blue-main);
+      color: var(--white);
+      font-size: 14.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* BONG BÓNG TIN NHẮN — VIỀN MẢNH 1.5PX & CHẶN TRÀN KHUNG NGANG */
+    .msg {
+      display: flex;
+      flex-direction: column;
+      max-width: 90%;
+      min-width: 0;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+
+    .msg.bot {
+      align-self: flex-start;
+      align-items: flex-start;
+    }
+
+    .bubble {
+      max-width: 100%;
+      min-width: 0;
+      padding: 13px 15px;
+      border-radius: 16px;
+      font-size: 16.5px;
+      line-height: 1.6;
+      word-break: break-word;
+    }
+
+    /* CÂU HỎI HỌC SINH — CHỮ MÀU ĐỎ */
+    .msg.user .bubble {
+      background: var(--red-light);
+      color: var(--red-dark);
+      font-weight: 600;
+      border: 1.5px solid var(--red-border);
+      border-bottom-right-radius: 4px;
+      box-shadow: 0 2px 6px rgba(220, 38, 38, 0.06);
+    }
+
+    .msg.bot .bubble {
+      background: var(--white);
+      color: var(--text-dark);
+      border: 1.5px solid var(--border-soft);
+      border-bottom-left-radius: 4px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .bubble ul {
+      margin: 6px 0 6px 20px;
+    }
+
+    .bubble li {
+      margin-bottom: 6px;
+    }
+
+    .bubble li.sub-item {
+      margin-left: 18px;
+      list-style-type: circle;
+    }
+
+    .bubble p {
+      margin-bottom: 8px;
+    }
+
+    .bubble p:last-child,
+    .bubble ul:last-child {
+      margin-bottom: 0;
+    }
+
+    .bubble code.inline-code {
+      background: #e0f2fe;
+      color: #b91c1c;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    /* GỢI Ý 1 CÂU HỎI LIÊN QUAN — CHỮ MÀU ĐỎ */
+    .followup-box {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .followup-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .followup-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      background: var(--red-light);
+      color: var(--red-dark);
+      border: 1.5px solid var(--red-border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.4;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .followup-btn:hover,
+    .followup-btn:active {
+      background: #fee2e2;
+      border-color: var(--red-main);
+      color: #991b1b;
+    }
+
+    .followup-arrow {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--red-main);
+      flex-shrink: 0;
+    }
+
+    /* KHUNG CODE NỀN XANH NHẠT — CUỘN GỌN BÊN TRONG */
+    .code-wrap {
+      max-width: 100%;
+      margin: 10px 0;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1.5px solid var(--border-blue);
+      background: #f0f7ff;
+    }
+
+    .code-head {
+      background: #dbeafe;
+      color: #1e3a8a;
+      padding: 6px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border-bottom: 1.5px solid var(--border-blue);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .copy-btn {
+      background: var(--yellow-main);
+      color: var(--text-dark);
+      border: 1px solid #ca8a04;
+      border-radius: 7px;
+      padding: 4px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .copy-btn:hover,
+    .copy-btn:active {
+      background: #fde047;
+    }
+
+    .code-wrap pre {
+      margin: 0;
+      padding: 12px 14px;
+      overflow-x: auto;
+      max-width: 100%;
+      color: #0f172a;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 15px;
+      line-height: 1.6;
+      font-weight: 500;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* MÀU SẮC CÁC THẺ HTML THEO CẤP LỒNG & TỪ KHÓA */
+    .tok-lvl0 { color: #dc2626; font-weight: 700; }
+    .tok-lvl1 { color: #1d4ed8; font-weight: 700; }
+    .tok-lvl2 { color: #7e22ce; font-weight: 700; }
+    .tok-tag { color: #1d4ed8; font-weight: 700; }
+    .tok-attr { color: #b45309; font-weight: 600; }
+    .tok-string { color: #15803d; }
+    .tok-number { color: #7e22ce; font-weight: 600; }
+    .tok-comment { color: #64748b; font-style: italic; }
+
+    /* Ô NHẬP CÂU HỎI DUY NHẤT — VIỀN MẢNH 1.5PX */
+    .chat-form {
+      background: var(--white);
+      border-top: 1.5px solid var(--border-soft);
+      padding: 10px 12px;
+      display: flex;
+      gap: 8px;
+      align-items: flex-end;
+    }
+
+    .chat-form textarea {
+      flex: 1;
+      min-height: 48px;
+      max-height: 130px;
+      padding: 11px 13px;
+      border: 1.5px solid var(--blue-main);
+      border-radius: 12px;
+      font-size: 16px;
+      line-height: 1.4;
+      resize: none;
+      outline: none;
+    }
+
+    .chat-form textarea:focus {
+      border-color: var(--green-main);
+      box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.15);
+    }
+
+    .btn-send {
+      background: var(--green-main);
+      color: var(--white);
+      border: 1.5px solid var(--green-dark);
+      border-radius: 12px;
+      padding: 0 18px;
+      height: 48px;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.2;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s;
+    }
+
+    .btn-send:hover,
+    .btn-send:active {
+      background: var(--green-dark);
+    }
+
+    .btn-send:disabled {
+      background: #94a3b8;
+      border-color: #64748b;
+      cursor: not-allowed;
+    }
+
+    /* CHẤM CHỜ AI TRẢ LỜI */
+    .dots {
+      display: inline-flex;
+      gap: 5px;
+      padding: 4px 2px;
+    }
+
+    .dots span {
+      width: 9px;
+      height: 9px;
+      background: var(--blue-main);
+      border-radius: 50%;
+      animation: bounce 1.2s infinite ease-in-out;
+    }
+
+    .dots span:nth-child(2) { animation-delay: 0.2s; }
+    .dots span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes bounce {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+
+    /* TỐI ƯU RIÊNG CHO ĐIỆN THOẠI DI ĐỘNG */
+    @media (max-width: 600px) {
+      body {
+        padding: 0;
+        background: var(--white);
+      }
+      .chat-box {
+        height: 100dvh;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+      }
+      .chat-header {
+        padding: 10px 12px;
+      }
+      .hs-logo {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+      }
+      .brand-title {
+        font-size: 16.5px;
+      }
+      .brand-sub {
+        font-size: 12.5px;
+      }
+      .btn-home {
+        padding: 6px 10px;
+        font-size: 13.5px;
+      }
+      .chat-messages {
+        padding: 12px 10px;
+      }
+      .msg {
+        max-width: 96%;
+      }
+      .bubble {
+        padding: 12px 13px;
+        font-size: 16px;
+      }
+      .suggest-btn {
+        padding: 12px;
+        font-size: 15.5px;
+        gap: 10px;
+      }
+      .suggest-num {
+        width: 26px;
+        height: 26px;
+        font-size: 14px;
+      }
+      .code-wrap pre {
+        padding: 10px 12px;
+        font-size: 14.5px;
+      }
+      .chat-form {
+        padding: 9px 10px;
+        gap: 6px;
+      }
+      .chat-form textarea {
+        min-height: 46px;
+      }
+      .btn-send {
+        height: 46px;
+        padding: 0 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-box">
+    <header class="chat-header">
+      <div class="brand">
+        <div class="hs-logo">HS</div>
+        <div>
+          <div class="brand-title">Trợ Lý AI Tin Học 12</div>
+          <div class="brand-sub">Ôn thi THPT (ICT) • ictspark.io.vn</div>
+        </div>
+      </div>
+      <button type="button" class="btn-home" id="btnHome">↺ Về ban đầu</button>
+    </header>
+
+    <main class="chat-messages" id="chatMessages"></main>
+
+    <form class="chat-form" id="chatForm">
+      <textarea
+        id="questionInput"
+        rows="1"
+        maxlength="600"
+        spellcheck="false"
+        placeholder="Nhập câu hỏi Tin học 12 của em..."
+      ></textarea>
+      <button type="submit" class="btn-send" id="btnSend">Gửi</button>
+    </form>
+  </div>
+
+  <script>
+    const WORKER_URL = "https://ictspark-ai-hoidap-cauhoi.huyensinh-mwg1977.workers.dev";
+
+    // 3 CÂU HỎI GỢI Ý BAN ĐẦU
+    const STARTER_QUESTIONS = [
+      "Thẻ table trong HTML gồm những thẻ con cơ bản nào?",
+      "Thứ tự ưu tiên giữa #id, .class và tên thẻ trong CSS là gì?",
+      "Phân biệt chức năng của Switch và Router trong mạng máy tính?"
+    ];
+
+    const chatMessages = document.getElementById("chatMessages");
+    const chatForm = document.getElementById("chatForm");
+    const questionInput = document.getElementById("questionInput");
+    const btnSend = document.getElementById("btnSend");
+    const btnHome = document.getElementById("btnHome");
+
+    let hasChatted = false;
+    let isLoading = false;
+
+    function showStartScreen() {
+      hasChatted = false;
+      questionInput.value = "";
+      autoResize();
+
+      const buttonsHtml = STARTER_QUESTIONS.map(
+        (q, idx) => `
+          <button type="button" class="suggest-btn" data-q="${escapeAttr(q)}">
+            <span class="suggest-num">${idx + 1}</span>
+            <span>${escapeHtml(q)}</span>
+          </button>
+        `
+      ).join("");
+
+      chatMessages.innerHTML = `
+        <div class="start-screen">
+          <div class="start-intro">
+            <h2>Chào em! Em cần hỏi gì về Tin học 12?</h2>
+            <p>Nhập câu hỏi bên dưới hoặc chọn nhanh 1 trong 3 gợi ý:</p>
+          </div>
+          <div class="suggest-list">${buttonsHtml}</div>
+        </div>
+      `;
+
+      chatMessages.querySelectorAll(".suggest-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          questionInput.value = btn.getAttribute("data-q");
+          sendQuestion();
+        });
+      });
+
+      chatMessages.scrollTop = 0;
+    }
+
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) showStartScreen();
+    });
+
+    btnHome.addEventListener("click", () => {
+      if (!isLoading) {
+        showStartScreen();
+        questionInput.focus();
+      }
+    });
+
+    questionInput.addEventListener("input", autoResize);
+
+    questionInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendQuestion();
+      }
+    });
+
+    chatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      sendQuestion();
+    });
+
+    function autoResize() {
+      questionInput.style.height = "auto";
+      questionInput.style.height = Math.min(questionInput.scrollHeight, 130) + "px";
+    }
+
+    function buildFallbackFollowUp(userQ) {
+      const q = (userQ || "").toLowerCase();
+      if (q.includes("table") || q.includes("bảng")) {
+        return "Làm thế nào để gộp ô theo hàng (rowspan) và theo cột (colspan) trong bảng HTML?";
+      }
+      if (q.includes("css") || q.includes("#id") || q.includes("class")) {
+        return "Sự khác nhau giữa thuộc tính margin và padding trong mô hình hộp CSS là gì?";
+      }
+      if (q.includes("switch") || q.includes("router") || q.includes("mạng")) {
+        return "Địa chỉ IP và địa chỉ MAC khác nhau như thế nào trong mạng máy tính?";
+      }
+      if (q.includes("sql") || q.includes("select") || q.includes("cơ sở dữ liệu")) {
+        return "Sự khác nhau giữa khóa chính (PRIMARY KEY) và khóa ngoại (FOREIGN KEY) trong CSDL là gì?";
+      }
+      if (q.includes("form") || q.includes("biểu mẫu") || q.includes("input")) {
+        return "Phân biệt các loại nút input phổ biến như text, radio và checkbox trong HTML?";
+      }
+      if (q.includes("nhân văn") || q.includes("không gian mạng")) {
+        return "Làm thế nào để phòng tránh tin giả và lừa đảo trực tuyến trên không gian mạng?";
+      }
+      return "Em có thể xem thêm một ví dụ bài tập trắc nghiệm vận dụng về nội dung này không?";
+    }
+
+    async function sendQuestion() {
+      if (isLoading) return;
+      const question = questionInput.value.trim();
+      if (!question) {
+        questionInput.focus();
+        return;
+      }
+
+      if (!hasChatted) {
+        chatMessages.innerHTML = "";
+        hasChatted = true;
+      }
+
+      addUserMsg(question);
+      questionInput.value = "";
+      autoResize();
+
+      isLoading = true;
+      btnSend.disabled = true;
+      const loadingEl = addLoadingMsg();
+
+      try {
+        const res = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question })
+        });
+
+        const data = await res.json();
+        loadingEl.remove();
+
+        if (!res.ok || data.error) {
+          addBotMsg(data.error || "Hệ thống đang bận, em thử lại sau vài giây nhé.", null);
+        } else {
+          let answerText = data.answer || "";
+          let nextSuggestion = data.followUp || "";
+
+          const markerMatch = answerText.match(/\[GOI_Y_TIEP\]:\s*(.+)$/im);
+          if (markerMatch) {
+            nextSuggestion = markerMatch[1].trim();
+            answerText = answerText.replace(markerMatch[0], "").trim();
+          }
+
+          if (!nextSuggestion && !data.is_off_topic) {
+            nextSuggestion = buildFallbackFollowUp(question);
+          }
+
+          addBotMsg(answerText, nextSuggestion);
+        }
+      } catch (err) {
+        loadingEl.remove();
+        addBotMsg("Không kết nối được tới máy chủ. Em kiểm tra lại mạng rồi thử gửi lại nhé.", null);
+      } finally {
+        isLoading = false;
+        btnSend.disabled = false;
+      }
+    }
+
+    function addUserMsg(text) {
+      const div = document.createElement("div");
+      div.className = "msg user";
+      div.innerHTML = `<div class="bubble">${escapeHtml(text).replace(/\n/g, "<br>")}</div>`;
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function addLoadingMsg() {
+      const div = document.createElement("div");
+      div.className = "msg bot";
+      div.innerHTML = `
+        <div class="bubble">
+          <div class="dots"><span></span><span></span><span></span></div>
+        </div>
+      `;
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+      return div;
+    }
+
+    function addBotMsg(markdownText, followUpQuestion) {
+      const div = document.createElement("div");
+      div.className = "msg bot";
+
+      const cleanFollowUp = followUpQuestion ? followUpQuestion.replace(/`/g, "") : "";
+      const followUpHtml = cleanFollowUp
+        ? `
+          <div class="followup-box">
+            <div class="followup-label">💡 Gợi ý câu hỏi liên quan (bấm nếu em muốn hỏi tiếp):</div>
+            <button type="button" class="followup-btn" data-q="${escapeAttr(cleanFollowUp)}">
+              <span>${escapeHtml(cleanFollowUp)}</span>
+              <span class="followup-arrow">➔</span>
+            </button>
+          </div>
+        `
+        : "";
+
+      div.innerHTML = `<div class="bubble">${renderMarkdown(markdownText)}${followUpHtml}</div>`;
+
+      div.querySelectorAll(".copy-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const code = btn.closest(".code-wrap").querySelector("code").textContent || "";
+          navigator.clipboard.writeText(code).then(() => {
+            btn.textContent = "Đã chép ✓";
+            setTimeout(() => (btn.textContent = "Chép code"), 1500);
+          });
+        });
+      });
+
+      const followBtn = div.querySelector(".followup-btn");
+      if (followBtn) {
+        followBtn.addEventListener("click", () => {
+          if (isLoading) return;
+          questionInput.value = followBtn.getAttribute("data-q");
+          sendQuestion();
+        });
+      }
+
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, "&#39;");
+    }
+
+    // TÔ MÀU THẺ HTML THEO CẤP LỒNG
+    function highlightHtmlByDepth(escapedCode) {
+      const voidTags = new Set([
+        "area", "base", "br", "col", "embed", "hr", "img",
+        "input", "link", "meta", "param", "source", "track", "wbr"
+      ]);
+      let depth = 0;
+
+      return escapedCode.replace(
+        /(&lt;!--[\s\S]*?--&gt;)|(&lt;!DOCTYPE[\s\S]*?&gt;)|(&lt;\/?)([a-zA-Z0-9-]+)([\s\S]*?)(\/?&gt;)/gi,
+        (match, comment, doctype, open, tagName, attrs, close) => {
+          if (comment) return `<span class="tok-comment">${comment}</span>`;
+          if (doctype) return `<span class="tok-lvl0">${doctype}</span>`;
+
+          const isClosing = open === "&lt;/";
+          const isSelfClosing = close === "/&gt;" || voidTags.has(tagName.toLowerCase());
+
+          let currentLevel = depth;
+          if (isClosing) {
+            depth = Math.max(0, depth - 1);
+            currentLevel = depth;
+          } else if (!isSelfClosing) {
+            depth += 1;
+          }
+
+          const lvlClass =
+            currentLevel === 0 ? "tok-lvl0" :
+            currentLevel === 1 ? "tok-lvl1" : "tok-lvl2";
+
+          const coloredAttrs = attrs.replace(
+            /([a-zA-Z0-9-]+)(\s*=\s*)(&quot;[\s\S]*?&quot;|'[^']*')/g,
+            '<span class="tok-attr">$1</span>$2<span class="tok-string">$3</span>'
+          );
+
+          return `<span class="${lvlClass}">${open}${tagName}</span>${coloredAttrs}<span class="${lvlClass}">${close}</span>`;
+        }
+      );
+    }
+
+    // TÔ MÀU CÚ PHÁP CSS, SQL, PYTHON
+    function highlightCode(escapedCode, lang) {
+      const l = (lang || "").toLowerCase();
+
+      if (l === "html" || l === "xml" || (!l && escapedCode.includes("&lt;"))) {
+        return highlightHtmlByDepth(escapedCode);
+      }
+
+      if (l === "css") {
+        return escapedCode.replace(
+          /(\/\*[\s\S]*?\*\/)|([#.][a-zA-Z0-9_-]+)|([a-zA-Z-]+)(?=\s*:)|(&quot;[^\n]*?&quot;|'[^'\n]*')|(\b\d+(?:\.\d+)?(?:px|em|rem|%|vh|vw)?\b)/g,
+          (m, comment, selector, prop, str, num) => {
+            if (comment) return `<span class="tok-comment">${comment}</span>`;
+            if (selector) return `<span class="tok-lvl0">${selector}</span>`;
+            if (prop) return `<span class="tok-lvl1">${prop}</span>`;
+            if (str) return `<span class="tok-string">${str}</span>`;
+            if (num) return `<span class="tok-number">${num}</span>`;
+            return m;
+          }
+        );
+      }
+
+      const tokenRegex =
+        /(--[^\n]*|#[^\n]*|\/\*[\s\S]*?\*\/)|(&quot;[^\n]*?&quot;|'[^'\n]*')|\b(SELECT|FROM|WHERE|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|TABLE|DROP|ALTER|JOIN|INNER|LEFT|RIGHT|ON|AND|OR|NOT|ORDER|BY|ASC|DESC|GROUP|HAVING|LIMIT|AS|PRIMARY|KEY|FOREIGN|REFERENCES|AUTO_INCREMENT|AUTOINCREMENT|INT|INTEGER|VARCHAR|CHAR|TEXT|DATE|FLOAT|DOUBLE|DECIMAL|BOOLEAN|DISTINCT|COUNT|SUM|AVG|MAX|MIN|LIKE|BETWEEN|IS|NULL|EXISTS|UNION|CASE|WHEN|THEN|END|CHECK|DEFAULT|UNIQUE|def|return|if|elif|else|for|while|in|range|print|input|import|from|True|False|None|class|break|continue|pass|len|str|list|dict|try|except|with|lambda)\b|(\b\d+(?:\.\d+)?\b)/gi;
+
+      return escapedCode.replace(tokenRegex, (m, comment, str, kw, num) => {
+        if (comment) return `<span class="tok-comment">${comment}</span>`;
+        if (str) return `<span class="tok-string">${str}</span>`;
+        if (kw) return `<span class="tok-tag">${kw}</span>`;
+        if (num) return `<span class="tok-number">${num}</span>`;
+        return m;
+      });
+    }
+
+    function renderMarkdown(text) {
+      const blocks = [];
+      const inlineCodes = [];
+      let safe = escapeHtml(text || "");
+
+      // 1. Tách khung code để không bị tác động bởi quy tắc in đậm / in nghiêng
+      safe = safe.replace(/```([a-zA-Z0-9_-]*)\n?([\s\S]*?)```/g, (_, lang, code) => {
+        const idx = blocks.length;
+        const label = (lang || "CODE").toUpperCase();
+        const cleanCode = code.replace(/\n$/, "");
+        const highlighted = highlightCode(cleanCode, lang);
+        blocks.push(
+          `<div class="code-wrap">
+            <div class="code-head">
+              <span>${label}</span>
+              <button type="button" class="copy-btn">Chép code</button>
+            </div>
+            <pre><code>${highlighted}</code></pre>
+          </div>`
+        );
+        return `@@BLOCK_${idx}@@`;
+      });
+
+      // 2. Tách inline code để bảo vệ các dấu * bên trong (như SELECT * FROM)
+      safe = safe.replace(/`([^`\n]+)`/g, (_, code) => {
+        const idx = inlineCodes.length;
+        inlineCodes.push(`<code class="inline-code">${code}</code>`);
+        return `@@INLINE_${idx}@@`;
+      });
+
+      // 3. Xử lý in đậm (**) TRƯỚC rồi mới xử lý in nghiêng (*)
+      safe = safe.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+      safe = safe.replace(/\*([^\s*\n](?:[^*\n]*[^\s*\n])?)\*/g, "<em>$1</em>");
+
+      const lines = safe.split("\n");
+      let html = "";
+      let inList = false;
+
+      for (const raw of lines) {
+        const isSubBullet = /^\s{2,}(?:\*|-)\s+/.test(raw);
+        const line = raw.trim();
+        if (!line) {
+          if (inList) { html += "</ul>"; inList = false; }
+          continue;
+        }
+        if (line.startsWith("@@BLOCK_")) {
+          if (inList) { html += "</ul>"; inList = false; }
+          html += line;
+          continue;
+        }
+        const m = line.match(/^(?:\*|-)\s+(.*)$/);
+        if (m) {
+          if (!inList) { html += "<ul>"; inList = true; }
+          html += `<li${isSubBullet ? ' class="sub-item"' : ""}>${m[1]}</li>`;
+        } else {
+          if (inList) { html += "</ul>"; inList = false; }
+          html += `<p>${line}</p>`;
+        }
+      }
+      if (inList) html += "</ul>";
+
+      inlineCodes.forEach((c, i) => {
+        html = html.replace(`@@INLINE_${i}@@`, c);
+      });
+      blocks.forEach((b, i) => {
+        html = html.replace(`@@BLOCK_${i}@@`, b);
+      });
+      return html;
+    }
+
+    showStartScreen();
+  </script>
+</body>
+</html>
