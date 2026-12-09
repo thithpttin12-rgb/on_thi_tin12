@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover, interactive-widget=resizes-content" />
   <title>Phòng Lab Code HTML/CSS | Tin Học 12 - ICT Spark</title>
-  <meta name="description" content="Phòng Lab thực hành viết code HTML/CSS trực tuyến tối ưu cho điện thoại, tự động lưu bài làm - Môn Tin học 12 (GDPT 2018 - Định hướng ICT), Trường THPT Phan Đình Phùng - Quảng Trị." />
+  <meta name="description" content="Phòng Lab thực hành viết code HTML/CSS trực tuyến tối ưu cho điện thoại - Môn Tin học 12 (GDPT 2018 - Định hướng ICT), Trường THPT Phan Đình Phùng - Quảng Trị." />
 
   <!-- Font chữ tiếng Việt sắc nét + Font lập trình rõ từng ký tự -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -901,7 +901,7 @@
     <!-- 3. HƯỚNG DẪN / ĐỀ BÀI -->
     <div class="labm-infobar is-collapsed" id="labmInfoBar">
       <div class="labm-infobar-text" id="labmInfoText">
-        <strong>Thực hành tự do:</strong> Em tự gõ câu lệnh HTML/CSS vào khung trống bên dưới. Bài làm được <strong>tự động lưu</strong> ngay trên máy của em.
+        <strong>Thực hành tự do:</strong> Em tự gõ câu lệnh HTML/CSS vào khung trống bên dưới rồi bấm <strong>▶ Chạy</strong>. Khi thoát phòng thực hành và vào lại, khung code sẽ tự làm mới trống.
       </div>
       <button type="button" id="labmInfoToggle" class="labm-info-toggle" aria-expanded="false">Xem</button>
     </div>
@@ -919,7 +919,7 @@
         <div class="labm-pane-head labm-head-code">
           <div class="labm-file-meta">
             <span class="labm-file-name"><span class="labm-file-icon">📄 </span>index.html</span>
-            <span id="labmSaveBadge" class="labm-save-badge hidden">✓ Đã lưu</span>
+            <span id="labmSaveBadge" class="labm-save-badge hidden"></span>
           </div>
           <div class="labm-mini-tools">
             <button type="button" id="labmUndoBtn" class="labm-mini-btn" title="Hoàn tác bước trước" disabled>↶</button>
@@ -1017,19 +1017,18 @@
       'use strict';
 
       var STORAGE_PREFIX = 'ictspark_lab_v4_';
-      var KEY_ACTIVE_EX = STORAGE_PREFIX + 'active_ex';
       var KEY_THEME = STORAGE_PREFIX + 'theme';
       var KEY_FONTSIZE = STORAGE_PREFIX + 'fontsize';
 
       var EXERCISES = {
         free: {
           label: 'Tự do',
-          info: '<strong>Thực hành tự do:</strong> Em tự gõ câu lệnh HTML/CSS vào khung trống bên dưới. Bài làm được <strong>tự động lưu</strong> ngay trên điện thoại của em.',
+          info: '<strong>Thực hành tự do:</strong> Em tự gõ câu lệnh HTML/CSS vào khung trống bên dưới rồi bấm <strong>▶ Chạy</strong>. Khi thoát phòng thực hành và vào lại, khung code sẽ tự làm mới trống.',
           code: ''
         },
         bai1: {
           label: 'Bài 1',
-          info: '<strong>Bài 1 (Bảng thời khóa biểu):</strong> Dùng <code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code>, <code>&lt;td&gt;</code> và <code>colspan</code>.',
+          info: '<strong>Bài 1 (Bảng thời khóa biểu):</strong> Dùng <code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code>, <code>&lt;td&gt;</code> và <code>colspan</code>. Em có thể sửa code rồi bấm <strong>▶ Chạy</strong>; khi vào lại trang bài mẫu vẫn giữ nguyên như ban đầu.',
           code: [
             '<!DOCTYPE html>',
             '<html lang="vi">',
@@ -1065,7 +1064,7 @@
         },
         bai2: {
           label: 'Bài 2',
-          info: '<strong>Bài 2 (Biểu mẫu CLB):</strong> Dùng <code>&lt;form&gt;</code>, <code>&lt;label&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code> và <code>&lt;button&gt;</code>.',
+          info: '<strong>Bài 2 (Biểu mẫu CLB):</strong> Dùng <code>&lt;form&gt;</code>, <code>&lt;label&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code> và <code>&lt;button&gt;</code>. Em có thể sửa code rồi bấm <strong>▶ Chạy</strong>; khi vào lại trang bài mẫu vẫn giữ nguyên như ban đầu.',
           code: [
             '<!DOCTYPE html>',
             '<html lang="vi">',
@@ -1097,7 +1096,7 @@
         },
         bai3: {
           label: 'Bài 3',
-          info: '<strong>Bài 3 (Thẻ hồ sơ CSS):</strong> Dùng <code>&lt;style&gt;</code>, bộ chọn <code>.class</code>, thẻ <code>&lt;h1&gt;</code>, <code>&lt;p&gt;</code> và danh sách <code>&lt;ul&gt;&lt;li&gt;</code>.',
+          info: '<strong>Bài 3 (Thẻ hồ sơ CSS):</strong> Dùng <code>&lt;style&gt;</code>, bộ chọn <code>.class</code>, thẻ <code>&lt;h1&gt;</code>, <code>&lt;p&gt;</code> và danh sách <code>&lt;ul&gt;&lt;li&gt;</code>. Em có thể sửa code rồi bấm <strong>▶ Chạy</strong>; khi vào lại trang bài mẫu vẫn giữ nguyên như ban đầu.',
           code: [
             '<!DOCTYPE html>',
             '<html lang="vi">',
@@ -1157,8 +1156,9 @@
       }
 
       var currentKey = 'free';
+      // Chỉ giữ tạm code Tự do trong RAM của phiên hiện tại; thoát khỏi phòng Lab sẽ tự mất và trống hoàn toàn
+      var sessionFreeCode = '';
       var fontSize = 16;
-      var saveTimer = null;
       var undoTimer = null;
       var blurTimer = null;
       var vpRaf = null;
@@ -1260,7 +1260,7 @@
       applyViewportLayout();
 
       /* =======================================================================
-         1. BỘ LƯU TRỮ & HOÀN TÁC (LOCALSTORAGE AN TOÀN + UNDO)
+         1. CÀI ĐẶT HIỂN THỊ, TRẠNG THÁI BÀI MẪU & HOÀN TÁC (UNDO)
          ======================================================================= */
       function storageGet(key) {
         try { return window.localStorage.getItem(key); } catch (err) { return null; }
@@ -1274,29 +1274,38 @@
         try { window.localStorage.removeItem(key); } catch (err) {}
       }
 
-      function showSaveStatus(text, isSaving) {
+      function clearLegacyCodeStorage() {
+        storageRemove(STORAGE_PREFIX + 'code_free');
+        storageRemove(STORAGE_PREFIX + 'code_bai1');
+        storageRemove(STORAGE_PREFIX + 'code_bai2');
+        storageRemove(STORAGE_PREFIX + 'code_bai3');
+        storageRemove(STORAGE_PREFIX + 'active_ex');
+      }
+
+      function showModeBadge(text, isModified) {
         if (!saveBadge) return;
+        if (!text) {
+          saveBadge.classList.add('hidden');
+          saveBadge.classList.remove('saving');
+          return;
+        }
         saveBadge.textContent = text;
         saveBadge.classList.remove('hidden');
-        saveBadge.classList.toggle('saving', Boolean(isSaving));
+        saveBadge.classList.toggle('saving', Boolean(isModified));
       }
 
-      function saveCurrentCodeNow(showLabel) {
-        clearTimeout(saveTimer);
-        if (currentKey !== 'free') return;
-        var ok = storageSet(STORAGE_PREFIX + 'code_free', editor.value);
-        if (ok && showLabel !== false) {
-          showSaveStatus('✓ Đã lưu', false);
+      function syncEditorStateBadge() {
+        if (currentKey === 'free') {
+          sessionFreeCode = editor.value;
+          showModeBadge('', false);
+        } else {
+          var isEdited = editor.value !== EXERCISES[currentKey].code;
+          if (isEdited) {
+            showModeBadge('Đang sửa', true);
+          } else {
+            showModeBadge(EXERCISES[currentKey].label, false);
+          }
         }
-      }
-
-      function scheduleAutoSave() {
-        if (currentKey !== 'free') return;
-        showSaveStatus('Lưu...', true);
-        clearTimeout(saveTimer);
-        saveTimer = setTimeout(function () {
-          saveCurrentCodeNow(true);
-        }, 350);
       }
 
       function updateUndoBtn() {
@@ -2375,10 +2384,9 @@
       }
 
       /* =======================================================================
-         5. CHẠY CODE & NẠP BÀI MẪU
+         5. CHẠY CODE & NẠP BÀI MẪU (KHÔNG LƯU CODE KHI THOÁT PHÒNG LAB)
          ======================================================================= */
       function runCodeNow() {
-        saveCurrentCodeNow(true);
         var raw = editor.value || '';
         var errors = validateHtmlCss(raw);
 
@@ -2419,31 +2427,24 @@
         }
       }
 
-      function loadExercise(key, forceTemplate) {
+      function loadExercise(key, forceReset) {
         if (!EXERCISES[key]) key = 'free';
         currentKey = key;
         var ex = EXERCISES[key];
         infoText.innerHTML = ex.info;
 
         if (key === 'free') {
-          var savedCode = forceTemplate ? null : storageGet(STORAGE_PREFIX + 'code_free');
-          if (savedCode !== null) {
-            editor.value = savedCode;
-            if (savedCode.trim().length > 0) {
-              showSaveStatus('✓ Đã lưu', false);
-            } else {
-              saveBadge.classList.add('hidden');
-            }
-          } else {
-            editor.value = ex.code;
-            saveBadge.classList.add('hidden');
+          if (forceReset) {
+            sessionFreeCode = '';
           }
+          editor.value = sessionFreeCode;
+          showModeBadge('', false);
         } else {
+          // Luôn nạp đúng code mẫu nguyên bản ban đầu cho Bài 1, Bài 2, Bài 3
           editor.value = ex.code;
-          showSaveStatus(ex.label, false);
+          showModeBadge(ex.label, false);
         }
 
-        storageSet(KEY_ACTIVE_EX, key);
         resetBtn.classList.toggle('hidden', key === 'free');
 
         for (var i = 0; i < exBtns.length; i++) {
@@ -2463,6 +2464,12 @@
         if (window.innerWidth < 900) {
           switchMobPane('code');
         }
+      }
+
+      function resetLabFresh() {
+        clearLegacyCodeStorage();
+        sessionFreeCode = '';
+        loadExercise('free', true);
       }
 
       function selectExercise(nextKey) {
@@ -2487,7 +2494,9 @@
           return;
         }
 
-        saveCurrentCodeNow(false);
+        if (currentKey === 'free') {
+          sessionFreeCode = editor.value;
+        }
         loadExercise(nextKey, false);
       }
 
@@ -2530,7 +2539,7 @@
         }
         recordSelection();
         updateEditorView();
-        scheduleAutoSave();
+        syncEditorStateBadge();
         scheduleUndoSnapshot();
       });
 
@@ -2549,7 +2558,7 @@
           editor.selectionStart = editor.selectionEnd = s + 2;
           recordSelection();
           updateEditorView();
-          scheduleAutoSave();
+          syncEditorStateBadge();
           return;
         }
         if (e.key === 'Enter') {
@@ -2577,7 +2586,7 @@
             editor.selectionStart = editor.selectionEnd = midPos;
             recordSelection();
             updateEditorView();
-            scheduleAutoSave();
+            syncEditorStateBadge();
             return;
           }
 
@@ -2589,7 +2598,7 @@
             editor.selectionStart = editor.selectionEnd = newPos;
             recordSelection();
             updateEditorView();
-            scheduleAutoSave();
+            syncEditorStateBadge();
           }
         }
       });
@@ -2654,7 +2663,7 @@
         lastSelStart = caretPos;
         lastSelEnd = caretPos;
         updateEditorView();
-        scheduleAutoSave();
+        syncEditorStateBadge();
       });
 
       undoBtn.addEventListener('click', function () {
@@ -2665,7 +2674,7 @@
         lastRecordedVal = prev;
         updateUndoBtn();
         updateEditorView();
-        scheduleAutoSave();
+        syncEditorStateBadge();
         editor.focus();
       });
 
@@ -2685,10 +2694,7 @@
         editor.value = '';
         updateEditorView();
         showWaitingState();
-        if (currentKey === 'free') {
-          storageRemove(STORAGE_PREFIX + 'code_free');
-        }
-        saveBadge.classList.add('hidden');
+        syncEditorStateBadge();
         editor.focus();
       });
 
@@ -2699,7 +2705,7 @@
           }
         }
         loadExercise(currentKey, true);
-        showSaveStatus('Đã nạp mẫu', false);
+        showModeBadge('Đã nạp mẫu', false);
       });
 
       document.getElementById('labmFontUp').addEventListener('click', function () { setFontSize(fontSize + 2, true); });
@@ -2717,11 +2723,17 @@
         switchMobPane(btn.getAttribute('data-mpane'));
       });
 
-      window.addEventListener('pagehide', function () { saveCurrentCodeNow(false); });
-      document.addEventListener('visibilitychange', function () {
-        if (document.visibilityState === 'hidden') {
-          saveCurrentCodeNow(false);
+      // Xử lý cả trường hợp trình duyệt điện thoại khôi phục trang từ bfcache (nút Back/Forward)
+      window.addEventListener('pageshow', function (e) {
+        if (e.persisted) {
+          resetLabFresh();
         }
+      });
+
+      // Khi thoát khỏi phòng Lab, xóa sạch dữ liệu tạm để lần sau vào lại luôn trống
+      window.addEventListener('pagehide', function () {
+        sessionFreeCode = '';
+        clearLegacyCodeStorage();
       });
 
       if (storageGet(KEY_THEME) === 'light') {
@@ -2733,12 +2745,8 @@
         setFontSize(savedFont, false);
       }
 
-      storageRemove(STORAGE_PREFIX + 'code_bai1');
-      storageRemove(STORAGE_PREFIX + 'code_bai2');
-      storageRemove(STORAGE_PREFIX + 'code_bai3');
-
-      var lastEx = storageGet(KEY_ACTIVE_EX);
-      loadExercise(EXERCISES[lastEx] ? lastEx : 'free', false);
+      // Khởi tạo phòng Lab sạch sẽ mỗi lần vào trang
+      resetLabFresh();
     })();
   </script>
 </body>
