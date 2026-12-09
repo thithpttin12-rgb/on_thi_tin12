@@ -642,11 +642,8 @@
       if (event.persisted) showStartScreen();
     });
 
-    btnHome.addEventListener("click", () => {
-      if (!isLoading) {
-        showStartScreen();
-        questionInput.focus();
-      }
+   btnHome.addEventListener("click", () => {
+      window.location.href = "index.html";
     });
 
     questionInput.addEventListener("input", autoResize);
