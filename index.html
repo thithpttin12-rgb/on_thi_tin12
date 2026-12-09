@@ -136,15 +136,16 @@
 
     .hidden { display: none !important; }
 
+    /* Ẩn hoàn toàn các nút radio điều hướng để không lộ ký hiệu [x], [-] */
     .sr-radio {
+      display: none !important;
+      visibility: hidden !important;
       position: absolute;
       opacity: 0;
-      width: 1px;
-      height: 1px;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
+      width: 0;
+      height: 0;
+      margin: 0;
+      padding: 0;
       border: 0;
       pointer-events: none;
     }
@@ -220,17 +221,11 @@
 
     .logo-placeholder {
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
-      font-size: 8.5px;
-      font-weight: 800;
-      line-height: 1.1;
-      text-align: center;
     }
 
-    .logo-placeholder svg { width: 19px; height: 19px; }
+    .logo-placeholder svg { width: 22px; height: 22px; }
 
     .banner-center {
       flex: 1;
@@ -300,22 +295,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-
-    .student-caption {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: linear-gradient(to top, rgba(10, 17, 66, 0.92), rgba(10, 17, 66, 0.18));
-      color: #ffffff;
-      font-size: 8.2px;
-      font-weight: 700;
-      padding: 3px 4px 2px;
-      text-align: center;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     /* =========================================================================
@@ -760,6 +739,14 @@
     .rank-2 { color: var(--blue-vivid); }
     .rank-3 { color: var(--green-main); }
     .rank-score { font-weight: 800; color: var(--blue-royal); }
+
+    .rank-note {
+      margin-top: 9px;
+      font-size: 12.8px;
+      color: #64748b;
+      text-align: center;
+      line-height: 1.45;
+    }
 
     .exam-cta-card {
       background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
@@ -1267,13 +1254,11 @@
       .site-banner { border-bottom-width: 5px; }
       .banner-inner { padding: 16px 14px; gap: 18px; min-height: 170px; }
       .logo-frame { width: 112px; height: 112px; border-width: 3px; }
-      .logo-placeholder { font-size: 13px; gap: 4px; }
-      .logo-placeholder svg { width: 32px; height: 32px; }
+      .logo-placeholder svg { width: 34px; height: 34px; }
       .banner-eyebrow { font-size: 14px; margin-bottom: 5px; }
       .banner-title { font-size: 25px; }
       .banner-sub { font-size: 15px; margin-top: 6px; }
       .student-frame { width: 220px; border-radius: 13px; border-width: 3px; }
-      .student-caption { font-size: 12px; padding: 5px 8px 4px; }
 
       .panel-white { padding: 26px 24px; }
       .panel-title { font-size: 26px; }
@@ -1288,14 +1273,12 @@
       html, body { font-size: 16.5px; }
       .banner-inner { padding: 16px 18px 16px 6px; gap: 18px; min-height: 214px; }
       .logo-frame { width: 146px; height: 146px; border-width: 3.5px; }
-      .logo-placeholder { font-size: 15.5px; gap: 6px; }
-      .logo-placeholder svg { width: 40px; height: 40px; }
+      .logo-placeholder svg { width: 42px; height: 42px; }
       .banner-center { text-align: center; padding: 0 8px; }
       .banner-eyebrow { font-size: 16.5px; margin-bottom: 7px; letter-spacing: 0.5px; }
       .banner-title { font-size: clamp(24px, 2.5vw, 35px); letter-spacing: 0.3px; white-space: nowrap; }
       .banner-sub { font-size: 17.5px; margin-top: 8px; }
       .student-frame { width: 280px; border-radius: 14px; border-width: 3.5px; }
-      .student-caption { font-size: 13px; padding: 6px 10px 5px; }
 
       .nav-wrap { gap: 6px 10px; padding: 10px 12px; }
       .nav-btn { min-height: 40px; font-size: 14.5px; padding: 9px 14px; border-radius: 8px; }
@@ -1321,7 +1304,6 @@
     @media (min-width: 1180px) {
       .banner-inner { padding: 18px 22px 18px 6px; min-height: 230px; gap: 22px; }
       .logo-frame { width: 164px; height: 164px; }
-      .logo-placeholder { font-size: 17.5px; }
       .logo-placeholder svg { width: 46px; height: 46px; }
       .banner-eyebrow { font-size: 18.5px; }
       .banner-title { font-size: clamp(30px, 2.75vw, 40px); white-space: nowrap; }
@@ -1332,14 +1314,14 @@
 </head>
 <body>
   <div class="site-shell">
-    <!-- 8 RADIO ĐIỀU HƯỚNG CHÍNH -->
-    <input type="radio" name="main-nav" id="tab-home" class="sr-radio" checked />
-    <input type="radio" name="main-nav" id="tab-tinhoc12" class="sr-radio" />
-    <input type="radio" name="main-nav" id="tab-ontap" class="sr-radio" />
-    <input type="radio" name="main-nav" id="tab-thithu" class="sr-radio" />
-    <input type="radio" name="main-nav" id="tab-sotay" class="sr-radio" />
-    <input type="radio" name="main-nav" id="tab-giasu" class="sr-radio" />
-    <input type="radio" name="main-nav" id="tab-lienhe" class="sr-radio" />
+    <!-- RADIO ĐIỀU HƯỚNG CHÍNH (ẨN HOÀN TOÀN) -->
+    <input type="radio" name="main-nav" id="tab-home" class="sr-radio" aria-hidden="true" tabindex="-1" checked />
+    <input type="radio" name="main-nav" id="tab-tinhoc12" class="sr-radio" aria-hidden="true" tabindex="-1" />
+    <input type="radio" name="main-nav" id="tab-ontap" class="sr-radio" aria-hidden="true" tabindex="-1" />
+    <input type="radio" name="main-nav" id="tab-thithu" class="sr-radio" aria-hidden="true" tabindex="-1" />
+    <input type="radio" name="main-nav" id="tab-sotay" class="sr-radio" aria-hidden="true" tabindex="-1" />
+    <input type="radio" name="main-nav" id="tab-giasu" class="sr-radio" aria-hidden="true" tabindex="-1" />
+    <input type="radio" name="main-nav" id="tab-lienhe" class="sr-radio" aria-hidden="true" tabindex="-1" />
 
     <!-- =========================================================================
          1. BANNER ĐẦU TRANG
@@ -1347,12 +1329,11 @@
     <header id="siteBanner" class="site-banner has-bg-image" style="background-image: url('santruong.png');">
       <div class="banner-inner">
         <div class="logo-frame">
-          <img id="schoolLogoImg" src="logo.png" alt="Logo Trường THPT Phan Đình Phùng" onerror="this.classList.add('hidden');document.getElementById('schoolLogoPh').classList.remove('hidden');" />
-          <div id="schoolLogoPh" class="logo-placeholder hidden">
+          <img id="schoolLogoImg" src="logo.png" alt="Trường THPT Phan Đình Phùng" onerror="this.classList.add('hidden');document.getElementById('schoolLogoPh').classList.remove('hidden');" />
+          <div id="schoolLogoPh" class="logo-placeholder hidden" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="#0a1142" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/>
             </svg>
-            <span>Logo<br/>Trường</span>
           </div>
         </div>
 
@@ -1363,8 +1344,8 @@
         </div>
 
         <div class="student-frame">
-          <img id="studentPhotoImg" src="truong.png?v=2" alt="Ảnh học sinh ôn thi Tin học 12" onerror="this.classList.add('hidden');document.getElementById('studentPhotoPh').classList.remove('hidden');document.getElementById('studentCaption').classList.remove('hidden');" />
-          <div id="studentPhotoPh" class="student-placeholder hidden">
+          <img id="studentPhotoImg" src="truong.png?v=2" alt="Ôn thi Tin học 12" onerror="this.classList.add('hidden');document.getElementById('studentPhotoPh').classList.remove('hidden');" />
+          <div id="studentPhotoPh" class="student-placeholder hidden" aria-hidden="true">
             <svg viewBox="0 0 320 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
               <rect x="10" y="10" width="300" height="180" rx="12" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.5)" stroke-dasharray="6 5" stroke-width="1.8"/>
               <rect x="82" y="28" width="156" height="84" rx="9" fill="#0f172a" stroke="#ffeb3b" stroke-width="2.2"/>
@@ -1376,7 +1357,6 @@
               <path d="M256 126 C256 96, 296 96, 296 126" fill="#ffffff" fill-opacity="0.92"/>
             </svg>
           </div>
-          <div id="studentCaption" class="student-caption hidden">Ảnh học sinh ôn thi</div>
         </div>
       </div>
     </header>
@@ -1393,7 +1373,7 @@
         <label for="tab-thithu" class="nav-btn">THI THỬ TN</label>
         <a href="phong_lab_code.html" class="nav-btn js-lab-link">PHÒNG LAB CODE</a>
         <label for="tab-sotay" class="nav-btn">SỔ TAY HTML</label>
-        <label for="tab-giasu" class="nav-btn">GIA SƯ AI</label>
+        <a href="giasu_ai.html" class="nav-btn js-giasu-link">GIA SƯ AI</a>
         <label for="tab-lienhe" class="nav-btn">LIÊN HỆ</label>
       </div>
     </nav>
@@ -1472,12 +1452,12 @@
                     </label>
                   </li>
                   <li class="cat-item">
-                    <label for="tab-giasu" class="cat-row-btn">
+                    <a href="giasu_ai.html" class="cat-row-btn js-giasu-link">
                       <span class="cat-icon-sq sq-indigo">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/></svg>
                       </span>
                       <span>Gia sư AI giải mã code &amp; Lộ trình cá nhân</span>
-                    </label>
+                    </a>
                   </li>
                   <li class="cat-item">
                     <label for="tab-lienhe" class="cat-row-btn">
@@ -1498,7 +1478,7 @@
                 <div class="quick-box-body">
                   <label for="tab-thithu" class="quick-pill qp-red"><span>Phòng thi thử 50 phút</span><span>&rsaquo;</span></label>
                   <a href="phong_lab_code.html" class="quick-pill qp-cyan js-lab-link"><span>Mở Phòng Lab HTML/CSS</span><span>&rsaquo;</span></a>
-                  <label for="tab-giasu" class="quick-pill qp-navy"><span>Hỏi Gia sư AI ngay</span><span>&rsaquo;</span></label>
+                  <a href="giasu_ai.html" class="quick-pill qp-navy js-giasu-link"><span>Hỏi Gia sư AI ngay</span><span>&rsaquo;</span></a>
                   <label for="tab-sotay" class="quick-pill qp-outline"><span>Tra cứu Sổ tay HTML</span><span>&rsaquo;</span></label>
                 </div>
               </div>
@@ -1522,8 +1502,8 @@
                 </div>
 
                 <div class="news-box">
-                  <input type="radio" name="home-news" id="news-hot" class="sr-radio" checked />
-                  <input type="radio" name="home-news" id="news-latest" class="sr-radio" />
+                  <input type="radio" name="home-news" id="news-hot" class="sr-radio" aria-hidden="true" tabindex="-1" checked />
+                  <input type="radio" name="home-news" id="news-latest" class="sr-radio" aria-hidden="true" tabindex="-1" />
                   <div class="news-tabs">
                     <label for="news-hot" class="news-tab-btn">TIN NỔI BẬT ÔN THI</label>
                     <label for="news-latest" class="news-tab-btn">CẬP NHẬT MỚI NHẤT</label>
@@ -1537,7 +1517,6 @@
                   </ul>
                   <ul class="news-list news-list-latest">
                     <li class="hot">Mới cập nhật: Bài 13 – Khái niệm, vai trò của CSS kèm bài luyện tập tự chấm điểm!</li>
-                    <li>Tập trung toàn bộ dữ liệu đường dẫn file .html ở một nơi duy nhất ở cuối file, cực dễ cập nhật.</li>
                     <li>Bổ sung hệ thống câu hỏi luyện tập theo 3 mức độ Nhận biết – Thông hiểu – Vận dụng.</li>
                     <li>Tập trung chuyên sâu theo chuẩn Định hướng Tin học ứng dụng (ICT).</li>
                   </ul>
@@ -1592,8 +1571,31 @@
                         <th>Ngày</th>
                       </tr>
                     </thead>
-                    <tbody id="homeRankBody"></tbody>
+                    <tbody id="homeRankBody">
+                      <tr>
+                        <td class="rank-num rank-1">1</td>
+                        <td style="font-weight:600;">Nguyễn Văn An</td>
+                        <td>12A1</td>
+                        <td class="rank-score">9.25</td>
+                        <td style="color:#64748b;font-size:13px;">09/12/2026</td>
+                      </tr>
+                      <tr>
+                        <td class="rank-num rank-2">2</td>
+                        <td style="font-weight:600;">Trần Thị Bình</td>
+                        <td>12A2</td>
+                        <td class="rank-score">8.75</td>
+                        <td style="color:#64748b;font-size:13px;">09/12/2026</td>
+                      </tr>
+                      <tr>
+                        <td class="rank-num rank-3">3</td>
+                        <td style="font-weight:600;">Lê Hoàng Nam</td>
+                        <td>12A1</td>
+                        <td class="rank-score">8.50</td>
+                        <td style="color:#64748b;font-size:13px;">09/12/2026</td>
+                      </tr>
+                    </tbody>
                   </table>
+                  <p class="rank-note"><em>(Dữ liệu minh họa - Hệ thống tự động cập nhật khi học sinh nộp bài)</em></p>
                 </div>
               </div>
 
@@ -1643,10 +1645,10 @@
               <input type="text" class="js-hb-search" placeholder="Nhập thẻ hoặc thuật ngữ (table, form, Switch, AI...)" />
             </div>
 
-            <input type="radio" name="hb-cat" id="hb-all" class="sr-radio" checked />
-            <input type="radio" name="hb-cat" id="hb-html" class="sr-radio" />
-            <input type="radio" name="hb-cat" id="hb-css" class="sr-radio" />
-            <input type="radio" name="hb-cat" id="hb-ainet" class="sr-radio" />
+            <input type="radio" name="hb-cat" id="hb-all" class="sr-radio" aria-hidden="true" tabindex="-1" checked />
+            <input type="radio" name="hb-cat" id="hb-html" class="sr-radio" aria-hidden="true" tabindex="-1" />
+            <input type="radio" name="hb-cat" id="hb-css" class="sr-radio" aria-hidden="true" tabindex="-1" />
+            <input type="radio" name="hb-cat" id="hb-ainet" class="sr-radio" aria-hidden="true" tabindex="-1" />
 
             <div class="chip-row hb-filter-row" style="justify-content:center;">
               <label for="hb-all" class="chip-btn">Tất cả</label>
@@ -1790,7 +1792,7 @@
             <ul class="footer-list">
               <li><a href="phong_lab_code.html" class="footer-link-btn js-lab-link"><span class="arrow">&gt;</span> Phòng Lab Code HTML/CSS</a></li>
               <li><label for="tab-sotay" class="footer-link-btn"><span class="arrow">&gt;</span> Sổ tay thẻ HTML &amp; Thuật ngữ</label></li>
-              <li><label for="tab-giasu" class="footer-link-btn"><span class="arrow">&gt;</span> Gia sư AI &amp; Lộ trình cá nhân</label></li>
+              <li><a href="giasu_ai.html" class="footer-link-btn js-giasu-link"><span class="arrow">&gt;</span> Gia sư AI &amp; Lộ trình cá nhân</a></li>
             </ul>
           </div>
 
@@ -1820,44 +1822,32 @@
 
 
   <!-- =========================================================================
-       =========================================================================
-       ★★★ KHU VỰC CẬP NHẬT DỮ LIỆU DUY NHẤT (CHỈ CẦN SỬA TRONG KHỐI NÀY!) ★★★
-       =========================================================================
-       HƯỚNG DẪN CẬP NHẬT FILE MỚI SIÊU NHANH (KHÔNG CẦN SỬA Ở BẤT KỲ CHỖ NÀO KHÁC):
-       1. Gắn đường dẫn file .html: điền tên file vào mục file: "thumuc/tenfile.html"
-          (Ví dụ: file: "baihoc/bai13.html" hoặc file: "de1.html").
-          Nếu chưa có file thì để trống file: "" (bấm vào sẽ hiện thông báo đang cập nhật).
-       2. Thêm bài học / đề thi mới: copy 1 dòng { ten: "...", file: "...", icon: "..." },
-          rồi dán xuống ngay bên dưới.
-       3. Sửa số bài hiển thị trên bìa thư mục: tự động đếm theo số dòng, hoặc điền
-          soLuongHienThi: "28 bài" nếu muốn hiển thị số dự kiến.
+       ★★★ KHU VỰC CẬP NHẬT DỮ LIỆU DUY NHẤT ★★★
        ========================================================================= -->
   <script>
     const DU_LIEU_CONG_THONG_TIN = {
 
       // -----------------------------------------------------------------------
-      // MỤC 1: CẤU HÌNH BANNER & THÔNG BÁO CHẠY NGANG
+      // MỤC 1: CẤU HÌNH BANNER, ĐƯỜNG DẪN CÔNG CỤ & THÔNG BÁO CHẠY NGANG
       // -----------------------------------------------------------------------
-      // Đường dẫn file Phòng Lab Code độc lập (đặt cùng thư mục với index.html)
       filePhongLab: "phong_lab_code.html",
+      fileGiaSuAI: "ai-traloi_cauhoi_hs.html",
 
       banner: {
         anhNenBanner: "santruong.png",
         doMoLopPhu: 0.6,
         logoTruong: "logo.png",
         anhHocSinh: "truong.png?v=2",
-        anChuTrenAnh: true,
         dongChuChay: "🎉 CHÀO MỪNG CÁC EM HỌC SINH KHỐI 12 ĐẾN VỚI CỔNG THÔNG TIN HỌC TẬP TIN HỌC 12! 🎉 CHÚC CÁC EM ÔN TẬP HIỆU QUẢ VÀ ĐẠT ĐIỂM CAO TRONG KỲ THI TỐT NGHIỆP THPT!"
       },
 
       // -----------------------------------------------------------------------
-      // MỤC 2: BẢNG XẾP HẠNG TRANG CHỦ
+      // MỤC 2: BẢNG XẾP HẠNG TRANG CHỦ (DỮ LIỆU MINH HỌA)
       // -----------------------------------------------------------------------
       bangXepHang: [
-        { hoTen: "Trần Gia Huy", lop: "12A1", diem: "9.25", ngay: "15/11/2026" },
-        { hoTen: "Lê Ngọc Khánh", lop: "12A6", diem: "8.75", ngay: "18/11/2026" },
-        { hoTen: "Phạm Hoàng Nam", lop: "12A3", diem: "8.10", ngay: "20/11/2026" },
-        { hoTen: "Nguyễn Thảo Vy", lop: "12A2", diem: "7.85", ngay: "21/11/2026" }
+        { hoTen: "Nguyễn Văn An", lop: "12A1", diem: "9.25", ngay: "09/12/2026" },
+        { hoTen: "Trần Thị Bình", lop: "12A2", diem: "8.75", ngay: "09/12/2026" },
+        { hoTen: "Lê Hoàng Nam", lop: "12A1", diem: "8.50", ngay: "09/12/2026" }
       ],
 
       // -----------------------------------------------------------------------
@@ -1871,8 +1861,8 @@
             tenThuMuc: "Phần chung – Kiến thức cốt lõi GDPT 2018",
             mauBia: "fc-red",
             donVi: "bài",
-            soLuongHienThi: "", // Để trống "" sẽ tự đếm đúng số bài bên dưới (hoặc ghi "28 bài")
-            nhanTren: "CHỦ ĐỀ 1 • 2 • 3 • 4 • 5• 6 • 7 ",
+            soLuongHienThi: "",
+            nhanTren: "CHỦ ĐỀ 1 • 2 • 3 • 4 • 5 • 6 • 7",
             tieuDeBia: "PHẦN CHUNG GDPT 2018",
             phuDeBia: "SGK Kết nối tri thức • Tin học 12",
             anhBia: "",
@@ -1881,27 +1871,27 @@
               { ten: "Bài 2. Trí tuệ nhân tạo trong khoa học và đời sống", file: "baihoc/bai2.html", icon: "🔌" },
               { ten: "Bài 3. Một số thiết bị mạng thông dụng", file: "baihoc/bai3.html", icon: "🤝" },
               { ten: "Bài 4. Giao thức mạng", file: "baihoc/bai4.html", icon: "📝" },
-              { ten: "Bài 5.Thực hành: Chia sẻ tài nguyên lên mạng", file: "baihoc/bai5.html", icon: "🎨" },
-               { ten: "Bài 6. Giao tiếp trên không gian mạng", file: "baihoc/bai6.html", icon: "🔌" },
+              { ten: "Bài 5. Thực hành: Chia sẻ tài nguyên lên mạng", file: "baihoc/bai5.html", icon: "🎨" },
+              { ten: "Bài 6. Giao tiếp trên không gian mạng", file: "baihoc/bai6.html", icon: "🔌" },
               { ten: "Bài 7. HTML và cấu trúc trang web", file: "baihoc/bai7.html", icon: "📡" },
               { ten: "Bài 8. Định dạng văn bản", file: "baihoc/bai8.html", icon: "🤖" },
               { ten: "Bài 9. Tạo danh sách", file: "baihoc/bai9.html", icon: "🔌" },
-                { ten: "Bài 10. Tạo liên kết", file: "baihoc/bai10.html", icon: "🎨" },
-              { ten: "Bài 11.Chèn tệp tin đa phương tiện và khung nội tuyến vào trang web", file: "baihoc/bai11.html", icon: "🤝" },
+              { ten: "Bài 10. Tạo liên kết", file: "baihoc/bai10.html", icon: "🎨" },
+              { ten: "Bài 11. Chèn tệp tin đa phương tiện và khung nội tuyến vào trang web", file: "baihoc/bai11.html", icon: "🤝" },
               { ten: "Bài 12. Tạo biểu mẫu", file: "baihoc/bai12.html", icon: "📝" },
               { ten: "Bài 13. Khái niệm, vai trò của CSS", file: "baihoc/bai13.html", icon: "🎨" },
               { ten: "Bài 14. Định dạng văn bản bằng CSS", file: "baihoc/bai14.html", icon: "🤖" },
-               { ten: "Bài 15. Tạo màu cho chữ và nền", file: "baihoc/bai15.html", icon: "🤖" },
+              { ten: "Bài 15. Tạo màu cho chữ và nền", file: "baihoc/bai15.html", icon: "🤖" },
               { ten: "Bài 16. Định dạng khung", file: "baihoc/bai16.html", icon: "🔌" },
-              { ten: "Bài 17. Các mức độ ưu tiêu của bộ chọn", file: "baihoc/bai17.html", icon: "🤝" },
+              { ten: "Bài 17. Các mức độ ưu tiên của bộ chọn", file: "baihoc/bai17.html", icon: "🤝" },
               { ten: "Bài 18. Thực hành tổng hợp thiết kế trang web", file: "baihoc/bai18.html", icon: "📝" },
-              { ten: "Bài 19. Dịch vụ sữa chữa và bảo trì máy tính", file: "baihoc/bai19.html", icon: "🎨" },
-               { ten: "Bài 20. Nhóm nghề quản trị trong nghành công nghệ thông tin", file: "baihoc/ba20.html", icon: "🔌" },
+              { ten: "Bài 19. Dịch vụ sửa chữa và bảo trì máy tính", file: "baihoc/bai19.html", icon: "🎨" },
+              { ten: "Bài 20. Nhóm nghề quản trị trong ngành công nghệ thông tin", file: "baihoc/ba20.html", icon: "🔌" },
               { ten: "Bài 21. Hội thảo hướng nghiệp", file: "baihoc/bai21.html", icon: "📡" },
               { ten: "Bài 22. Thực hành kết nối các công nghệ số", file: "baihoc/bai22.html", icon: "🤖" },
               { ten: "Bài 23. Chuẩn bị xây dựng trang web", file: "baihoc/bai23.html", icon: "🔌" },
-                { ten: "Bài 24. Xây dựng phần đầu trang web", file: "baihoc/bai24.html", icon: "🎨" },
-              { ten: "Bài 25.Xây dựng phần thân và chân trang web", file: "baihoc/bai25.html", icon: "🤝" },
+              { ten: "Bài 24. Xây dựng phần đầu trang web", file: "baihoc/bai24.html", icon: "🎨" },
+              { ten: "Bài 25. Xây dựng phần thân và chân trang web", file: "baihoc/bai25.html", icon: "🤝" },
               { ten: "Bài 26. Liên kết và thanh điều hướng", file: "baihoc/bai26.html", icon: "📝" },
               { ten: "Bài 27. Biểu mẫu trên trang web", file: "baihoc/bai27.html", icon: "🎨" },
               { ten: "Bài 28. Thực hành tổng hợp", file: "baihoc/bai28.html", icon: "🤖" }
@@ -1945,11 +1935,9 @@
             danhSach: [
               { ten: "Chuyên đề: PythonL", file: "ontap_theochude/python.html", icon: "🌐" },
               { ten: "Chuyên đề: Cơ sở dữ liệu quan hệ & Ngôn ngữ truy vấn SQL", file: "ontap_theochude/sql.html", icon: "🌐" },
-                { ten: "Chuyên đề Trí tuệ nhân tạo (AI) ", file: "ontap_theochude/ontap_trituenhantao.html", icon: "🤖" },
-
+              { ten: "Chuyên đề Trí tuệ nhân tạo (AI)", file: "ontap_theochude/ontap_trituenhantao.html", icon: "🤖" },
               { ten: "Chuyên đề Mạng máy tính & Giao thức TCP/IP", file: "ontap_theochude/ontap_mangmaytinh.html", icon: "🌐" },
               { ten: "Chuyên đề Đạo đức, pháp luật & Văn hóa số", file: "ontap_theochude/ontap_daoduc_vanhoaso.html", icon: "🛡️" },
-                   
               { ten: "Chuyên đề Đạo đức, pháp luật & Văn hóa số", file: "", icon: "🛡️" },
               { ten: "Chuyên đề Tạo trang web HTML5 & CSS", file: "", icon: "🏷️" },
               { ten: "Chuyên đề Thiết kế Website & Bố cục (ICT)", file: "", icon: "🖥️" },
@@ -2138,7 +2126,7 @@
         return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
 
-      /* 1. Khởi tạo Banner, Logo, Ảnh học sinh, Đường dẫn Phòng Lab & Dòng chữ chạy */
+      /* 1. Khởi tạo Banner, Logo, Ảnh học sinh, Đường dẫn Phòng Lab, Gia sư AI & Dòng chữ chạy */
       function initBannerAndTicker() {
         var b = DU_LIEU_CONG_THONG_TIN.banner || {};
         var bannerEl = document.getElementById('siteBanner');
@@ -2179,13 +2167,11 @@
 
         var stImg = document.getElementById('studentPhotoImg');
         var stPh = document.getElementById('studentPhotoPh');
-        var cap = document.getElementById('studentCaption');
         if (stImg && stPh) {
           if (b.anhHocSinh && b.anhHocSinh.trim() !== '') {
             stImg.onerror = function () {
               stImg.classList.add('hidden');
               stPh.classList.remove('hidden');
-              if (cap) cap.classList.remove('hidden');
             };
             if (stImg.getAttribute('src') !== b.anhHocSinh.trim()) {
               stImg.src = b.anhHocSinh.trim();
@@ -2193,16 +2179,13 @@
             if (stImg.complete && stImg.naturalWidth === 0) {
               stImg.classList.add('hidden');
               stPh.classList.remove('hidden');
-              if (cap) cap.classList.remove('hidden');
             } else {
               stImg.classList.remove('hidden');
               stPh.classList.add('hidden');
-              if (cap) cap.classList.toggle('hidden', Boolean(b.anChuTrenAnh));
             }
           } else {
             stImg.classList.add('hidden');
             stPh.classList.remove('hidden');
-            if (cap) cap.classList.remove('hidden');
           }
         }
 
@@ -2211,12 +2194,21 @@
           if (tickerEl) tickerEl.textContent = b.dongChuChay;
         }
 
-        // Đồng bộ đường dẫn tệp Phòng Lab Code từ cấu hình filePhongLab
+        // Đồng bộ đường dẫn tệp Phòng Lab Code
         var labUrl = (DU_LIEU_CONG_THONG_TIN.filePhongLab || '').trim();
         if (labUrl) {
           var labLinks = document.querySelectorAll('.js-lab-link');
           for (var i = 0; i < labLinks.length; i++) {
             labLinks[i].setAttribute('href', labUrl);
+          }
+        }
+
+        // Đồng bộ đường dẫn tệp Gia sư AI
+        var giasuUrl = (DU_LIEU_CONG_THONG_TIN.fileGiaSuAI || '').trim();
+        if (giasuUrl) {
+          var giasuLinks = document.querySelectorAll('.js-giasu-link');
+          for (var g = 0; g < giasuLinks.length; g++) {
+            giasuLinks[g].setAttribute('href', giasuUrl);
           }
         }
       }
