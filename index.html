@@ -2191,108 +2191,128 @@
       initBannerAndTicker();
 
       /* 2. Kết nối Bảng xếp hạng thi thử với dữ liệu thật từ Cloudflare Worker (api-diem-thi / D1 ql_diem_thi) */
-      function formatRankDate(rawDate) {
-        if (!rawDate) return '—';
-        var s = String(rawDate).trim();
-        if (/^\d{2}\/\d{2}\/\d{4}$/.test(s)) return s;
-        var iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
-        if (iso) return iso[3] + '/' + iso[2] + '/' + iso[1];
-        return s;
-      }
+     /* 2. Kết nối Bảng xếp hạng thi thử với dữ liệu thật từ Cloudflare Worker (api-diem-thi / D1 ql_diem_thi) */
+   function formatRankDate(rawDate) {
+     if (!rawDate) return '—';
+     var s = String(rawDate).trim();
+     var dmy = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+     if (dmy) {
+       var dd = dmy[1].length === 1 ? '0' + dmy[1] : dmy[1];
+       var mm = dmy[2].length === 1 ? '0' + dmy[2] : dmy[2];
+       return dd + '/' + mm + '/' + dmy[3];
+     }
+     var iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+     if (iso) return iso[3] + '/' + iso[2] + '/' + iso[1];
+     return s;
+   }
 
-      function renderRankEmptyState(tbody) {
-        tbody.innerHTML =
-          '<tr>' +
-          '  <td colspan="5" style="text-align:center;color:#475569;padding:18px 10px;line-height:1.55;font-size:14px;">' +
-          '    Chưa có dữ liệu thi thử mới nhất. Các em hãy vào <strong>Phòng thi thử</strong> để ghi danh nhé!' +
-          '  </td>' +
-          '</tr>';
-      }
+   function normalizeRowKeys(row) {
+     var clean = {};
+     if (!row || typeof row !== 'object') return clean;
+     var keys = Object.keys(row);
+     for (var i = 0; i < keys.length; i++) {
+       clean[keys[i].toLowerCase()] = row[keys[i]];
+     }
+     return clean;
+   }
 
-      function renderHomeRanking(rawList) {
-        var tbody = document.getElementById('homeRankBody');
-        if (!tbody) return;
+   function renderRankEmptyState(tbody) {
+     tbody.innerHTML =
+       '<tr>' +
+       '  <td colspan="5" style="text-align:center;color:#475569;padding:18px 10px;line-height:1.55;font-size:14px;">' +
+       '    Chưa có dữ liệu thi thử mới nhất. Các em hãy vào <strong>Phòng thi thử</strong> để ghi danh nhé!' +
+       '  </td>' +
+       '</tr>';
+   }
 
-        if (!Array.isArray(rawList) || rawList.length === 0) {
-          renderRankEmptyState(tbody);
-          return;
-        }
+   function renderHomeRanking(rawList) {
+     var tbody = document.getElementById('homeRankBody');
+     if (!tbody) return;
 
-        var normalized = [];
-        for (var i = 0; i < rawList.length; i++) {
-          var item = rawList[i] || {};
-          var name = item.hoTen || item.ho_ten || item.ten_hs || item.ten || item.name || '';
-          var lop = item.lop || item.class || item.ten_lop || '';
-          var rawScore = item.diem !== undefined ? item.diem : (item.diem_so !== undefined ? item.diem_so : item.score);
-          var scoreNum = parseFloat(String(rawScore !== undefined ? rawScore : '').replace(',', '.'));
-          var ngay = item.ngay || item.ngay_thi || item.created_at || item.thoi_gian || '';
+     if (!Array.isArray(rawList) || rawList.length === 0) {
+       renderRankEmptyState(tbody);
+       return;
+     }
 
-          if (!String(name).trim() || isNaN(scoreNum)) continue;
+     var normalized = [];
+     for (var i = 0; i < rawList.length; i++) {
+       var item = normalizeRowKeys(rawList[i]);
+       var name = item.hoten || item.ho_ten || item.ten_hs || item.ten || item.name || '';
+       var lop = item.lop || item.class || item.ten_lop || '';
+       var rawScore = item.diem !== undefined ? item.diem : (item.diem_so !== undefined ? item.diem_so : item.score);
+       var scoreNum = parseFloat(String(rawScore !== undefined ? rawScore : '').replace(',', '.'));
+       var ngay = item.ngay_thi || item.ngay || item.created_at || item.thoi_gian || '';
+       var idNum = parseInt(item.id, 10) || 0;
 
-          normalized.push({
-            hoTen: String(name).trim(),
-            lop: String(lop || '—').trim(),
-            diemNum: scoreNum,
-            diemText: scoreNum.toFixed(2),
-            ngay: formatRankDate(ngay)
-          });
-        }
+       if (!String(name).trim() || isNaN(scoreNum)) continue;
 
-        if (normalized.length === 0) {
-          renderRankEmptyState(tbody);
-          return;
-        }
+       normalized.push({
+         id: idNum,
+         hoTen: String(name).trim(),
+         lop: String(lop || '—').trim(),
+         diemNum: scoreNum,
+         diemText: scoreNum.toFixed(2),
+         ngay: formatRankDate(ngay)
+       });
+     }
 
-        // Sắp xếp tự động từ điểm cao xuống thấp
-        normalized.sort(function (a, b) {
-          return b.diemNum - a.diemNum;
-        });
+     if (normalized.length === 0) {
+       renderRankEmptyState(tbody);
+       return;
+     }
 
-        var topList = normalized.slice(0, 10);
-        var html = '';
-        for (var j = 0; j < topList.length; j++) {
-          var r = topList[j];
-          var cls = j === 0 ? 'rank-1' : (j === 1 ? 'rank-2' : (j === 2 ? 'rank-3' : ''));
-          html += '<tr>' +
-            '<td class="rank-num ' + cls + '">' + (j + 1) + '</td>' +
-            '<td style="font-weight:600;">' + esc(r.hoTen) + '</td>' +
-            '<td>' + esc(r.lop) + '</td>' +
-            '<td class="rank-score">' + esc(r.diemText) + '</td>' +
-            '<td style="color:#64748b;font-size:13px;">' + esc(r.ngay) + '</td>' +
-            '</tr>';
-        }
-        tbody.innerHTML = html;
-      }
+     // Sắp xếp điểm từ cao xuống thấp, nếu bằng điểm ưu tiên bài nộp mới nhất
+     normalized.sort(function (a, b) {
+       if (b.diemNum !== a.diemNum) return b.diemNum - a.diemNum;
+       return b.id - a.id;
+     });
 
-      function loadHomeRankingFromCloudflare() {
-        var tbody = document.getElementById('homeRankBody');
-        if (!tbody) return;
+     var topList = normalized.slice(0, 10);
+     var html = '';
+     for (var j = 0; j < topList.length; j++) {
+       var r = topList[j];
+       var cls = j === 0 ? 'rank-1' : (j === 1 ? 'rank-2' : (j === 2 ? 'rank-3' : ''));
+       html += '<tr>' +
+         '<td class="rank-num ' + cls + '">' + (j + 1) + '</td>' +
+         '<td style="font-weight:600;">' + esc(r.hoTen) + '</td>' +
+         '<td>' + esc(r.lop) + '</td>' +
+         '<td class="rank-score">' + esc(r.diemText) + '</td>' +
+         '<td style="color:#64748b;font-size:13px;">' + esc(r.ngay) + '</td>' +
+         '</tr>';
+     }
+     tbody.innerHTML = html;
+   }
 
-        var apiUrl = (DU_LIEU_CONG_THONG_TIN.apiDiemThi || '').trim();
-        if (!apiUrl || apiUrl.indexOf('<subdomain>') !== -1) {
-          renderRankEmptyState(tbody);
-          return;
-        }
+   function loadHomeRankingFromCloudflare() {
+     var tbody = document.getElementById('homeRankBody');
+     if (!tbody) return;
 
-        fetch(apiUrl, {
-          method: 'GET',
-          headers: { 'Accept': 'application/json' }
-        })
-          .then(function (res) {
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            return res.json();
-          })
-          .then(function (payload) {
-            var rows = Array.isArray(payload)
-              ? payload
-              : (payload && (payload.results || payload.data || payload.items || payload.bangXepHang)) || [];
-            renderHomeRanking(rows);
-          })
-          .catch(function () {
-            renderRankEmptyState(tbody);
-          });
-      }
-      loadHomeRankingFromCloudflare();
+     var apiUrl = (DU_LIEU_CONG_THONG_TIN.apiDiemThi || '').trim();
+     if (!apiUrl || apiUrl.indexOf('<subdomain>') !== -1) {
+       renderRankEmptyState(tbody);
+       return;
+     }
+
+     fetch(apiUrl, {
+       method: 'GET',
+       headers: { 'Accept': 'application/json' }
+     })
+       .then(function (res) {
+         if (!res.ok) throw new Error('HTTP ' + res.status);
+         return res.json();
+       })
+       .then(function (payload) {
+         var rows = Array.isArray(payload)
+           ? payload
+           : (payload && (payload.results || payload.data || payload.records || payload.ket_qua || payload.items || payload.bangXepHang)) || [];
+         renderHomeRanking(rows);
+       })
+       .catch(function (err) {
+         console.warn('Lỗi tải bảng xếp hạng từ Worker:', err);
+         renderRankEmptyState(tbody);
+       });
+   }
+   loadHomeRankingFromCloudflare();
 
       /* 3. Hệ thống vẽ tự động 4 khu vực Thư mục 2 cấp */
       var COVER_PALETTE = {
