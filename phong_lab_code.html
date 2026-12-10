@@ -23,6 +23,7 @@
 
   <style>
     :root {
+      color-scheme: dark;
       --blue-nav: #0b4a9f;
       --blue-vivid: #1d4ed8;
       --green-run: #16a34a;
@@ -34,6 +35,10 @@
       --slate-100: #f1f5f9;
       --font-ui: 'Be Vietnam Pro', 'Segoe UI', Roboto, Arial, sans-serif;
       --font-code: 'JetBrains Mono', Consolas, 'Roboto Mono', Menlo, Monaco, monospace;
+    }
+
+    :root.theme-light {
+      color-scheme: light;
     }
 
     *, *::before, *::after {
@@ -49,11 +54,15 @@
       overflow: hidden;
       overscroll-behavior: none;
       font-family: var(--font-ui);
-      background: #ffffff;
+      background: #0f172a;
       color: var(--slate-950);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       -webkit-tap-highlight-color: transparent;
+    }
+
+    :root.theme-light body {
+      background: #ffffff;
     }
 
     button, select, a {
@@ -314,8 +323,8 @@
     /* 6. Thanh chèn nhanh + Cụm mũi tên ghim cố định góc trái */
     .labm-snipbar-wrap {
       order: 6;
-      background: #f8fafc;
-      border-top: 1.5px solid var(--slate-300);
+      background: #0f172a;
+      border-top: 1px solid #334155;
       padding-bottom: env(safe-area-inset-bottom, 0px);
       display: flex;
       align-items: stretch;
@@ -323,10 +332,14 @@
       z-index: 5;
     }
 
-    /* Khi bàn phím mở trên điện thoại: sát khít mép bàn phím, không tạo khoảng hở */
+    .labm-app.is-light .labm-snipbar-wrap {
+      background: #f1f5f9;
+      border-top-color: #cbd5e1;
+    }
+
+    /* Khi bàn phím mở trên điện thoại: sát khít mép bàn phím, không tạo khoảng đệm dư */
     .labm-app.kb-active .labm-snipbar-wrap {
       padding-bottom: 0 !important;
-      border-top-width: 1px;
     }
 
     .labm-app.kb-active .labm-nav-pin {
@@ -339,7 +352,7 @@
 
     .labm-app.kb-active .labm-nav-btn,
     .labm-app.kb-active .labm-chip {
-      min-height: 33px;
+      min-height: 32px;
     }
 
     .labm-app.mob-in-preview .labm-snipbar-wrap {
@@ -350,15 +363,20 @@
       display: flex;
       align-items: center;
       gap: 4px;
-      padding: 6px 6px 6px 8px;
-      background: #eff6ff;
-      border-right: 1.5px solid #bfdbfe;
+      padding: 5px 6px 5px 8px;
+      background: #1e293b;
+      border-right: 1px solid #334155;
       flex-shrink: 0;
+    }
+
+    .labm-app.is-light .labm-nav-pin {
+      background: #e2e8f0;
+      border-right-color: #cbd5e1;
     }
 
     .labm-nav-btn {
       min-width: 36px;
-      min-height: 34px;
+      min-height: 33px;
       padding: 4px 8px;
       border-radius: 8px;
       border: 1.5px solid #1e40af;
@@ -381,7 +399,7 @@
     .labm-snipbar {
       flex: 1;
       min-width: 0;
-      padding: 6px 8px;
+      padding: 5px 8px;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -391,7 +409,7 @@
     }
 
     .labm-snipbar::-webkit-scrollbar { height: 3px; }
-    .labm-snipbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+    .labm-snipbar::-webkit-scrollbar-thumb { background: #64748b; border-radius: 99px; }
 
     .labm-snip-label {
       display: none;
@@ -404,7 +422,7 @@
 
     .labm-chip {
       flex-shrink: 0;
-      min-height: 34px;
+      min-height: 33px;
       padding: 4px 10px;
       border-radius: 8px;
       border: 1.5px solid;
@@ -715,8 +733,9 @@
     .labm-app.is-light .labm-highlight .hl-css-prop { color: #0284c7; }
     .labm-app.is-light .labm-highlight .hl-css-val  { color: #c2410c; }
 
-    /* Khu vực hiển thị kết quả (Shadow DOM cách ly hoàn toàn) */
+    /* Khu vực hiển thị kết quả (Shadow DOM cách ly hoàn toàn, luôn giữ nền sáng chuẩn web) */
     .labm-output-area {
+      color-scheme: light;
       flex: 1;
       min-height: 0;
       display: flex;
@@ -795,6 +814,7 @@
     }
 
     .labm-render-box {
+      color-scheme: light;
       flex: 1;
       width: 100%;
       min-height: 0;
@@ -833,9 +853,10 @@
     }
 
     /* =====================================================================
-       HỘP THOẠI XÁC NHẬN HIỆN ĐẠI (THAY THẾ WINDOW.CONFIRM MẶC ĐỊNH)
+       HỘP THOẠI XÁC NHẬN HIỆN ĐẠI
        ===================================================================== */
     .labm-modal-backdrop {
+      color-scheme: light;
       position: fixed;
       inset: 0;
       z-index: 9999;
@@ -1032,7 +1053,8 @@
       }
       .labm-info-toggle { display: none; }
 
-      .labm-snipbar-wrap {
+      .labm-snipbar-wrap,
+      .labm-app.is-light .labm-snipbar-wrap {
         order: 4;
         display: flex !important;
         background: #ffffff;
@@ -1445,6 +1467,12 @@
       var touchMoveActive = false;
 
       app.classList.add('hl-ready');
+
+      function applyThemeScheme(isLight) {
+        app.classList.toggle('is-light', isLight);
+        document.documentElement.classList.toggle('theme-light', isLight);
+        themeBtn.textContent = isLight ? '🌙' : '☀️';
+      }
 
       /* =======================================================================
          0. HỘP THOẠI XÁC NHẬN HIỆN ĐẠI & THÔNG BÁO NỔI (TOAST)
@@ -2817,7 +2845,7 @@
         if (textAttr) bodyStyle = 'color:' + textAttr + ';' + bodyStyle;
 
         var baseCss = [
-          ':host { all: initial; display: block; width: 100%; min-height: 100%; box-sizing: border-box; }',
+          ':host { all: initial; color-scheme: light; display: block; width: 100%; min-height: 100%; box-sizing: border-box; }',
           '.labm-doc-html { display: block; width: 100%; min-height: 100%; background: #ffffff; }',
           '.labm-doc-body { display: block; padding: 14px; font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; color: #000000; background: #ffffff; min-height: 100%; box-sizing: border-box; }',
           '.labm-img-broken { display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border: 1px solid #cbd5e1; border-radius: 4px; background: #f8fafc; color: #0f172a; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.4; vertical-align: middle; max-width: 100%; box-sizing: border-box; }',
@@ -3356,8 +3384,8 @@
       document.getElementById('labmFontDown').addEventListener('click', function () { setFontSize(fontSize - 2, true); });
 
       themeBtn.addEventListener('click', function () {
-        var isLight = app.classList.toggle('is-light');
-        themeBtn.textContent = isLight ? '🌙' : '☀️';
+        var isLight = !app.classList.contains('is-light');
+        applyThemeScheme(isLight);
         storageSet(KEY_THEME, isLight ? 'light' : 'dark');
       });
 
@@ -3378,10 +3406,7 @@
         clearLegacyCodeStorage();
       });
 
-      if (storageGet(KEY_THEME) === 'light') {
-        app.classList.add('is-light');
-        themeBtn.textContent = '🌙';
-      }
+      applyThemeScheme(storageGet(KEY_THEME) === 'light');
       var savedFont = parseInt(storageGet(KEY_FONTSIZE), 10);
       if (savedFont >= 14 && savedFont <= 22) {
         setFontSize(savedFont, false);
