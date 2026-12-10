@@ -55,18 +55,23 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    button, select, textarea, a {
+    button, select, a {
       font-family: inherit;
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
+      cursor: pointer;
     }
 
-    button, select, a { cursor: pointer; }
+    textarea {
+      font-family: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     a { text-decoration: none; color: inherit; }
 
     .hidden { display: none !important; }
 
-    /* Khung ứng dụng bám chặt visualViewport trên điện thoại (không bị hở nền đen khi bật bàn phím) */
+    /* Khung ứng dụng bám chặt visualViewport trên điện thoại */
     .labm-app {
       position: fixed;
       top: 0;
@@ -368,6 +373,7 @@
 
     .labm-chip:active { transform: scale(0.92); }
 
+    .chip-nav   { background: #1d4ed8; color: #ffffff; border-color: #1e40af; padding: 4px 11px; }
     .chip-key   { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; }
     .chip-close { background: #dbeafe; color: #1d4ed8; border-color: #60a5fa; }
     .chip-sym   { background: #fefce8; color: #a16207; border-color: #fde047; }
@@ -378,7 +384,7 @@
     .chip-form  { background: #faf5ff; color: #7e22ce; border-color: #d8b4fe; }
     .chip-css   { background: #ecfeff; color: #0e7490; border-color: #67e8f9; }
 
-    /* CHẾ ĐỘ TẬP TRUNG KHI BÀN PHÍM ĐIỆN THOẠI BẬT LÊN: tối đa hóa vùng gõ code */
+    /* CHẾ ĐỘ TẬP TRUNG KHI BÀN PHÍM ĐIỆN THOẠI ĐÃ MỞ XONG */
     .labm-app.kb-open .labm-exbar,
     .labm-app.kb-open .labm-infobar,
     .labm-app.kb-open .labm-mobtabs {
@@ -404,7 +410,8 @@
       font-size: 13px;
     }
 
-    .labm-app.kb-open .labm-hidekb-btn {
+    .labm-app.kb-open .labm-hidekb-btn,
+    .labm-app.is-mob-editing .labm-hidekb-btn {
       display: inline-flex;
     }
 
@@ -534,7 +541,7 @@
     .labm-mini-btn.danger { color: #fca5a5; border-color: #991b1b; }
     .labm-mini-btn.warn   { color: #fde047; border-color: #a16207; }
 
-    /* Vùng đánh số dòng + khung nhập code tô màu 2 lớp */
+    /* Vùng đánh số dòng + khung nhập code */
     .labm-editor-wrap {
       flex: 1;
       min-height: 0;
@@ -545,7 +552,7 @@
 
     .labm-gutter {
       width: 34px;
-      padding: 10px 6px 40px 0;
+      padding: 12px 6px 80px 0;
       background: var(--slate-950);
       color: #64748b;
       border-right: 1px solid var(--slate-700);
@@ -553,7 +560,7 @@
       font-family: var(--font-code);
       font-size: 16px;
       font-weight: 500;
-      line-height: 25px;
+      line-height: 28px;
       font-variant-ligatures: none;
       user-select: none;
       overflow: hidden;
@@ -577,12 +584,12 @@
       width: 100%;
       height: 100%;
       margin: 0;
-      padding: 10px 32px 40px 10px;
+      padding: 12px 28px 80px 10px;
       border: none;
       font-family: var(--font-code);
       font-size: 16px;
       font-weight: 500;
-      line-height: 25px;
+      line-height: 28px;
       letter-spacing: 0;
       word-spacing: 0;
       font-variant-ligatures: none;
@@ -615,6 +622,23 @@
     .labm-app.hl-ready .labm-textarea {
       color: transparent;
       -webkit-text-fill-color: transparent;
+    }
+
+    /* Khi đang sửa code trên điện thoại: bật chữ thật của textarea để chạm/kéo kính lúp/gõ tiếng Việt chuẩn 100% */
+    .labm-app.is-mob-editing .labm-highlight {
+      visibility: hidden;
+    }
+
+    .labm-app.is-mob-editing .labm-textarea {
+      color: #f8fafc !important;
+      -webkit-text-fill-color: #f8fafc !important;
+      caret-color: #38bdf8;
+    }
+
+    .labm-app.is-light.is-mob-editing .labm-textarea {
+      color: #0f172a !important;
+      -webkit-text-fill-color: #0f172a !important;
+      caret-color: #1d4ed8;
     }
 
     .labm-textarea::placeholder {
@@ -819,6 +843,7 @@
       .labm-home-btn { font-size: 13.5px; padding: 6px 12px; }
       .labm-btn-run { min-height: 40px; padding: 8px 16px; font-size: 14.5px; }
       .labm-hidekb-btn { display: none !important; }
+      .chip-nav { display: none; }
 
       .labm-exbar {
         display: flex;
@@ -980,9 +1005,11 @@
       </section>
     </main>
 
-    <!-- 6. THANH CHÈN NHANH (NẰM NGAY TRÊN BÀN PHÍM ẢO KHI DÙNG ĐIỆN THOẠI) -->
-    <div class="labm-snipbar" id="labmSnipBar" aria-label="Chèn nhanh ký tự và thẻ HTML">
+    <!-- 6. THANH CHÈN NHANH & DỊCH CON TRỎ (NẰM NGAY TRÊN BÀN PHÍM ẢO ĐIỆN THOẠI) -->
+    <div class="labm-snipbar" id="labmSnipBar" aria-label="Dịch con trỏ và chèn nhanh thẻ HTML">
       <span class="labm-snip-label">Chèn nhanh:</span>
+      <button type="button" class="labm-chip chip-nav" data-action="move-left" title="Dịch con trỏ sang trái 1 ký tự">◀</button>
+      <button type="button" class="labm-chip chip-nav" data-action="move-right" title="Dịch con trỏ sang phải 1 ký tự">▶</button>
       <button type="button" class="labm-chip chip-key" data-open="<" data-close=">">&lt; &gt;</button>
       <button type="button" class="labm-chip chip-close" data-action="autoclose" title="Tự đóng thẻ mở gần nhất">&lt;/&gt;</button>
       <button type="button" class="labm-chip chip-sym" data-open='"' data-close='"'>&quot; &quot;</button>
@@ -1173,7 +1200,7 @@
       app.classList.add('hl-ready');
 
       /* =======================================================================
-         0. KHÓA KHUNG NHÌN CHUẨN THEO BÀN PHÍM ẢO (iOS SAFARI / ZALO / ANDROID)
+         0. KHÓA KHUNG NHÌN CHUẨN THEO BÀN PHÍM ẢO (KHÔNG NHẢY KHUNG KHI CHẠM)
          ======================================================================= */
       function applyViewportLayout() {
         vpRaf = null;
@@ -1184,6 +1211,7 @@
           app.style.height = '';
           app.style.top = '';
           app.classList.remove('kb-open');
+          app.classList.remove('is-mob-editing');
           return;
         }
 
@@ -1207,7 +1235,8 @@
 
         var heightDrop = baseViewportHeight - vh;
         var inPreview = app.classList.contains('mob-in-preview');
-        var kbActive = !inPreview && (isEditorFocused || heightDrop > 110);
+        // Chỉ thu gọn thanh phía trên KHI bàn phím thực sự đã trồi lên (tránh làm nhảy dòng code ngay lúc ngón tay đang chạm đặt con trỏ)
+        var kbActive = !inPreview && heightDrop > 110;
         app.classList.toggle('kb-open', kbActive);
       }
 
@@ -1232,9 +1261,11 @@
       editor.addEventListener('focus', function () {
         clearTimeout(blurTimer);
         isEditorFocused = true;
-        scheduleViewportLayout();
-        setTimeout(scheduleViewportLayout, 180);
-        setTimeout(scheduleViewportLayout, 360);
+        if (window.innerWidth < 900) {
+          app.classList.add('is-mob-editing');
+        }
+        setTimeout(scheduleViewportLayout, 220);
+        setTimeout(scheduleViewportLayout, 420);
       });
 
       editor.addEventListener('blur', function () {
@@ -1243,16 +1274,20 @@
         blurTimer = setTimeout(function () {
           if (document.activeElement !== editor) {
             isEditorFocused = false;
+            app.classList.remove('is-mob-editing');
+            updateEditorView();
             window.scrollTo(0, 0);
             scheduleViewportLayout();
           }
-        }, 140);
+        }, 180);
       });
 
       hideKbBtn.addEventListener('click', function () {
         clearTimeout(blurTimer);
         isEditorFocused = false;
+        app.classList.remove('is-mob-editing');
         editor.blur();
+        updateEditorView();
         window.scrollTo(0, 0);
         applyViewportLayout();
       });
@@ -1559,13 +1594,16 @@
         var nums = [];
         for (var i = 1; i <= lines; i++) nums.push(i);
         gutter.textContent = nums.join('\n');
-        highlightEl.innerHTML = highlightHtml(val);
+        // Khi đang gõ trực tiếp trên điện thoại, không cần dựng lại DOM tô màu liên tục để tránh giật khi gõ tiếng Việt
+        if (!app.classList.contains('is-mob-editing')) {
+          highlightEl.innerHTML = highlightHtml(val);
+        }
         syncScroll();
       }
 
       function setFontSize(sz, shouldSave) {
         fontSize = Math.max(14, Math.min(22, sz));
-        var lh = Math.round(fontSize * 1.56);
+        var lh = Math.round(fontSize * 1.75);
         editor.style.fontSize = fontSize + 'px';
         editor.style.lineHeight = lh + 'px';
         highlightEl.style.fontSize = fontSize + 'px';
@@ -1591,7 +1629,9 @@
           panePrev.classList.remove('mob-hide');
           app.classList.add('mob-in-preview');
           isEditorFocused = false;
+          app.classList.remove('is-mob-editing');
           editor.blur();
+          updateEditorView();
         }
         scheduleViewportLayout();
       }
@@ -1621,7 +1661,7 @@
         editor.setSelectionRange(pos, endPos);
         lastSelStart = pos;
         lastSelEnd = endPos;
-        var lh = Math.round(fontSize * 1.56);
+        var lh = Math.round(fontSize * 1.75);
         editor.scrollTop = Math.max(0, (targetIdx - 2) * lh);
         syncScroll();
       }
@@ -2249,7 +2289,7 @@
       }
 
       /* =======================================================================
-         4. HIỂN THỊ KẾT QUẢ BẰNG SHADOW DOM (CÁCH LY HOÀN TOÀN)
+         4. HIỂN THỊ KẾT QUẢ BẰNG SHADOW DOM + HỖ TRỢ HIỂN THỊ ALT ẢNH TRÊN iPHONE
          ======================================================================= */
       function scopeStudentCss(cssText) {
         var out = '';
@@ -2337,6 +2377,16 @@
           }
         }
 
+        // Tạm giữ src của các thẻ <img> để gắn sự kiện error trước khi trình duyệt tải (tránh lỗi WebKit iPhone không hiện chữ alt)
+        var parsedImgs = parsed.body ? parsed.body.querySelectorAll('img') : [];
+        for (var im = 0; im < parsedImgs.length; im++) {
+          var srcVal = parsedImgs[im].getAttribute('src');
+          if (srcVal !== null) {
+            parsedImgs[im].setAttribute('data-labm-src', srcVal);
+            parsedImgs[im].removeAttribute('src');
+          }
+        }
+
         var bodyStyle = parsed.body ? (parsed.body.getAttribute('style') || '') : '';
         var bgAttr = parsed.body ? (parsed.body.getAttribute('bgcolor') || '') : '';
         var textAttr = parsed.body ? (parsed.body.getAttribute('text') || '') : '';
@@ -2346,7 +2396,10 @@
         var baseCss = [
           ':host { all: initial; display: block; width: 100%; min-height: 100%; box-sizing: border-box; }',
           '.labm-doc-html { display: block; width: 100%; min-height: 100%; background: #ffffff; }',
-          '.labm-doc-body { display: block; padding: 14px; font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; color: #000000; background: #ffffff; min-height: 100%; box-sizing: border-box; }'
+          '.labm-doc-body { display: block; padding: 14px; font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; color: #000000; background: #ffffff; min-height: 100%; box-sizing: border-box; }',
+          '.labm-img-broken { display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border: 1px solid #cbd5e1; border-radius: 4px; background: #f8fafc; color: #0f172a; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.4; vertical-align: middle; max-width: 100%; box-sizing: border-box; }',
+          '.labm-img-broken-icon { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }',
+          '.labm-img-broken-alt { word-break: break-word; }'
         ].join('\n');
 
         previewRoot.innerHTML = '';
@@ -2381,6 +2434,62 @@
 
         htmlWrap.appendChild(bodyWrap);
         previewRoot.appendChild(htmlWrap);
+
+        // Kích hoạt tải ảnh và tự hiển thị văn bản thay thế (alt) chuẩn trên iPhone/Android/PC khi ảnh lỗi
+        var renderedImgs = bodyWrap.querySelectorAll('img[data-labm-src]');
+        for (var ri = 0; ri < renderedImgs.length; ri++) {
+          (function (imgEl) {
+            var realSrc = imgEl.getAttribute('data-labm-src') || '';
+            imgEl.removeAttribute('data-labm-src');
+
+            function showAltFallback() {
+              if (imgEl.getAttribute('data-labm-failed') === '1') return;
+              imgEl.setAttribute('data-labm-failed', '1');
+
+              var altText = imgEl.getAttribute('alt');
+              var box = document.createElement('span');
+              box.className = 'labm-img-broken' + (imgEl.className ? (' ' + imgEl.className) : '');
+              if (imgEl.id) box.id = imgEl.id;
+
+              var inlineStyle = imgEl.getAttribute('style') || '';
+              if (inlineStyle) box.setAttribute('style', inlineStyle);
+
+              var wAttr = (imgEl.getAttribute('width') || '').trim();
+              var hAttr = (imgEl.getAttribute('height') || '').trim();
+              if (wAttr && !box.style.width) {
+                box.style.width = /^\d+(\.\d+)?$/.test(wAttr) ? (wAttr + 'px') : wAttr;
+              }
+              if (hAttr && !box.style.height) {
+                box.style.height = /^\d+(\.\d+)?$/.test(hAttr) ? (hAttr + 'px') : hAttr;
+              }
+
+              var iconWrap = document.createElement('span');
+              iconWrap.className = 'labm-img-broken-icon';
+              iconWrap.setAttribute('aria-hidden', 'true');
+              iconWrap.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/><line x1="2" y1="2" x2="22" y2="22" stroke="#dc2626"/></svg>';
+              box.appendChild(iconWrap);
+
+              if (altText && altText.trim() !== '') {
+                var txtSpan = document.createElement('span');
+                txtSpan.className = 'labm-img-broken-alt';
+                txtSpan.textContent = altText;
+                box.appendChild(txtSpan);
+              }
+
+              if (imgEl.parentNode) {
+                imgEl.parentNode.replaceChild(box, imgEl);
+              }
+            }
+
+            imgEl.addEventListener('error', showAltFallback);
+
+            if (!realSrc.trim()) {
+              showAltFallback();
+            } else {
+              imgEl.setAttribute('src', realSrc);
+            }
+          })(renderedImgs[ri]);
+        }
       }
 
       /* =======================================================================
@@ -2421,7 +2530,9 @@
         if (window.innerWidth < 900) {
           clearTimeout(blurTimer);
           isEditorFocused = false;
+          app.classList.remove('is-mob-editing');
           editor.blur();
+          updateEditorView();
           window.scrollTo(0, 0);
           switchMobPane('preview');
         }
@@ -2458,6 +2569,7 @@
         lastSelStart = 0;
         lastSelEnd = 0;
         resetUndoHistory(editor.value);
+        app.classList.remove('is-mob-editing');
         updateEditorView();
         showWaitingState();
 
@@ -2527,12 +2639,12 @@
         setTimeout(recordSelection, 20);
       });
 
-      // Tự chuẩn hóa dấu ngoặc kép cong (“ ”) của bàn phím iPhone thành dấu thẳng (")
+      // Tự chuẩn hóa dấu ngoặc kép/đơn cong (“ ” ‘ ’) của bàn phím iPhone thành dấu thẳng
       editor.addEventListener('input', function () {
-        if (/[“”]/.test(editor.value)) {
+        if (/[“”‘’]/.test(editor.value)) {
           var s = editor.selectionStart;
           var e = editor.selectionEnd;
-          editor.value = editor.value.replace(/[“”]/g, '"');
+          editor.value = editor.value.replace(/[“”]/g, '"').replace(/[‘’]/g, "'");
           if (typeof s === 'number') {
             editor.setSelectionRange(s, e);
           }
@@ -2625,7 +2737,6 @@
         }
 
         clearTimeout(blurTimer);
-        pushUndoSnapshot(editor.value);
 
         var valLen = editor.value.length;
         var s = typeof editor.selectionStart === 'number' ? editor.selectionStart : lastSelStart;
@@ -2637,6 +2748,23 @@
         }
 
         var action = chip.getAttribute('data-action');
+
+        // Phím mũi tên dịch con trỏ chính xác từng ký tự trên điện thoại
+        if (action === 'move-left' || action === 'move-right') {
+          var dir = action === 'move-left' ? -1 : 1;
+          var basePos = (s !== en) ? (dir < 0 ? s : en) : s;
+          var nextPos = Math.max(0, Math.min(valLen, basePos + dir));
+          isEditorFocused = true;
+          if (window.innerWidth < 900) app.classList.add('is-mob-editing');
+          editor.focus();
+          editor.setSelectionRange(nextPos, nextPos);
+          lastSelStart = nextPos;
+          lastSelEnd = nextPos;
+          return;
+        }
+
+        pushUndoSnapshot(editor.value);
+
         var openPart = chip.getAttribute('data-open') || '';
         var closePart = chip.getAttribute('data-close') || '';
         var selectedText = editor.value.substring(s, en);
@@ -2658,6 +2786,7 @@
         }
 
         isEditorFocused = true;
+        if (window.innerWidth < 900) app.classList.add('is-mob-editing');
         editor.focus();
         editor.setSelectionRange(caretPos, caretPos);
         lastSelStart = caretPos;
@@ -2681,7 +2810,6 @@
       document.getElementById('labmRunBtn').addEventListener('click', runCodeNow);
       document.getElementById('labmBackCodeBtn').addEventListener('click', function () {
         switchMobPane('code');
-        editor.focus();
       });
 
       document.getElementById('labmClearBtn').addEventListener('click', function () {
