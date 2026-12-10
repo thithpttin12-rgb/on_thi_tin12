@@ -325,28 +325,69 @@
       overflow: hidden;
     }
 
-    /* 6. Thanh chèn nhanh: đặt ở DƯỚI CÙNG (ngay sát trên bàn phím ảo) trên điện thoại */
-    .labm-snipbar {
+    /* 6. Thanh chèn nhanh + Cụm mũi tên ghim cố định góc trái (ngay sát bàn phím ảo) */
+    .labm-snipbar-wrap {
       order: 6;
       background: #f8fafc;
       border-top: 1.5px solid var(--slate-300);
-      padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      display: flex;
+      align-items: stretch;
+      flex-shrink: 0;
+      z-index: 5;
+    }
+
+    .labm-app.mob-in-preview .labm-snipbar-wrap {
+      display: none;
+    }
+
+    .labm-nav-pin {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 6px 6px 8px;
+      background: #eff6ff;
+      border-right: 1.5px solid #bfdbfe;
+      flex-shrink: 0;
+    }
+
+    .labm-nav-btn {
+      min-width: 36px;
+      min-height: 34px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1.5px solid #1e40af;
+      background: #1d4ed8;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 0.08s ease;
+    }
+
+    .labm-nav-btn:active {
+      transform: scale(0.92);
+      background: #1e40af;
+    }
+
+    .labm-snipbar {
+      flex: 1;
+      min-width: 0;
+      padding: 6px 8px;
       display: flex;
       align-items: center;
       gap: 6px;
       overflow-x: auto;
       flex-wrap: nowrap;
       -webkit-overflow-scrolling: touch;
-      flex-shrink: 0;
-      z-index: 5;
     }
 
     .labm-snipbar::-webkit-scrollbar { height: 3px; }
     .labm-snipbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
-
-    .labm-app.mob-in-preview .labm-snipbar {
-      display: none;
-    }
 
     .labm-snip-label {
       display: none;
@@ -373,7 +414,6 @@
 
     .labm-chip:active { transform: scale(0.92); }
 
-    .chip-nav   { background: #1d4ed8; color: #ffffff; border-color: #1e40af; padding: 4px 11px; }
     .chip-key   { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; }
     .chip-close { background: #dbeafe; color: #1d4ed8; border-color: #60a5fa; }
     .chip-sym   { background: #fefce8; color: #a16207; border-color: #fde047; }
@@ -429,6 +469,15 @@
       min-height: 27px;
       padding: 2px 7px;
       font-size: 12px;
+    }
+
+    .labm-app.kb-open .labm-nav-pin {
+      padding: 5px 5px 5px 6px;
+    }
+
+    .labm-app.kb-open .labm-nav-btn {
+      min-height: 32px;
+      min-width: 34px;
     }
 
     .labm-app.kb-open .labm-snipbar {
@@ -577,14 +626,13 @@
       background: var(--slate-800);
     }
 
+    /* Các lớp hiển thị/nhập/đo vị trí chạm dùng chung 100% thông số font & xuống dòng */
     .labm-highlight,
-    .labm-textarea {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+    .labm-textarea,
+    .labm-caret-mirror,
+    .labm-measure {
       margin: 0;
-      padding: 12px 28px 80px 10px;
+      padding: 12px 18px 80px 10px;
       border: none;
       font-family: var(--font-code);
       font-size: 16px;
@@ -593,11 +641,20 @@
       letter-spacing: 0;
       word-spacing: 0;
       font-variant-ligatures: none;
-      white-space: pre;
-      overflow-wrap: normal;
-      word-break: normal;
+      white-space: pre-wrap;
+      overflow-wrap: break-word;
+      word-break: break-word;
       tab-size: 2;
       -moz-tab-size: 2;
+    }
+
+    .labm-highlight,
+    .labm-textarea,
+    .labm-caret-mirror {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
     }
 
     .labm-highlight {
@@ -617,6 +674,31 @@
       background: transparent;
       color: #f8fafc;
       caret-color: #38bdf8;
+    }
+
+    /* Lớp đo chính xác khe giữa 2 ký tự khi chạm trên iPhone (vô hình, chỉ bật 0.5ms lúc đo) */
+    .labm-caret-mirror {
+      z-index: 10;
+      overflow: hidden;
+      pointer-events: none;
+      visibility: hidden;
+      opacity: 0.001;
+      color: #000000;
+      background: transparent;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    /* Lớp ẩn đo số dòng bị bọc trên điện thoại để đồng bộ lề số dòng */
+    .labm-measure {
+      position: fixed;
+      top: -9999px;
+      left: -9999px;
+      padding-top: 0;
+      padding-bottom: 0;
+      visibility: hidden;
+      pointer-events: none;
+      z-index: -1;
     }
 
     .labm-app.hl-ready .labm-textarea {
@@ -843,7 +925,6 @@
       .labm-home-btn { font-size: 13.5px; padding: 6px 12px; }
       .labm-btn-run { min-height: 40px; padding: 8px 16px; font-size: 14.5px; }
       .labm-hidekb-btn { display: none !important; }
-      .chip-nav { display: none; }
 
       .labm-exbar {
         display: flex;
@@ -866,15 +947,26 @@
       }
       .labm-info-toggle { display: none; }
 
-      .labm-snipbar {
+      .labm-snipbar-wrap {
         order: 4;
         display: flex !important;
         background: #ffffff;
         border-top: none;
         border-bottom: 1px solid var(--slate-300);
-        padding: 6px 10px;
+        padding-bottom: 0;
       }
+      .labm-nav-pin { display: none; }
+      .labm-snipbar { padding: 6px 10px; }
       .labm-snip-label { display: inline; }
+
+      .labm-highlight,
+      .labm-textarea,
+      .labm-caret-mirror {
+        padding: 12px 28px 60px 10px;
+        white-space: pre;
+        overflow-wrap: normal;
+        word-break: normal;
+      }
 
       .labm-mobtabs { display: none; }
       .labm-mob-prev-footer { display: none; }
@@ -970,6 +1062,7 @@
               enterkeyhint="enter"
               placeholder="Chạm vào đây để gõ code HTML/CSS rồi bấm ▶ Chạy ở góc trên..."
             ></textarea>
+            <pre class="labm-caret-mirror" id="labmCaretMirror" aria-hidden="true"></pre>
           </div>
         </div>
       </section>
@@ -1005,39 +1098,45 @@
       </section>
     </main>
 
-    <!-- 6. THANH CHÈN NHANH & DỊCH CON TRỎ (NẰM NGAY TRÊN BÀN PHÍM ẢO ĐIỆN THOẠI) -->
-    <div class="labm-snipbar" id="labmSnipBar" aria-label="Dịch con trỏ và chèn nhanh thẻ HTML">
-      <span class="labm-snip-label">Chèn nhanh:</span>
-      <button type="button" class="labm-chip chip-nav" data-action="move-left" title="Dịch con trỏ sang trái 1 ký tự">◀</button>
-      <button type="button" class="labm-chip chip-nav" data-action="move-right" title="Dịch con trỏ sang phải 1 ký tự">▶</button>
-      <button type="button" class="labm-chip chip-key" data-open="<" data-close=">">&lt; &gt;</button>
-      <button type="button" class="labm-chip chip-close" data-action="autoclose" title="Tự đóng thẻ mở gần nhất">&lt;/&gt;</button>
-      <button type="button" class="labm-chip chip-sym" data-open='"' data-close='"'>&quot; &quot;</button>
-      <button type="button" class="labm-chip chip-sym" data-open='="' data-close='"'>=&quot;&quot;</button>
-      <button type="button" class="labm-chip chip-sym" data-open="{ " data-close=" }">{ }</button>
-      <button type="button" class="labm-chip chip-sym" data-open=": " data-close=";">: ;</button>
-      <button type="button" class="labm-chip chip-key" data-open="  " data-close="">Tab</button>
-      <button type="button" class="labm-chip chip-text" data-open="<h1>" data-close="</h1>">&lt;h1&gt;</button>
-      <button type="button" class="labm-chip chip-text" data-open="<p>" data-close="</p>">&lt;p&gt;</button>
-      <button type="button" class="labm-chip chip-text" data-open="<br>" data-close="">&lt;br&gt;</button>
-      <button type="button" class="labm-chip chip-media" data-open='<a href="' data-close='"></a>'>&lt;a&gt;</button>
-      <button type="button" class="labm-chip chip-media" data-open='<img src="' data-close='" alt="">'>&lt;img&gt;</button>
-      <button type="button" class="labm-chip chip-list" data-open="<ul>" data-close="</ul>">&lt;ul&gt;</button>
-      <button type="button" class="labm-chip chip-list" data-open="<ol>" data-close="</ol>">&lt;ol&gt;</button>
-      <button type="button" class="labm-chip chip-list" data-open="<li>" data-close="</li>">&lt;li&gt;</button>
-      <button type="button" class="labm-chip chip-table" data-open="<table>" data-close="</table>">&lt;table&gt;</button>
-      <button type="button" class="labm-chip chip-table" data-open="<tr>" data-close="</tr>">&lt;tr&gt;</button>
-      <button type="button" class="labm-chip chip-table" data-open="<th>" data-close="</th>">&lt;th&gt;</button>
-      <button type="button" class="labm-chip chip-table" data-open="<td>" data-close="</td>">&lt;td&gt;</button>
-      <button type="button" class="labm-chip chip-form" data-open="<form>" data-close="</form>">&lt;form&gt;</button>
-      <button type="button" class="labm-chip chip-form" data-open="<label>" data-close="</label>">&lt;label&gt;</button>
-      <button type="button" class="labm-chip chip-form" data-open='<input type="' data-close='">'>&lt;input&gt;</button>
-      <button type="button" class="labm-chip chip-form" data-open="<select>" data-close="</select>">&lt;select&gt;</button>
-      <button type="button" class="labm-chip chip-form" data-open="<button>" data-close="</button>">&lt;button&gt;</button>
-      <button type="button" class="labm-chip chip-css" data-open="<div>" data-close="</div>">&lt;div&gt;</button>
-      <button type="button" class="labm-chip chip-css" data-open="<style>" data-close="</style>">&lt;style&gt;</button>
+    <!-- 6. THANH CHÈN NHANH + MŨI TÊN GHIM CỐ ĐỊNH -->
+    <div class="labm-snipbar-wrap" id="labmSnipWrap">
+      <div class="labm-nav-pin" id="labmNavPin" aria-label="Dịch con trỏ trái phải">
+        <button type="button" class="labm-nav-btn" data-move="-1" title="Dịch con trỏ sang trái 1 ký tự">◀</button>
+        <button type="button" class="labm-nav-btn" data-move="1" title="Dịch con trỏ sang phải 1 ký tự">▶</button>
+      </div>
+      <div class="labm-snipbar" id="labmSnipBar" aria-label="Chèn nhanh ký tự và thẻ HTML">
+        <span class="labm-snip-label">Chèn nhanh:</span>
+        <button type="button" class="labm-chip chip-key" data-open="<" data-close=">">&lt; &gt;</button>
+        <button type="button" class="labm-chip chip-close" data-action="autoclose" title="Tự đóng thẻ mở gần nhất">&lt;/&gt;</button>
+        <button type="button" class="labm-chip chip-sym" data-open='"' data-close='"'>&quot; &quot;</button>
+        <button type="button" class="labm-chip chip-sym" data-open='="' data-close='"'>=&quot;&quot;</button>
+        <button type="button" class="labm-chip chip-sym" data-open="{ " data-close=" }">{ }</button>
+        <button type="button" class="labm-chip chip-sym" data-open=": " data-close=";">: ;</button>
+        <button type="button" class="labm-chip chip-key" data-open="  " data-close="">Tab</button>
+        <button type="button" class="labm-chip chip-text" data-open="<h1>" data-close="</h1>">&lt;h1&gt;</button>
+        <button type="button" class="labm-chip chip-text" data-open="<p>" data-close="</p>">&lt;p&gt;</button>
+        <button type="button" class="labm-chip chip-text" data-open="<br>" data-close="">&lt;br&gt;</button>
+        <button type="button" class="labm-chip chip-media" data-open='<a href="' data-close='"></a>'>&lt;a&gt;</button>
+        <button type="button" class="labm-chip chip-media" data-open='<img src="' data-close='" alt="">'>&lt;img&gt;</button>
+        <button type="button" class="labm-chip chip-list" data-open="<ul>" data-close="</ul>">&lt;ul&gt;</button>
+        <button type="button" class="labm-chip chip-list" data-open="<ol>" data-close="</ol>">&lt;ol&gt;</button>
+        <button type="button" class="labm-chip chip-list" data-open="<li>" data-close="</li>">&lt;li&gt;</button>
+        <button type="button" class="labm-chip chip-table" data-open="<table>" data-close="</table>">&lt;table&gt;</button>
+        <button type="button" class="labm-chip chip-table" data-open="<tr>" data-close="</tr>">&lt;tr&gt;</button>
+        <button type="button" class="labm-chip chip-table" data-open="<th>" data-close="</th>">&lt;th&gt;</button>
+        <button type="button" class="labm-chip chip-table" data-open="<td>" data-close="</td>">&lt;td&gt;</button>
+        <button type="button" class="labm-chip chip-form" data-open="<form>" data-close="</form>">&lt;form&gt;</button>
+        <button type="button" class="labm-chip chip-form" data-open="<label>" data-close="</label>">&lt;label&gt;</button>
+        <button type="button" class="labm-chip chip-form" data-open='<input type="' data-close='">'>&lt;input&gt;</button>
+        <button type="button" class="labm-chip chip-form" data-open="<select>" data-close="</select>">&lt;select&gt;</button>
+        <button type="button" class="labm-chip chip-form" data-open="<button>" data-close="</button>">&lt;button&gt;</button>
+        <button type="button" class="labm-chip chip-css" data-open="<div>" data-close="</div>">&lt;div&gt;</button>
+        <button type="button" class="labm-chip chip-css" data-open="<style>" data-close="</style>">&lt;style&gt;</button>
+      </div>
     </div>
   </div>
+
+  <div class="labm-measure" id="labmMeasure" aria-hidden="true"></div>
 
   <script>
     (function () {
@@ -1156,9 +1255,12 @@
       var infoBar = document.getElementById('labmInfoBar');
       var infoText = document.getElementById('labmInfoText');
       var infoToggle = document.getElementById('labmInfoToggle');
+      var navPin = document.getElementById('labmNavPin');
       var snipBar = document.getElementById('labmSnipBar');
       var editor = document.getElementById('labmEditor');
       var highlightEl = document.getElementById('labmHighlight');
+      var caretMirror = document.getElementById('labmCaretMirror');
+      var measureEl = document.getElementById('labmMeasure');
       var gutter = document.getElementById('labmGutter');
       var undoBtn = document.getElementById('labmUndoBtn');
       var resetBtn = document.getElementById('labmResetBtn');
@@ -1183,7 +1285,6 @@
       }
 
       var currentKey = 'free';
-      // Chỉ giữ tạm code Tự do trong RAM của phiên hiện tại; thoát khỏi phòng Lab sẽ tự mất và trống hoàn toàn
       var sessionFreeCode = '';
       var fontSize = 16;
       var undoTimer = null;
@@ -1197,10 +1298,25 @@
       var lastSelStart = 0;
       var lastSelEnd = 0;
 
+      // Biến hỗ trợ đặt con trỏ chính xác vào giữa từ khi chạm trên iPhone
+      var tapStartX = 0;
+      var tapStartY = 0;
+      var tapStartTime = 0;
+      var tapMoved = false;
+      var wasFocusedAtTap = false;
+      var lastQuickTapTime = 0;
+      var pendingTapCaret = null;
+      var pendingTapTime = 0;
+
+      // Biến hỗ trợ bấm / nhấn giữ nút ◀ ▶
+      var moveRepeatTimeout = null;
+      var moveRepeatInterval = null;
+      var touchMoveActive = false;
+
       app.classList.add('hl-ready');
 
       /* =======================================================================
-         0. KHÓA KHUNG NHÌN CHUẨN THEO BÀN PHÍM ẢO (KHÔNG NHẢY KHUNG KHI CHẠM)
+         0. KHÓA KHUNG NHÌN CHUẨN THEO BÀN PHÍM ẢO + CHẠM CHÍNH XÁC VÀO GIỮA TỪ
          ======================================================================= */
       function applyViewportLayout() {
         vpRaf = null;
@@ -1212,6 +1328,7 @@
           app.style.top = '';
           app.classList.remove('kb-open');
           app.classList.remove('is-mob-editing');
+          updateGutter(editor.value.replace(/\r\n/g, '\n'));
           return;
         }
 
@@ -1235,9 +1352,9 @@
 
         var heightDrop = baseViewportHeight - vh;
         var inPreview = app.classList.contains('mob-in-preview');
-        // Chỉ thu gọn thanh phía trên KHI bàn phím thực sự đã trồi lên (tránh làm nhảy dòng code ngay lúc ngón tay đang chạm đặt con trỏ)
         var kbActive = !inPreview && heightDrop > 110;
         app.classList.toggle('kb-open', kbActive);
+        updateGutter(editor.value.replace(/\r\n/g, '\n'));
       }
 
       function scheduleViewportLayout() {
@@ -1258,18 +1375,149 @@
         }, 250);
       });
 
+      function getCharIndexFromPoint(clientX, clientY) {
+        if (!caretMirror) return -1;
+        var val = editor.value;
+        if (!val) return 0;
+
+        caretMirror.textContent = val + '\u200B';
+        caretMirror.scrollTop = editor.scrollTop;
+        caretMirror.scrollLeft = editor.scrollLeft;
+
+        caretMirror.style.visibility = 'visible';
+        caretMirror.style.pointerEvents = 'auto';
+
+        var idx = -1;
+        try {
+          if (document.caretRangeFromPoint) {
+            var range = document.caretRangeFromPoint(clientX, clientY);
+            if (range && range.startContainer) {
+              if (range.startContainer === caretMirror.firstChild) {
+                idx = range.startOffset;
+              } else if (range.startContainer === caretMirror) {
+                idx = val.length;
+              }
+            }
+          } else if (document.caretPositionFromPoint) {
+            var pos = document.caretPositionFromPoint(clientX, clientY);
+            if (pos && pos.offsetNode) {
+              if (pos.offsetNode === caretMirror.firstChild) {
+                idx = pos.offset;
+              } else if (pos.offsetNode === caretMirror) {
+                idx = val.length;
+              }
+            }
+          }
+        } catch (err) {
+          idx = -1;
+        }
+
+        caretMirror.style.pointerEvents = 'none';
+        caretMirror.style.visibility = 'hidden';
+
+        if (idx < 0) return -1;
+        return Math.min(idx, val.length);
+      }
+
+      function applyPendingTapCaret() {
+        if (pendingTapCaret === null) return;
+        if (Date.now() - pendingTapTime > 550) {
+          pendingTapCaret = null;
+          return;
+        }
+        if (document.activeElement === editor) {
+          var target = Math.max(0, Math.min(editor.value.length, pendingTapCaret));
+          editor.setSelectionRange(target, target);
+          lastSelStart = target;
+          lastSelEnd = target;
+        }
+      }
+
+      editor.addEventListener('touchstart', function (e) {
+        pendingTapCaret = null;
+        if (window.innerWidth >= 900 || !e.touches || e.touches.length !== 1) {
+          tapMoved = true;
+          return;
+        }
+        var t = e.touches[0];
+        tapStartX = t.clientX;
+        tapStartY = t.clientY;
+        tapStartTime = Date.now();
+        tapMoved = false;
+        wasFocusedAtTap = (document.activeElement === editor);
+      }, { passive: true });
+
+      editor.addEventListener('touchmove', function (e) {
+        if (tapMoved || !e.touches || e.touches.length !== 1) return;
+        var t = e.touches[0];
+        if (Math.abs(t.clientX - tapStartX) > 8 || Math.abs(t.clientY - tapStartY) > 8) {
+          tapMoved = true;
+        }
+      }, { passive: true });
+
+      editor.addEventListener('touchcancel', function () {
+        tapMoved = true;
+        pendingTapCaret = null;
+      }, { passive: true });
+
+      editor.addEventListener('touchend', function (e) {
+        if (window.innerWidth >= 900) {
+          setTimeout(recordSelection, 20);
+          return;
+        }
+
+        var now = Date.now();
+        var duration = now - tapStartTime;
+        var isQuickSingleTap = !tapMoved && duration < 280 && e.changedTouches && e.changedTouches.length === 1;
+        var isDoubleTap = (now - lastQuickTapTime) < 320;
+
+        if (isQuickSingleTap && !isDoubleTap) {
+          lastQuickTapTime = now;
+          var t = e.changedTouches[0];
+          var exactIdx = getCharIndexFromPoint(t.clientX, t.clientY);
+
+          if (exactIdx >= 0) {
+            if (wasFocusedAtTap && document.activeElement === editor) {
+              // Nếu chạm lại đúng vị trí con trỏ đang đứng -> nhường iOS mở menu Dán / Chọn
+              var sameSpot = (editor.selectionStart === editor.selectionEnd && editor.selectionStart === exactIdx);
+              if (!sameSpot) {
+                e.preventDefault();
+                editor.setSelectionRange(exactIdx, exactIdx);
+                lastSelStart = exactIdx;
+                lastSelEnd = exactIdx;
+                return;
+              }
+            } else {
+              // Bàn phím chưa mở: lưu đúng vị trí ký tự đã chạm để đặt ngay khi bàn phím hiện lên
+              pendingTapCaret = exactIdx;
+              pendingTapTime = now;
+              setTimeout(applyPendingTapCaret, 50);
+              setTimeout(applyPendingTapCaret, 160);
+              setTimeout(function () { pendingTapCaret = null; }, 560);
+            }
+          }
+        } else if (isQuickSingleTap) {
+          lastQuickTapTime = 0;
+        }
+
+        setTimeout(recordSelection, 30);
+      }, { passive: false });
+
       editor.addEventListener('focus', function () {
         clearTimeout(blurTimer);
         isEditorFocused = true;
         if (window.innerWidth < 900) {
           app.classList.add('is-mob-editing');
         }
+        applyPendingTapCaret();
+        setTimeout(applyPendingTapCaret, 40);
         setTimeout(scheduleViewportLayout, 220);
         setTimeout(scheduleViewportLayout, 420);
       });
 
       editor.addEventListener('blur', function () {
         recordSelection();
+        pendingTapCaret = null;
         clearTimeout(blurTimer);
         blurTimer = setTimeout(function () {
           if (document.activeElement !== editor) {
@@ -1284,6 +1532,7 @@
 
       hideKbBtn.addEventListener('click', function () {
         clearTimeout(blurTimer);
+        pendingTapCaret = null;
         isEditorFocused = false;
         app.classList.remove('is-mob-editing');
         editor.blur();
@@ -1588,13 +1837,46 @@
         highlightEl.scrollLeft = editor.scrollLeft;
       }
 
+      function updateGutter(val) {
+        var lines = val.split('\n');
+        var isMobileWrap = window.innerWidth < 900 && measureEl && editor.clientWidth > 40;
+        if (!isMobileWrap) {
+          var plainNums = [];
+          for (var i = 1; i <= lines.length; i++) plainNums.push(i);
+          gutter.textContent = plainNums.join('\n');
+          return;
+        }
+
+        var lh = Math.round(fontSize * 1.75);
+        measureEl.style.fontSize = fontSize + 'px';
+        measureEl.style.lineHeight = lh + 'px';
+        measureEl.style.width = editor.clientWidth + 'px';
+
+        var frag = document.createDocumentFragment();
+        for (var j = 0; j < lines.length; j++) {
+          var rowDiv = document.createElement('div');
+          rowDiv.textContent = lines[j].length > 0 ? lines[j] : '\u00A0';
+          frag.appendChild(rowDiv);
+        }
+        measureEl.innerHTML = '';
+        measureEl.appendChild(frag);
+
+        var nums = [];
+        var children = measureEl.children;
+        for (var k = 0; k < children.length; k++) {
+          nums.push(k + 1);
+          var h = children[k].offsetHeight;
+          var wrapCount = Math.max(1, Math.round(h / lh));
+          for (var w = 1; w < wrapCount; w++) {
+            nums.push('');
+          }
+        }
+        gutter.textContent = nums.join('\n');
+      }
+
       function updateEditorView() {
         var val = editor.value.replace(/\r\n/g, '\n');
-        var lines = val.split('\n').length;
-        var nums = [];
-        for (var i = 1; i <= lines; i++) nums.push(i);
-        gutter.textContent = nums.join('\n');
-        // Khi đang gõ trực tiếp trên điện thoại, không cần dựng lại DOM tô màu liên tục để tránh giật khi gõ tiếng Việt
+        updateGutter(val);
         if (!app.classList.contains('is-mob-editing')) {
           highlightEl.innerHTML = highlightHtml(val);
         }
@@ -1610,6 +1892,15 @@
         highlightEl.style.lineHeight = lh + 'px';
         gutter.style.fontSize = fontSize + 'px';
         gutter.style.lineHeight = lh + 'px';
+        if (caretMirror) {
+          caretMirror.style.fontSize = fontSize + 'px';
+          caretMirror.style.lineHeight = lh + 'px';
+        }
+        if (measureEl) {
+          measureEl.style.fontSize = fontSize + 'px';
+          measureEl.style.lineHeight = lh + 'px';
+        }
+        updateGutter(editor.value.replace(/\r\n/g, '\n'));
         syncScroll();
         if (shouldSave !== false) {
           storageSet(KEY_FONTSIZE, fontSize);
@@ -1624,6 +1915,7 @@
           paneCode.classList.remove('mob-hide');
           panePrev.classList.add('mob-hide');
           app.classList.remove('mob-in-preview');
+          updateEditorView();
         } else {
           paneCode.classList.add('mob-hide');
           panePrev.classList.remove('mob-hide');
@@ -2377,7 +2669,7 @@
           }
         }
 
-        // Tạm giữ src của các thẻ <img> để gắn sự kiện error trước khi trình duyệt tải (tránh lỗi WebKit iPhone không hiện chữ alt)
+        // Tạm giữ src của các thẻ <img> để gắn sự kiện error trước khi trình duyệt tải
         var parsedImgs = parsed.body ? parsed.body.querySelectorAll('img') : [];
         for (var im = 0; im < parsedImgs.length; im++) {
           var srcVal = parsedImgs[im].getAttribute('src');
@@ -2435,7 +2727,6 @@
         htmlWrap.appendChild(bodyWrap);
         previewRoot.appendChild(htmlWrap);
 
-        // Kích hoạt tải ảnh và tự hiển thị văn bản thay thế (alt) chuẩn trên iPhone/Android/PC khi ảnh lỗi
         var renderedImgs = bodyWrap.querySelectorAll('img[data-labm-src]');
         for (var ri = 0; ri < renderedImgs.length; ri++) {
           (function (imgEl) {
@@ -2529,6 +2820,7 @@
 
         if (window.innerWidth < 900) {
           clearTimeout(blurTimer);
+          pendingTapCaret = null;
           isEditorFocused = false;
           app.classList.remove('is-mob-editing');
           editor.blur();
@@ -2551,7 +2843,6 @@
           editor.value = sessionFreeCode;
           showModeBadge('', false);
         } else {
-          // Luôn nạp đúng code mẫu nguyên bản ban đầu cho Bài 1, Bài 2, Bài 3
           editor.value = ex.code;
           showModeBadge(ex.label, false);
         }
@@ -2568,6 +2859,7 @@
         editor.scrollLeft = 0;
         lastSelStart = 0;
         lastSelEnd = 0;
+        pendingTapCaret = null;
         resetUndoHistory(editor.value);
         app.classList.remove('is-mob-editing');
         updateEditorView();
@@ -2635,12 +2927,10 @@
       editor.addEventListener('click', recordSelection);
       editor.addEventListener('keyup', recordSelection);
       editor.addEventListener('select', recordSelection);
-      editor.addEventListener('touchend', function () {
-        setTimeout(recordSelection, 20);
-      });
 
       // Tự chuẩn hóa dấu ngoặc kép/đơn cong (“ ” ‘ ’) của bàn phím iPhone thành dấu thẳng
       editor.addEventListener('input', function () {
+        pendingTapCaret = null;
         if (/[“”‘’]/.test(editor.value)) {
           var s = editor.selectionStart;
           var e = editor.selectionEnd;
@@ -2656,6 +2946,7 @@
       });
 
       editor.addEventListener('keydown', function (e) {
+        pendingTapCaret = null;
         if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
           e.preventDefault();
           runCodeNow();
@@ -2683,7 +2974,6 @@
           var indentMatch = curLine.match(/^(\s+)/);
           var indent = indentMatch ? indentMatch[1] : '';
 
-          // Tự tách đẹp khi bấm Enter giữa cặp thẻ <table>|</table> hoặc {|}
           var betweenTags = /<[a-zA-Z][^>]*>$/.test(before) && /^<\/[a-zA-Z]/.test(after);
           var betweenBraces = /\{\s*$/.test(before) && /^\s*\}/.test(after);
 
@@ -2715,6 +3005,86 @@
         }
       });
 
+      /* =======================================================================
+         6. CỤM NÚT MŨI TÊN GHIM CỐ ĐỊNH (BẤM TỪNG KÝ TỰ HOẶC NHẤN GIỮ TRƯỢT NHANH)
+         ======================================================================= */
+      function stopCaretRepeat() {
+        clearTimeout(moveRepeatTimeout);
+        clearInterval(moveRepeatInterval);
+        moveRepeatTimeout = null;
+        moveRepeatInterval = null;
+      }
+
+      function moveCaretBy(dir) {
+        pendingTapCaret = null;
+        if (window.innerWidth < 900 && app.classList.contains('mob-in-preview')) {
+          switchMobPane('code');
+        }
+        clearTimeout(blurTimer);
+
+        var valLen = editor.value.length;
+        var s = typeof editor.selectionStart === 'number' ? editor.selectionStart : lastSelStart;
+        var en = typeof editor.selectionEnd === 'number' ? editor.selectionEnd : lastSelEnd;
+
+        if (document.activeElement !== editor) {
+          s = Math.min(lastSelStart, valLen);
+          en = Math.min(lastSelEnd, valLen);
+        }
+
+        var basePos = (s !== en) ? (dir < 0 ? s : en) : s;
+        var nextPos = Math.max(0, Math.min(valLen, basePos + dir));
+
+        isEditorFocused = true;
+        if (window.innerWidth < 900) app.classList.add('is-mob-editing');
+        if (document.activeElement !== editor) {
+          editor.focus();
+        }
+        editor.setSelectionRange(nextPos, nextPos);
+        lastSelStart = nextPos;
+        lastSelEnd = nextPos;
+      }
+
+      function startCaretRepeat(dir) {
+        stopCaretRepeat();
+        moveCaretBy(dir);
+        moveRepeatTimeout = setTimeout(function () {
+          moveRepeatInterval = setInterval(function () {
+            moveCaretBy(dir);
+          }, 75);
+        }, 340);
+      }
+
+      navPin.addEventListener('touchstart', function (e) {
+        var btn = e.target && e.target.closest ? e.target.closest('button[data-move]') : null;
+        if (!btn) return;
+        touchMoveActive = true;
+        e.preventDefault();
+        var dir = parseInt(btn.getAttribute('data-move'), 10);
+        if (dir) startCaretRepeat(dir);
+      }, { passive: false });
+
+      navPin.addEventListener('touchend', function () {
+        stopCaretRepeat();
+        setTimeout(function () { touchMoveActive = false; }, 350);
+      });
+
+      navPin.addEventListener('touchcancel', function () {
+        stopCaretRepeat();
+        touchMoveActive = false;
+      });
+
+      navPin.addEventListener('mousedown', function (e) {
+        if (touchMoveActive) return;
+        var btn = e.target && e.target.closest ? e.target.closest('button[data-move]') : null;
+        if (!btn) return;
+        e.preventDefault();
+        var dir = parseInt(btn.getAttribute('data-move'), 10);
+        if (dir) startCaretRepeat(dir);
+      });
+
+      window.addEventListener('mouseup', stopCaretRepeat);
+      window.addEventListener('blur', stopCaretRepeat);
+
       // Ngăn mất focus khi bấm nút trên thanh công cụ nhỏ & thanh chèn nhanh
       snipBar.addEventListener('mousedown', function (e) {
         var chip = e.target && e.target.closest ? e.target.closest('.labm-chip') : null;
@@ -2732,6 +3102,7 @@
         var chip = e.target && e.target.closest ? e.target.closest('.labm-chip') : null;
         if (!chip) return;
 
+        pendingTapCaret = null;
         if (window.innerWidth < 900 && app.classList.contains('mob-in-preview')) {
           switchMobPane('code');
         }
@@ -2747,24 +3118,9 @@
           en = Math.min(lastSelEnd, valLen);
         }
 
-        var action = chip.getAttribute('data-action');
-
-        // Phím mũi tên dịch con trỏ chính xác từng ký tự trên điện thoại
-        if (action === 'move-left' || action === 'move-right') {
-          var dir = action === 'move-left' ? -1 : 1;
-          var basePos = (s !== en) ? (dir < 0 ? s : en) : s;
-          var nextPos = Math.max(0, Math.min(valLen, basePos + dir));
-          isEditorFocused = true;
-          if (window.innerWidth < 900) app.classList.add('is-mob-editing');
-          editor.focus();
-          editor.setSelectionRange(nextPos, nextPos);
-          lastSelStart = nextPos;
-          lastSelEnd = nextPos;
-          return;
-        }
-
         pushUndoSnapshot(editor.value);
 
+        var action = chip.getAttribute('data-action');
         var openPart = chip.getAttribute('data-open') || '';
         var closePart = chip.getAttribute('data-close') || '';
         var selectedText = editor.value.substring(s, en);
@@ -2798,6 +3154,7 @@
       undoBtn.addEventListener('click', function () {
         if (undoStack.length === 0) return;
         clearTimeout(blurTimer);
+        pendingTapCaret = null;
         var prev = undoStack.pop();
         editor.value = prev;
         lastRecordedVal = prev;
@@ -2851,14 +3208,12 @@
         switchMobPane(btn.getAttribute('data-mpane'));
       });
 
-      // Xử lý cả trường hợp trình duyệt điện thoại khôi phục trang từ bfcache (nút Back/Forward)
       window.addEventListener('pageshow', function (e) {
         if (e.persisted) {
           resetLabFresh();
         }
       });
 
-      // Khi thoát khỏi phòng Lab, xóa sạch dữ liệu tạm để lần sau vào lại luôn trống
       window.addEventListener('pagehide', function () {
         sessionFreeCode = '';
         clearLegacyCodeStorage();
@@ -2873,7 +3228,6 @@
         setFontSize(savedFont, false);
       }
 
-      // Khởi tạo phòng Lab sạch sẽ mỗi lần vào trang
       resetLabFresh();
     })();
   </script>
