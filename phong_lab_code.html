@@ -323,6 +323,25 @@
       z-index: 5;
     }
 
+    /* Khi bàn phím mở trên điện thoại: sát khít mép bàn phím, không tạo khoảng hở */
+    .labm-app.kb-active .labm-snipbar-wrap {
+      padding-bottom: 0 !important;
+      border-top-width: 1px;
+    }
+
+    .labm-app.kb-active .labm-nav-pin {
+      padding: 4px 6px;
+    }
+
+    .labm-app.kb-active .labm-snipbar {
+      padding: 4px 8px;
+    }
+
+    .labm-app.kb-active .labm-nav-btn,
+    .labm-app.kb-active .labm-chip {
+      min-height: 33px;
+    }
+
     .labm-app.mob-in-preview .labm-snipbar-wrap {
       display: none;
     }
@@ -1068,7 +1087,7 @@
     <!-- 1. THANH TIÊU ĐỀ & NÚT CHẠY CODE -->
     <header class="labm-topbar">
       <div class="labm-brand-row">
-        <a href="index.html" class="labm-home-btn" title="Quay về Trang chủ"> 🏠Trang chủ</a>
+        <a href="index.html" class="labm-home-btn" title="Quay về Trang chủ"> 🏠<span class="labm-home-txt">Trang chủ</span></a>
         <div class="labm-brand-title">PHÒNG LAB HTML/CSS</div>
       </div>
       <div class="labm-top-actions">
@@ -1399,6 +1418,7 @@
       var fontSize = window.innerWidth < 900 ? 17 : 16;
       var undoTimer = null;
       var vpRaf = null;
+      var vpBurstTimers = [];
       var toastTimer = null;
       var modalOnConfirm = null;
       var lastViewportWidth = window.innerWidth;
@@ -1618,8 +1638,10 @@
           return;
         }
 
-        var vh = vv ? Math.round(vv.height) : window.innerHeight;
-        var vt = vv ? Math.max(0, Math.round(vv.offsetTop)) : 0;
+        var rawTop = vv ? Math.max(0, vv.offsetTop) : 0;
+        var rawHeight = vv ? vv.height : window.innerHeight;
+        var vt = Math.floor(rawTop);
+        var vh = Math.ceil(rawTop + rawHeight) - vt;
 
         if (Math.abs(window.innerWidth - lastViewportWidth) > 40) {
           lastViewportWidth = window.innerWidth;
@@ -1629,17 +1651,17 @@
         }
 
         if (vv && vh > 160) {
-          app.style.height = vh + 'px';
           app.style.top = vt + 'px';
+          app.style.height = vh + 'px';
         } else {
-          app.style.height = '';
           app.style.top = '0px';
+          app.style.height = '';
         }
 
         var heightDrop = baseViewportHeight - vh;
         var inPreview = app.classList.contains('mob-in-preview');
-        var kbOpen = !inPreview && heightDrop > 110;
-        app.classList.toggle('kb-active', kbOpen || (!inPreview && document.activeElement === editor));
+        var kbOpen = !inPreview && (heightDrop > 110 || document.activeElement === editor);
+        app.classList.toggle('kb-active', kbOpen);
         app.classList.toggle('kb-tight', kbOpen && vh < 370);
         updateGutter(editor.value.replace(/\r\n/g, '\n'));
       }
@@ -1649,16 +1671,31 @@
         vpRaf = window.requestAnimationFrame(applyViewportLayout);
       }
 
+      function clearViewportBurst() {
+        while (vpBurstTimers.length > 0) {
+          clearTimeout(vpBurstTimers.pop());
+        }
+      }
+
+      function syncKeyboardViewportBurst() {
+        clearViewportBurst();
+        scheduleViewportLayout();
+        var delays = [60, 160, 300, 480];
+        for (var i = 0; i < delays.length; i++) {
+          vpBurstTimers.push(setTimeout(scheduleViewportLayout, delays[i]));
+        }
+      }
+
       if (window.visualViewport) {
-        window.visualViewport.addEventListener('resize', scheduleViewportLayout);
+        window.visualViewport.addEventListener('resize', syncKeyboardViewportBurst);
         window.visualViewport.addEventListener('scroll', scheduleViewportLayout);
       }
-      window.addEventListener('resize', scheduleViewportLayout);
+      window.addEventListener('resize', syncKeyboardViewportBurst);
       window.addEventListener('orientationchange', function () {
         setTimeout(function () {
           lastViewportWidth = window.innerWidth;
           baseViewportHeight = Math.max(window.innerHeight, window.visualViewport ? Math.round(window.visualViewport.height) : 0);
-          scheduleViewportLayout();
+          syncKeyboardViewportBurst();
         }, 250);
       });
 
@@ -1735,7 +1772,7 @@
         }
         applyDesiredTapCaret();
         setTimeout(applyDesiredTapCaret, 60);
-        setTimeout(scheduleViewportLayout, 200);
+        syncKeyboardViewportBurst();
       });
 
       editor.addEventListener('blur', function () {
@@ -1744,7 +1781,7 @@
         setTimeout(function () {
           if (document.activeElement !== editor) {
             app.classList.remove('kb-active');
-            scheduleViewportLayout();
+            syncKeyboardViewportBurst();
           }
         }, 120);
       });
@@ -1755,7 +1792,7 @@
         app.classList.remove('kb-active');
         app.classList.remove('kb-tight');
         window.scrollTo(0, 0);
-        applyViewportLayout();
+        syncKeyboardViewportBurst();
       });
 
       /* =======================================================================
@@ -2064,7 +2101,7 @@
           editor.blur();
           window.scrollTo(0, 0);
         }
-        scheduleViewportLayout();
+        syncKeyboardViewportBurst();
       }
 
       function showWaitingState() {
