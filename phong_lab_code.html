@@ -550,7 +550,7 @@
       background: var(--slate-800);
     }
 
-    /* Các lớp code & lớp đo tọa độ ký tự dùng chung 100% thông số font & xuống dòng */
+    /* Các lớp tô màu, nhập liệu & đo tọa độ dùng chung 100% thông số font & xuống dòng */
     .labm-highlight,
     .labm-textarea,
     .labm-tap-mirror {
@@ -575,12 +575,19 @@
       -moz-tab-size: 2;
     }
 
+    /* Lớp tô màu cú pháp hoạt động trên cả điện thoại và máy tính */
     .labm-highlight {
       z-index: 1;
       pointer-events: none;
-      overflow: hidden;
+      overflow-y: auto;
+      overflow-x: hidden;
       color: #f8fafc;
       background: transparent;
+      scrollbar-width: none;
+    }
+
+    .labm-highlight::-webkit-scrollbar {
+      display: none;
     }
 
     /* Lớp ẩn đo số dòng bọc & vị trí chính xác từng ký tự khi chạm trên điện thoại */
@@ -599,26 +606,22 @@
       z-index: 2;
       outline: none;
       resize: none;
-      overflow: auto;
+      overflow-y: auto;
+      overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
       background: transparent;
       color: #f8fafc;
       caret-color: #38bdf8;
     }
 
-    /* Trên điện thoại (< 900px): dùng 100% chữ thật của textarea để chạm/gõ tiếng Việt/xuống hàng mượt tuyệt đối */
-    @media (max-width: 899px) {
-      .labm-highlight { display: none !important; }
-      .labm-textarea {
-        color: #f8fafc !important;
-        -webkit-text-fill-color: #f8fafc !important;
-        caret-color: #38bdf8;
-      }
-      .labm-app.is-light .labm-textarea {
-        color: #0f172a !important;
-        -webkit-text-fill-color: #0f172a !important;
-        caret-color: #dc2626;
-      }
+    .labm-app.hl-ready .labm-textarea {
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .labm-app.is-light.hl-ready .labm-textarea {
+      color: transparent;
+      -webkit-text-fill-color: transparent;
     }
 
     .labm-textarea::placeholder {
@@ -633,7 +636,7 @@
       background: rgba(56, 189, 248, 0.35);
     }
 
-    /* Bảng màu cú pháp NỀN TỐI (máy tính) */
+    /* Bảng màu cú pháp NỀN TỐI (điện thoại & máy tính) */
     .labm-highlight .hl-punc     { color: #94a3b8; }
     .labm-highlight .hl-tag      { color: #ff7b72; }
     .labm-highlight .hl-attr     { color: #fbbf24; }
@@ -1020,19 +1023,11 @@
       .labm-snipbar { padding: 6px 10px; }
       .labm-snip-label { display: inline; }
 
-      .labm-app.hl-ready .labm-textarea {
-        color: transparent;
-        -webkit-text-fill-color: transparent;
-      }
-      .labm-app.is-light.hl-ready .labm-textarea {
-        color: transparent;
-        -webkit-text-fill-color: transparent;
-      }
-
       .labm-highlight,
       .labm-textarea,
       .labm-tap-mirror {
         padding: 12px 28px 60px 10px;
+        overflow: auto;
         white-space: pre;
         overflow-wrap: normal;
         word-break: normal;
@@ -1097,7 +1092,7 @@
     <!-- 4. CHUYỂN TAB TRÊN ĐIỆN THOẠI -->
     <div class="labm-mobtabs" id="labmMobTabs">
       <button type="button" class="active" data-mpane="code">💻 Nhập code</button>
-      <button type="button" data-mpane="preview">👁️ Xem kết quả</button>
+      <button type="button" class="button" data-mpane="preview">👁️ Xem kết quả</button>
     </div>
 
     <!-- 5. KHÔNG GIAN SOẠN THẢO & HIỂN THỊ KẾT QUẢ -->
@@ -1841,7 +1836,7 @@
       }
 
       /* =======================================================================
-         3. TÔ MÀU CÚ PHÁP (MÁY TÍNH) & ĐÁNH SỐ DÒNG KHỚP TỰ XUỐNG HÀNG (MOBILE)
+         3. TÔ MÀU CÚ PHÁP HTML & CSS THEO THỜI GIAN THỰC (ĐIỆN THOẠI & MÁY TÍNH)
          ======================================================================= */
       function highlightCss(css) {
         var out = '';
@@ -1977,13 +1972,11 @@
 
       function syncScroll() {
         gutter.scrollTop = editor.scrollTop;
+        highlightEl.scrollTop = editor.scrollTop;
+        highlightEl.scrollLeft = editor.scrollLeft;
         if (tapMirror) {
           tapMirror.scrollTop = editor.scrollTop;
           tapMirror.scrollLeft = editor.scrollLeft;
-        }
-        if (window.innerWidth >= 900) {
-          highlightEl.scrollTop = editor.scrollTop;
-          highlightEl.scrollLeft = editor.scrollLeft;
         }
       }
 
@@ -2015,9 +2008,7 @@
       function updateEditorView() {
         var val = editor.value.replace(/\r\n/g, '\n');
         updateGutter(val);
-        if (window.innerWidth >= 900) {
-          highlightEl.innerHTML = highlightHtml(val);
-        }
+        highlightEl.innerHTML = highlightHtml(val);
         syncScroll();
       }
 
