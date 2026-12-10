@@ -1022,8 +1022,22 @@
         padding-bottom: 0;
       }
       .labm-nav-pin { display: none; }
-      .labm-snipbar { padding: 6px 10px; }
+      .labm-snipbar {
+        padding: 7px 14px;
+        flex-wrap: wrap;
+        overflow-x: visible;
+        gap: 6px;
+      }
       .labm-snip-label { display: inline; }
+      .labm-chip {
+        min-height: 31px;
+        padding: 3px 9px;
+        font-size: 13px;
+        transition: transform 0.1s ease, filter 0.15s ease;
+      }
+      .labm-chip:hover {
+        filter: brightness(0.95);
+      }
 
       .labm-highlight,
       .labm-textarea,
@@ -1483,7 +1497,6 @@
           return;
         }
         if (document.activeElement !== editor) return;
-        // Nếu người dùng chạm đúp bôi đen từ -> giữ nguyên vùng chọn
         if (editor.selectionStart !== editor.selectionEnd) {
           clearDesiredTapCaret();
           return;
@@ -1538,7 +1551,6 @@
           return val.length;
         }
 
-        // Tìm dòng logic gần vị trí chạm nhất theo trục Y
         var bestRow = rows[0];
         var bestRowDist = Infinity;
         for (var r = 0; r < rows.length; r++) {
@@ -1650,7 +1662,6 @@
         }, 250);
       });
 
-      // Đo tọa độ chạm trên điện thoại hoàn toàn thụ động (KHÔNG preventDefault -> không kẹt bàn phím/xuống dòng)
       editor.addEventListener('touchstart', function (e) {
         clearDesiredTapCaret();
         if (window.innerWidth >= 900 || !e.touches || e.touches.length !== 1) {
