@@ -1373,7 +1373,7 @@
         <label for="tab-thithu" class="nav-btn">THI THỬ TN</label>
         <a href="phong_lab_code.html" class="nav-btn js-lab-link">PHÒNG LAB CODE</a>
         <label for="tab-sotay" class="nav-btn">SỔ TAY HTML</label>
-        <a href="giasu_ai.html" class="nav-btn js-giasu-link">GIA SƯ AI</a>
+        <a href="ai-traloi_cauhoi_hs.html" class="nav-btn js-giasu-link">GIA SƯ AI</a>
         <label for="tab-lienhe" class="nav-btn">LIÊN HỆ</label>
       </div>
     </nav>
@@ -1452,7 +1452,7 @@
                     </label>
                   </li>
                   <li class="cat-item">
-                    <a href="giasu_ai.html" class="cat-row-btn js-giasu-link">
+                    <a href="ai-traloi_cauhoi_hs.html" class="cat-row-btn js-giasu-link">
                       <span class="cat-icon-sq sq-indigo">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/></svg>
                       </span>
@@ -1478,7 +1478,7 @@
                 <div class="quick-box-body">
                   <label for="tab-thithu" class="quick-pill qp-red"><span>Phòng thi thử 50 phút</span><span>&rsaquo;</span></label>
                   <a href="phong_lab_code.html" class="quick-pill qp-cyan js-lab-link"><span>Mở Phòng Lab HTML/CSS</span><span>&rsaquo;</span></a>
-                  <a href="giasu_ai.html" class="quick-pill qp-navy js-giasu-link"><span>Hỏi Gia sư AI ngay</span><span>&rsaquo;</span></a>
+                  <a href="ai-traloi_cauhoi_hs.html" class="quick-pill qp-navy js-giasu-link"><span>Hỏi Gia sư AI ngay</span><span>&rsaquo;</span></a>
                   <label for="tab-sotay" class="quick-pill qp-outline"><span>Tra cứu Sổ tay HTML</span><span>&rsaquo;</span></label>
                 </div>
               </div>
@@ -1518,7 +1518,7 @@
                   <ul class="news-list news-list-latest">
                     <li class="hot">Mới cập nhật: Bài 13 – Khái niệm, vai trò của CSS kèm bài luyện tập tự chấm điểm!</li>
                     <li>Bổ sung hệ thống câu hỏi luyện tập theo 3 mức độ Nhận biết – Thông hiểu – Vận dụng.</li>
-                    <li>Tập trung chuyên sâu theo chuẩn Định hướng Tin học ứng dụng (ICT).</li>
+                    <li>Cập nhật đầy đủ hệ thống bài giảng, bài tập trắc nghiệm và đề thi thử bám sát cấu trúc đề minh họa mới nhất của Bộ GD&amp;ĐT.</li>
                   </ul>
                 </div>
               </div>
@@ -1573,29 +1573,13 @@
                     </thead>
                     <tbody id="homeRankBody">
                       <tr>
-                        <td class="rank-num rank-1">1</td>
-                        <td style="font-weight:600;">Nguyễn Văn An</td>
-                        <td>12A1</td>
-                        <td class="rank-score">9.25</td>
-                        <td style="color:#64748b;font-size:13px;">09/12/2026</td>
-                      </tr>
-                      <tr>
-                        <td class="rank-num rank-2">2</td>
-                        <td style="font-weight:600;">Trần Thị Bình</td>
-                        <td>12A2</td>
-                        <td class="rank-score">8.75</td>
-                        <td style="color:#64748b;font-size:13px;">09/12/2026</td>
-                      </tr>
-                      <tr>
-                        <td class="rank-num rank-3">3</td>
-                        <td style="font-weight:600;">Lê Hoàng Nam</td>
-                        <td>12A1</td>
-                        <td class="rank-score">8.50</td>
-                        <td style="color:#64748b;font-size:13px;">09/12/2026</td>
+                        <td colspan="5" style="text-align:center;color:#64748b;padding:16px 8px;font-style:italic;">
+                          Đang tải bảng xếp hạng thi thử...
+                        </td>
                       </tr>
                     </tbody>
                   </table>
-                  <p class="rank-note"><em>(Dữ liệu minh họa - Hệ thống tự động cập nhật khi học sinh nộp bài)</em></p>
+                  <p id="homeRankNote" class="rank-note"><em>Dữ liệu cập nhật trực tiếp từ hệ thống thi thử ICT Spark</em></p>
                 </div>
               </div>
 
@@ -1792,7 +1776,7 @@
             <ul class="footer-list">
               <li><a href="phong_lab_code.html" class="footer-link-btn js-lab-link"><span class="arrow">&gt;</span> Phòng Lab Code HTML/CSS</a></li>
               <li><label for="tab-sotay" class="footer-link-btn"><span class="arrow">&gt;</span> Sổ tay thẻ HTML &amp; Thuật ngữ</label></li>
-              <li><a href="giasu_ai.html" class="footer-link-btn js-giasu-link"><span class="arrow">&gt;</span> Gia sư AI &amp; Lộ trình cá nhân</a></li>
+              <li><a href="ai-traloi_cauhoi_hs.html" class="footer-link-btn js-giasu-link"><span class="arrow">&gt;</span> Gia sư AI &amp; Lộ trình cá nhân</a></li>
             </ul>
           </div>
 
@@ -1828,10 +1812,11 @@
     const DU_LIEU_CONG_THONG_TIN = {
 
       // -----------------------------------------------------------------------
-      // MỤC 1: CẤU HÌNH BANNER, ĐƯỜNG DẪN CÔNG CỤ & THÔNG BÁO CHẠY NGANG
+      // MỤC 1: CẤU HÌNH BANNER, ĐƯỜNG DẪN CÔNG CỤ & API BẢNG XẾP HẠNG
       // -----------------------------------------------------------------------
       filePhongLab: "phong_lab_code.html",
       fileGiaSuAI: "ai-traloi_cauhoi_hs.html",
+      apiDiemThi: "https://api-diem-thi.thithpttin12.workers.dev/",
 
       banner: {
         anhNenBanner: "santruong.png",
@@ -1842,16 +1827,7 @@
       },
 
       // -----------------------------------------------------------------------
-      // MỤC 2: BẢNG XẾP HẠNG TRANG CHỦ (DỮ LIỆU MINH HỌA)
-      // -----------------------------------------------------------------------
-      bangXepHang: [
-        { hoTen: "Nguyễn Văn An", lop: "12A1", diem: "9.25", ngay: "09/12/2026" },
-        { hoTen: "Trần Thị Bình", lop: "12A2", diem: "8.75", ngay: "09/12/2026" },
-        { hoTen: "Lê Hoàng Nam", lop: "12A1", diem: "8.50", ngay: "09/12/2026" }
-      ],
-
-      // -----------------------------------------------------------------------
-      // MỤC 3: TAB "TIN HỌC 12" (GỒM 2 THƯ MỤC: PHẦN CHUNG & ĐỊNH HƯỚNG ICT)
+      // MỤC 2: TAB "TIN HỌC 12" (GỒM 2 THƯ MỤC: PHẦN CHUNG & ĐỊNH HƯỚNG ICT)
       // -----------------------------------------------------------------------
       tinHoc12: {
         tieuDeTrang: "TIN HỌC 12 – CHƯƠNG TRÌNH GDPT 2018",
@@ -1917,7 +1893,7 @@
       },
 
       // -----------------------------------------------------------------------
-      // MỤC 4: TAB "ÔN TẬP CHỦ ĐỀ" (GỒM 3 THƯ MỤC)
+      // MỤC 3: TAB "ÔN TẬP CHỦ ĐỀ" (GỒM 3 THƯ MỤC)
       // -----------------------------------------------------------------------
       onTapChuDe: {
         tieuDeTrang: "ÔN TẬP CHỦ ĐỀ & LUYỆN THI CHUYÊN SÂU",
@@ -1984,7 +1960,7 @@
       },
 
       // -----------------------------------------------------------------------
-      // MỤC 5: TAB "THI THỬ TN" (GỒM 2 THƯ MỤC: CHUẨN BỘ & BAN ICT)
+      // MỤC 4: TAB "THI THỬ TN" (GỒM 2 THƯ MỤC: CHUẨN BỘ & BAN ICT)
       // -----------------------------------------------------------------------
       thiThuTN: {
         tieuDeTrang: "ĐỀ THI THỬ TỐT NGHIỆP THPT",
@@ -2028,7 +2004,7 @@
       },
 
       // -----------------------------------------------------------------------
-      // MỤC 6: TAB "LIÊN HỆ & GÓC CHIA SẺ" (GỒM 4 THƯ MỤC)
+      // MỤC 5: TAB "LIÊN HỆ & GÓC CHIA SẺ" (GỒM 4 THƯ MỤC)
       // -----------------------------------------------------------------------
       lienHe: {
         tieuDeTrang: "LIÊN HỆ & GÓC CHIA SẺ",
@@ -2214,26 +2190,109 @@
       }
       initBannerAndTicker();
 
-      /* 2. Vẽ Bảng xếp hạng trang chủ */
-      function renderHomeRanking() {
+      /* 2. Kết nối Bảng xếp hạng thi thử với dữ liệu thật từ Cloudflare Worker (api-diem-thi / D1 ql_diem_thi) */
+      function formatRankDate(rawDate) {
+        if (!rawDate) return '—';
+        var s = String(rawDate).trim();
+        if (/^\d{2}\/\d{2}\/\d{4}$/.test(s)) return s;
+        var iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if (iso) return iso[3] + '/' + iso[2] + '/' + iso[1];
+        return s;
+      }
+
+      function renderRankEmptyState(tbody) {
+        tbody.innerHTML =
+          '<tr>' +
+          '  <td colspan="5" style="text-align:center;color:#475569;padding:18px 10px;line-height:1.55;font-size:14px;">' +
+          '    Chưa có dữ liệu thi thử mới nhất. Các em hãy vào <strong>Phòng thi thử</strong> để ghi danh nhé!' +
+          '  </td>' +
+          '</tr>';
+      }
+
+      function renderHomeRanking(rawList) {
         var tbody = document.getElementById('homeRankBody');
         if (!tbody) return;
-        var list = DU_LIEU_CONG_THONG_TIN.bangXepHang || [];
+
+        if (!Array.isArray(rawList) || rawList.length === 0) {
+          renderRankEmptyState(tbody);
+          return;
+        }
+
+        var normalized = [];
+        for (var i = 0; i < rawList.length; i++) {
+          var item = rawList[i] || {};
+          var name = item.hoTen || item.ho_ten || item.ten_hs || item.ten || item.name || '';
+          var lop = item.lop || item.class || item.ten_lop || '';
+          var rawScore = item.diem !== undefined ? item.diem : (item.diem_so !== undefined ? item.diem_so : item.score);
+          var scoreNum = parseFloat(String(rawScore !== undefined ? rawScore : '').replace(',', '.'));
+          var ngay = item.ngay || item.ngay_thi || item.created_at || item.thoi_gian || '';
+
+          if (!String(name).trim() || isNaN(scoreNum)) continue;
+
+          normalized.push({
+            hoTen: String(name).trim(),
+            lop: String(lop || '—').trim(),
+            diemNum: scoreNum,
+            diemText: scoreNum.toFixed(2),
+            ngay: formatRankDate(ngay)
+          });
+        }
+
+        if (normalized.length === 0) {
+          renderRankEmptyState(tbody);
+          return;
+        }
+
+        // Sắp xếp tự động từ điểm cao xuống thấp
+        normalized.sort(function (a, b) {
+          return b.diemNum - a.diemNum;
+        });
+
+        var topList = normalized.slice(0, 10);
         var html = '';
-        for (var i = 0; i < list.length; i++) {
-          var r = list[i];
-          var cls = i === 0 ? 'rank-1' : (i === 1 ? 'rank-2' : (i === 2 ? 'rank-3' : ''));
+        for (var j = 0; j < topList.length; j++) {
+          var r = topList[j];
+          var cls = j === 0 ? 'rank-1' : (j === 1 ? 'rank-2' : (j === 2 ? 'rank-3' : ''));
           html += '<tr>' +
-            '<td class="rank-num ' + cls + '">' + (i + 1) + '</td>' +
+            '<td class="rank-num ' + cls + '">' + (j + 1) + '</td>' +
             '<td style="font-weight:600;">' + esc(r.hoTen) + '</td>' +
             '<td>' + esc(r.lop) + '</td>' +
-            '<td class="rank-score">' + esc(r.diem) + '</td>' +
+            '<td class="rank-score">' + esc(r.diemText) + '</td>' +
             '<td style="color:#64748b;font-size:13px;">' + esc(r.ngay) + '</td>' +
             '</tr>';
         }
         tbody.innerHTML = html;
       }
-      renderHomeRanking();
+
+      function loadHomeRankingFromCloudflare() {
+        var tbody = document.getElementById('homeRankBody');
+        if (!tbody) return;
+
+        var apiUrl = (DU_LIEU_CONG_THONG_TIN.apiDiemThi || '').trim();
+        if (!apiUrl || apiUrl.indexOf('<subdomain>') !== -1) {
+          renderRankEmptyState(tbody);
+          return;
+        }
+
+        fetch(apiUrl, {
+          method: 'GET',
+          headers: { 'Accept': 'application/json' }
+        })
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(function (payload) {
+            var rows = Array.isArray(payload)
+              ? payload
+              : (payload && (payload.results || payload.data || payload.items || payload.bangXepHang)) || [];
+            renderHomeRanking(rows);
+          })
+          .catch(function () {
+            renderRankEmptyState(tbody);
+          });
+      }
+      loadHomeRankingFromCloudflare();
 
       /* 3. Hệ thống vẽ tự động 4 khu vực Thư mục 2 cấp */
       var COVER_PALETTE = {
