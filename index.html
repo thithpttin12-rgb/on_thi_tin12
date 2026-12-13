@@ -1416,6 +1416,51 @@
       .portal-grid {
         grid-template-columns: 300px 1fr 320px;
         gap: 18px;
+        align-items: stretch;
+      }
+
+      /* Căn đều chiều cao cả 3 cột bằng nhau ở phần đáy */
+      .portal-col-left,
+      .portal-col-center,
+      .portal-col-right {
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Khung cuối cùng của mỗi cột tự giãn hết phần trống */
+      .portal-col-left .portal-box:last-child,
+      .portal-col-center .portal-box:last-child,
+      .portal-col-right .portal-box:last-child {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Cột trái: chia đều khoảng cách 3 nút trong Hộp truy cập nhanh */
+      .portal-col-left .quick-box-body {
+        flex: 1;
+        justify-content: space-evenly;
+        padding: 16px 12px;
+      }
+
+      /* Cột giữa: căn giữa khối Lộ trình 4 bước nếu cột khác dài hơn */
+      .portal-col-center .roadmap-grid {
+        flex: 1;
+        align-content: center;
+      }
+
+      /* Cột phải: Bảng xếp hạng tự kéo dài bằng cột giữa và vẫn cuộn mượt */
+      .portal-col-right .rank-wrap {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .portal-col-right .rank-viewport {
+        flex: 1 1 0;
+        height: 0;
+        min-height: 360px;
+        max-height: none;
       }
 
       .folder-grid.grid-3 { grid-template-columns: repeat(3, 1fr); }
