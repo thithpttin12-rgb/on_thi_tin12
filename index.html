@@ -1419,57 +1419,32 @@
         align-items: stretch;
       }
 
-      /* Căn đều chiều cao cả 3 cột bằng nhau ở phần đáy */
-      .portal-col-left,
-      .portal-col-center,
-      .portal-col-right {
-        display: flex;
-        flex-direction: column;
-      }
-
-      /* Khung cuối cùng của mỗi cột tự giãn hết phần trống */
-      .portal-col-left .portal-box:last-child,
-      .portal-col-center .portal-box:last-child,
-      .portal-col-right .portal-box:last-child {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-      }
-
-      /* Cột trái: chia đều khoảng cách 3 nút trong Hộp truy cập nhanh */
+     /* Cột trái: gom 3 nút gọn gàng ở trên, đẩy thẻ ghi chú xuống đáy */
       .portal-col-left .quick-box-body {
         flex: 1;
-        justify-content: space-evenly;
+        justify-content: flex-start;
+        gap: 12px;
         padding: 16px 12px;
       }
 
-      /* Cột giữa: căn giữa khối Lộ trình 4 bước nếu cột khác dài hơn */
-      .portal-col-center .roadmap-grid {
-        flex: 1;
-        align-content: center;
+      .quick-info-card {
+        margin-top: auto;
+        background: #f0f9ff;
+        border: 1px dashed #93c5fd;
+        border-radius: 10px;
+        padding: 12px;
+        font-size: 13.5px;
+        color: #1e3a8a;
+        line-height: 1.5;
       }
 
-      /* Cột phải: Bảng xếp hạng tự kéo dài bằng cột giữa và vẫn cuộn mượt */
-      .portal-col-right .rank-wrap {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
+      .quick-info-card strong {
+        display: block;
+        color: #dc2626;
+        font-size: 13px;
+        text-transform: uppercase;
+        margin-bottom: 4px;
       }
-
-      .portal-col-right .rank-viewport {
-        flex: 1 1 0;
-        height: 0;
-        min-height: 360px;
-        max-height: none;
-      }
-
-      .folder-grid.grid-3 { grid-template-columns: repeat(3, 1fr); }
-
-      .footer-grid {
-        grid-template-columns: 1.5fr 1fr 1fr 1fr;
-        gap: 32px;
-      }
-    }
 
     @media (min-width: 1180px) {
       .banner-inner { padding: 18px 22px 18px 10px; min-height: 230px; gap: 22px; }
@@ -1632,6 +1607,13 @@
                   <label for="tab-thithu" class="quick-pill qp-red"><span>Phòng thi thử 50 phút</span><span>&rsaquo;</span></label>
                   <a href="./phong_lab_code.html" class="quick-pill qp-cyan js-lab-link"><span>Mở Phòng Lab HTML/CSS</span><span>&rsaquo;</span></a>
                   <a href="./ai-traloi_cauhoi_hs.html" class="quick-pill qp-navy js-giasu-link"><span>Hỏi Gia sư AI ngay</span><span>&rsaquo;</span></a>
+
+                  <div class="quick-info-card">
+                    <strong>Cấu trúc đề chuẩn Bộ GD&amp;ĐT</strong>
+                    • Thời gian làm bài: <b>50 phút</b><br>
+                    • Phần I: <b>24 câu</b> trắc nghiệm (6,0đ)<br>
+                    • Phần II: <b>4 câu</b> Đúng/Sai 4 ý (4,0đ)
+                  </div>
                 </div>
               </div>
             </aside>
