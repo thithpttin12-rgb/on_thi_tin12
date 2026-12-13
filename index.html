@@ -544,42 +544,6 @@
     .sq-teal   { background: #0d9488; }
     .sq-indigo { background: #4f46e5; }
 
-    .quick-box-head {
-      background: var(--blue-royal);
-      color: #ffffff;
-      padding: 12px 15px;
-      font-size: 15px;
-      font-weight: 800;
-      text-transform: uppercase;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .quick-box-body {
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .quick-pill {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 48px;
-      padding: 11px 15px;
-      border-radius: 10px;
-      font-size: 15.5px;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    .quick-pill:active { opacity: 0.9; transform: scale(0.99); }
-    .qp-red { background: #dc2626; }
-    .qp-cyan { background: #0284c7; }
-    .qp-navy { background: #004a99; }
-
     .box-head-slant {
       display: flex;
       align-items: center;
@@ -689,36 +653,6 @@
     .btn-gold { background: var(--gold); color: #003575; }
     .btn-red { background: var(--red-main); color: #ffffff; }
     .btn-blue { background: var(--blue-vivid); color: #ffffff; }
-
-    /* Mục Tin nổi bật gộp chung 1 danh sách ul duy nhất */
-    .news-list-unified {
-      list-style: none;
-      padding: 12px 16px 14px;
-    }
-
-    .news-list-unified li {
-      padding: 10px 0 10px 18px;
-      border-bottom: 1px dashed #dbe4ef;
-      font-size: 15px;
-      color: #1e293b;
-      position: relative;
-      line-height: 1.5;
-    }
-
-    .news-list-unified li:last-child { border-bottom: none; }
-
-    .news-list-unified li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 18px;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--blue-bright);
-    }
-
-    .news-list-unified li.hot::before { background: var(--red-main); }
 
     .roadmap-grid {
       display: grid;
@@ -1419,32 +1353,65 @@
         align-items: stretch;
       }
 
-     /* Cột trái: gom 3 nút gọn gàng ở trên, đẩy thẻ ghi chú xuống đáy */
-      .portal-col-left .quick-box-body {
+      /* Căn đều chiều cao cả 3 cột bằng nhau ở đáy */
+      .portal-col-left,
+      .portal-col-center,
+      .portal-col-right {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .portal-col-left .portal-box:last-child,
+      .portal-col-center .portal-box:last-child,
+      .portal-col-right .portal-box:last-child {
         flex: 1;
-        justify-content: flex-start;
-        gap: 12px;
-        padding: 16px 12px;
+        display: flex;
+        flex-direction: column;
       }
 
-      .quick-info-card {
-        margin-top: auto;
-        background: #f0f9ff;
-        border: 1px dashed #93c5fd;
-        border-radius: 10px;
-        padding: 12px;
-        font-size: 13.5px;
-        color: #1e3a8a;
-        line-height: 1.5;
+      /* Cột trái: 6 mục Danh mục học tập tự giãn đều nhau */
+      .portal-col-left .cat-list {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
       }
 
-      .quick-info-card strong {
-        display: block;
-        color: #dc2626;
-        font-size: 13px;
-        text-transform: uppercase;
-        margin-bottom: 4px;
+      .portal-col-left .cat-item {
+        flex: 1;
+        display: flex;
       }
+
+      .portal-col-left .cat-row-btn {
+        height: 100%;
+      }
+
+      /* Cột giữa: Lộ trình 4 bước giãn đều trong khung */
+      .portal-col-center .roadmap-grid {
+        flex: 1;
+        align-content: center;
+      }
+
+      /* Cột phải: Bảng xếp hạng tự kéo dài bằng đáy 2 cột kia */
+      .portal-col-right .rank-wrap {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .portal-col-right .rank-viewport {
+        flex: 1 1 0;
+        height: 0;
+        min-height: 360px;
+        max-height: none;
+      }
+
+      .folder-grid.grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+      .footer-grid {
+        grid-template-columns: 1.5fr 1fr 1fr 1fr;
+        gap: 32px;
+      }
+    }
 
     @media (min-width: 1180px) {
       .banner-inner { padding: 18px 22px 18px 10px; min-height: 230px; gap: 22px; }
@@ -1597,25 +1564,6 @@
                   </li>
                 </ul>
               </div>
-
-              <div class="portal-box">
-                <div class="quick-box-head">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#ffeb3b" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                  <span>HỘP TRUY CẬP NHANH</span>
-                </div>
-                <div class="quick-box-body">
-                  <label for="tab-thithu" class="quick-pill qp-red"><span>Phòng thi thử 50 phút</span><span>&rsaquo;</span></label>
-                  <a href="./phong_lab_code.html" class="quick-pill qp-cyan js-lab-link"><span>Mở Phòng Lab HTML/CSS</span><span>&rsaquo;</span></a>
-                  <a href="./ai-traloi_cauhoi_hs.html" class="quick-pill qp-navy js-giasu-link"><span>Hỏi Gia sư AI ngay</span><span>&rsaquo;</span></a>
-
-                  <div class="quick-info-card">
-                    <strong>Cấu trúc đề chuẩn Bộ GD&amp;ĐT</strong>
-                    • Thời gian làm bài: <b>50 phút</b><br>
-                    • Phần I: <b>24 câu</b> trắc nghiệm (6,0đ)<br>
-                    • Phần II: <b>4 câu</b> Đúng/Sai 4 ý (4,0đ)
-                  </div>
-                </div>
-              </div>
             </aside>
 
             <div class="portal-col-center">
@@ -1634,21 +1582,6 @@
                     <label for="tab-thithu" class="btn btn-red">Thi thử 50 phút</label>
                   </div>
                 </div>
-
-                <div class="box-head-slant">
-                  <div class="slant-label">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-                    <span>TIN NỔI BẬT &amp; CẬP NHẬT ÔN THI</span>
-                  </div>
-                </div>
-                <ul class="news-list-unified">
-                  <li class="hot">Mới cập nhật: 6 bộ đề kiểm tra Thường xuyên, Giữa kỳ và Cuối học kỳ 1 &amp; 2 trong mục Định hướng ICT 12.</li>
-                  <li>Áp dụng chuẩn thang điểm lũy tiến Bộ GD&amp;ĐT cho câu hỏi Đúng/Sai 4 ý (0,1 – 0,25 – 0,5 – 1,0đ).</li>
-                  <li class="hot">Phòng Lab HTML/CSS cho phép gõ code, xem kết quả trực tiếp và chấm cấu trúc thẻ tự động ngay trên điện thoại.</li>
-                  <li>Gia sư AI hỗ trợ bắt lỗi code HTML/CSS và giải thích chi tiết từng mệnh đề Đúng/Sai 24/7.</li>
-                  <li>Bổ sung hệ thống 28 bài học Phần chung và câu hỏi luyện tập theo 3 mức độ Nhận biết – Thông hiểu – Vận dụng.</li>
-                  <li>Tải miễn phí tờ tóm tắt thẻ HTML/CSS bản in A4 giai đoạn nước rút tại mục Liên hệ.</li>
-                </ul>
               </div>
 
               <div class="portal-box">
