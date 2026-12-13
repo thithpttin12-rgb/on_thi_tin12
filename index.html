@@ -2172,39 +2172,13 @@
           '</li>';
       }
 
-      var RANK_CACHE_KEY = 'ictspark_bxh_cache_v1';
-      var hasRenderedRankData = false;
-
-      function saveRankCache(rawList) {
-        try {
-          if (Array.isArray(rawList) && rawList.length > 0) {
-            localStorage.setItem(RANK_CACHE_KEY, JSON.stringify({
-              savedAt: Date.now(),
-              data: rawList
-            }));
-          }
-        } catch (e) {}
-      }
-
-      function readRankCache() {
-        try {
-          var raw = localStorage.getItem(RANK_CACHE_KEY);
-          if (!raw) return null;
-          var parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.data) && parsed.data.length > 0) {
-            return parsed.data;
-          }
-        } catch (e) {}
-        return null;
-      }
-
-      function renderHomeRanking(rawList, isFromCache) {
+      function renderHomeRanking(rawList) {
         var listEl = document.getElementById('homeRankBody');
-        if (!listEl) return false;
+        if (!listEl) return;
 
         if (!Array.isArray(rawList) || rawList.length === 0) {
-          if (!hasRenderedRankData) renderRankEmptyState(listEl);
-          return false;
+          renderRankEmptyState(listEl);
+          return;
         }
 
         var seen = {};
@@ -2235,8 +2209,8 @@
         }
 
         if (normalized.length === 0) {
-          if (!hasRenderedRankData) renderRankEmptyState(listEl);
-          return false;
+          renderRankEmptyState(listEl);
+          return;
         }
 
         normalized.sort(function (a, b) {
@@ -2261,10 +2235,7 @@
             '</li>';
         }
         listEl.innerHTML = html;
-        hasRenderedRankData = true;
-        if (!isFromCache) saveRankCache(rawList);
         startSmoothRankScroll();
-        return true;
       }
 
       function collectAllMaDeCodes() {
@@ -2289,18 +2260,9 @@
         return codes;
       }
 
-      function fetchRowsFromUrl(url, timeoutMs) {
-        var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        var timer = controller ? setTimeout(function () { controller.abort(); }, timeoutMs || 5000) : null;
-        return fetch(url, {
-          method: 'GET',
-          headers: { 'Accept': 'application/json' },
-          signal: controller ? controller.signal : undefined
-        })
-          .then(function (res) {
-            if (timer) clearTimeout(timer);
-            return res.ok ? res.json() : [];
-          })
+      function fetchRowsFromUrl(url) {
+        return fetch(url, { method: 'GET', headers: { 'Accept': 'application/json' } })
+          .then(function (res) { return res.ok ? res.json() : []; })
           .then(function (payload) {
             if (Array.isArray(payload)) return payload;
             if (payload && typeof payload === 'object') {
@@ -2308,56 +2270,32 @@
             }
             return [];
           })
-          .catch(function () {
-            if (timer) clearTimeout(timer);
-            return [];
-          });
+          .catch(function () { return []; });
       }
 
       function loadHomeRankingFromCloudflare() {
         var listEl = document.getElementById('homeRankBody');
         if (!listEl) return;
-
-        // BƯỚC 1: Hiển thị tức thì (0 giây chờ) từ localStorage nếu đã có dữ liệu lưu trước đó
-        var cachedRows = readRankCache();
-        if (cachedRows && cachedRows.length > 0) {
-          renderHomeRanking(cachedRows, true);
-        }
-
-        // BƯỚC 2: Âm thầm cập nhật dữ liệu mới nhất ở chế độ nền từ Cloudflare Worker
         var apiUrl = (DU_LIEU_CONG_THONG_TIN.apiDiemThi || '').trim();
-        if (!apiUrl) {
-          if (!hasRenderedRankData) renderRankEmptyState(listEl);
-          return;
-        }
+        if (!apiUrl) { renderRankEmptyState(listEl); return; }
 
         var baseUrl = apiUrl.replace(/\/+$/, '');
         Promise.all([
-          fetchRowsFromUrl(baseUrl + '/', 5000),
-          fetchRowsFromUrl(baseUrl + '/?maDe=ALL', 5000)
+          fetchRowsFromUrl(baseUrl + '/'),
+          fetchRowsFromUrl(baseUrl + '/?maDe=ALL')
         ]).then(function (initialResults) {
           var merged = initialResults[0].concat(initialResults[1]);
-          if (merged.length > 0) {
-            renderHomeRanking(merged, false);
-            return;
-          }
+          if (merged.length > 0) { renderHomeRanking(merged); return; }
 
           var codes = collectAllMaDeCodes();
-          if (codes.length === 0) {
-            if (!hasRenderedRankData) renderRankEmptyState(listEl);
-            return;
-          }
+          if (codes.length === 0) { renderRankEmptyState(listEl); return; }
 
           Promise.all(codes.map(function (c) {
-            return fetchRowsFromUrl(baseUrl + '/?maDe=' + encodeURIComponent(c), 5000);
+            return fetchRowsFromUrl(baseUrl + '/?maDe=' + encodeURIComponent(c));
           })).then(function (allLists) {
             var combined = [];
             allLists.forEach(function (arr) { combined = combined.concat(arr); });
-            if (combined.length > 0) {
-              renderHomeRanking(combined, false);
-            } else if (!hasRenderedRankData) {
-              renderRankEmptyState(listEl);
-            }
+            renderHomeRanking(combined);
           });
         });
       }
