@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>ICT Spark – Cổng thông tin học tập Tin Học 12 | Trường THPT Phan Đình Phùng - Quảng Trị</title>
 
-  <!-- Tối ưu kết nối sớm tới API Bảng xếp hạng Cloudflare Workers -->
+  <!-- Tối ưu kết nối sớm tới API Bảng xếp hạng Cloudflare Workers (chuẩn CORS, không preflight) -->
   <link rel="dns-prefetch" href="https://api-diem-thi.thithpttin12.workers.dev" />
   <link rel="preconnect" href="https://api-diem-thi.thithpttin12.workers.dev" crossorigin />
   <script>
@@ -13,10 +13,9 @@
       var apiBase = 'https://api-diem-thi.thithpttin12.workers.dev';
       function fastRankFetch(url) {
         var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
-        var tid = ctrl ? setTimeout(function () { ctrl.abort(); }, 3500) : null;
-        var opts = { method: 'GET', cache: 'no-cache' };
+        var tid = ctrl ? setTimeout(function () { ctrl.abort(); }, 10000) : null;
+        var opts = { method: 'GET', headers: { 'Accept': 'application/json' } };
         if (ctrl) opts.signal = ctrl.signal;
-        try { opts.priority = 'high'; } catch (e) {}
         return fetch(url, opts)
           .then(function (res) {
             if (tid) clearTimeout(tid);
@@ -34,12 +33,26 @@
             return [];
           });
       }
+
+      var savedCodes = [];
+      try {
+        var rawCodes = localStorage.getItem('ictspark_rank_active_codes_v1');
+        var parsedCodes = rawCodes ? JSON.parse(rawCodes) : [];
+        if (Array.isArray(parsedCodes)) savedCodes = parsedCodes.slice(0, 6);
+      } catch (e) {}
+
       window.__ICT_RANK_API_BASE__ = apiBase;
       window.__ICT_RANK_FETCH__ = fastRankFetch;
-      window.__ICT_RANK_PREFETCH__ = [
+      window.__ICT_RANK_PREFETCH_ROOT__ = [
         fastRankFetch(apiBase + '/'),
         fastRankFetch(apiBase + '/?maDe=ALL')
       ];
+      window.__ICT_RANK_PREFETCH_CODES__ = savedCodes.map(function (c) {
+        return {
+          code: c,
+          promise: fastRankFetch(apiBase + '/?maDe=' + encodeURIComponent(c))
+        };
+      });
     })();
   </script>
 
@@ -186,7 +199,7 @@
     }
 
     /* =========================================================================
-       PHẦN 2: BANNER ĐẦU TRANG (CHỈ 1 LOGO & 1 ẢNH TRƯỜNG, KHÔNG LẶP ALT)
+       PHẦN 2: BANNER ĐẦU TRANG
        ========================================================================= */
     .site-banner {
       background-color: #cde6ff;
@@ -333,7 +346,7 @@
     }
 
     /* =========================================================================
-       PHẦN 3: THANH MENU 7 MỤC (DỄ BẤM TRÊN ĐIỆN THOẠI) & DÒNG CHỮ CHẠY
+       PHẦN 3: THANH MENU 7 MỤC & DÒNG CHỮ CHẠY
        ========================================================================= */
     .main-navbar {
       background: var(--blue-nav);
@@ -595,6 +608,17 @@
       font-weight: 800;
       color: var(--blue-bright);
       white-space: nowrap;
+    }
+
+    .portal-col-right .slant-label {
+      padding: 11px 18px 11px 11px;
+      font-size: 13px;
+      gap: 6px;
+    }
+
+    .portal-col-right .slant-action {
+      padding: 8px 8px;
+      font-size: 12.5px;
     }
 
     .hero-spotlight {
@@ -870,7 +894,7 @@
     }
 
     /* =========================================================================
-       PHẦN 5: THƯ MỤC ĐA CẤP + DANH SÁCH THẺ HÌNH 4 + PHÂN TRANG (TỐI ƯU MOBILE)
+       PHẦN 5: THƯ MỤC ĐA CẤP + DANH SÁCH THẺ HÌNH 4 + PHÂN TRANG
        ========================================================================= */
     .panel-white {
       background: var(--bg-card);
@@ -1027,7 +1051,6 @@
 
     .back-folder-btn:active { background: #dbeafe; }
 
-    /* Giao diện thẻ bài học / đề thi đồng bộ chuẩn Hình 4 (tối ưu chạm trên điện thoại) */
     .doc-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -1106,7 +1129,6 @@
       font-weight: 500;
     }
 
-    /* Thanh phân trang chuẩn Hình 4 (nút to 44x44 dễ bấm trên điện thoại) */
     .pagination-bar {
       display: flex;
       flex-wrap: wrap;
@@ -1730,7 +1752,7 @@
       </div>
     </main>
 
-    <!-- 5. CHÂN TRANG (ĐỒNG BỘ THƯƠNG HIỆU ICT SPARK) -->
+    <!-- 5. CHÂN TRANG -->
     <footer class="site-footer">
       <div class="container">
         <div class="footer-grid">
@@ -2208,8 +2230,9 @@
       }
       initBannerAndTicker();
 
-      /* 2. Bảng xếp hạng thi thử siêu tốc (Prefetch + Cache 0ms + Render cuốn chiếu) */
-      var RANK_CACHE_KEY = 'ictspark_rank_cache_v1';
+      /* 2. Bảng xếp hạng thi thử siêu tốc (CORS chuẩn + Cache 0ms + Render cuốn chiếu đủ mọi mã đề) */
+      var RANK_CACHE_KEY = 'ictspark_rank_cache_v2';
+      var RANK_ACTIVE_CODES_KEY = 'ictspark_rank_active_codes_v1';
       var rankScrollRaf = null;
       var rankPaused = false;
       var lastRankSig = '';
@@ -2278,6 +2301,19 @@
             ts: Date.now(),
             rows: topList
           }));
+        } catch (e) {}
+      }
+
+      function saveActiveCode(code) {
+        if (!code) return;
+        try {
+          var raw = localStorage.getItem(RANK_ACTIVE_CODES_KEY);
+          var arr = raw ? JSON.parse(raw) : [];
+          if (!Array.isArray(arr)) arr = [];
+          if (arr.indexOf(code) === -1) {
+            arr.unshift(code);
+            localStorage.setItem(RANK_ACTIVE_CODES_KEY, JSON.stringify(arr.slice(0, 12)));
+          }
         } catch (e) {}
       }
 
@@ -2367,51 +2403,35 @@
         return true;
       }
 
-      /* Chỉ quét mã đề thi thử thực tế (loại bỏ 28 bài học để không làm nghẽn mạng) */
-      function collectExamMaDeCodes() {
-        var shortCodes = [], fullCodes = [], seen = {};
-        function addUnique(target, c) {
-          if (c && !seen[c]) {
-            seen[c] = true;
-            target.push(c);
-          }
-        }
-        function scanExamItems(items) {
+      /* Quét đầy đủ mọi mã đề (ưu tiên Đề thi thử -> Ôn tập chủ đề -> Tin học 12) */
+      function collectAllMaDeCodes() {
+        var codes = [], seen = {};
+        function addCode(c) { if (c && !seen[c]) { seen[c] = true; codes.push(c); } }
+        function scanItems(items) {
           for (var k = 0; k < items.length; k++) {
             var rawFile = (items[k].file || '').trim().replace(/^\.\//, '');
             if (!rawFile || rawFile === '#') continue;
             var noExt = rawFile.replace(/\.html?$/i, '');
             var parts = noExt.split('/');
-            addUnique(shortCodes, parts[parts.length - 1]);
-            addUnique(fullCodes, noExt.replace(/\//g, '_'));
+            addCode(parts[parts.length - 1]);
+            addCode(noExt.replace(/\//g, '_'));
           }
         }
-        var thiThuFolders = (DU_LIEU_CONG_THONG_TIN.thiThuTN && DU_LIEU_CONG_THONG_TIN.thiThuTN.thuMuc) || [];
-        thiThuFolders.forEach(function (f) {
-          if (f.danhSach) scanExamItems(f.danhSach);
+        [DU_LIEU_CONG_THONG_TIN.thiThuTN, DU_LIEU_CONG_THONG_TIN.onTapChuDe, DU_LIEU_CONG_THONG_TIN.tinHoc12].forEach(function (grp) {
+          ((grp && grp.thuMuc) || []).forEach(function (f) {
+            if (f.danhSach) scanItems(f.danhSach);
+            if (f.thuMucCon) f.thuMucCon.forEach(function (sf) { if (sf.danhSach) scanItems(sf.danhSach); });
+          });
         });
-        var ictFolders = (DU_LIEU_CONG_THONG_TIN.tinHoc12 && DU_LIEU_CONG_THONG_TIN.tinHoc12.thuMuc) || [];
-        ictFolders.forEach(function (f) {
-          if (f.thuMucCon) {
-            f.thuMucCon.forEach(function (sf) {
-              if (sf.danhSach) scanExamItems(sf.danhSach);
-            });
-          }
-        });
-        return shortCodes.concat(fullCodes);
+        return codes;
       }
 
       function fetchRowsFromUrl(url) {
         if (typeof window.__ICT_RANK_FETCH__ === 'function') {
           return window.__ICT_RANK_FETCH__(url);
         }
-        var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
-        var tid = ctrl ? setTimeout(function () { ctrl.abort(); }, 3500) : null;
-        return fetch(url, ctrl ? { method: 'GET', signal: ctrl.signal } : { method: 'GET' })
-          .then(function (res) {
-            if (tid) clearTimeout(tid);
-            return res.ok ? res.json() : [];
-          })
+        return fetch(url, { method: 'GET', headers: { 'Accept': 'application/json' } })
+          .then(function (res) { return res.ok ? res.json() : []; })
           .then(function (payload) {
             if (Array.isArray(payload)) return payload;
             if (payload && typeof payload === 'object') {
@@ -2419,10 +2439,35 @@
             }
             return [];
           })
-          .catch(function () {
-            if (tid) clearTimeout(tid);
-            return [];
-          });
+          .catch(function () { return []; });
+      }
+
+      function runPool(tasks, limit, shouldStop, onEachResult, onAllDone) {
+        var idx = 0;
+        var active = 0;
+        var finished = false;
+        function next() {
+          if (finished) return;
+          if (shouldStop() || (idx >= tasks.length && active === 0)) {
+            finished = true;
+            onAllDone();
+            return;
+          }
+          while (!finished && active < limit && idx < tasks.length && !shouldStop()) {
+            (function (task) {
+              active++;
+              task().then(function (res) {
+                active--;
+                onEachResult(res);
+                next();
+              }).catch(function () {
+                active--;
+                next();
+              });
+            })(tasks[idx++]);
+          }
+        }
+        next();
       }
 
       function loadHomeRankingFromCloudflare(forceFresh) {
@@ -2446,58 +2491,80 @@
         }
 
         var baseUrl = apiUrl.replace(/\/+$/, '');
-        var initialPromises;
-        if (!forceFresh && Array.isArray(window.__ICT_RANK_PREFETCH__) && window.__ICT_RANK_API_BASE__ === baseUrl) {
-          initialPromises = window.__ICT_RANK_PREFETCH__;
-          window.__ICT_RANK_PREFETCH__ = null;
+        var collected = [];
+        var rootFound = false;
+        var prefetchedMap = {};
+
+        function ingestRows(rows, code) {
+          if (Array.isArray(rows) && rows.length > 0) {
+            if (code) saveActiveCode(code);
+            collected = collected.concat(rows);
+            if (renderHomeRanking(collected, true)) {
+              hasRenderedData = true;
+            }
+            return true;
+          }
+          return false;
+        }
+
+        /* Đợt 0: Nhận ngay kết quả đã prefetch các mã đề quen thuộc từ <head> */
+        var preCodes = (!forceFresh && Array.isArray(window.__ICT_RANK_PREFETCH_CODES__) && window.__ICT_RANK_API_BASE__ === baseUrl)
+          ? window.__ICT_RANK_PREFETCH_CODES__
+          : [];
+        window.__ICT_RANK_PREFETCH_CODES__ = null;
+
+        preCodes.forEach(function (entry) {
+          prefetchedMap[entry.code] = true;
+          entry.promise.then(function (rows) {
+            ingestRows(rows, entry.code);
+          });
+        });
+
+        /* Đợt 1: Gọi 2 đầu mối tổng / và /?maDe=ALL */
+        var rootPromises;
+        if (!forceFresh && Array.isArray(window.__ICT_RANK_PREFETCH_ROOT__) && window.__ICT_RANK_API_BASE__ === baseUrl) {
+          rootPromises = window.__ICT_RANK_PREFETCH_ROOT__;
+          window.__ICT_RANK_PREFETCH_ROOT__ = null;
         } else {
-          initialPromises = [
+          rootPromises = [
             fetchRowsFromUrl(baseUrl + '/'),
             fetchRowsFromUrl(baseUrl + '/?maDe=ALL')
           ];
         }
 
-        var collected = [];
-        var doneInitial = 0;
-
-        function handleInitialResult(rows) {
-          doneInitial++;
-          if (Array.isArray(rows) && rows.length > 0) {
-            collected = collected.concat(rows);
-            if (renderHomeRanking(collected, true)) {
-              hasRenderedData = true;
+        var rootDone = 0;
+        rootPromises.forEach(function (p) {
+          p.then(function (rows) {
+            rootDone++;
+            if (ingestRows(rows, null)) {
+              rootFound = true;
             }
-          }
+            if (rootDone === rootPromises.length) {
+              if (rootFound) return;
 
-          if (doneInitial === initialPromises.length) {
-            if (collected.length > 0) return;
-
-            var codes = collectExamMaDeCodes();
-            if (codes.length === 0) {
-              if (!hasRenderedData) renderRankEmptyState(listEl);
-              return;
-            }
-
-            var doneCodes = 0;
-            codes.forEach(function (c) {
-              fetchRowsFromUrl(baseUrl + '/?maDe=' + encodeURIComponent(c)).then(function (codeRows) {
-                doneCodes++;
-                if (Array.isArray(codeRows) && codeRows.length > 0) {
-                  collected = collected.concat(codeRows);
-                  if (renderHomeRanking(collected, true)) {
-                    hasRenderedData = true;
-                  }
-                }
-                if (doneCodes === codes.length && !hasRenderedData) {
-                  renderRankEmptyState(listEl);
-                }
+              /* Đợt 2: Quét cuốn chiếu đủ mọi mã đề (8 luồng song song, có điểm là vẽ ngay) */
+              var remainingCodes = collectAllMaDeCodes().filter(function (c) { return !prefetchedMap[c]; });
+              var tasks = remainingCodes.map(function (c) {
+                return function () {
+                  return fetchRowsFromUrl(baseUrl + '/?maDe=' + encodeURIComponent(c)).then(function (rows) {
+                    return { code: c, rows: rows };
+                  });
+                };
               });
-            });
-          }
-        }
 
-        initialPromises.forEach(function (p) {
-          p.then(handleInitialResult);
+              runPool(
+                tasks,
+                8,
+                function () { return rootFound; },
+                function (res) {
+                  if (res) ingestRows(res.rows, res.code);
+                },
+                function () {
+                  if (!hasRenderedData) renderRankEmptyState(listEl);
+                }
+              );
+            }
+          });
         });
       }
       loadHomeRankingFromCloudflare(false);
