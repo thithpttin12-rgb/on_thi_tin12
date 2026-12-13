@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Cổng thông tin học tập Tin Học 12 | Trường THPT Phan Đình Phùng - Quảng Trị</title>
+  <title>ICT Spark – Cổng thông tin học tập Tin Học 12 | Trường THPT Phan Đình Phùng - Quảng Trị</title>
 
   <!-- Khai báo chuẩn SEO & Đường dẫn chính thức -->
   <meta name="robots" content="index, follow" />
@@ -13,17 +13,17 @@
   <!-- Thẻ chia sẻ mạng xã hội (Zalo, Facebook) -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="ICT Spark - Tin học 12" />
-  <meta property="og:title" content="Cổng thông tin học tập Tin Học 12 | Trường THPT Phan Đình Phùng - Quảng Trị" />
+  <meta property="og:title" content="ICT Spark – Cổng thông tin học tập Tin Học 12 | Trường THPT Phan Đình Phùng - Quảng Trị" />
   <meta property="og:description" content="Học liệu chuẩn SGK Kết nối tri thức (Định hướng ICT): Tin học 12, Ôn tập chủ đề, luyện thi THPT, thi thử 50 phút, thực hành Lab Code HTML/CSS và hỏi đáp Gia sư AI 24/7." />
   <meta property="og:url" content="https://ictspark.io.vn/" />
   <meta property="og:image" content="truong.png" />
 
-  <!-- Dữ liệu có cấu trúc (Schema JSON-LD) giúp Google & AI hiểu rõ trang web -->
+  <!-- Dữ liệu có cấu trúc (Schema JSON-LD) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "Cổng thông tin học tập Tin Học 12 - ICT Spark",
+    "name": "ICT Spark - Cổng thông tin học tập Tin Học 12",
     "alternateName": "ictspark.io.vn",
     "url": "https://ictspark.io.vn/",
     "inLanguage": "vi",
@@ -64,7 +64,7 @@
 
   <style>
     /* =========================================================================
-       PHẦN 1: BIẾN MÀU & THIẾT LẬP CHUNG (100% CSS THUẦN - TẢI SIÊU NHANH)
+       PHẦN 1: BIẾN MÀU & THIẾT LẬP CHUNG
        ========================================================================= */
     :root {
       --blue-deep: #003d82;
@@ -90,7 +90,7 @@
       --border-soft: #dbe4ef;
       --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.07);
       --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.11);
-      --banner-overlay-alpha: 0.6;
+      --banner-overlay-alpha: 0.4;
     }
 
     *, *::before, *::after {
@@ -136,7 +136,6 @@
 
     .hidden { display: none !important; }
 
-    /* Ẩn hoàn toàn các nút radio điều hướng để không lộ ký hiệu [x], [-] */
     .sr-radio {
       display: none !important;
       visibility: hidden !important;
@@ -144,9 +143,6 @@
       opacity: 0;
       width: 0;
       height: 0;
-      margin: 0;
-      padding: 0;
-      border: 0;
       pointer-events: none;
     }
 
@@ -203,7 +199,6 @@
       border: 2.5px solid var(--navy-ink);
       box-shadow: 0 5px 16px rgba(10, 17, 66, 0.22);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       overflow: hidden;
@@ -219,12 +214,7 @@
       padding: 4px;
     }
 
-    .logo-placeholder {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
+    .logo-placeholder { display: flex; align-items: center; justify-content: center; }
     .logo-placeholder svg { width: 22px; height: 22px; }
 
     .banner-center {
@@ -238,7 +228,7 @@
       font-size: 8.5px;
       font-weight: 800;
       color: var(--navy-ink);
-      letter-spacing: 0.25px;
+      letter-spacing: 0.4px;
       text-transform: uppercase;
       line-height: 1.2;
       margin-bottom: 2px;
@@ -298,7 +288,7 @@
     }
 
     /* =========================================================================
-       PHẦN 3: THANH MENU 8 MỤC & DÒNG CHỮ CHẠY
+       PHẦN 3: THANH MENU 7 MỤC & DÒNG CHỮ CHẠY
        ========================================================================= */
     .main-navbar {
       background: var(--blue-nav);
@@ -313,18 +303,18 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 5px 7px;
+      gap: 5px 8px;
       padding: 7px 6px;
     }
 
     .nav-btn {
       min-height: 35px;
-      padding: 6px 9px;
+      padding: 6px 11px;
       border-bottom: 3px solid transparent;
       border-radius: 7px;
       background: transparent;
       color: #ffffff;
-      font-size: 11.8px;
+      font-size: 12px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.2px;
@@ -343,7 +333,6 @@
     #tab-tinhoc12:checked ~ .main-navbar label[for="tab-tinhoc12"],
     #tab-ontap:checked ~ .main-navbar label[for="tab-ontap"],
     #tab-thithu:checked ~ .main-navbar label[for="tab-thithu"],
-    #tab-sotay:checked ~ .main-navbar label[for="tab-sotay"],
     #tab-giasu:checked ~ .main-navbar label[for="tab-giasu"],
     #tab-lienhe:checked ~ .main-navbar label[for="tab-lienhe"] {
       background: #ffffff;
@@ -358,7 +347,6 @@
     #tab-tinhoc12:checked ~ .page-main #view-tinhoc12,
     #tab-ontap:checked ~ .page-main #view-ontap,
     #tab-thithu:checked ~ .page-main #view-thithu,
-    #tab-sotay:checked ~ .page-main #view-sotay,
     #tab-giasu:checked ~ .page-main #view-giasu,
     #tab-lienhe:checked ~ .page-main #view-lienhe {
       display: block;
@@ -413,7 +401,7 @@
     }
 
     /* =========================================================================
-       PHẦN 4: BỐ CỤC TRANG CHỦ 3 CỘT & THẺ NỘI DUNG
+       PHẦN 4: BỐ CỤC TRANG CHỦ 3 CỘT
        ========================================================================= */
     main.page-main {
       flex: 1;
@@ -495,7 +483,6 @@
     .sq-green  { background: #16a34a; }
     .sq-red    { background: #dc2626; }
     .sq-orange { background: #ea580c; }
-    .sq-purple { background: #9333ea; }
     .sq-teal   { background: #0d9488; }
     .sq-indigo { background: #4f46e5; }
 
@@ -533,7 +520,6 @@
     .qp-red { background: #dc2626; }
     .qp-cyan { background: #0284c7; }
     .qp-navy { background: #004a99; }
-    .qp-outline { background: #f8fafc; color: #004a99; border: 1.5px solid #0284c7; }
 
     .box-head-slant {
       display: flex;
@@ -546,21 +532,23 @@
     .slant-label {
       background: linear-gradient(90deg, var(--blue-royal), var(--blue-bright));
       color: #ffffff;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 800;
       text-transform: uppercase;
-      padding: 11px 24px 11px 14px;
+      padding: 11px 22px 11px 14px;
       clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 100%, 0 100%);
       display: inline-flex;
       align-items: center;
       gap: 7px;
+      white-space: nowrap;
     }
 
     .slant-action {
       padding: 6px 12px;
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 13.5px;
+      font-weight: 800;
       color: var(--blue-bright);
+      white-space: nowrap;
     }
 
     .hero-spotlight {
@@ -630,8 +618,6 @@
     .btn-gold { background: var(--gold); color: #003575; }
     .btn-red { background: var(--red-main); color: #ffffff; }
     .btn-blue { background: var(--blue-vivid); color: #ffffff; }
-    .btn-green { background: var(--green-main); color: #ffffff; }
-    .btn-sm { min-height: 40px; padding: 6px 14px; font-size: 14px; border-radius: 8px; }
 
     .news-tabs {
       display: grid;
@@ -718,59 +704,127 @@
 
     .roadmap-desc { font-size: 14.5px; color: var(--text-sub); }
 
-    .rank-table-wrap { padding: 10px 12px 12px; overflow-x: auto; }
-    .rank-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
-    .rank-table th {
+    /* =========================================================================
+       BẢNG XẾP HẠNG THI THỬ CHẠY MƯỢT (GỌN GÀNG, KHÔNG VỠ CHỮ)
+       ========================================================================= */
+    .rank-wrap {
+      padding: 10px 12px 12px;
+    }
+
+    .rank-header-bar {
+      display: grid;
+      grid-template-columns: 36px 1fr 56px;
+      align-items: center;
       background: var(--blue-royal);
       color: #ffffff;
-      padding: 9px 6px;
-      text-align: left;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 9px 10px;
+      border-radius: 8px 8px 0 0;
+      text-transform: uppercase;
+    }
+
+    .rank-viewport {
+      max-height: 360px;
+      overflow-y: auto;
+      border: 1px solid #e2e8f0;
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      background: #ffffff;
+      scrollbar-width: thin;
+      scrollbar-color: #cbd5e1 transparent;
+    }
+
+    .rank-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .rank-row {
+      display: grid;
+      grid-template-columns: 36px 1fr 56px;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 10px;
+      border-bottom: 1px solid #f1f5f9;
+      background: #ffffff;
+      transition: background 0.15s ease;
+    }
+
+    .rank-row:nth-child(even) { background: #f8fafc; }
+    .rank-row:hover { background: #eff6ff; }
+    .rank-row:last-child { border-bottom: none; }
+
+    .rank-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .rank-badge.top-1 { background: #fee2e2; color: #dc2626; border: 1.5px solid #fca5a5; }
+    .rank-badge.top-2 { background: #dbeafe; color: #1d4ed8; border: 1.5px solid #93c5fd; }
+    .rank-badge.top-3 { background: #dcfce7; color: #15803d; border: 1.5px solid #86efac; }
+
+    .rank-info {
+      min-width: 0;
+    }
+
+    .rank-name {
+      font-size: 14.5px;
       font-weight: 700;
+      color: #0f172a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.3;
+    }
+
+    .rank-meta {
+      font-size: 12.2px;
+      color: #64748b;
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rank-class-pill {
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 11.5px;
+    }
+
+    .rank-score-pill {
+      text-align: right;
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--blue-royal);
       white-space: nowrap;
     }
-    .rank-table td {
-      padding: 9px 6px;
-      border-bottom: 1px solid #e2e8f0;
-      color: #1e293b;
-    }
-    .rank-table tr:last-child td { border-bottom: none; }
-    .rank-num { font-weight: 800; text-align: center; }
-    .rank-1 { color: var(--red-main); }
-    .rank-2 { color: var(--blue-vivid); }
-    .rank-3 { color: var(--green-main); }
-    .rank-score { font-weight: 800; color: var(--blue-royal); }
+
+    .rank-score-pill.is-ten { color: var(--red-main); }
 
     .rank-note {
       margin-top: 9px;
-      font-size: 12.8px;
+      font-size: 12.5px;
       color: #64748b;
       text-align: center;
       line-height: 1.45;
     }
 
-    .exam-cta-card {
-      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
-      color: #ffffff;
-      border-radius: 14px;
-      padding: 18px;
-      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.25);
-    }
-
-    .exam-cta-card h3 {
-      font-size: 16.5px;
-      font-weight: 900;
-      color: var(--gold);
-      text-transform: uppercase;
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .exam-cta-card p { font-size: 14.8px; color: #fee2e2; margin-bottom: 15px; }
-
     /* =========================================================================
-       PHẦN 5: HỆ THỐNG THƯ MỤC 2 CẤP (VẼ TỰ ĐỘNG TỪ DANH SÁCH Ở CUỐI FILE)
+       PHẦN 5: HỆ THỐNG THƯ MỤC ĐA CẤP, DANH SÁCH THẺ HÌNH 3 & PHÂN TRANG HÌNH 4
        ========================================================================= */
     .panel-white {
       background: var(--bg-card);
@@ -849,8 +903,6 @@
       box-shadow: 0 12px 24px rgba(15, 23, 42, 0.2);
     }
 
-    .folder-card:active { transform: scale(0.985); }
-
     .fc-red    { background: #dc2626; }
     .fc-blue   { background: #1d4ed8; }
     .fc-green  { background: #15803d; }
@@ -887,7 +939,7 @@
       display: flex;
       align-items: center;
       gap: 9px;
-      font-size: 16.5px;
+      font-size: 16px;
       font-weight: 800;
       line-height: 1.3;
     }
@@ -925,6 +977,7 @@
       font-weight: 800;
     }
 
+    /* Lưới ô màu cho các mục Ôn tập / Thi thử / Liên hệ */
     .lesson-tile-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -943,14 +996,8 @@
       transition: transform 0.15s ease, filter 0.15s ease;
     }
 
-    .lesson-tile:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.06);
-    }
-
-    .lesson-tile.is-draft {
-      opacity: 0.88;
-    }
+    .lesson-tile:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .lesson-tile.is-draft { opacity: 0.88; }
 
     .tile-icon-box {
       flex-shrink: 0;
@@ -979,6 +1026,125 @@
     .tile-c6 { background: #0d9488; }
     .tile-c7 { background: #1e293b; }
 
+    /* =========================================================================
+       GIAO DIỆN DANH SÁCH TÀI LIỆU / BÀI HỌC 2 CỘT (CHUẨN HÌNH 3)
+       ========================================================================= */
+    .doc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px 28px;
+    }
+
+    .doc-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 10px 18px;
+      border-bottom: 1px dashed #e2e8f0;
+      background: #ffffff;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .doc-card:hover {
+      background: #f8fafc;
+    }
+
+    .doc-card:hover .doc-title {
+      color: var(--blue-royal);
+    }
+
+    .doc-card.is-draft {
+      opacity: 0.85;
+    }
+
+    .doc-thumb {
+      width: 96px;
+      height: 124px;
+      flex-shrink: 0;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #f8fafc;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .doc-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .doc-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .doc-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.45;
+      transition: color 0.15s ease;
+    }
+
+    .doc-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.8px;
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    /* =========================================================================
+       THANH PHÂN TRANG (CHUẨN HÌNH 4)
+       ========================================================================= */
+    .pagination-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 6px;
+      margin-top: 24px;
+      padding-top: 10px;
+    }
+
+    .page-btn {
+      min-width: 40px;
+      height: 40px;
+      padding: 0 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 15px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .page-btn:hover:not(.active):not(.disabled) {
+      background: #e2e8f0;
+      border-color: #cbd5e1;
+    }
+
+    .page-btn.active {
+      background: #e53935;
+      border-color: #e53935;
+      color: #ffffff;
+    }
+
+    .page-btn.disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
     .empty-msg {
       grid-column: 1 / -1;
       text-align: center;
@@ -989,7 +1155,7 @@
     }
 
     /* =========================================================================
-       PHẦN 6: NÚT LỌC CHIP & KHUNG GHI CHÚ (DÙNG CHO SỔ TAY HTML & GIA SƯ AI)
+       PHẦN 6: GIA SƯ AI & BIỂU MẪU LIÊN HỆ
        ========================================================================= */
     .chip-row {
       display: flex;
@@ -1013,12 +1179,6 @@
       justify-content: center;
     }
 
-    .chip-btn.active {
-      background: var(--blue-vivid);
-      border-color: var(--blue-vivid);
-      color: #ffffff;
-    }
-
     .lab-task-note {
       background: #eff6ff;
       border-left: 4px solid var(--blue-vivid);
@@ -1027,62 +1187,6 @@
       font-size: 15px;
       color: #1e293b;
       margin-bottom: 12px;
-    }
-
-    /* =========================================================================
-       PHẦN 7: SỔ TAY HTML, GIA SƯ AI & BIỂU MẪU LIÊN HỆ
-       ========================================================================= */
-    #hb-all:checked ~ .hb-filter-row label[for="hb-all"],
-    #hb-html:checked ~ .hb-filter-row label[for="hb-html"],
-    #hb-css:checked ~ .hb-filter-row label[for="hb-css"],
-    #hb-ainet:checked ~ .hb-filter-row label[for="hb-ainet"] {
-      background: var(--blue-vivid);
-      border-color: var(--blue-vivid);
-      color: #ffffff;
-    }
-
-    #hb-html:checked ~ .hb-grid .hb-card:not([data-cat="html"]),
-    #hb-css:checked ~ .hb-grid .hb-card:not([data-cat="css"]),
-    #hb-ainet:checked ~ .hb-grid .hb-card:not([data-cat="ai-net"]) {
-      display: none;
-    }
-
-    .hb-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
-
-    .hb-card {
-      background: #ffffff;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 15px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .hb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .hb-tag {
-      font-family: ui-monospace, Menlo, Consolas, monospace;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--blue-royal);
-    }
-    .hb-syn {
-      font-family: ui-monospace, Menlo, Consolas, monospace;
-      font-size: 13.5px;
-      background: #fef2f2;
-      color: #b91c1c;
-      padding: 7px 10px;
-      border-radius: 8px;
-      overflow-x: auto;
-    }
-    .hb-ex {
-      font-family: ui-monospace, Menlo, Consolas, monospace;
-      font-size: 13.5px;
-      background: #f1f5f9;
-      color: #0f172a;
-      padding: 8px 10px;
-      border-radius: 8px;
-      overflow-x: auto;
     }
 
     .chat-box {
@@ -1153,7 +1257,7 @@
     }
 
     /* =========================================================================
-       PHẦN 8: CHÂN TRANG & THÔNG BÁO TOAST
+       PHẦN 7: CHÂN TRANG & THÔNG BÁO TOAST
        ========================================================================= */
     .site-footer {
       background: linear-gradient(135deg, #064e3b 0%, #042f2e 100%);
@@ -1248,7 +1352,7 @@
     .toast.show { display: block; }
 
     /* =========================================================================
-       PHẦN 9: RESPONSIVE TABLET & MÁY TÍNH
+       PHẦN 8: RESPONSIVE TABLET & MÁY TÍNH
        ========================================================================= */
     @media (min-width: 680px) {
       .site-banner { border-bottom-width: 5px; }
@@ -1263,9 +1367,10 @@
       .panel-white { padding: 26px 24px; }
       .panel-title { font-size: 26px; }
       .folder-grid { grid-template-columns: repeat(2, 1fr); gap: 22px; }
+      .folder-grid.grid-3 { grid-template-columns: repeat(2, 1fr); }
       .lesson-tile-grid { grid-template-columns: repeat(2, 1fr); }
+      .doc-grid { grid-template-columns: repeat(2, 1fr); gap: 20px 32px; }
       .roadmap-grid { grid-template-columns: repeat(2, 1fr); }
-      .hb-grid { grid-template-columns: repeat(2, 1fr); }
       .footer-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
@@ -1280,15 +1385,17 @@
       .banner-sub { font-size: 17.5px; margin-top: 8px; }
       .student-frame { width: 280px; border-radius: 14px; border-width: 3.5px; }
 
-      .nav-wrap { gap: 6px 10px; padding: 10px 12px; }
-      .nav-btn { min-height: 40px; font-size: 14.5px; padding: 9px 14px; border-radius: 8px; }
+      .nav-wrap { gap: 6px 12px; padding: 10px 12px; }
+      .nav-btn { min-height: 40px; font-size: 14.5px; padding: 9px 15px; border-radius: 8px; }
       .ticker-bar { height: 42px; }
       .ticker-text { font-size: 16px; }
 
       .portal-grid {
-        grid-template-columns: 300px 1fr 310px;
+        grid-template-columns: 300px 1fr 320px;
         gap: 18px;
       }
+
+      .folder-grid.grid-3 { grid-template-columns: repeat(3, 1fr); }
 
       .lesson-tile-grid {
         grid-template-columns: repeat(4, 1fr);
@@ -1314,18 +1421,15 @@
 </head>
 <body>
   <div class="site-shell">
-    <!-- RADIO ĐIỀU HƯỚNG CHÍNH (ẨN HOÀN TOÀN) -->
+    <!-- RADIO ĐIỀU HƯỚNG CHÍNH -->
     <input type="radio" name="main-nav" id="tab-home" class="sr-radio" aria-hidden="true" tabindex="-1" checked />
     <input type="radio" name="main-nav" id="tab-tinhoc12" class="sr-radio" aria-hidden="true" tabindex="-1" />
     <input type="radio" name="main-nav" id="tab-ontap" class="sr-radio" aria-hidden="true" tabindex="-1" />
     <input type="radio" name="main-nav" id="tab-thithu" class="sr-radio" aria-hidden="true" tabindex="-1" />
-    <input type="radio" name="main-nav" id="tab-sotay" class="sr-radio" aria-hidden="true" tabindex="-1" />
     <input type="radio" name="main-nav" id="tab-giasu" class="sr-radio" aria-hidden="true" tabindex="-1" />
     <input type="radio" name="main-nav" id="tab-lienhe" class="sr-radio" aria-hidden="true" tabindex="-1" />
 
-    <!-- =========================================================================
-         1. BANNER ĐẦU TRANG
-         ========================================================================= -->
+    <!-- 1. BANNER ĐẦU TRANG -->
     <header id="siteBanner" class="site-banner has-bg-image" style="background-image: url('santruong.png');">
       <div class="banner-inner">
         <div class="logo-frame">
@@ -1338,9 +1442,9 @@
         </div>
 
         <div class="banner-center">
-          <div class="banner-eyebrow">🎊 HỆ THỐNG HỌC LIỆU ĐIỆN TỬ 🎊</div>
+          <div class="banner-eyebrow">ICT SPARK • HỆ THỐNG HỌC LIỆU ĐIỆN TỬ</div>
           <h1 class="banner-title">CỔNG THÔNG TIN HỌC TẬP TIN HỌC 12</h1>
-          <div class="banner-sub">🎆 Ôn thi Tốt nghiệp THPT (GDPT 2018 - Định hướng ICT) 🎆</div>
+          <div class="banner-sub">Ôn thi Tốt nghiệp THPT (GDPT 2018 - Định hướng ICT)</div>
         </div>
 
         <div class="student-frame">
@@ -1351,17 +1455,13 @@
               <rect x="82" y="28" width="156" height="84" rx="9" fill="#0f172a" stroke="#ffeb3b" stroke-width="2.2"/>
               <text x="160" y="66" text-anchor="middle" fill="#ffeb3b" font-size="18" font-weight="bold" font-family="monospace">&lt;HTML/CSS&gt;</text>
               <text x="160" y="92" text-anchor="middle" fill="#e0f2fe" font-size="13.5" font-family="sans-serif">Ôn thi Tin học 12</text>
-              <circle cx="44" cy="70" r="15" fill="#fde047"/>
-              <path d="M24 126 C24 96, 64 96, 64 126" fill="#ffffff" fill-opacity="0.92"/>
-              <circle cx="276" cy="70" r="15" fill="#fde047"/>
-              <path d="M256 126 C256 96, 296 96, 296 126" fill="#ffffff" fill-opacity="0.92"/>
             </svg>
           </div>
         </div>
       </div>
     </header>
 
-    <!-- 2. THANH ĐIỀU HƯỚNG 8 MỤC -->
+    <!-- 2. THANH ĐIỀU HƯỚNG 7 MỤC (ĐÃ BỎ SỔ TAY HTML) -->
     <nav class="main-navbar" aria-label="Điều hướng chính">
       <div class="container nav-wrap">
         <label for="tab-home" class="nav-btn">
@@ -1372,7 +1472,6 @@
         <label for="tab-ontap" class="nav-btn">ÔN TẬP CHỦ ĐỀ</label>
         <label for="tab-thithu" class="nav-btn">THI THỬ TN</label>
         <a href="phong_lab_code.html" class="nav-btn js-lab-link">PHÒNG LAB CODE</a>
-        <label for="tab-sotay" class="nav-btn">SỔ TAY HTML</label>
         <a href="ai-traloi_cauhoi_hs.html" class="nav-btn js-giasu-link">GIA SƯ AI</a>
         <label for="tab-lienhe" class="nav-btn">LIÊN HỆ</label>
       </div>
@@ -1388,18 +1487,16 @@
       </div>
       <div class="ticker-viewport">
         <div id="tickerText" class="ticker-text">
-          🎉 CHÀO MỪNG CÁC EM HỌC SINH KHỐI 12 ĐẾN VỚI CỔNG THÔNG TIN HỌC TẬP TIN HỌC 12! 🎉 CHÚC CÁC EM ÔN TẬP HIỆU QUẢ VÀ ĐẠT ĐIỂM CAO TRONG KỲ THI TỐT NGHIỆP THPT!
+          CHÀO MỪNG CÁC EM HỌC SINH KHỐI 12 ĐẾN VỚI ICT SPARK – CỔNG THÔNG TIN HỌC TẬP TIN HỌC 12! CHÚC CÁC EM ÔN TẬP HIỆU QUẢ VÀ ĐẠT ĐIỂM CAO TRONG KỲ THI TỐT NGHIỆP THPT!
         </div>
       </div>
     </div>
 
-    <!-- 4. NỘI DUNG CHÍNH (8 PHÂN KHU) -->
+    <!-- 4. NỘI DUNG CHÍNH -->
     <main class="page-main">
       <div class="container">
 
-        <!-- ===============================================================
-             PHÂN KHU 1: TRANG CHỦ
-             =============================================================== -->
+        <!-- PHÂN KHU 1: TRANG CHỦ -->
         <section id="view-home" class="tab-view">
           <div class="portal-grid">
             <aside class="portal-col-left">
@@ -1416,7 +1513,7 @@
                       <span class="cat-icon-sq sq-blue">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
                       </span>
-                      <span>Tin học 12 – Nội dung bài học (Định hướng ICT)</span>
+                      <span>Tin học 12 – Bài học &amp; Đề kiểm tra (ICT)</span>
                     </label>
                   </li>
                   <li class="cat-item">
@@ -1442,14 +1539,6 @@
                       </span>
                       <span>Phòng Lab thực hành Code HTML/CSS</span>
                     </a>
-                  </li>
-                  <li class="cat-item">
-                    <label for="tab-sotay" class="cat-row-btn">
-                      <span class="cat-icon-sq sq-purple">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>
-                      </span>
-                      <span>Sổ tay thẻ HTML &amp; Thuật ngữ AI/Mạng</span>
-                    </label>
                   </li>
                   <li class="cat-item">
                     <a href="ai-traloi_cauhoi_hs.html" class="cat-row-btn js-giasu-link">
@@ -1479,7 +1568,6 @@
                   <label for="tab-thithu" class="quick-pill qp-red"><span>Phòng thi thử 50 phút</span><span>&rsaquo;</span></label>
                   <a href="phong_lab_code.html" class="quick-pill qp-cyan js-lab-link"><span>Mở Phòng Lab HTML/CSS</span><span>&rsaquo;</span></a>
                   <a href="ai-traloi_cauhoi_hs.html" class="quick-pill qp-navy js-giasu-link"><span>Hỏi Gia sư AI ngay</span><span>&rsaquo;</span></a>
-                  <label for="tab-sotay" class="quick-pill qp-outline"><span>Tra cứu Sổ tay HTML</span><span>&rsaquo;</span></label>
                 </div>
               </div>
             </aside>
@@ -1510,15 +1598,14 @@
                   </div>
                   <ul class="news-list news-list-hot">
                     <li>Áp dụng chuẩn thang điểm lũy tiến Bộ GD&amp;ĐT cho câu hỏi Đúng/Sai (0,1 – 0,25 – 0,5 – 1,0đ).</li>
-                    <li class="hot">Mới: 3 thử thách thực hành HTML/CSS chấm cấu trúc thẻ tự động ngay trên điện thoại.</li>
-                    <li>Tra cứu nhanh: Phân biệt Hub, Switch, Router và mạng LAN/WAN trong Sổ tay thuật ngữ.</li>
+                    <li class="hot">Mới: Thử thách thực hành HTML/CSS chấm cấu trúc thẻ tự động ngay trên điện thoại.</li>
                     <li class="hot">Gia sư AI hỗ trợ bắt lỗi code HTML &amp; giải thích từng mệnh đề Đúng/Sai 24/7.</li>
                     <li>Tải miễn phí tờ tóm tắt thẻ HTML/CSS bản in A4 giai đoạn nước rút tại mục Liên hệ.</li>
                   </ul>
                   <ul class="news-list news-list-latest">
-                    <li class="hot">Mới cập nhật: Bài 13 – Khái niệm, vai trò của CSS kèm bài luyện tập tự chấm điểm!</li>
+                    <li class="hot">Mới cập nhật: 6 thư mục đề kiểm tra Thường xuyên, Giữa kỳ và Cuối kỳ 1 &amp; 2 trong Định hướng ICT 12!</li>
                     <li>Bổ sung hệ thống câu hỏi luyện tập theo 3 mức độ Nhận biết – Thông hiểu – Vận dụng.</li>
-                    <li>Cập nhật đầy đủ hệ thống bài giảng, bài tập trắc nghiệm và đề thi thử bám sát cấu trúc đề minh họa mới nhất của Bộ GD&amp;ĐT.</li>
+                    <li>Cập nhật đầy đủ 28 bài học Phần chung và bộ đề thi thử bám sát cấu trúc đề minh họa Bộ GD&amp;ĐT.</li>
                   </ul>
                 </div>
               </div>
@@ -1533,7 +1620,7 @@
                 <div class="roadmap-grid">
                   <label for="tab-tinhoc12" class="roadmap-card">
                     <div class="roadmap-title">Bước 1: Nắm chắc lý thuyết</div>
-                    <div class="roadmap-desc">Học theo sơ đồ &amp; từ khóa cốt lõi cho Phần chung và Định hướng ICT.</div>
+                    <div class="roadmap-desc">Học 28 bài Phần chung và luyện đề kiểm tra định kỳ theo Định hướng ICT.</div>
                   </label>
                   <a href="phong_lab_code.html" class="roadmap-card js-lab-link">
                     <div class="roadmap-title">Bước 2: Code tại Phòng Lab</div>
@@ -1560,143 +1647,42 @@
                   </div>
                   <label for="tab-thithu" class="slant-action">Thi ngay &raquo;</label>
                 </div>
-                <div class="rank-table-wrap">
-                  <table class="rank-table">
-                    <thead>
-                      <tr>
-                        <th style="text-align:center;">STT</th>
-                        <th>Họ tên</th>
-                        <th>Lớp</th>
-                        <th>Điểm</th>
-                        <th>Ngày</th>
-                      </tr>
-                    </thead>
-                    <tbody id="homeRankBody">
-                      <tr>
-                        <td colspan="5" style="text-align:center;color:#64748b;padding:16px 8px;font-style:italic;">
-                          Đang tải bảng xếp hạng thi thử...
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                  <p id="homeRankNote" class="rank-note"><em>Dữ liệu cập nhật trực tiếp từ hệ thống thi thử ICT Spark</em></p>
+                <div class="rank-wrap">
+                  <div class="rank-header-bar">
+                    <span style="text-align:center;">#</span>
+                    <span>Học sinh</span>
+                    <span style="text-align:right;">Điểm</span>
+                  </div>
+                  <div id="rankViewport" class="rank-viewport">
+                    <ul id="homeRankBody" class="rank-list">
+                      <li style="text-align:center;color:#64748b;padding:18px 10px;font-style:italic;font-size:14px;">
+                        Đang tải bảng xếp hạng thi thử...
+                      </li>
+                    </ul>
+                  </div>
+                  <p id="homeRankNote" class="rank-note"><em>Cập nhật trực tiếp từ hệ thống thi thử ICT Spark (rê chuột để tạm dừng cuộn)</em></p>
                 </div>
               </div>
-
-              
             </aside>
           </div>
         </section>
 
-        <!-- ===============================================================
-             PHÂN KHU 2: TIN HỌC 12 (Vẽ tự động từ BẢNG DỮ LIỆU bên dưới)
-             =============================================================== -->
+        <!-- PHÂN KHU 2: TIN HỌC 12 -->
         <section id="view-tinhoc12" class="tab-view">
           <div id="mount-tinhoc12" class="panel-white"></div>
         </section>
 
-        <!-- ===============================================================
-             PHÂN KHU 3: ÔN TẬP CHỦ ĐỀ (Vẽ tự động từ BẢNG DỮ LIỆU bên dưới)
-             =============================================================== -->
+        <!-- PHÂN KHU 3: ÔN TẬP CHỦ ĐỀ -->
         <section id="view-ontap" class="tab-view">
           <div id="mount-ontap" class="panel-white"></div>
         </section>
 
-        <!-- ===============================================================
-             PHÂN KHU 4: THI THỬ TN (Vẽ tự động từ BẢNG DỮ LIỆU bên dưới)
-             =============================================================== -->
+        <!-- PHÂN KHU 4: THI THỬ TN -->
         <section id="view-thithu" class="tab-view">
           <div id="mount-thithu" class="panel-white"></div>
         </section>
 
-        <!-- ===============================================================
-             PHÂN KHU 6: SỔ TAY THẺ HTML & THUẬT NGỮ
-             =============================================================== -->
-        <section id="view-sotay" class="tab-view">
-          <div class="panel-white hb-workspace">
-            <h2 class="panel-title">SỔ TAY THẺ HTML &amp; THUẬT NGỮ</h2>
-            <p class="panel-sub">Từ điển bỏ túi siêu tốc tra cứu cú pháp HTML5, CSS và khái niệm AI, Mạng máy tính.</p>
-
-            <div class="pill-search">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <input type="text" class="js-hb-search" placeholder="Nhập thẻ hoặc thuật ngữ (table, form, Switch, AI...)" />
-            </div>
-
-            <input type="radio" name="hb-cat" id="hb-all" class="sr-radio" aria-hidden="true" tabindex="-1" checked />
-            <input type="radio" name="hb-cat" id="hb-html" class="sr-radio" aria-hidden="true" tabindex="-1" />
-            <input type="radio" name="hb-cat" id="hb-css" class="sr-radio" aria-hidden="true" tabindex="-1" />
-            <input type="radio" name="hb-cat" id="hb-ainet" class="sr-radio" aria-hidden="true" tabindex="-1" />
-
-            <div class="chip-row hb-filter-row" style="justify-content:center;">
-              <label for="hb-all" class="chip-btn">Tất cả</label>
-              <label for="hb-html" class="chip-btn">HTML</label>
-              <label for="hb-css" class="chip-btn">CSS</label>
-              <label for="hb-ainet" class="chip-btn">AI &amp; Mạng</label>
-            </div>
-
-            <div class="hb-grid">
-              <div class="hb-card js-hb-item" data-cat="html">
-                <div class="hb-head"><span class="hb-tag">&lt;table&gt; / &lt;tr&gt; / &lt;th&gt; / &lt;td&gt;</span><button type="button" class="btn btn-blue btn-sm js-copy-btn">Sao chép</button></div>
-                <div class="hb-syn">&lt;table&gt;&lt;tr&gt;&lt;th colspan="2"&gt;Tiêu đề&lt;/th&gt;&lt;/tr&gt;&lt;/table&gt;</div>
-                <div style="font-size:15px;color:#334155;">Tạo bảng dữ liệu: <code>tr</code> là hàng, <code>th</code> là ô tiêu đề, <code>td</code> là ô dữ liệu, <code>colspan</code> gộp cột, <code>rowspan</code> gộp hàng.</div>
-                <div class="hb-ex js-copy-src">&lt;table border="1"&gt;&lt;tr&gt;&lt;th&gt;Môn&lt;/th&gt;&lt;td&gt;Tin học 12&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</div>
-              </div>
-
-              <div class="hb-card js-hb-item" data-cat="html">
-                <div class="hb-head"><span class="hb-tag">&lt;form&gt; &amp; &lt;input&gt;</span><button type="button" class="btn btn-blue btn-sm js-copy-btn">Sao chép</button></div>
-                <div class="hb-syn">&lt;input type="text|radio|checkbox|submit"&gt;</div>
-                <div style="font-size:15px;color:#334155;">Tạo biểu mẫu thu thập dữ liệu. Các nút <code>radio</code> cùng nhóm phải có chung thuộc tính <code>name</code>.</div>
-                <div class="hb-ex js-copy-src">&lt;form&gt;&lt;input type="radio" name="lop" value="12A"&gt; Lớp 12A&lt;/form&gt;</div>
-              </div>
-
-              <div class="hb-card js-hb-item" data-cat="html">
-                <div class="hb-head"><span class="hb-tag">&lt;a&gt; &amp; &lt;img&gt; &amp; &lt;iframe&gt;</span><button type="button" class="btn btn-blue btn-sm js-copy-btn">Sao chép</button></div>
-                <div class="hb-syn">&lt;a href="..."&gt; | &lt;img src="..."&gt; | &lt;iframe src="..."&gt;</div>
-                <div style="font-size:15px;color:#334155;">Thẻ liên kết <code>&lt;a&gt;</code> dùng <strong>href</strong>; thẻ ảnh <code>&lt;img&gt;</code> và khung nhúng <code>&lt;iframe&gt;</code> dùng <strong>src</strong>.</div>
-                <div class="hb-ex js-copy-src">&lt;iframe src="bando.html" width="360" height="220"&gt;&lt;/iframe&gt;</div>
-              </div>
-
-              <div class="hb-card js-hb-item" data-cat="css">
-                <div class="hb-head"><span class="hb-tag">Bộ chọn CSS &amp; Độ ưu tiên</span><button type="button" class="btn btn-blue btn-sm js-copy-btn">Sao chép</button></div>
-                <div class="hb-syn">!important &gt; Inline &gt; #id &gt; .class &gt; thẻ</div>
-                <div style="font-size:15px;color:#334155;">Bộ chọn ID dùng dấu <code>#</code>, bộ chọn lớp dùng dấu <code>.</code>, kết hợp quy tắc xếp tầng ưu tiên từ cao xuống thấp.</div>
-                <div class="hb-ex js-copy-src">#tieude { color: #d32f2f; font-weight: bold; }</div>
-              </div>
-
-              <div class="hb-card js-hb-item" data-cat="css">
-                <div class="hb-head"><span class="hb-tag">CSS Box Model</span><button type="button" class="btn btn-blue btn-sm js-copy-btn">Sao chép</button></div>
-                <div class="hb-syn">Content → Padding → Border → Margin</div>
-                <div style="font-size:15px;color:#334155;"><strong>padding</strong> là vùng đệm bên trong đường viền; <strong>margin</strong> là khoảng cách lề bên ngoài đường viền.</div>
-                <div class="hb-ex js-copy-src">.box { padding: 12px; border: 1px solid #004a99; margin: 10px; }</div>
-              </div>
-
-              <div class="hb-card js-hb-item" data-cat="ai-net">
-                <div class="hb-head"><span class="hb-tag">Hub vs Switch vs Router</span><button type="button" class="btn btn-blue btn-sm js-copy-btn">Sao chép</button></div>
-                <div class="hb-syn">Hub (Broadcast) | Switch (MAC) | Router (IP)</div>
-                <div style="font-size:15px;color:#334155;">Hub phát ra mọi cổng trong LAN; Switch chuyển đúng cổng đích nhờ địa chỉ MAC; Router định tuyến giữa các mạng khác nhau (LAN ra Internet) bằng địa chỉ IP.</div>
-                <div class="hb-ex js-copy-src">Kết nối mạng LAN ra Internet = Router (Bộ định tuyến)</div>
-              </div>
-
-              <div class="hb-card js-hb-item" data-cat="ai-net">
-                <div class="hb-head"><span class="hb-tag">LAN vs WAN &amp; TCP/IP</span><button type="button" class="btn btn-blue btn-sm js-copy-btn">Sao chép</button></div>
-                <div class="hb-syn">IPv4 (32 bit) / IPv6 (128 bit)</div>
-                <div style="font-size:15px;color:#334155;">LAN là mạng cục bộ phạm vi hẹp (phòng máy, trường học); WAN là mạng diện rộng (Internet). IP định tuyến gói tin, TCP đảm bảo truyền tin cậy.</div>
-                <div class="hb-ex js-copy-src">Ví dụ địa chỉ IPv4: 192.168.1.1</div>
-              </div>
-
-              <div class="hb-card js-hb-item" data-cat="ai-net">
-                <div class="hb-head"><span class="hb-tag">Học máy (ML) vs Học sâu (DL)</span><button type="button" class="btn btn-blue btn-sm js-copy-btn">Sao chép</button></div>
-                <div class="hb-syn">AI ⊃ Machine Learning ⊃ Deep Learning</div>
-                <div style="font-size:15px;color:#334155;">Học máy giúp máy tính tự học từ dữ liệu; Học sâu là nhánh nâng cao của Học máy sử dụng mạng nơ-ron nhiều lớp để xử lý ảnh, giọng nói, ngôn ngữ.</div>
-                <div class="hb-ex js-copy-src">AI hẹp (ANI) = làm tốt 1 nhiệm vụ cụ thể (nhận diện khuôn mặt)</div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ===============================================================
-             PHÂN KHU 7: GIA SƯ AI & LỘ TRÌNH CÁ NHÂN
-             =============================================================== -->
+        <!-- PHÂN KHU 5: GIA SƯ AI -->
         <section id="view-giasu" class="tab-view">
           <div class="panel-white">
             <h2 class="panel-title">GIA SƯ AI &amp; LỘ TRÌNH CÁ NHÂN</h2>
@@ -1719,19 +1705,10 @@
               <textarea id="aiInput" class="chat-input" rows="2" placeholder="Nhập câu hỏi hoặc dán code HTML/CSS tại đây..."></textarea>
               <button type="button" id="aiSendBtn" class="btn btn-blue" style="min-width:86px;">Gửi</button>
             </div>
-
-            <div class="lab-task-note" style="margin-top:16px; margin-bottom:0;">
-              <strong style="color:#d32f2f; display:block; margin-bottom:6px;">GỢI Ý LỘ TRÌNH ÔN TẬP CÁ NHÂN HÓA:</strong>
-              • <strong>Giai đoạn 1:</strong> Hoàn thành các bài cốt lõi ở mục <em>Tin học 12</em> (Phần chung và Định hướng ICT).<br/>
-              • <strong>Giai đoạn 2:</strong> Luyện gõ bảng, biểu mẫu, CSS tại <em>Phòng Lab Code</em> và tra cứu nhanh ở <em>Sổ tay HTML</em>.<br/>
-              • <strong>Giai đoạn 3:</strong> Củng cố mục <em>Bẫy thường gặp</em>, luyện <em>Đúng/Sai 4 ý</em> và bấm giờ 50 phút tại <em>Thi thử TN</em>.
-            </div>
           </div>
         </section>
 
-        <!-- ===============================================================
-             PHÂN KHU 8: LIÊN HỆ & GÓC CHIA SẺ (Vẽ tự động từ BẢNG DỮ LIỆU bên dưới)
-             =============================================================== -->
+        <!-- PHÂN KHU 6: LIÊN HỆ & GÓC CHIA SẺ -->
         <section id="view-lienhe" class="tab-view">
           <div id="mount-lienhe" class="panel-white"></div>
         </section>
@@ -1739,7 +1716,7 @@
       </div>
     </main>
 
-    <!-- 5. CHÂN TRANG -->
+    <!-- 5. CHÂN TRANG (ĐỒNG BỘ THƯƠNG HIỆU ICT SPARK) -->
     <footer class="site-footer">
       <div class="container">
         <div class="footer-grid">
@@ -1748,10 +1725,10 @@
               <svg width="24" height="24" viewBox="0 0 24 24" fill="#fbbf24">
                 <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/>
               </svg>
-              <span>HÀNH TRÌNH SỐ</span>
+              <span>ICT SPARK</span>
             </div>
             <p class="footer-desc">
-              Nền tảng học tập và ôn thi Tốt nghiệp THPT môn Tin học 12 theo Chương trình GDPT 2018 (SGK Kết nối tri thức với cuộc sống), tích hợp Phòng Lab HTML/CSS, Sổ tay tra cứu và Gia sư AI.
+              Nền tảng học tập và ôn thi Tốt nghiệp THPT môn Tin học 12 theo Chương trình GDPT 2018 (SGK Kết nối tri thức với cuộc sống – Định hướng ICT), tích hợp Phòng Lab HTML/CSS và Gia sư AI.
             </p>
           </div>
 
@@ -1768,7 +1745,6 @@
             <h3 class="footer-heading">CÔNG CỤ HỌC TẬP</h3>
             <ul class="footer-list">
               <li><a href="phong_lab_code.html" class="footer-link-btn js-lab-link"><span class="arrow">&gt;</span> Phòng Lab Code HTML/CSS</a></li>
-              <li><label for="tab-sotay" class="footer-link-btn"><span class="arrow">&gt;</span> Sổ tay thẻ HTML &amp; Thuật ngữ</label></li>
               <li><a href="ai-traloi_cauhoi_hs.html" class="footer-link-btn js-giasu-link"><span class="arrow">&gt;</span> Gia sư AI &amp; Lộ trình cá nhân</a></li>
             </ul>
           </div>
@@ -1788,7 +1764,7 @@
           </svg>
           <div>
             <div style="font-weight:700;">© 2026 Bản quyền thuộc về Trường THPT Phan Đình Phùng - Quảng Trị</div>
-            <div style="color:#d1fae5;">Website học tập và giải trí của cô Lê Huyền Sinh.</div>
+            <div style="color:#d1fae5;">Nền tảng học tập và ôn thi Tin học 12 của cô Lê Huyền Sinh.</div>
           </div>
         </div>
       </div>
@@ -1803,10 +1779,6 @@
        ========================================================================= -->
   <script>
     const DU_LIEU_CONG_THONG_TIN = {
-
-      // -----------------------------------------------------------------------
-      // MỤC 1: CẤU HÌNH BANNER, ĐƯỜNG DẪN CÔNG CỤ & API BẢNG XẾP HẠNG
-      // -----------------------------------------------------------------------
       filePhongLab: "phong_lab_code.html",
       fileGiaSuAI: "ai-traloi_cauhoi_hs.html",
       apiDiemThi: "https://api-diem-thi.thithpttin12.workers.dev/",
@@ -1816,15 +1788,17 @@
         doMoLopPhu: 0.4,
         logoTruong: "logo.png",
         anhHocSinh: "truong.png?v=2",
-        dongChuChay: "🎉 CHÀO MỪNG CÁC EM HỌC SINH KHỐI 12 ĐẾN VỚI CỔNG THÔNG TIN HỌC TẬP TIN HỌC 12! 🎉 CHÚC CÁC EM ÔN TẬP HIỆU QUẢ VÀ ĐẠT ĐIỂM CAO TRONG KỲ THI TỐT NGHIỆP THPT!"
+        dongChuChay: "CHÀO MỪNG CÁC EM HỌC SINH KHỐI 12 ĐẾN VỚI ICT SPARK – CỔNG THÔNG TIN HỌC TẬP TIN HỌC 12! CHÚC CÁC EM ÔN TẬP HIỆU QUẢ VÀ ĐẠT ĐIỂM CAO TRONG KỲ THI TỐT NGHIỆP THPT!"
       },
 
       // -----------------------------------------------------------------------
-      // MỤC 2: TAB "TIN HỌC 12" (GỒM 2 THƯ MỤC: PHẦN CHUNG & ĐỊNH HƯỚNG ICT)
+      // MỤC 2: TAB "TIN HỌC 12"
+      // - Phần chung: Dạng thẻ Hình 3 + Phân trang Hình 4 (8 bài/trang)
+      // - Định hướng ICT 12: 6 thư mục con (mỗi thư mục 3 tệp dạng Hình 3)
       // -----------------------------------------------------------------------
       tinHoc12: {
         tieuDeTrang: "TIN HỌC 12 – CHƯƠNG TRÌNH GDPT 2018",
-        moTaTrang: "Chọn thư mục Phần chung hoặc Định hướng ICT (Tin học ứng dụng) để xem danh sách bài học chi tiết.",
+        moTaTrang: "Chọn thư mục Phần chung (28 bài học có phân trang) hoặc Định hướng ICT 12 (6 bộ đề kiểm tra định kỳ).",
         thuMuc: [
           {
             tenThuMuc: "Phần chung – Kiến thức cốt lõi GDPT 2018",
@@ -1835,58 +1809,140 @@
             tieuDeBia: "PHẦN CHUNG GDPT 2018",
             phuDeBia: "SGK Kết nối tri thức • Tin học 12",
             anhBia: "",
+            kieuHienThi: "doc",
+            soMucMoiTrang: 8,
             danhSach: [
-              { ten: "Bài 1. Trí tuệ nhân tạo (AI) và ứng dụng đời sống", file: "baihoc/bai1.html", icon: "🤖" },
-              { ten: "Bài 2. Trí tuệ nhân tạo trong khoa học và đời sống", file: "baihoc/bai2.html", icon: "🔌" },
-              { ten: "Bài 3. Một số thiết bị mạng thông dụng", file: "baihoc/bai3.html", icon: "🤝" },
-              { ten: "Bài 4. Giao thức mạng", file: "baihoc/bai4.html", icon: "📝" },
-              { ten: "Bài 5. Thực hành: Chia sẻ tài nguyên lên mạng", file: "baihoc/bai5.html", icon: "🎨" },
-              { ten: "Bài 6. Giao tiếp trên không gian mạng", file: "baihoc/bai6.html", icon: "🔌" },
-              { ten: "Bài 7. HTML và cấu trúc trang web", file: "baihoc/bai7.html", icon: "📡" },
-              { ten: "Bài 8. Định dạng văn bản", file: "baihoc/bai8.html", icon: "🤖" },
-              { ten: "Bài 9. Tạo danh sách", file: "baihoc/bai9.html", icon: "🔌" },
-              { ten: "Bài 10. Tạo liên kết", file: "baihoc/bai10.html", icon: "🎨" },
-              { ten: "Bài 11. Chèn tệp tin đa phương tiện và khung nội tuyến vào trang web", file: "baihoc/bai11.html", icon: "🤝" },
-              { ten: "Bài 12. Tạo biểu mẫu", file: "baihoc/bai12.html", icon: "📝" },
-              { ten: "Bài 13. Khái niệm, vai trò của CSS", file: "baihoc/bai13.html", icon: "🎨" },
-              { ten: "Bài 14. Định dạng văn bản bằng CSS", file: "baihoc/bai14.html", icon: "🤖" },
-              { ten: "Bài 15. Tạo màu cho chữ và nền", file: "baihoc/bai15.html", icon: "🤖" },
-              { ten: "Bài 16. Định dạng khung", file: "baihoc/bai16.html", icon: "🔌" },
-              { ten: "Bài 17. Các mức độ ưu tiên của bộ chọn", file: "baihoc/bai17.html", icon: "🤝" },
-              { ten: "Bài 18. Thực hành tổng hợp thiết kế trang web", file: "baihoc/bai18.html", icon: "📝" },
-              { ten: "Bài 19. Dịch vụ sửa chữa và bảo trì máy tính", file: "baihoc/bai19.html", icon: "🎨" },
-              { ten: "Bài 20. Nhóm nghề quản trị trong ngành công nghệ thông tin", file: "baihoc/ba20.html", icon: "🔌" },
-              { ten: "Bài 21. Hội thảo hướng nghiệp", file: "baihoc/bai21.html", icon: "📡" },
-              { ten: "Bài 22. Thực hành kết nối các công nghệ số", file: "baihoc/bai22.html", icon: "🤖" },
-              { ten: "Bài 23. Chuẩn bị xây dựng trang web", file: "baihoc/bai23.html", icon: "🔌" },
-              { ten: "Bài 24. Xây dựng phần đầu trang web", file: "baihoc/bai24.html", icon: "🎨" },
-              { ten: "Bài 25. Xây dựng phần thân và chân trang web", file: "baihoc/bai25.html", icon: "🤝" },
-              { ten: "Bài 26. Liên kết và thanh điều hướng", file: "baihoc/bai26.html", icon: "📝" },
-              { ten: "Bài 27. Biểu mẫu trên trang web", file: "baihoc/bai27.html", icon: "🎨" },
-              { ten: "Bài 28. Thực hành tổng hợp", file: "baihoc/bai28.html", icon: "🤖" }
+              { ten: "Bài 1. Trí tuệ nhân tạo (AI) và ứng dụng đời sống", file: "baihoc/bai1.html", ngay: "12/12/2026", anh: "" },
+              { ten: "Bài 2. Trí tuệ nhân tạo trong khoa học và đời sống", file: "baihoc/bai2.html", ngay: "12/12/2026", anh: "" },
+              { ten: "Bài 3. Một số thiết bị mạng thông dụng", file: "baihoc/bai3.html", ngay: "12/12/2026", anh: "" },
+              { ten: "Bài 4. Giao thức mạng", file: "baihoc/bai4.html", ngay: "12/12/2026", anh: "" },
+              { ten: "Bài 5. Thực hành: Chia sẻ tài nguyên lên mạng", file: "baihoc/bai5.html", ngay: "12/12/2026", anh: "" },
+              { ten: "Bài 6. Giao tiếp trên không gian mạng", file: "baihoc/bai6.html", ngay: "12/12/2026", anh: "" },
+              { ten: "Bài 7. HTML và cấu trúc trang web", file: "baihoc/bai7.html", ngay: "12/12/2026", anh: "" },
+              { ten: "Bài 8. Định dạng văn bản", file: "baihoc/bai8.html", ngay: "12/12/2026", anh: "" },
+              { ten: "Bài 9. Tạo danh sách", file: "baihoc/bai9.html", ngay: "12/12/2026", anh: "" },
+              { ten: "Bài 10. Tạo liên kết", file: "baihoc/bai10.html", ngay: "12/12/2026", anh: "" },
+              { ten: "Bài 11. Chèn tệp tin đa phương tiện và khung nội tuyến vào trang web", file: "baihoc/bai11.html", ngay: "12/12/2026", anh: "" },
+              { ten: "Bài 12. Tạo biểu mẫu", file: "baihoc/bai12.html", ngay: "12/12/2026", anh: "" },
+              { ten: "Bài 13. Khái niệm, vai trò của CSS", file: "baihoc/bai13.html", ngay: "12/12/2026", anh: "" },
+              { ten: "Bài 14. Định dạng văn bản bằng CSS", file: "baihoc/bai14.html", ngay: "12/12/2026", anh: "" },
+              { ten: "Bài 15. Tạo màu cho chữ và nền", file: "baihoc/bai15.html", ngay: "12/12/2026", anh: "" },
+              { ten: "Bài 16. Định dạng khung", file: "baihoc/bai16.html", ngay: "12/12/2026", anh: "" },
+              { ten: "Bài 17. Các mức độ ưu tiên của bộ chọn", file: "baihoc/bai17.html", ngay: "12/12/2026", anh: "" },
+              { ten: "Bài 18. Thực hành tổng hợp thiết kế trang web", file: "baihoc/bai18.html", ngay: "12/12/2026", anh: "" },
+              { ten: "Bài 19. Dịch vụ sửa chữa và bảo trì máy tính", file: "baihoc/bai19.html", ngay: "12/12/2026", anh: "" },
+              { ten: "Bài 20. Nhóm nghề quản trị trong ngành công nghệ thông tin", file: "baihoc/bai20.html", ngay: "12/12/2026", anh: "" },
+              { ten: "Bài 21. Hội thảo hướng nghiệp", file: "baihoc/bai21.html", ngay: "12/12/2026", anh: "" },
+              { ten: "Bài 22. Thực hành kết nối các công nghệ số", file: "baihoc/bai22.html", ngay: "12/12/2026", anh: "" },
+              { ten: "Bài 23. Chuẩn bị xây dựng trang web", file: "baihoc/bai23.html", ngay: "12/12/2026", anh: "" },
+              { ten: "Bài 24. Xây dựng phần đầu trang web", file: "baihoc/bai24.html", ngay: "12/12/2026", anh: "" },
+              { ten: "Bài 25. Xây dựng phần thân và chân trang web", file: "baihoc/bai25.html", ngay: "12/12/2026", anh: "" },
+              { ten: "Bài 26. Liên kết và thanh điều hướng", file: "baihoc/bai26.html", ngay: "12/12/2026", anh: "" },
+              { ten: "Bài 27. Biểu mẫu trên trang web", file: "baihoc/bai27.html", ngay: "12/12/2026", anh: "" },
+              { ten: "Bài 28. Thực hành tổng hợp", file: "baihoc/bai28.html", ngay: "12/12/2026", anh: "" }
             ]
           },
           {
-            tenThuMuc: "Định hướng ICT – Tin học ứng dụng",
+            tenThuMuc: "Định hướng ICT 12 – Đề kiểm tra định kỳ",
             mauBia: "fc-green",
-            donVi: "bài",
-            soLuongHienThi: "",
-            nhanTren: "TIN HỌC ỨNG DỤNG",
+            donVi: "thư mục",
+            soLuongHienThi: "6 thư mục",
+            nhanTren: "TIN HỌC ỨNG DỤNG • KIỂM TRA ĐÁNH GIÁ",
             tieuDeBia: "ĐỊNH HƯỚNG ICT 12",
-            phuDeBia: "Thiết kế Website • Quản trị Web",
+            phuDeBia: "Thường xuyên • Giữa kỳ • Cuối HK1 & HK2",
             anhBia: "",
-            danhSach: [
-              { ten: "Chủ đề ICT 1. Quy trình thiết kế và lập kế hoạch Website", file: "", icon: "🧭" },
-              { ten: "Chủ đề ICT 2. Tạo phần đầu trang (Header) & Thanh điều hướng", file: "", icon: "🧩" },
-              { ten: "Chủ đề ICT 3. Xây dựng thân trang, Đa phương tiện & Biểu mẫu", file: "", icon: "📰" },
-              { ten: "Chủ đề ICT 4. Hoàn thiện, tối ưu di động & Xuất bản Website", file: "", icon: "🚀" }
+            thuMucCon: [
+              {
+                tenThuMuc: "Kiểm tra Thường xuyên – Học kỳ 1",
+                mauBia: "fc-blue",
+                donVi: "đề",
+                nhanTren: "HỌC KỲ 1 • ĐỊNH HƯỚNG ICT",
+                tieuDeBia: "THƯỜNG XUYÊN HK1",
+                phuDeBia: "3 đề kiểm tra 15 phút chuẩn ma trận",
+                kieuHienThi: "doc",
+                danhSach: [
+                  { ten: "Đề kiểm tra Thường xuyên số 1 – HK1 Tin học 12 (ICT)", file: "", ngay: "12/12/2026", anh: "" },
+                  { ten: "Đề kiểm tra Thường xuyên số 2 – HK1 Tin học 12 (ICT)", file: "", ngay: "12/12/2026", anh: "" },
+                  { ten: "Đề kiểm tra Thường xuyên số 3 – HK1 Tin học 12 (ICT)", file: "", ngay: "12/12/2026", anh: "" }
+                ]
+              },
+              {
+                tenThuMuc: "Kiểm tra Giữa học kỳ 1",
+                mauBia: "fc-red",
+                donVi: "đề",
+                nhanTren: "HỌC KỲ 1 • ĐỊNH HƯỚNG ICT",
+                tieuDeBia: "GIỮA HỌC KỲ 1",
+                phuDeBia: "3 đề kiểm tra 45 phút chuẩn Bộ GD&ĐT",
+                kieuHienThi: "doc",
+                danhSach: [
+                  { ten: "Đề kiểm tra Giữa kỳ 1 – Đề số 01 (Tin học 12 ICT)", file: "", ngay: "12/12/2026", anh: "" },
+                  { ten: "Đề kiểm tra Giữa kỳ 1 – Đề số 02 (Tin học 12 ICT)", file: "", ngay: "12/12/2026", anh: "" },
+                  { ten: "Đề kiểm tra Giữa kỳ 1 – Đề số 03 (Tin học 12 ICT)", file: "", ngay: "12/12/2026", anh: "" }
+                ]
+              },
+              {
+                tenThuMuc: "Kiểm tra Cuối học kỳ 1",
+                mauBia: "fc-orange",
+                donVi: "đề",
+                nhanTren: "HỌC KỲ 1 • ĐỊNH HƯỚNG ICT",
+                tieuDeBia: "CUỐI HỌC KỲ 1",
+                phuDeBia: "3 đề tổng hợp HK1 có đáp án chi tiết",
+                kieuHienThi: "doc",
+                danhSach: [
+                  { ten: "Đề kiểm tra Cuối học kỳ 1 – Đề số 01 (Tin học 12 ICT)", file: "", ngay: "12/12/2026", anh: "" },
+                  { ten: "Đề kiểm tra Cuối học kỳ 1 – Đề số 02 (Tin học 12 ICT)", file: "", ngay: "12/12/2026", anh: "" },
+                  { ten: "Đề kiểm tra Cuối học kỳ 1 – Đề số 03 (Tin học 12 ICT)", file: "", ngay: "12/12/2026", anh: "" }
+                ]
+              },
+              {
+                tenThuMuc: "Kiểm tra Thường xuyên – Học kỳ 2",
+                mauBia: "fc-teal",
+                donVi: "đề",
+                nhanTren: "HỌC KỲ 2 • ĐỊNH HƯỚNG ICT",
+                tieuDeBia: "THƯỜNG XUYÊN HK2",
+                phuDeBia: "3 đề kiểm tra 15 phút chuẩn ma trận",
+                kieuHienThi: "doc",
+                danhSach: [
+                  { ten: "Đề kiểm tra Thường xuyên số 1 – HK2 Tin học 12 (ICT)", file: "", ngay: "12/12/2026", anh: "" },
+                  { ten: "Đề kiểm tra Thường xuyên số 2 – HK2 Tin học 12 (ICT)", file: "", ngay: "12/12/2026", anh: "" },
+                  { ten: "Đề kiểm tra Thường xuyên số 3 – HK2 Tin học 12 (ICT)", file: "", ngay: "12/12/2026", anh: "" }
+                ]
+              },
+              {
+                tenThuMuc: "Kiểm tra Giữa học kỳ 2",
+                mauBia: "fc-purple",
+                donVi: "đề",
+                nhanTren: "HỌC KỲ 2 • ĐỊNH HƯỚNG ICT",
+                tieuDeBia: "GIỮA HỌC KỲ 2",
+                phuDeBia: "3 đề kiểm tra 45 phút chuẩn Bộ GD&ĐT",
+                kieuHienThi: "doc",
+                danhSach: [
+                  { ten: "Đề kiểm tra Giữa kỳ 2 – Đề số 01 (Tin học 12 ICT)", file: "", ngay: "12/12/2026", anh: "" },
+                  { ten: "Đề kiểm tra Giữa kỳ 2 – Đề số 02 (Tin học 12 ICT)", file: "", ngay: "12/12/2026", anh: "" },
+                  { ten: "Đề kiểm tra Giữa kỳ 2 – Đề số 03 (Tin học 12 ICT)", file: "", ngay: "12/12/2026", anh: "" }
+                ]
+              },
+              {
+                tenThuMuc: "Kiểm tra Cuối học kỳ 2",
+                mauBia: "fc-green",
+                donVi: "đề",
+                nhanTren: "HỌC KỲ 2 • ĐỊNH HƯỚNG ICT",
+                tieuDeBia: "CUỐI HỌC KỲ 2",
+                phuDeBia: "3 đề tổng hợp HK2 chuẩn bị thi TN THPT",
+                kieuHienThi: "doc",
+                danhSach: [
+                  { ten: "Đề kiểm tra Cuối học kỳ 2 – Đề số 01 (Tin học 12 ICT)", file: "", ngay: "12/12/2026", anh: "" },
+                  { ten: "Đề kiểm tra Cuối học kỳ 2 – Đề số 02 (Tin học 12 ICT)", file: "", ngay: "12/12/2026", anh: "" },
+                  { ten: "Đề kiểm tra Cuối học kỳ 2 – Đề số 03 (Tin học 12 ICT)", file: "", ngay: "12/12/2026", anh: "" }
+                ]
+              }
             ]
           }
         ]
       },
 
       // -----------------------------------------------------------------------
-      // MỤC 3: TAB "ÔN TẬP CHỦ ĐỀ" (GỒM 3 THƯ MỤC)
+      // MỤC 3: TAB "ÔN TẬP CHỦ ĐỀ"
       // -----------------------------------------------------------------------
       onTapChuDe: {
         tieuDeTrang: "ÔN TẬP CHỦ ĐỀ & LUYỆN THI CHUYÊN SÂU",
@@ -1902,12 +1958,11 @@
             phuDeBia: "Theo ma trận đề thi Bộ GD&ĐT",
             anhBia: "",
             danhSach: [
-              { ten: "Chuyên đề: PythonL", file: "ontap_theochude/python.html", icon: "🌐" },
-              { ten: "Chuyên đề: Cơ sở dữ liệu quan hệ & Ngôn ngữ truy vấn SQL", file: "ontap_theochude/sql.html", icon: "🌐" },
+              { ten: "Chuyên đề: Python", file: "ontap_theochude/python.html", icon: "🐍" },
+              { ten: "Chuyên đề: Cơ sở dữ liệu quan hệ & Ngôn ngữ truy vấn SQL", file: "ontap_theochude/sql.html", icon: "🗄️" },
               { ten: "Chuyên đề Trí tuệ nhân tạo (AI)", file: "ontap_theochude/ontap_trituenhantao.html", icon: "🤖" },
               { ten: "Chuyên đề Mạng máy tính & Giao thức TCP/IP", file: "ontap_theochude/ontap_mangmaytinh.html", icon: "🌐" },
               { ten: "Chuyên đề Đạo đức, pháp luật & Văn hóa số", file: "ontap_theochude/ontap_daoduc_vanhoaso.html", icon: "🛡️" },
-              { ten: "Chuyên đề Đạo đức, pháp luật & Văn hóa số", file: "", icon: "🛡️" },
               { ten: "Chuyên đề Tạo trang web HTML5 & CSS", file: "", icon: "🏷️" },
               { ten: "Chuyên đề Thiết kế Website & Bố cục (ICT)", file: "", icon: "🖥️" },
               { ten: "Chuyên đề Thực hành Đa phương tiện & Quản trị Web (ICT)", file: "", icon: "🌐" }
@@ -1953,7 +2008,7 @@
       },
 
       // -----------------------------------------------------------------------
-      // MỤC 4: TAB "THI THỬ TN" (GỒM 2 THƯ MỤC: CHUẨN BỘ & BAN ICT)
+      // MỤC 4: TAB "THI THỬ TN"
       // -----------------------------------------------------------------------
       thiThuTN: {
         tieuDeTrang: "ĐỀ THI THỬ TỐT NGHIỆP THPT",
@@ -1997,7 +2052,7 @@
       },
 
       // -----------------------------------------------------------------------
-      // MỤC 5: TAB "LIÊN HỆ & GÓC CHIA SẺ" (GỒM 4 THƯ MỤC)
+      // MỤC 5: TAB "LIÊN HỆ & GÓC CHIA SẺ"
       // -----------------------------------------------------------------------
       lienHe: {
         tieuDeTrang: "LIÊN HỆ & GÓC CHIA SẺ",
@@ -2071,7 +2126,7 @@
   </script>
 
   <!-- =========================================================================
-       PHẦN XỬ LÝ HỆ THỐNG TỰ ĐỘNG (KHÔNG CẦN SỬA PHẦN BÊN DƯỚI)
+       PHẦN XỬ LÝ HỆ THỐNG TỰ ĐỘNG
        ========================================================================= -->
   <script>
     (function () {
@@ -2095,104 +2150,68 @@
         return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
 
-      /* 1. Khởi tạo Banner, Logo, Ảnh học sinh, Đường dẫn Phòng Lab, Gia sư AI & Dòng chữ chạy */
+      /* 1. Khởi tạo Banner & Đường dẫn công cụ */
       function initBannerAndTicker() {
         var b = DU_LIEU_CONG_THONG_TIN.banner || {};
         var bannerEl = document.getElementById('siteBanner');
         if (bannerEl && b.anhNenBanner && b.anhNenBanner.trim() !== '') {
-          var bgUrl = b.anhNenBanner.trim();
-          var alpha = typeof b.doMoLopPhu === 'number' ? b.doMoLopPhu : 0.35;
+          var alpha = typeof b.doMoLopPhu === 'number' ? b.doMoLopPhu : 0.4;
           document.documentElement.style.setProperty('--banner-overlay-alpha', String(alpha));
-          bannerEl.style.backgroundImage = 'url("' + bgUrl.replace(/"/g, '\\"') + '")';
+          bannerEl.style.backgroundImage = 'url("' + b.anhNenBanner.trim().replace(/"/g, '\\"') + '")';
           bannerEl.classList.add('has-bg-image');
-        } else if (bannerEl) {
-          bannerEl.style.backgroundImage = '';
-          bannerEl.classList.remove('has-bg-image');
         }
-
-        var logoImg = document.getElementById('schoolLogoImg');
-        var logoPh = document.getElementById('schoolLogoPh');
-        if (logoImg && logoPh) {
-          if (b.logoTruong && b.logoTruong.trim() !== '') {
-            logoImg.onerror = function () {
-              logoImg.classList.add('hidden');
-              logoPh.classList.remove('hidden');
-            };
-            if (logoImg.getAttribute('src') !== b.logoTruong.trim()) {
-              logoImg.src = b.logoTruong.trim();
-            }
-            if (logoImg.complete && logoImg.naturalWidth === 0) {
-              logoImg.classList.add('hidden');
-              logoPh.classList.remove('hidden');
-            } else {
-              logoImg.classList.remove('hidden');
-              logoPh.classList.add('hidden');
-            }
-          } else {
-            logoImg.classList.add('hidden');
-            logoPh.classList.remove('hidden');
-          }
-        }
-
-        var stImg = document.getElementById('studentPhotoImg');
-        var stPh = document.getElementById('studentPhotoPh');
-        if (stImg && stPh) {
-          if (b.anhHocSinh && b.anhHocSinh.trim() !== '') {
-            stImg.onerror = function () {
-              stImg.classList.add('hidden');
-              stPh.classList.remove('hidden');
-            };
-            if (stImg.getAttribute('src') !== b.anhHocSinh.trim()) {
-              stImg.src = b.anhHocSinh.trim();
-            }
-            if (stImg.complete && stImg.naturalWidth === 0) {
-              stImg.classList.add('hidden');
-              stPh.classList.remove('hidden');
-            } else {
-              stImg.classList.remove('hidden');
-              stPh.classList.add('hidden');
-            }
-          } else {
-            stImg.classList.add('hidden');
-            stPh.classList.remove('hidden');
-          }
-        }
-
         if (b.dongChuChay) {
           var tickerEl = document.getElementById('tickerText');
           if (tickerEl) tickerEl.textContent = b.dongChuChay;
         }
-
-        // Đồng bộ đường dẫn tệp Phòng Lab Code
         var labUrl = (DU_LIEU_CONG_THONG_TIN.filePhongLab || '').trim();
         if (labUrl) {
-          var labLinks = document.querySelectorAll('.js-lab-link');
-          for (var i = 0; i < labLinks.length; i++) {
-            labLinks[i].setAttribute('href', labUrl);
-          }
+          document.querySelectorAll('.js-lab-link').forEach(function (el) { el.setAttribute('href', labUrl); });
         }
-
-        // Đồng bộ đường dẫn tệp Gia sư AI
         var giasuUrl = (DU_LIEU_CONG_THONG_TIN.fileGiaSuAI || '').trim();
         if (giasuUrl) {
-          var giasuLinks = document.querySelectorAll('.js-giasu-link');
-          for (var g = 0; g < giasuLinks.length; g++) {
-            giasuLinks[g].setAttribute('href', giasuUrl);
-          }
+          document.querySelectorAll('.js-giasu-link').forEach(function (el) { el.setAttribute('href', giasuUrl); });
         }
       }
       initBannerAndTicker();
 
-      /* 2. Kết nối Bảng xếp hạng thi thử với dữ liệu thật từ Cloudflare Worker (api-diem-thi / D1 ql_diem_thi) */
-   /* 2. Kết nối Bảng xếp hạng thi thử với dữ liệu thật từ Cloudflare Worker (api-diem-thi / D1 ql_diem_thi) */
+      /* 2. Bảng xếp hạng thi thử chạy mượt (Cloudflare Worker + Auto-scroll mượt) */
+      var rankScrollRaf = null;
+      var rankPaused = false;
+
+      function startSmoothRankScroll() {
+        var viewport = document.getElementById('rankViewport');
+        if (!viewport) return;
+        if (rankScrollRaf) cancelAnimationFrame(rankScrollRaf);
+
+        viewport.onmouseenter = function () { rankPaused = true; };
+        viewport.onmouseleave = function () { rankPaused = false; };
+        viewport.ontouchstart = function () { rankPaused = true; };
+        viewport.ontouchend = function () { setTimeout(function () { rankPaused = false; }, 2000); };
+
+        var pos = 0;
+        var speed = 0.35; // tốc độ cuộn mượt
+        function step() {
+          if (!rankPaused && viewport.scrollHeight > viewport.clientHeight + 4) {
+            pos += speed;
+            if (pos >= viewport.scrollHeight - viewport.clientHeight) {
+              pos = 0;
+            }
+            viewport.scrollTop = pos;
+          } else {
+            pos = viewport.scrollTop;
+          }
+          rankScrollRaf = requestAnimationFrame(step);
+        }
+        rankScrollRaf = requestAnimationFrame(step);
+      }
+
       function formatRankDate(rawDate) {
         if (!rawDate) return '—';
         var s = String(rawDate).trim();
         var dmy = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
         if (dmy) {
-          var dd = dmy[1].length === 1 ? '0' + dmy[1] : dmy[1];
-          var mm = dmy[2].length === 1 ? '0' + dmy[2] : dmy[2];
-          return dd + '/' + mm + '/' + dmy[3];
+          return (dmy[1].length === 1 ? '0' + dmy[1] : dmy[1]) + '/' + (dmy[2].length === 1 ? '0' + dmy[2] : dmy[2]) + '/' + dmy[3];
         }
         var iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
         if (iso) return iso[3] + '/' + iso[2] + '/' + iso[1];
@@ -2202,28 +2221,23 @@
       function normalizeRowKeys(row) {
         var clean = {};
         if (!row || typeof row !== 'object') return clean;
-        var keys = Object.keys(row);
-        for (var i = 0; i < keys.length; i++) {
-          clean[keys[i].toLowerCase()] = row[keys[i]];
-        }
+        Object.keys(row).forEach(function (k) { clean[k.toLowerCase()] = row[k]; });
         return clean;
       }
 
-      function renderRankEmptyState(tbody) {
-        tbody.innerHTML =
-          '<tr>' +
-          '  <td colspan="5" style="text-align:center;color:#475569;padding:18px 10px;line-height:1.55;font-size:14px;">' +
-          '    Chưa có dữ liệu thi thử mới nhất. Các em hãy vào <strong>Phòng thi thử</strong> để ghi danh nhé!' +
-          '  </td>' +
-          '</tr>';
+      function renderRankEmptyState(listEl) {
+        listEl.innerHTML =
+          '<li style="text-align:center;color:#475569;padding:18px 10px;line-height:1.55;font-size:14px;">' +
+          'Chưa có dữ liệu thi thử mới nhất. Các em hãy vào <strong>Phòng thi thử</strong> để ghi danh nhé!' +
+          '</li>';
       }
 
       function renderHomeRanking(rawList) {
-        var tbody = document.getElementById('homeRankBody');
-        if (!tbody) return;
+        var listEl = document.getElementById('homeRankBody');
+        if (!listEl) return;
 
         if (!Array.isArray(rawList) || rawList.length === 0) {
-          renderRankEmptyState(tbody);
+          renderRankEmptyState(listEl);
           return;
         }
 
@@ -2255,7 +2269,7 @@
         }
 
         if (normalized.length === 0) {
-          renderRankEmptyState(tbody);
+          renderRankEmptyState(listEl);
           return;
         }
 
@@ -2264,64 +2278,51 @@
           return b.id - a.id;
         });
 
-        var topList = normalized.slice(0, 10);
+        var topList = normalized.slice(0, 15);
         var html = '';
         for (var j = 0; j < topList.length; j++) {
           var r = topList[j];
-          var cls = j === 0 ? 'rank-1' : (j === 1 ? 'rank-2' : (j === 2 ? 'rank-3' : ''));
-          html += '<tr>' +
-            '<td class="rank-num ' + cls + '">' + (j + 1) + '</td>' +
-            '<td style="font-weight:600;">' + esc(r.hoTen) + '</td>' +
-            '<td>' + esc(r.lop) + '</td>' +
-            '<td class="rank-score">' + esc(r.diemText) + '</td>' +
-            '<td style="color:#64748b;font-size:13px;">' + esc(r.ngay) + '</td>' +
-            '</tr>';
+          var badgeCls = j === 0 ? 'top-1' : (j === 1 ? 'top-2' : (j === 2 ? 'top-3' : ''));
+          var scoreCls = r.diemNum >= 10 ? ' is-ten' : '';
+          html += '' +
+            '<li class="rank-row">' +
+            '  <div style="text-align:center;"><span class="rank-badge ' + badgeCls + '">' + (j + 1) + '</span></div>' +
+            '  <div class="rank-info">' +
+            '    <div class="rank-name" title="' + esc(r.hoTen) + '">' + esc(r.hoTen) + '</div>' +
+            '    <div class="rank-meta"><span class="rank-class-pill">' + esc(r.lop) + '</span><span>' + esc(r.ngay) + '</span></div>' +
+            '  </div>' +
+            '  <div class="rank-score-pill' + scoreCls + '">' + esc(r.diemText) + '</div>' +
+            '</li>';
         }
-        tbody.innerHTML = html;
+        listEl.innerHTML = html;
+        startSmoothRankScroll();
       }
 
       function collectAllMaDeCodes() {
-        var codes = [];
-        var seen = {};
-        function addCode(c) {
-          if (c && !seen[c]) {
-            seen[c] = true;
-            codes.push(c);
+        var codes = [], seen = {};
+        function addCode(c) { if (c && !seen[c]) { seen[c] = true; codes.push(c); } }
+        function scanItems(items) {
+          for (var k = 0; k < items.length; k++) {
+            var rawFile = (items[k].file || '').trim();
+            if (!rawFile || rawFile === '#') continue;
+            var noExt = rawFile.replace(/\.html?$/i, '');
+            addCode(noExt.replace(/\//g, '_'));
+            var parts = noExt.split('/');
+            addCode(parts[parts.length - 1]);
           }
         }
-
-        var groups = [
-          DU_LIEU_CONG_THONG_TIN.thiThuTN,
-          DU_LIEU_CONG_THONG_TIN.tinHoc12,
-          DU_LIEU_CONG_THONG_TIN.onTapChuDe
-        ];
-
-        for (var g = 0; g < groups.length; g++) {
-          var folders = (groups[g] && groups[g].thuMuc) || [];
-          for (var f = 0; f < folders.length; f++) {
-            var items = folders[f].danhSach || [];
-            for (var k = 0; k < items.length; k++) {
-              var rawFile = (items[k].file || '').trim();
-              if (!rawFile || rawFile === '#') continue;
-              var noExt = rawFile.replace(/\.html?$/i, '');
-              addCode(noExt.replace(/\//g, '_'));
-              var parts = noExt.split('/');
-              addCode(parts[parts.length - 1]);
-            }
-          }
-        }
+        [DU_LIEU_CONG_THONG_TIN.thiThuTN, DU_LIEU_CONG_THONG_TIN.tinHoc12, DU_LIEU_CONG_THONG_TIN.onTapChuDe].forEach(function (grp) {
+          ((grp && grp.thuMuc) || []).forEach(function (f) {
+            if (f.danhSach) scanItems(f.danhSach);
+            if (f.thuMucCon) f.thuMucCon.forEach(function (sf) { if (sf.danhSach) scanItems(sf.danhSach); });
+          });
+        });
         return codes;
       }
 
       function fetchRowsFromUrl(url) {
-        return fetch(url, {
-          method: 'GET',
-          headers: { 'Accept': 'application/json' }
-        })
-          .then(function (res) {
-            if (!res.ok) return [];
-            return res.json();
-          })
+        return fetch(url, { method: 'GET', headers: { 'Accept': 'application/json' } })
+          .then(function (res) { return res.ok ? res.json() : []; })
           .then(function (payload) {
             if (Array.isArray(payload)) return payload;
             if (payload && typeof payload === 'object') {
@@ -2329,57 +2330,38 @@
             }
             return [];
           })
-          .catch(function () {
-            return [];
-          });
+          .catch(function () { return []; });
       }
 
       function loadHomeRankingFromCloudflare() {
-        var tbody = document.getElementById('homeRankBody');
-        if (!tbody) return;
-
+        var listEl = document.getElementById('homeRankBody');
+        if (!listEl) return;
         var apiUrl = (DU_LIEU_CONG_THONG_TIN.apiDiemThi || '').trim();
-        if (!apiUrl || apiUrl.indexOf('<subdomain>') !== -1) {
-          renderRankEmptyState(tbody);
-          return;
-        }
+        if (!apiUrl) { renderRankEmptyState(listEl); return; }
 
         var baseUrl = apiUrl.replace(/\/+$/, '');
-
-        // Thử gọi tổng hợp trước; nếu Worker yêu cầu từng maDe cụ thể thì tự động lấy theo danh sách đề
         Promise.all([
           fetchRowsFromUrl(baseUrl + '/'),
           fetchRowsFromUrl(baseUrl + '/?maDe=ALL')
         ]).then(function (initialResults) {
           var merged = initialResults[0].concat(initialResults[1]);
-          if (merged.length > 0) {
-            renderHomeRanking(merged);
-            return;
-          }
+          if (merged.length > 0) { renderHomeRanking(merged); return; }
 
           var codes = collectAllMaDeCodes();
-          if (codes.length === 0) {
-            renderRankEmptyState(tbody);
-            return;
-          }
+          if (codes.length === 0) { renderRankEmptyState(listEl); return; }
 
-          var requests = [];
-          for (var i = 0; i < codes.length; i++) {
-            requests.push(fetchRowsFromUrl(baseUrl + '/?maDe=' + encodeURIComponent(codes[i])));
-          }
-
-          Promise.all(requests).then(function (allLists) {
+          Promise.all(codes.map(function (c) {
+            return fetchRowsFromUrl(baseUrl + '/?maDe=' + encodeURIComponent(c));
+          })).then(function (allLists) {
             var combined = [];
-            for (var j = 0; j < allLists.length; j++) {
-              combined = combined.concat(allLists[j]);
-            }
+            allLists.forEach(function (arr) { combined = combined.concat(arr); });
             renderHomeRanking(combined);
           });
         });
       }
       loadHomeRankingFromCloudflare();
 
-      /* 3. Hệ thống vẽ tự động 4 khu vực Thư mục 2 cấp */
+      /* 3. Hệ thống vẽ tự động Thư mục đa cấp + Giao diện Hình 3 + Phân trang Hình 4 */
       var COVER_PALETTE = {
         'fc-red':    { c1: '#7f1d1d', c2: '#dc2626', pill: '#1d4ed8', title: '#ffeb3b', sub: '#fee2e2' },
         'fc-blue':   { c1: '#0f172a', c2: '#1d4ed8', pill: '#0284c7', title: '#38bdf8', sub: '#e0f2fe' },
@@ -2390,9 +2372,8 @@
       };
 
       function getFolderBadgeCount(folder) {
-        if (folder.soLuongHienThi && folder.soLuongHienThi.trim() !== '') {
-          return folder.soLuongHienThi.trim();
-        }
+        if (folder.soLuongHienThi && folder.soLuongHienThi.trim() !== '') return folder.soLuongHienThi.trim();
+        if (folder.thuMucCon) return folder.thuMucCon.length + ' ' + (folder.donVi || 'thư mục');
         return (folder.danhSach ? folder.danhSach.length : 0) + ' ' + (folder.donVi || 'mục');
       }
 
@@ -2405,7 +2386,7 @@
           '<rect width="400" height="225" fill="url(#g' + uid + ')"/>' +
           '<rect x="24" y="24" width="352" height="177" rx="14" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>' +
           '<rect x="55" y="42" width="290" height="28" rx="14" fill="' + pal.pill + '"/>' +
-          '<text x="200" y="60" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800" font-family="system-ui,sans-serif">' + esc(folder.nhanTren || 'HÀNH TRÌNH SỐ') + '</text>' +
+          '<text x="200" y="60" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800" font-family="system-ui,sans-serif">' + esc(folder.nhanTren || 'ICT SPARK') + '</text>' +
           '<text x="200" y="114" text-anchor="middle" fill="' + pal.title + '" font-size="22" font-weight="900" font-family="system-ui,sans-serif">' + esc(folder.tieuDeBia || folder.tenThuMuc) + '</text>' +
           '<text x="200" y="144" text-anchor="middle" fill="' + pal.sub + '" font-size="13" font-weight="600" font-family="system-ui,sans-serif">' + esc(folder.phuDeBia || '') + '</text>' +
           '<rect x="135" y="162" width="130" height="24" rx="12" fill="rgba(255,255,255,0.2)"/>' +
@@ -2413,36 +2394,93 @@
           '</svg>';
       }
 
+      /* Ảnh thu nhỏ mặc định chuẩn phong cách tài liệu Hình 3 nếu chưa gắn ảnh */
+      function buildDocThumbSVG(index, badgeLabel) {
+        var colors = ['#1d4ed8', '#dc2626', '#15803d', '#0d9488', '#ea580c', '#7c3aed'];
+        var c = colors[index % colors.length];
+        return '' +
+          '<svg viewBox="0 0 96 124" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect width="96" height="124" fill="#ffffff"/>' +
+          '<rect x="0" y="0" width="96" height="28" fill="' + c + '"/>' +
+          '<text x="48" y="18" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800" font-family="system-ui,sans-serif">' + esc(badgeLabel) + '</text>' +
+          '<rect x="12" y="38" width="72" height="6" rx="3" fill="#cbd5e1"/>' +
+          '<rect x="12" y="50" width="58" height="5" rx="2.5" fill="#e2e8f0"/>' +
+          '<rect x="12" y="61" width="66" height="5" rx="2.5" fill="#e2e8f0"/>' +
+          '<rect x="12" y="72" width="48" height="5" rx="2.5" fill="#e2e8f0"/>' +
+          '<rect x="12" y="88" width="72" height="24" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>' +
+          '<text x="48" y="104" text-anchor="middle" fill="' + c + '" font-size="11" font-weight="900" font-family="system-ui,sans-serif">TIN HỌC 12</text>' +
+          '</svg>';
+      }
+
       var EXPLORERS = {
-        tinhoc12: {
-          mountId: 'mount-tinhoc12',
-          data: DU_LIEU_CONG_THONG_TIN.tinHoc12,
-          searchPlaceholder: 'Nhập tên thư mục hoặc bài học cần tìm...',
-          activeIdx: -1,
-          query: ''
-        },
-        ontap: {
-          mountId: 'mount-ontap',
-          data: DU_LIEU_CONG_THONG_TIN.onTapChuDe,
-          searchPlaceholder: 'Nhập nội dung ôn tập cần tìm...',
-          activeIdx: -1,
-          query: ''
-        },
-        thithu: {
-          mountId: 'mount-thithu',
-          data: DU_LIEU_CONG_THONG_TIN.thiThuTN,
-          searchPlaceholder: 'Tìm bộ đề thi thử...',
-          activeIdx: -1,
-          query: ''
-        },
-        lienhe: {
-          mountId: 'mount-lienhe',
-          data: DU_LIEU_CONG_THONG_TIN.lienHe,
-          searchPlaceholder: 'Tìm mục liên hệ, tài liệu, chia sẻ...',
-          activeIdx: -1,
-          query: ''
-        }
+        tinhoc12: { mountId: 'mount-tinhoc12', data: DU_LIEU_CONG_THONG_TIN.tinHoc12, searchPlaceholder: 'Nhập tên thư mục, bài học hoặc đề kiểm tra...', activeIdx: -1, activeSubIdx: -1, page: 1, query: '' },
+        ontap:    { mountId: 'mount-ontap',    data: DU_LIEU_CONG_THONG_TIN.onTapChuDe, searchPlaceholder: 'Nhập nội dung ôn tập cần tìm...', activeIdx: -1, activeSubIdx: -1, page: 1, query: '' },
+        thithu:   { mountId: 'mount-thithu',   data: DU_LIEU_CONG_THONG_TIN.thiThuTN,   searchPlaceholder: 'Tìm bộ đề thi thử...', activeIdx: -1, activeSubIdx: -1, page: 1, query: '' },
+        lienhe:   { mountId: 'mount-lienhe',   data: DU_LIEU_CONG_THONG_TIN.lienHe,     searchPlaceholder: 'Tìm mục liên hệ, tài liệu, chia sẻ...', activeIdx: -1, activeSubIdx: -1, page: 1, query: '' }
       };
+
+      function folderMatchesQuery(folder, q) {
+        if (!q) return true;
+        if (normVN(folder.tenThuMuc + ' ' + (folder.tieuDeBia || '') + ' ' + (folder.phuDeBia || '')).indexOf(q) !== -1) return true;
+        if (folder.danhSach) {
+          for (var i = 0; i < folder.danhSach.length; i++) {
+            if (normVN(folder.danhSach[i].ten).indexOf(q) !== -1) return true;
+          }
+        }
+        if (folder.thuMucCon) {
+          for (var j = 0; j < folder.thuMucCon.length; j++) {
+            if (folderMatchesQuery(folder.thuMucCon[j], q)) return true;
+          }
+        }
+        return false;
+      }
+
+      function renderFolderCardsHtml(folders, key, q, isSub) {
+        var html = '';
+        var shown = 0;
+        for (var i = 0; i < folders.length; i++) {
+          var f = folders[i];
+          if (!folderMatchesQuery(f, q)) continue;
+          shown++;
+          var uid = key + (isSub ? '-sub-' : '-') + i;
+          var fallbackSvg = buildFallbackCoverSVG(f, uid);
+          var coverInner = f.anhBia
+            ? '<img src="' + esc(f.anhBia) + '" alt="' + esc(f.tenThuMuc) + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\';"><div style="display:none;width:100%;height:100%;">' + fallbackSvg + '</div>'
+            : fallbackSvg;
+
+          var dataAttr = isSub ? ('data-open-subfolder="' + key + ':' + i + '"') : ('data-open-folder="' + key + ':' + i + '"');
+          html += '' +
+            '<button type="button" class="folder-card ' + (f.mauBia || 'fc-blue') + '" ' + dataAttr + '>' +
+            '  <div class="folder-cover">' + coverInner + '</div>' +
+            '  <div class="folder-label-row">' +
+            '    <div class="folder-label-left">' +
+            '      <svg width="20" height="20" viewBox="0 0 24 24" fill="#ffffff"><path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z"/></svg>' +
+            '      <span>' + esc(f.tenThuMuc) + '</span>' +
+            '    </div>' +
+            '    <span class="folder-count-pill">' + esc(getFolderBadgeCount(f)) + '</span>' +
+            '  </div>' +
+            '</button>';
+        }
+        if (shown === 0) html = '<div class="empty-msg">Không tìm thấy thư mục phù hợp.</div>';
+        return html;
+      }
+
+      function renderPaginationHtml(key, currentPage, totalPages) {
+        if (totalPages <= 1) return '';
+        var html = '<div class="pagination-bar" aria-label="Phân trang">';
+        if (currentPage > 1) {
+          html += '<button type="button" class="page-btn" data-page-go="' + key + ':' + (currentPage - 1) + '">&laquo;</button>';
+        }
+        for (var p = 1; p <= totalPages; p++) {
+          var activeCls = p === currentPage ? ' active' : '';
+          html += '<button type="button" class="page-btn' + activeCls + '" data-page-go="' + key + ':' + p + '">' + p + '</button>';
+        }
+        if (currentPage < totalPages) {
+          html += '<button type="button" class="page-btn" data-page-go="' + key + ':' + (currentPage + 1) + '">&raquo;</button>';
+        }
+        html += '</div>';
+        return html;
+      }
 
       function renderExplorer(key) {
         var cfg = EXPLORERS[key];
@@ -2451,45 +2489,9 @@
         var folders = cfg.data.thuMuc || [];
         var q = normVN(cfg.query).trim();
 
-        // Cấp 1: Danh sách Thư mục
+        // Cấp 1: Danh sách Thư mục chính
         if (cfg.activeIdx === -1) {
-          var cardsHtml = '';
-          var shown = 0;
-          for (var i = 0; i < folders.length; i++) {
-            var f = folders[i];
-            var items = f.danhSach || [];
-            var matchFolder = !q || normVN(f.tenThuMuc + ' ' + (f.tieuDeBia || '') + ' ' + (f.phuDeBia || '')).indexOf(q) !== -1;
-            if (!matchFolder) {
-              for (var m = 0; m < items.length; m++) {
-                if (normVN(items[m].ten).indexOf(q) !== -1) { matchFolder = true; break; }
-              }
-            }
-            if (!matchFolder) continue;
-            shown++;
-
-            var uid = key + '-' + i;
-            var fallbackSvg = buildFallbackCoverSVG(f, uid);
-            var coverInner = f.anhBia
-              ? '<img src="' + esc(f.anhBia) + '" alt="' + esc(f.tenThuMuc) + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\';"><div style="display:none;width:100%;height:100%;">' + fallbackSvg + '</div>'
-              : fallbackSvg;
-
-            cardsHtml += '' +
-              '<button type="button" class="folder-card ' + (f.mauBia || 'fc-blue') + '" data-open-folder="' + key + ':' + i + '">' +
-              '  <div class="folder-cover">' + coverInner + '</div>' +
-              '  <div class="folder-label-row">' +
-              '    <div class="folder-label-left">' +
-              '      <svg width="22" height="22" viewBox="0 0 24 24" fill="#ffffff"><path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z"/></svg>' +
-              '      <span>' + esc(f.tenThuMuc) + '</span>' +
-              '    </div>' +
-              '    <span class="folder-count-pill">' + esc(getFolderBadgeCount(f)) + '</span>' +
-              '  </div>' +
-              '</button>';
-          }
-
-          if (shown === 0) {
-            cardsHtml = '<div class="empty-msg">Không tìm thấy thư mục hoặc bài học phù hợp.</div>';
-          }
-
+          var cardsHtml = renderFolderCardsHtml(folders, key, q, false);
           mount.innerHTML = '' +
             '<h2 class="panel-title">' + esc(cfg.data.tieuDeTrang) + '</h2>' +
             '<p class="panel-sub">' + esc(cfg.data.moTaTrang) + '</p>' +
@@ -2501,32 +2503,98 @@
           return;
         }
 
-        // Cấp 2: Danh sách bài học / đề thi bên trong Thư mục đã chọn
-        var folder = folders[cfg.activeIdx];
-        var items = folder.danhSach || [];
-        var tilesHtml = '';
-        var tileCount = 0;
-        for (var j = 0; j < items.length; j++) {
-          var item = items[j];
-          if (q && normVN(item.ten).indexOf(q) === -1) continue;
-          tileCount++;
-          var rawFile = (item.file || item.link || '').trim();
-          var hasLink = rawFile !== '' && rawFile !== '#';
-          var href = hasLink ? esc(rawFile) : '#';
-          var targetAttr = (hasLink && /^https?:\/\//i.test(rawFile)) ? ' target="_blank" rel="noopener"' : '';
-          var colorCls = 'tile-c' + (j % 8);
-          tilesHtml += '' +
-            '<a href="' + href + '"' + targetAttr + ' class="lesson-tile ' + colorCls + (hasLink ? '' : ' is-draft js-empty-link') + '">' +
-            '  <div class="tile-icon-box">' + (item.icon || '📄') + '</div>' +
-            '  <div class="tile-title">' + esc(item.ten) + '</div>' +
-            '</a>';
+        var parentFolder = folders[cfg.activeIdx];
+
+        // Cấp 2 (nếu có thuMucCon như Định hướng ICT 12): Hiển thị 6 thư mục con
+        if (parentFolder.thuMucCon && cfg.activeSubIdx === -1) {
+          var subCardsHtml = renderFolderCardsHtml(parentFolder.thuMucCon, key, q, true);
+          mount.innerHTML = '' +
+            '<div class="level2-topbar">' +
+            '  <button type="button" class="back-folder-btn" data-back-folder="' + key + '">&larr; Quay lại thư mục chính</button>' +
+            '  <span style="font-size:14.5px;font-weight:700;color:#475569;">' + esc(getFolderBadgeCount(parentFolder)) + '</span>' +
+            '</div>' +
+            '<h2 class="panel-title">' + esc(parentFolder.tenThuMuc) + '</h2>' +
+            '<div class="pill-search">' +
+            '  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>' +
+            '  <input type="text" class="js-ex-search" data-ex-key="' + key + '" value="' + esc(cfg.query) + '" placeholder="Tìm thư mục hoặc đề kiểm tra..." />' +
+            '</div>' +
+            '<div class="folder-grid grid-3">' + subCardsHtml + '</div>';
+          return;
         }
 
-        if (tileCount === 0) {
-          tilesHtml = '<div class="empty-msg">Không tìm thấy nội dung phù hợp trong thư mục này.</div>';
+        // Cấp hiển thị danh sách tệp (cấp 2 của Phần chung hoặc cấp 3 của Định hướng ICT 12)
+        var targetFolder = (parentFolder.thuMucCon && cfg.activeSubIdx !== -1)
+          ? parentFolder.thuMucCon[cfg.activeSubIdx]
+          : parentFolder;
+        var backAttr = (parentFolder.thuMucCon && cfg.activeSubIdx !== -1)
+          ? ('data-back-subfolder="' + key + '"')
+          : ('data-back-folder="' + key + '"');
+        var backLabel = (parentFolder.thuMucCon && cfg.activeSubIdx !== -1)
+          ? '&larr; Quay lại 6 thư mục ICT'
+          : '&larr; Quay lại thư mục';
+
+        var allItems = (targetFolder.danhSach || []).filter(function (it) {
+          return !q || normVN(it.ten).indexOf(q) !== -1;
+        });
+
+        var isDocStyle = targetFolder.kieuHienThi === 'doc';
+        var perPage = targetFolder.soMucMoiTrang || (isDocStyle ? 8 : 100);
+        var totalPages = Math.max(1, Math.ceil(allItems.length / perPage));
+        if (cfg.page > totalPages) cfg.page = totalPages;
+        if (cfg.page < 1) cfg.page = 1;
+
+        var startIdx = (cfg.page - 1) * perPage;
+        var pageItems = allItems.slice(startIdx, startIdx + perPage);
+
+        var contentHtml = '';
+        if (pageItems.length === 0) {
+          contentHtml = '<div class="empty-msg">Không tìm thấy nội dung phù hợp trong thư mục này.</div>';
+        } else if (isDocStyle) {
+          // Dạng thẻ 2 cột chuẩn Hình 3
+          var docsHtml = '';
+          var badgeLabel = parentFolder.thuMucCon ? 'ĐỀ ICT' : 'BÀI HỌC';
+          for (var j = 0; j < pageItems.length; j++) {
+            var item = pageItems[j];
+            var rawFile = (item.file || item.link || '').trim();
+            var hasLink = rawFile !== '' && rawFile !== '#';
+            var href = hasLink ? esc(rawFile) : '#';
+            var targetAttr = (hasLink && /^https?:\/\//i.test(rawFile)) ? ' target="_blank" rel="noopener"' : '';
+            var thumbInner = item.anh
+              ? '<img src="' + esc(item.anh) + '" alt="' + esc(item.ten) + '" />'
+              : buildDocThumbSVG(startIdx + j, badgeLabel);
+
+            docsHtml += '' +
+              '<a href="' + href + '"' + targetAttr + ' class="doc-card' + (hasLink ? '' : ' is-draft js-empty-link') + '">' +
+              '  <div class="doc-thumb">' + thumbInner + '</div>' +
+              '  <div class="doc-body">' +
+              '    <div class="doc-title">' + esc(item.ten) + '</div>' +
+              '    <div class="doc-date">' +
+              '      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>' +
+              '      <span>' + esc(item.ngay || '12/12/2026') + '</span>' +
+              '    </div>' +
+              '  </div>' +
+              '</a>';
+          }
+          contentHtml = '<div class="doc-grid">' + docsHtml + '</div>' + renderPaginationHtml(key, cfg.page, totalPages);
+        } else {
+          // Dạng ô màu cho các tab Ôn tập / Thi thử / Liên hệ
+          var tilesHtml = '';
+          for (var t = 0; t < pageItems.length; t++) {
+            var it = pageItems[t];
+            var rf = (it.file || it.link || '').trim();
+            var hl = rf !== '' && rf !== '#';
+            var hf = hl ? esc(rf) : '#';
+            var ta = (hl && /^https?:\/\//i.test(rf)) ? ' target="_blank" rel="noopener"' : '';
+            tilesHtml += '' +
+              '<a href="' + hf + '"' + ta + ' class="lesson-tile tile-c' + (t % 8) + (hl ? '' : ' is-draft js-empty-link') + '">' +
+              '  <div class="tile-icon-box">' + (it.icon || '📄') + '</div>' +
+              '  <div class="tile-title">' + esc(it.ten) + '</div>' +
+              '</a>';
+          }
+          contentHtml = '<div class="lesson-tile-grid">' + tilesHtml + '</div>';
         }
 
-        var extraFormHtml = folder.hienBieuMauLienHe
+        var extraFormHtml = targetFolder.hienBieuMauLienHe
           ? '<div class="contact-form-card">' +
             '  <h3 style="color:#d32f2f;font-size:17.5px;font-weight:900;margin-bottom:12px;text-transform:uppercase;">Biểu mẫu gửi câu hỏi nhanh cho giáo viên</h3>' +
             '  <form id="contactForm">' +
@@ -2540,15 +2608,15 @@
 
         mount.innerHTML = '' +
           '<div class="level2-topbar">' +
-          '  <button type="button" class="back-folder-btn" data-back-folder="' + key + '">&larr; Quay lại thư mục</button>' +
-          '  <span style="font-size:14.5px;font-weight:700;color:#475569;">' + esc(getFolderBadgeCount(folder)) + '</span>' +
+          '  <button type="button" class="back-folder-btn" ' + backAttr + '>' + backLabel + '</button>' +
+          '  <span style="font-size:14.5px;font-weight:700;color:#475569;">' + esc(getFolderBadgeCount(targetFolder)) + '</span>' +
           '</div>' +
-          '<h2 class="panel-title">' + esc(folder.tenThuMuc) + '</h2>' +
+          '<h2 class="panel-title">' + esc(targetFolder.tenThuMuc) + '</h2>' +
           '<div class="pill-search">' +
           '  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>' +
           '  <input type="text" class="js-ex-search" data-ex-key="' + key + '" value="' + esc(cfg.query) + '" placeholder="Tìm kiếm trong mục này..." />' +
           '</div>' +
-          '<div class="lesson-tile-grid">' + tilesHtml + '</div>' +
+          contentHtml +
           extraFormHtml;
       }
 
@@ -2558,40 +2626,27 @@
       renderExplorer('lienhe');
 
       /* 4. Cuộn mượt lên đầu trang khi đổi tab chính */
-      var mainRadios = document.querySelectorAll('input[name="main-nav"]');
-      for (var i = 0; i < mainRadios.length; i++) {
-        mainRadios[i].addEventListener('change', function () {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-      }
+      document.querySelectorAll('input[name="main-nav"]').forEach(function (r) {
+        r.addEventListener('change', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      });
 
-      /* 5. Tìm kiếm cho 4 khu vực Thư mục và Sổ tay HTML */
+      /* 5. Tìm kiếm */
       document.addEventListener('input', function (e) {
-        if (!e.target) return;
-        if (e.target.classList.contains('js-ex-search')) {
-          var key = e.target.getAttribute('data-ex-key');
-          if (!EXPLORERS[key]) return;
-          var pos = e.target.selectionStart;
-          EXPLORERS[key].query = e.target.value;
-          renderExplorer(key);
-          var newInput = document.querySelector('.js-ex-search[data-ex-key="' + key + '"]');
-          if (newInput) {
-            newInput.focus();
-            try { newInput.setSelectionRange(pos, pos); } catch (err) {}
-          }
-          return;
-        }
-        if (e.target.classList.contains('js-hb-search')) {
-          var q = normVN(e.target.value).trim();
-          var items = document.querySelectorAll('.js-hb-item');
-          for (var k = 0; k < items.length; k++) {
-            var txt = normVN(items[k].textContent);
-            items[k].style.display = (!q || txt.indexOf(q) !== -1) ? '' : 'none';
-          }
+        if (!e.target || !e.target.classList.contains('js-ex-search')) return;
+        var key = e.target.getAttribute('data-ex-key');
+        if (!EXPLORERS[key]) return;
+        var pos = e.target.selectionStart;
+        EXPLORERS[key].query = e.target.value;
+        EXPLORERS[key].page = 1;
+        renderExplorer(key);
+        var newInput = document.querySelector('.js-ex-search[data-ex-key="' + key + '"]');
+        if (newInput) {
+          newInput.focus();
+          try { newInput.setSelectionRange(pos, pos); } catch (err) {}
         }
       });
 
-      /* 7. Gia sư AI offline */
+      /* 6. Gia sư AI offline */
       function addBubble(role, html) {
         var box = document.getElementById('aiChatBox');
         var div = document.createElement('div');
@@ -2604,15 +2659,12 @@
       function getAIReply(q) {
         var t = normVN(q);
         if (t.indexOf('src') !== -1 || t.indexOf('href') !== -1 || t.indexOf('<a') !== -1 || t.indexOf('<img') !== -1) {
-          return '<strong>Bắt lỗi HTML:</strong><br>• Thẻ <code>&lt;a&gt;</code> dùng thuộc tính <strong>href</strong> (VD: <code>&lt;a href="bai1.html"&gt;Bài 1&lt;/a&gt;</code>).<br>• Thẻ <code>&lt;img&gt;</code> dùng thuộc tính <strong>src</strong> (VD: <code>&lt;img src="logo.png" alt="Logo"&gt;</code>).';
+          return '<strong>Bắt lỗi HTML:</strong><br>• Thẻ <code>&lt;a&gt;</code> dùng thuộc tính <strong>href</strong>.<br>• Thẻ <code>&lt;img&gt;</code> dùng thuộc tính <strong>src</strong>.';
         }
         if (t.indexOf('switch') !== -1 || t.indexOf('router') !== -1 || t.indexOf('hub') !== -1) {
-          return '<strong>Phân biệt 3 thiết bị mạng:</strong><br>• <strong>Hub:</strong> phát tín hiệu ra tất cả các cổng trong LAN.<br>• <strong>Switch:</strong> chuyển gói tin đúng cổng đích nhờ <strong>địa chỉ MAC</strong>.<br>• <strong>Router:</strong> định tuyến gói tin giữa các mạng khác nhau (LAN ra Internet) nhờ <strong>địa chỉ IP</strong>.<br>→ Câu <em>"Switch dùng địa chỉ IP định tuyến ra Internet"</em> là <strong>SAI</strong>.';
+          return '<strong>Phân biệt 3 thiết bị mạng:</strong><br>• <strong>Hub:</strong> phát tín hiệu ra tất cả các cổng trong LAN.<br>• <strong>Switch:</strong> chuyển gói tin đúng cổng đích nhờ <strong>địa chỉ MAC</strong>.<br>• <strong>Router:</strong> định tuyến giữa các mạng khác nhau (LAN ra Internet) nhờ <strong>địa chỉ IP</strong>.';
         }
-        if (t.indexOf('ict') !== -1 || t.indexOf('trong tam') !== -1) {
-          return '<strong>Trọng tâm ôn thi Tin học 12 (Định hướng ICT):</strong><br>• <strong>Phần chung:</strong> Trí tuệ nhân tạo (AI), Mạng máy tính (Hub/Switch/Router, TCP/IP), Đạo đức số, HTML5 &amp; CSS3.<br>• <strong>Phần riêng ICT:</strong> Quy trình thiết kế Website, tạo Header/Navigation, thân trang, biểu mẫu và tối ưu hiển thị web.';
-        }
-        return '<strong>Gia sư AI Tin học 12:</strong> Em hãy dán cụ thể đoạn code HTML/CSS đang lỗi hoặc câu hỏi Đúng/Sai về Mạng, AI, HTML/CSS và Thiết kế Web (ICT) để Gia sư giải thích từng bước nhé!';
+        return '<strong>Gia sư AI Tin học 12:</strong> Em hãy dán cụ thể đoạn code HTML/CSS đang lỗi hoặc câu hỏi Đúng/Sai để Gia sư giải thích từng bước nhé!';
       }
 
       function sendAI(preset) {
@@ -2624,19 +2676,48 @@
         setTimeout(function () { addBubble('bot', getAIReply(q)); }, 200);
       }
 
-      /* 8. Bắt sự kiện click tập trung */
+      /* 7. Sự kiện click tập trung */
       document.addEventListener('click', function (e) {
         var el = e.target;
         if (!el || !el.closest) return;
 
         var openBtn = el.closest('[data-open-folder]');
         if (openBtn) {
-          var parts = openBtn.getAttribute('data-open-folder').split(':');
-          var k = parts[0], idx = parseInt(parts[1], 10);
+          var p = openBtn.getAttribute('data-open-folder').split(':');
+          var k = p[0], idx = parseInt(p[1], 10);
           if (EXPLORERS[k]) {
             EXPLORERS[k].activeIdx = idx;
+            EXPLORERS[k].activeSubIdx = -1;
+            EXPLORERS[k].page = 1;
             EXPLORERS[k].query = '';
             renderExplorer(k);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+          return;
+        }
+
+        var openSubBtn = el.closest('[data-open-subfolder]');
+        if (openSubBtn) {
+          var ps = openSubBtn.getAttribute('data-open-subfolder').split(':');
+          var ks = ps[0], sidx = parseInt(ps[1], 10);
+          if (EXPLORERS[ks]) {
+            EXPLORERS[ks].activeSubIdx = sidx;
+            EXPLORERS[ks].page = 1;
+            EXPLORERS[ks].query = '';
+            renderExplorer(ks);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+          return;
+        }
+
+        var backSubBtn = el.closest('[data-back-subfolder]');
+        if (backSubBtn) {
+          var bks = backSubBtn.getAttribute('data-back-subfolder');
+          if (EXPLORERS[bks]) {
+            EXPLORERS[bks].activeSubIdx = -1;
+            EXPLORERS[bks].page = 1;
+            EXPLORERS[bks].query = '';
+            renderExplorer(bks);
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }
           return;
@@ -2647,6 +2728,8 @@
           var bk = backBtn.getAttribute('data-back-folder');
           if (EXPLORERS[bk]) {
             EXPLORERS[bk].activeIdx = -1;
+            EXPLORERS[bk].activeSubIdx = -1;
+            EXPLORERS[bk].page = 1;
             EXPLORERS[bk].query = '';
             renderExplorer(bk);
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2654,19 +2737,14 @@
           return;
         }
 
-        var copyBtn = el.closest('.js-copy-btn');
-        if (copyBtn) {
-          var card = copyBtn.closest('.hb-card');
-          var src = card && card.querySelector('.js-copy-src');
-          if (src) {
-            var ta = document.createElement('textarea');
-            ta.value = src.textContent;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            try { document.execCommand('copy'); showToast('Đã sao chép mã mẫu!'); } catch (err) {}
-            document.body.removeChild(ta);
+        var pageBtn = el.closest('[data-page-go]');
+        if (pageBtn) {
+          var pg = pageBtn.getAttribute('data-page-go').split(':');
+          var pk = pg[0], pnum = parseInt(pg[1], 10);
+          if (EXPLORERS[pk]) {
+            EXPLORERS[pk].page = pnum;
+            renderExplorer(pk);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
           }
           return;
         }
@@ -2678,11 +2756,11 @@
         var emptyLink = el.closest('.js-empty-link');
         if (emptyLink) {
           e.preventDefault();
-          showToast('Bài học này đang được cô cập nhật file, các em quay lại sau nhé!');
+          showToast('Tệp này đang được cô cập nhật, các em quay lại sau nhé!');
         }
       });
 
-      /* 9. Biểu mẫu gửi thắc mắc */
+      /* 8. Biểu mẫu liên hệ */
       document.addEventListener('submit', function (e) {
         if (e.target && e.target.id === 'contactForm') {
           e.preventDefault();
