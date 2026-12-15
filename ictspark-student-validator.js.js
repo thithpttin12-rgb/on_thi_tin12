@@ -1,5 +1,5 @@
 /*================================================================================================
-  ICTSPARK - BỘ KIỂM TRA HỌ TÊN & LỚP HỌC SINH DÙNG CHUNG (v2.0)
+  ICTSPARK - BỘ KIỂM TRA HỌ TÊN & LỚP HỌC SINH DÙNG CHUNG (v2.1)
   Đặt file này ở thư mục gốc website (ngang hàng với index.html và ictspark-ai-helper.js)
   Nhúng vào cuối thẻ <body> của các trang bài học:
       <script src="/ictspark-student-validator.js"></script>
@@ -16,7 +16,9 @@
         // Xóa ký tự ẩn (Zero-Width, BOM, Soft Hyphen) do bàn phím gợi ý trên điện thoại chèn vào
         s = s.replace(/[\u200B-\u200D\u2060\uFEFF\u00AD]/g, '');
         // Chuẩn hóa mọi loại dấu cách đặc biệt (Non-Breaking Space...) về dấu cách thường
-        s = s.replace(/[\u00A0\u1680\u2000-\u200A\u202F\u205F\u3000]/g, ' ');
+        s = s.replace(/[\u00A0\u1680\u2000-\u200A\u202F\u205F\u3000\t\r\n]/g, ' ');
+        // Chuẩn hóa dấu nháy cong trên iOS/macOS về nháy đơn thường
+        s = s.replace(/[’‘`]/g, "'");
         return s;
     }
 
@@ -33,29 +35,43 @@
             .toLowerCase();
     }
 
-    // Đầy đủ toàn bộ 134 chữ cái tiếng Việt có dấu (bao gồm ế, Ế, ý) + chữ Latin + dấu cách
-    var VALID_VIETNAMESE_NAME_REGEX = /^[a-zA-ZàáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴĐ\s]+$/;
+    // Đầy đủ toàn bộ chữ cái tiếng Việt có dấu + chữ Latin + dấu cách + dấu ' và - (tên dân tộc / tên ghép)
+    var VALID_VIETNAMESE_NAME_REGEX = /^[a-zA-ZàáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴĐ\s'\-]+$/;
+    var INVALID_PUNCTUATION_REGEX = /(?:^['\-]|['\-]$|\s['\-]|['\-]\s|['\-]{2,})/;
 
+    // Từ thô tục tiếng Việt: kiểm tra CHÍNH XÁC CÓ DẤU để không chặn nhầm tên thật (Đại, Đài, Lớn, Đèo, Bưởi, Các, Ngũ...)
     var EXACT_BAD_WORDS_WITH_TONES = [
         'địt', 'đụ', 'đéo', 'đệch', 'lồn', 'cặc', 'buồi', 'dái', 'đĩ', 'điếm', 'phò',
         'chó', 'ngu', 'đần', 'khùng', 'điên', 'rác', 'cứt', 'ỉa', 'đái', 'mẹ', 'má', 'cha', 'bố'
     ];
 
-    // Không đưa "dai", "ngu" vào mảng không dấu để tránh chặn nhầm tên thật (Đại, Đài, Ngũ)
+    // Chỉ giữ từ viết tắt thô tục / tiếng Anh / rác KHÔNG trùng với tên tiếng Việt có dấu khi bỏ dấu
     var SAFE_SINGLE_BAD_NO_TONES = [
         'dm', 'dkm', 'dcm', 'dit', 'ditme', 'duma', 'dume', 'vcl', 'vl', 'cl', 'cc', 'ccc',
-        'lon', 'cac', 'buoi', 'deo', 'dech', 'loz', 'l0n', 'c4c', 'dmm', 'vkl', 'ml',
-        'fuck', 'shit', 'bitch', 'dick', 'pussy', 'asshole', 'wtf', 'cho', 'cut',
+        'dech', 'loz', 'l0n', 'c4c', 'dmm', 'vkl', 'ml',
+        'fuck', 'shit', 'bitch', 'dick', 'pussy', 'asshole', 'wtf',
         'admin', 'test', 'testing', 'abc', 'xyz', 'asdf', 'qwerty', 'haha', 'hihi', 'hehe',
         'huhu', 'kkk', 'kkkk', 'lol', 'lmao', 'noob', 'hacker', 'bot', 'guest', 'user'
     ];
 
-    var BAD_PHRASES_NO_TONES = [
-        'khong ten', 'an danh', 'hoc sinh', 'nguoi la', 'vo danh', 'con cho', 'do ngu',
-        'suc vat', 'mat day', 'bo lao', 'tao lao', 'du ma', 'dit me', 'con di', 'thang ngu',
-        'con ngu', 'cu cai', 'cai lon', 'con cac', 'thang cho', 'do khung', 'do dien',
-        'khong biet', 'chua biet', 'test thu', 'lam thu', 'ten gi', 'ai biet', 'bo may', 'me may', 'cha may'
+    // Cụm từ cấm kiểm tra CÓ DẤU (tránh chặn nhầm tên thật như Lâm Thư, Lâm Thu, Đỗ Diễn, Đỗ Điền, Đỗ Ngũ...)
+    var BAD_PHRASES_WITH_TONES = [
+        'không tên', 'ẩn danh', 'học sinh', 'người lạ', 'vô danh', 'con chó', 'đồ ngu',
+        'súc vật', 'mất dạy', 'bố láo', 'tào lao', 'đụ má', 'địt mẹ', 'con đĩ', 'thằng ngu',
+        'con ngu', 'cái lồn', 'con cặc', 'thằng chó', 'đồ khùng', 'đồ điên',
+        'không biết', 'chưa biết', 'test thử', 'làm thử', 'tên gì', 'ai biết', 'bố mày', 'mẹ mày', 'cha mày'
     ];
+
+    // Cụm từ cấm không dấu an toàn (không trùng tên thật)
+    var BAD_PHRASES_NO_TONES_SAFE = [
+        'khong ten', 'hoc sinh', 'nguoi la', 'vo danh', 'con cho',
+        'suc vat', 'mat day', 'bo lao', 'tao lao', 'du ma', 'dit me',
+        'thang ngu', 'thang cho', 'do khung', 'khong biet', 'chua biet', 'test thu', 'ai biet'
+    ];
+
+    function hasExactPhrase(paddedText, phrase) {
+        return paddedText.indexOf(' ' + phrase + ' ') !== -1;
+    }
 
     function validateStudentInput(rawName, rawClass) {
         var name = normalizeCleanText(rawName).trim().replace(/\s+/g, ' ');
@@ -65,7 +81,7 @@
             return { ok: false, msg: '⚠️ Vui lòng nhập đầy đủ Họ và tên và Lớp trước khi bắt đầu!' };
         }
 
-        if (!VALID_VIETNAMESE_NAME_REGEX.test(name)) {
+        if (!VALID_VIETNAMESE_NAME_REGEX.test(name) || INVALID_PUNCTUATION_REGEX.test(name)) {
             return { ok: false, msg: '⚠️ Họ và tên chỉ được chứa chữ cái tiếng Việt, không nhập số hoặc ký tự đặc biệt!' };
         }
 
@@ -80,13 +96,19 @@
 
         var lowerOriginal = name.toLocaleLowerCase('vi-VN');
         var lowerNoTone = removeVietnameseTones(name);
+        var paddedOriginal = ' ' + lowerOriginal + ' ';
         var paddedNoTone = ' ' + lowerNoTone + ' ';
         var origTokens = lowerOriginal.split(' ');
         var noToneTokens = lowerNoTone.split(' ');
 
         var i;
-        for (i = 0; i < BAD_PHRASES_NO_TONES.length; i++) {
-            if (paddedNoTone.indexOf(' ' + BAD_PHRASES_NO_TONES[i] + ' ') !== -1) {
+        for (i = 0; i < BAD_PHRASES_WITH_TONES.length; i++) {
+            if (hasExactPhrase(paddedOriginal, BAD_PHRASES_WITH_TONES[i])) {
+                return { ok: false, msg: '🚫 Hệ thống phát hiện tên không phù hợp! Vui lòng nhập đúng Họ và Tên thật của em.' };
+            }
+        }
+        for (i = 0; i < BAD_PHRASES_NO_TONES_SAFE.length; i++) {
+            if (hasExactPhrase(paddedNoTone, BAD_PHRASES_NO_TONES_SAFE[i])) {
                 return { ok: false, msg: '🚫 Hệ thống phát hiện tên không phù hợp! Vui lòng nhập đúng Họ và Tên thật của em.' };
             }
         }
@@ -102,7 +124,7 @@
         }
 
         if (lop.length < 2 || lop.length > 12 || !/^[0-9A-ZĐ/.\-]+$/.test(lop)) {
-            return { ok: false, msg: '⚠️ Tên lớp không hợp lệ! Ví dụ hợp lệ: 12A1, 12A6, 12A8.' };
+            return { ok: false, msg: '⚠️ Tên lớp không hợp lệ! Ví dụ hợp lệ: 10A1, 11A2, 12A1.' };
         }
         if (SAFE_SINGLE_BAD_NO_TONES.indexOf(lop.toLowerCase()) !== -1) {
             return { ok: false, msg: '🚫 Tên lớp không phù hợp! Vui lòng nhập đúng lớp của em.' };
@@ -110,7 +132,14 @@
 
         var formattedName = words
             .map(function (w) {
-                return w.charAt(0).toLocaleUpperCase('vi-VN') + w.slice(1).toLocaleLowerCase('vi-VN');
+                return w
+                    .toLocaleLowerCase('vi-VN')
+                    .split(/(['\-])/)
+                    .map(function (part) {
+                        if (part === "'" || part === '-' || !part) return part;
+                        return part.charAt(0).toLocaleUpperCase('vi-VN') + part.slice(1);
+                    })
+                    .join('');
             })
             .join(' ');
 
@@ -145,7 +174,7 @@
     global.removeVietnameseTones = removeVietnameseTones;
     global.validateStudentInput = validateStudentInput;
     global.ICTSparkValidator = {
-        version: '2.0.0',
+        version: '2.1.0',
         normalizeCleanText: normalizeCleanText,
         removeVietnameseTones: removeVietnameseTones,
         validateStudentInput: validateStudentInput
