@@ -391,7 +391,6 @@
     #tab-tinhoc12:checked ~ .main-navbar label[for="tab-tinhoc12"],
     #tab-ontap:checked ~ .main-navbar label[for="tab-ontap"],
     #tab-thithu:checked ~ .main-navbar label[for="tab-thithu"],
-    #tab-giasu:checked ~ .main-navbar label[for="tab-giasu"],
     #tab-lienhe:checked ~ .main-navbar label[for="tab-lienhe"] {
       background: #ffffff;
       color: var(--blue-royal);
@@ -405,7 +404,6 @@
     #tab-tinhoc12:checked ~ .page-main #view-tinhoc12,
     #tab-ontap:checked ~ .page-main #view-ontap,
     #tab-thithu:checked ~ .page-main #view-thithu,
-    #tab-giasu:checked ~ .page-main #view-giasu,
     #tab-lienhe:checked ~ .page-main #view-lienhe {
       display: block;
     }
@@ -1111,77 +1109,8 @@
     }
 
     /* =========================================================================
-       PHẦN 6: GIA SƯ AI & BIỂU MẪU LIÊN HỆ
+       PHẦN 6: BIỂU MẪU LIÊN HỆ
        ========================================================================= */
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-      align-items: center;
-    }
-
-    .chip-btn {
-      min-height: 44px;
-      padding: 8px 15px;
-      border-radius: 999px;
-      border: 1.5px solid #cbd5e1;
-      background: #f8fafc;
-      color: #334155;
-      font-size: 14.5px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .chat-box {
-      background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 14px;
-      padding: 14px;
-      height: 330px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin: 12px 0;
-    }
-
-    .chat-bubble {
-      max-width: 88%;
-      padding: 12px 14px;
-      border-radius: 14px;
-      font-size: 15px;
-      line-height: 1.55;
-      word-wrap: break-word;
-    }
-
-    .chat-bubble.bot {
-      align-self: flex-start;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-bottom-left-radius: 4px;
-    }
-
-    .chat-bubble.user {
-      align-self: flex-end;
-      background: var(--blue-vivid);
-      color: #ffffff;
-      border-bottom-right-radius: 4px;
-    }
-
-    .chat-form-row { display: flex; gap: 8px; align-items: flex-end; }
-    .chat-input {
-      flex: 1;
-      min-height: 48px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      border: 2px solid #cbd5e1;
-      outline: none;
-      resize: none;
-    }
-
     .contact-form-card {
       margin-top: 22px;
       background: #f8fafc;
@@ -1431,7 +1360,6 @@
     <input type="radio" name="main-nav" id="tab-tinhoc12" class="sr-radio" aria-hidden="true" tabindex="-1" />
     <input type="radio" name="main-nav" id="tab-ontap" class="sr-radio" aria-hidden="true" tabindex="-1" />
     <input type="radio" name="main-nav" id="tab-thithu" class="sr-radio" aria-hidden="true" tabindex="-1" />
-    <input type="radio" name="main-nav" id="tab-giasu" class="sr-radio" aria-hidden="true" tabindex="-1" />
     <input type="radio" name="main-nav" id="tab-lienhe" class="sr-radio" aria-hidden="true" tabindex="-1" />
 
     <!-- 1. BANNER ĐẦU TRANG -->
@@ -1678,33 +1606,7 @@
           <div id="mount-thithu" class="panel-white"></div>
         </section>
 
-        <!-- PHÂN KHU 5: GIA SƯ AI -->
-        <section id="view-giasu" class="tab-view">
-          <div class="panel-white">
-            <h2 class="panel-title">GIA SƯ AI &amp; LỘ TRÌNH CÁ NHÂN</h2>
-            <p class="panel-sub">Dán đoạn code HTML/CSS bị lỗi hoặc câu hỏi Đúng/Sai chưa hiểu vào bên dưới để Gia sư AI gợi mở từng bước.</p>
-
-            <div class="chip-row" style="justify-content:center;">
-              <button type="button" class="chip-btn" data-ai-q="Em viết <a src='bai1.html'>Bài 1</a> và <img href='logo.png'> bị lỗi gì ạ?">Bắt lỗi code HTML</button>
-              <button type="button" class="chip-btn" data-ai-q="Giải thích câu Đúng/Sai: Switch dùng địa chỉ IP để định tuyến ra Internet.">Giải thích Đúng/Sai</button>
-              <button type="button" class="chip-btn" data-ai-q="So sánh nhanh Hub, Switch và Router để không nhầm lẫn khi thi.">So sánh Hub/Switch/Router</button>
-              <button type="button" class="chip-btn" data-ai-q="Nêu trọng tâm ôn thi Tốt nghiệp Tin học 12 định hướng ICT.">Trọng tâm thi ICT</button>
-            </div>
-
-            <div id="aiChatBox" class="chat-box">
-              <div class="chat-bubble bot">
-                <strong>Gia sư AI Tin học 12:</strong> Chào em! Em hãy bấm một câu hỏi mẫu ở trên hoặc dán đoạn code HTML/CSS, câu hỏi Đúng/Sai cần giải thích vào ô bên dưới nhé.
-              </div>
-            </div>
-
-            <div class="chat-form-row">
-              <textarea id="aiInput" class="chat-input" rows="2" placeholder="Nhập câu hỏi hoặc dán code HTML/CSS tại đây..."></textarea>
-              <button type="button" id="aiSendBtn" class="btn btn-blue" style="min-width:86px;">Gửi</button>
-            </div>
-          </div>
-        </section>
-
-        <!-- PHÂN KHU 6: LIÊN HỆ & GÓC CHIA SẺ -->
+        <!-- PHÂN KHU 5: LIÊN HỆ & GÓC CHIA SẺ -->
         <section id="view-lienhe" class="tab-view">
           <div id="mount-lienhe" class="panel-white"></div>
         </section>
@@ -1830,7 +1732,7 @@
               { ten: "Bài 22. Thực hành kết nối các công nghệ số", file: "./baihoc/bai22.html", ngay: "13/12/2026", anh: "anh_cac_bai_hoc/bai22.png" },
               { ten: "Bài 23. Chuẩn bị xây dựng trang web", file: "./baihoc/bai23.html", ngay: "13/12/2026", anh: "anh_cac_bai_hoc/bai23.png" },
               { ten: "Bài 24. Xây dựng phần đầu trang web", file: "./baihoc/bai24.html", ngay: "13/12/2026", anh: "anh_cac_bai_hoc/bai24.png" },
-              { ten: "Bài 25. Xây dựng phần thân và chân trang web", file: "./baihoc/bai25.html", ngay: "13/12/2026", anh: "anh_cac_bai_hoc/bai52.png" },
+              { ten: "Bài 25. Xây dựng phần thân và chân trang web", file: "./baihoc/bai25.html", ngay: "13/12/2026", anh: "anh_cac_bai_hoc/bai25.png" },
               { ten: "Bài 26. Liên kết và thanh điều hướng", file: "./baihoc/bai26.html", ngay: "13/12/2026", anh: "anh_cac_bai_hoc/bai26.png" },
               { ten: "Bài 27. Biểu mẫu trên trang web", file: "./baihoc/bai27.html", ngay: "13/12/2026", anh: "anh_cac_bai_hoc/bai27.png" },
               { ten: "Bài 28. Thực hành tổng hợp", file: "./baihoc/bai28.html", ngay: "13/12/2026", anh: "anh_cac_bai_hoc/bai28.png" }
@@ -2796,37 +2698,7 @@
         }
       });
 
-      /* 6. Gia sư AI offline */
-      function addBubble(role, html) {
-        var box = document.getElementById('aiChatBox');
-        var div = document.createElement('div');
-        div.className = 'chat-bubble ' + role;
-        div.innerHTML = html;
-        box.appendChild(div);
-        box.scrollTop = box.scrollHeight;
-      }
-
-      function getAIReply(q) {
-        var t = normVN(q);
-        if (t.indexOf('src') !== -1 || t.indexOf('href') !== -1 || t.indexOf('<a') !== -1 || t.indexOf('<img') !== -1) {
-          return '<strong>Bắt lỗi HTML:</strong><br>• Thẻ <code>&lt;a&gt;</code> dùng thuộc tính <strong>href</strong>.<br>• Thẻ <code>&lt;img&gt;</code> dùng thuộc tính <strong>src</strong>.';
-        }
-        if (t.indexOf('switch') !== -1 || t.indexOf('router') !== -1 || t.indexOf('hub') !== -1) {
-          return '<strong>Phân biệt 3 thiết bị mạng:</strong><br>• <strong>Hub:</strong> phát tín hiệu ra tất cả các cổng trong LAN.<br>• <strong>Switch:</strong> chuyển gói tin đúng cổng đích nhờ <strong>địa chỉ MAC</strong>.<br>• <strong>Router:</strong> định tuyến giữa các mạng khác nhau (LAN ra Internet) nhờ <strong>địa chỉ IP</strong>.';
-        }
-        return '<strong>Gia sư AI Tin học 12:</strong> Em hãy dán cụ thể đoạn code HTML/CSS đang lỗi hoặc câu hỏi Đúng/Sai để Gia sư giải thích từng bước nhé!';
-      }
-
-      function sendAI(preset) {
-        var inp = document.getElementById('aiInput');
-        var q = (typeof preset === 'string' ? preset : inp.value).trim();
-        if (!q) { showToast('Em hãy nhập câu hỏi trước nhé!'); return; }
-        inp.value = '';
-        addBubble('user', esc(q));
-        setTimeout(function () { addBubble('bot', getAIReply(q)); }, 200);
-      }
-
-      /* 7. Sự kiện click tập trung */
+      /* 6. Sự kiện click tập trung */
       document.addEventListener('click', function (e) {
         var el = e.target;
         if (!el || !el.closest) return;
@@ -2905,10 +2777,6 @@
           return;
         }
 
-        var aiQ = el.closest('[data-ai-q]');
-        if (aiQ) { sendAI(aiQ.getAttribute('data-ai-q')); return; }
-        if (el.closest('#aiSendBtn')) { sendAI(); return; }
-
         var emptyLink = el.closest('.js-empty-link');
         if (emptyLink) {
           e.preventDefault();
@@ -2916,7 +2784,7 @@
         }
       });
 
-      /* 8. Biểu mẫu liên hệ */
+      /* 7. Biểu mẫu liên hệ */
       document.addEventListener('submit', function (e) {
         if (e.target && e.target.id === 'contactForm') {
           e.preventDefault();
