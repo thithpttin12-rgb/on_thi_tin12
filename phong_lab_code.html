@@ -2214,6 +2214,7 @@
 
       /* =======================================================================
          4. KIỂM TRA CÚ PHÁP HTML / CSS NGHIÊM NGẶT
+            (Bắt lỗi tên thuộc tính, kiểm tra giá trị CSS & tính đúng số dòng)
          ======================================================================= */
       function getLineAt(str, idx) {
         var ln = 1;
@@ -2221,6 +2222,648 @@
           if (str.charAt(p) === '\n') ln++;
         }
         return ln;
+      }
+
+      var TIN12_CSS_PROPS = [
+        'color', 'background', 'background-color', 'background-image', 'background-repeat',
+        'background-position', 'background-size',
+        'font', 'font-family', 'font-size', 'font-weight', 'font-style', 'font-variant',
+        'text-align', 'text-decoration', 'text-indent', 'text-transform', 'text-shadow',
+        'line-height', 'letter-spacing', 'word-spacing', 'white-space', 'vertical-align',
+        'width', 'height', 'min-width', 'max-width', 'min-height', 'max-height',
+        'margin', 'margin-top', 'margin-right', 'margin-bottom', 'margin-left',
+        'padding', 'padding-top', 'padding-right', 'padding-bottom', 'padding-left',
+        'border', 'border-width', 'border-style', 'border-color', 'border-radius',
+        'border-top', 'border-right', 'border-bottom', 'border-left',
+        'border-top-width', 'border-right-width', 'border-bottom-width', 'border-left-width',
+        'border-top-style', 'border-right-style', 'border-bottom-style', 'border-left-style',
+        'border-top-color', 'border-right-color', 'border-bottom-color', 'border-left-color',
+        'border-collapse', 'border-spacing', 'outline', 'outline-width', 'outline-style', 'outline-color',
+        'box-shadow', 'box-sizing',
+        'display', 'visibility', 'opacity', 'overflow', 'overflow-x', 'overflow-y',
+        'position', 'top', 'right', 'bottom', 'left', 'z-index', 'float', 'clear',
+        'flex', 'flex-direction', 'flex-wrap', 'justify-content', 'align-items', 'gap', 'row-gap', 'column-gap',
+        'grid', 'grid-template-columns', 'grid-template-rows',
+        'list-style', 'list-style-type', 'list-style-position', 'list-style-image',
+        'table-layout', 'caption-side', 'cursor', 'transition', 'transform',
+        'object-fit', 'aspect-ratio', 'content'
+      ];
+
+      var TIN12_CSS_PROP_MAP = {};
+      for (var cp = 0; cp < TIN12_CSS_PROPS.length; cp++) {
+        TIN12_CSS_PROP_MAP[TIN12_CSS_PROPS[cp]] = true;
+      }
+
+      var CSS_PROP_TYPO_MAP = {
+        colr: 'color', clor: 'color', colour: 'color', 'text-color': 'color', 'font-color': 'color',
+        bgcolor: 'background-color', 'bg-color': 'background-color', bg: 'background',
+        backgroud: 'background', backround: 'background', bakground: 'background',
+        'backgroud-color': 'background-color', 'backround-color': 'background-color',
+        'background-colr': 'background-color', 'background-colour': 'background-color',
+        size: 'font-size', 'fnt-size': 'font-size', 'font-sze': 'font-size',
+        'font-famly': 'font-family', 'font-wieght': 'font-weight', 'font-wight': 'font-weight',
+        align: 'text-align', 'text-aling': 'text-align', 'text-algin': 'text-align',
+        'text-decoraton': 'text-decoration',
+        widht: 'width', wdith: 'width', whith: 'width',
+        heigth: 'height', hieght: 'height', hight: 'height',
+        pading: 'padding', paddng: 'padding', padidng: 'padding',
+        margn: 'margin', magin: 'margin', marign: 'margin',
+        boder: 'border', broder: 'border', bordr: 'border',
+        'border-colapse': 'border-collapse', 'boder-collapse': 'border-collapse',
+        'border-raduis': 'border-radius', 'boder-radius': 'border-radius',
+        disply: 'display', dispaly: 'display',
+        'list-type': 'list-style-type', 'list-style-tpye': 'list-style-type'
+      };
+
+      var FONT_FACE_DESCRIPTORS = {
+        'font-family': 1, src: 1, 'font-style': 1, 'font-weight': 1,
+        'font-display': 1, 'unicode-range': 1, 'font-stretch': 1
+      };
+
+      var CSS_LENGTH_PROPS = {
+        'font-size': 1, width: 1, height: 1, 'min-width': 1, 'max-width': 1, 'min-height': 1, 'max-height': 1,
+        margin: 1, 'margin-top': 1, 'margin-right': 1, 'margin-bottom': 1, 'margin-left': 1,
+        padding: 1, 'padding-top': 1, 'padding-right': 1, 'padding-bottom': 1, 'padding-left': 1,
+        'border-width': 1, 'border-top-width': 1, 'border-right-width': 1, 'border-bottom-width': 1, 'border-left-width': 1,
+        'border-radius': 1, 'border-spacing': 1, 'outline-width': 1,
+        top: 1, right: 1, bottom: 1, left: 1, 'letter-spacing': 1, 'word-spacing': 1,
+        'text-indent': 1, gap: 1, 'row-gap': 1, 'column-gap': 1
+      };
+
+      var CSS_COLOR_PROPS = {
+        color: 1, 'background-color': 1, 'border-color': 1,
+        'border-top-color': 1, 'border-right-color': 1, 'border-bottom-color': 1, 'border-left-color': 1,
+        'outline-color': 1
+      };
+
+      var CSS_BORDER_SHORTHAND_PROPS = {
+        border: 1, 'border-top': 1, 'border-right': 1, 'border-bottom': 1, 'border-left': 1, outline: 1
+      };
+
+      var CSS_BORDER_STYLES = ['none', 'hidden', 'dotted', 'dashed', 'solid', 'double', 'groove', 'ridge', 'inset', 'outset'];
+
+      var COMMON_CSS_COLORS = [
+        'red', 'blue', 'green', 'yellow', 'white', 'black', 'orange', 'purple', 'pink', 'gray', 'grey',
+        'brown', 'cyan', 'magenta', 'lime', 'navy', 'teal', 'olive', 'maroon', 'silver', 'gold', 'aqua',
+        'fuchsia', 'indigo', 'violet', 'coral', 'crimson', 'salmon', 'skyblue', 'darkblue', 'lightblue',
+        'darkgreen', 'lightgreen', 'darkred', 'lightgray', 'darkgray', 'beige', 'ivory', 'khaki',
+        'lavender', 'turquoise', 'tomato', 'chocolate', 'transparent', 'currentcolor'
+      ];
+
+      var VALID_CSS_UNITS = {
+        px: 1, em: 1, rem: 1, pt: 1, pc: 1, cm: 1, mm: 1, 'in': 1, q: 1,
+        vw: 1, vh: 1, vmin: 1, vmax: 1, svw: 1, svh: 1, lvw: 1, lvh: 1, dvw: 1, dvh: 1,
+        ch: 1, ex: 1, fr: 1, s: 1, ms: 1, deg: 1, rad: 1, grad: 1, turn: 1, dpi: 1, dpcm: 1, dppx: 1
+      };
+
+      var CSS_UNIT_TYPOS = {
+        xp: 'px', pxx: 'px', pxs: 'px', p: 'px', pxel: 'px', pixel: 'px', pixels: 'px',
+        emx: 'em', rm: 'rem', rme: 'rem', ptx: 'pt', cmx: 'cm', mmx: 'mm',
+        vww: 'vw', vhh: 'vh'
+      };
+
+      var CSS_ENUM_VALUES = {
+        'text-align': ['left', 'right', 'center', 'justify', 'start', 'end'],
+        'font-weight': ['normal', 'bold', 'bolder', 'lighter', '100', '200', '300', '400', '500', '600', '700', '800', '900'],
+        'font-style': ['normal', 'italic', 'oblique'],
+        'text-decoration': ['none', 'underline', 'overline', 'line-through'],
+        'text-transform': ['none', 'uppercase', 'lowercase', 'capitalize'],
+        display: ['block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid', 'inline-grid', 'none', 'table', 'table-row', 'table-cell', 'list-item'],
+        'border-style': CSS_BORDER_STYLES,
+        'border-top-style': CSS_BORDER_STYLES,
+        'border-right-style': CSS_BORDER_STYLES,
+        'border-bottom-style': CSS_BORDER_STYLES,
+        'border-left-style': CSS_BORDER_STYLES,
+        'outline-style': CSS_BORDER_STYLES,
+        'border-collapse': ['collapse', 'separate'],
+        'list-style-type': ['none', 'disc', 'circle', 'square', 'decimal', 'lower-alpha', 'upper-alpha', 'lower-roman', 'upper-roman'],
+        'list-style-position': ['inside', 'outside'],
+        position: ['static', 'relative', 'absolute', 'fixed', 'sticky'],
+        'float': ['none', 'left', 'right'],
+        clear: ['none', 'left', 'right', 'both'],
+        overflow: ['visible', 'hidden', 'scroll', 'auto', 'clip'],
+        'overflow-x': ['visible', 'hidden', 'scroll', 'auto', 'clip'],
+        'overflow-y': ['visible', 'hidden', 'scroll', 'auto', 'clip'],
+        visibility: ['visible', 'hidden', 'collapse'],
+        'box-sizing': ['content-box', 'border-box'],
+        'flex-direction': ['row', 'row-reverse', 'column', 'column-reverse'],
+        'flex-wrap': ['nowrap', 'wrap', 'wrap-reverse'],
+        'justify-content': ['flex-start', 'flex-end', 'center', 'space-between', 'space-around', 'space-evenly'],
+        'align-items': ['stretch', 'flex-start', 'flex-end', 'center', 'baseline'],
+        'white-space': ['normal', 'nowrap', 'pre', 'pre-wrap', 'pre-line'],
+        'vertical-align': ['baseline', 'top', 'middle', 'bottom', 'text-top', 'text-bottom', 'sub', 'super'],
+        'background-repeat': ['repeat', 'repeat-x', 'repeat-y', 'no-repeat', 'space', 'round'],
+        'table-layout': ['auto', 'fixed'],
+        'caption-side': ['top', 'bottom'],
+        'object-fit': ['fill', 'contain', 'cover', 'none', 'scale-down'],
+        cursor: ['auto', 'default', 'pointer', 'text', 'move', 'not-allowed', 'wait', 'help', 'crosshair']
+      };
+
+      var CSS_VALUE_ALIAS_TYPOS = {
+        'text-align': { middle: 'center', mid: 'center', midle: 'center', centre: 'center', cenetr: 'center', lfet: 'left', rigth: 'right' },
+        'font-weight': { bol: 'bold', blold: 'bold', boldd: 'bold', norml: 'normal' },
+        'font-style': { italicc: 'italic', itallic: 'italic', itali: 'italic', norml: 'normal' },
+        'text-decoration': { underlin: 'underline', underlne: 'underline', linethrough: 'line-through', non: 'none' },
+        'border-collapse': { colapse: 'collapse', collaspe: 'collapse', seperate: 'separate' },
+        'border-style': { solidd: 'solid', soild: 'solid', dash: 'dashed', doted: 'dotted', doubl: 'double' },
+        display: { blck: 'block', blok: 'block', inlin: 'inline', inlineblock: 'inline-block', non: 'none', flx: 'flex' },
+        'box-sizing': { borderbox: 'border-box', contentbox: 'content-box' },
+        'list-style-type': { disk: 'disc', cicrle: 'circle', squre: 'square', number: 'decimal' }
+      };
+
+      var cssProbeStyle = document.createElement('div').style;
+
+      // Khoảng cách chỉnh sửa Damerau-Levenshtein (đếm lỗi đảo 2 ký tự liền nhau là 1 bước)
+      function cssEditDistance(a, b) {
+        var m = a.length;
+        var n = b.length;
+        if (m === 0) return n;
+        if (n === 0) return m;
+
+        var d = [];
+        for (var i = 0; i <= m; i++) {
+          d[i] = [];
+          d[i][0] = i;
+        }
+        for (var j = 0; j <= n; j++) {
+          d[0][j] = j;
+        }
+
+        for (var r = 1; r <= m; r++) {
+          var ca = a.charAt(r - 1);
+          for (var c = 1; c <= n; c++) {
+            var cb = b.charAt(c - 1);
+            var cost = ca === cb ? 0 : 1;
+            var del = d[r - 1][c] + 1;
+            var ins = d[r][c - 1] + 1;
+            var sub = d[r - 1][c - 1] + cost;
+            var best = del < ins ? del : ins;
+            if (sub < best) best = sub;
+            if (r > 1 && c > 1 && ca === b.charAt(c - 2) && a.charAt(r - 2) === cb) {
+              var trans = d[r - 2][c - 2] + 1;
+              if (trans < best) best = trans;
+            }
+            d[r][c] = best;
+          }
+        }
+        return d[m][n];
+      }
+
+      function findClosestWord(word, candidates) {
+        var low = String(word || '').trim().toLowerCase();
+        if (!low || !candidates || !candidates.length) return '';
+        var bestWord = '';
+        var bestDist = Infinity;
+        for (var i = 0; i < candidates.length; i++) {
+          var cand = candidates[i];
+          var dist = cssEditDistance(low, cand);
+          if (dist < bestDist) {
+            bestDist = dist;
+            bestWord = cand;
+          }
+        }
+        var maxAllowed = low.length <= 4 ? 1 : (low.length <= 8 ? 2 : 3);
+        return bestDist <= maxAllowed ? bestWord : '';
+      }
+
+      function isValidCssProperty(prop, isFontFace) {
+        if (!prop) return false;
+        if (/^--[a-zA-Z0-9_-]+$/.test(prop)) return true;
+        if (!/^[a-zA-Z-]+$/.test(prop)) return false;
+
+        var p = prop.toLowerCase();
+        if (isFontFace && FONT_FACE_DESCRIPTORS[p]) return true;
+        if (TIN12_CSS_PROP_MAP[p]) return true;
+
+        if (window.CSS && typeof window.CSS.supports === 'function') {
+          try {
+            if (window.CSS.supports(p, 'initial') || window.CSS.supports(p, 'inherit')) {
+              return true;
+            }
+          } catch (e) {}
+          return false;
+        }
+
+        var camel = p.replace(/-([a-z])/g, function (_, ch) { return ch.toUpperCase(); });
+        if (camel === 'cssText' || camel === 'length' || camel === 'parentRule') return false;
+        return typeof cssProbeStyle[camel] === 'string' || typeof cssProbeStyle[p] === 'string';
+      }
+
+      function suggestCssProperty(badProp) {
+        var low = String(badProp || '').trim().toLowerCase();
+        if (!low) return '';
+
+        var hyphenated = low.replace(/_/g, '-');
+        if (TIN12_CSS_PROP_MAP[hyphenated]) return hyphenated;
+        if (CSS_PROP_TYPO_MAP[low]) return CSS_PROP_TYPO_MAP[low];
+        if (CSS_PROP_TYPO_MAP[hyphenated]) return CSS_PROP_TYPO_MAP[hyphenated];
+
+        return findClosestWord(hyphenated, TIN12_CSS_PROPS);
+      }
+
+      function formatInvalidCssPropMessage(prop, lineNum, inlineTagName) {
+        var suggestion = suggestCssProperty(prop);
+        var suggestText = suggestion ? " (gợi ý: '" + suggestion + "')" : '';
+        if (inlineTagName) {
+          return "Dòng " + lineNum + ": Tên thuộc tính CSS '" + prop + "' trong style của thẻ <" + inlineTagName + "> không hợp lệ hoặc viết sai chính tả" + suggestText + ".";
+        }
+        return "Dòng " + lineNum + " (CSS): Tên thuộc tính '" + prop + "' không hợp lệ hoặc viết sai chính tả" + suggestText + ".";
+      }
+
+      function hasUnbalancedCssDelimiters(valStr) {
+        var inQ = null;
+        var parenDepth = 0;
+        for (var i = 0; i < valStr.length; i++) {
+          var ch = valStr.charAt(i);
+          if (inQ) {
+            if (ch === '\\') { i++; continue; }
+            if (ch === inQ) inQ = null;
+            continue;
+          }
+          if (ch === '"' || ch === "'") {
+            inQ = ch;
+          } else if (ch === '(') {
+            parenDepth++;
+          } else if (ch === ')') {
+            parenDepth--;
+            if (parenDepth < 0) return true;
+          }
+        }
+        return inQ !== null || parenDepth !== 0;
+      }
+
+      function hasStrayBangOutsideQuotes(valStr) {
+        var inQ = null;
+        for (var i = 0; i < valStr.length; i++) {
+          var ch = valStr.charAt(i);
+          if (inQ) {
+            if (ch === '\\') { i++; continue; }
+            if (ch === inQ) inQ = null;
+            continue;
+          }
+          if (ch === '"' || ch === "'") inQ = ch;
+          else if (ch === '!') return true;
+        }
+        return false;
+      }
+
+      function splitCssTokens(valStr) {
+        var tokens = [];
+        var cur = '';
+        var inQ = null;
+        var parenDepth = 0;
+        for (var i = 0; i < valStr.length; i++) {
+          var ch = valStr.charAt(i);
+          if (inQ) {
+            cur += ch;
+            if (ch === '\\' && i + 1 < valStr.length) {
+              cur += valStr.charAt(++i);
+              continue;
+            }
+            if (ch === inQ) inQ = null;
+            continue;
+          }
+          if (ch === '"' || ch === "'") {
+            inQ = ch;
+            cur += ch;
+          } else if (ch === '(') {
+            parenDepth++;
+            cur += ch;
+          } else if (ch === ')') {
+            if (parenDepth > 0) parenDepth--;
+            cur += ch;
+          } else if (/\s/.test(ch) && parenDepth === 0) {
+            if (cur) { tokens.push(cur); cur = ''; }
+          } else {
+            cur += ch;
+          }
+        }
+        if (cur) tokens.push(cur);
+        return tokens;
+      }
+
+      function isValidCssValueInBrowser(propLower, cleanVal) {
+        if (window.CSS && typeof window.CSS.supports === 'function') {
+          try {
+            return window.CSS.supports(propLower, cleanVal);
+          } catch (e) {}
+        }
+        try {
+          cssProbeStyle.cssText = '';
+          cssProbeStyle.setProperty(propLower, cleanVal);
+          return cssProbeStyle.getPropertyValue(propLower) !== '';
+        } catch (err) {
+          return true;
+        }
+      }
+
+      function diagnoseColorTokenError(token, prop, linePrefix) {
+        var t = token.trim();
+        if (!t) return null;
+
+        if (t.charAt(0) === '#') {
+          if (!/^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(t)) {
+            return linePrefix + "Mã màu Hex '" + t + "' của thuộc tính '" + prop + "' không hợp lệ (mã Hex chỉ gồm 3, 4, 6 hoặc 8 ký tự 0-9, a-f; ví dụ: '#ff0000').";
+          }
+          return null;
+        }
+
+        if (/^[0-9a-fA-F]{6}$/.test(t) || (/^[0-9a-fA-F]{3}$/.test(t) && /\d/.test(t) && /[a-fA-F]/.test(t))) {
+          return linePrefix + "Mã màu '" + t + "' của thuộc tính '" + prop + "' bị thiếu dấu '#' ở đầu (gợi ý: '#" + t + "').";
+        }
+
+        if (/^(?:rgb|rgba|hsl|hsla)\s*\(/i.test(t) || /^(?:rgb|rgba|hsl|hsla)$/i.test(t)) {
+          return linePrefix + "Giá trị màu '" + t + "' của thuộc tính '" + prop + "' sai cú pháp (ví dụ: rgb(255, 0, 0) hoặc rgba(0, 0, 0, 0.5)).";
+        }
+
+        var suggestedColor = findClosestWord(t, COMMON_CSS_COLORS);
+        if (suggestedColor) {
+          return linePrefix + "Giá trị màu '" + t + "' của thuộc tính '" + prop + "' không hợp lệ hoặc viết sai chính tả (gợi ý: '" + suggestedColor + "').";
+        }
+        return linePrefix + "Giá trị màu '" + t + "' không hợp lệ cho thuộc tính '" + prop + "' (ví dụ: red, #004a99, rgb(255, 0, 0)).";
+      }
+
+      function validateCssValue(prop, rawVal, lineNum, isFontFace, inlineTagName) {
+        var p = prop.toLowerCase();
+        var val = String(rawVal || '').trim();
+        var linePrefix = inlineTagName
+          ? ("Dòng " + lineNum + ": Trong style của thẻ <" + inlineTagName + ">, ")
+          : ("Dòng " + lineNum + " (CSS): ");
+
+        if (!val) {
+          return linePrefix + "Thuộc tính '" + prop + "' chưa có giá trị sau dấu hai chấm (:).";
+        }
+
+        if (hasUnbalancedCssDelimiters(val)) {
+          return linePrefix + "Giá trị '" + val + "' của thuộc tính '" + prop + "' bị thiếu dấu nháy đóng hoặc dấu ngoặc đóng ')'.";
+        }
+
+        // Bỏ qua kiểm tra CSS.supports cho biến CSS (--ten-bien) và descriptor trong @font-face
+        if (p.indexOf('--') === 0 || (isFontFace && FONT_FACE_DESCRIPTORS[p])) {
+          return null;
+        }
+
+        // Tách !important hợp lệ trước khi đưa vào CSS.supports (vì CSS.supports không chấp nhận !important)
+        var cleanVal = val.replace(/\s*!\s*important\s*$/i, '').trim();
+        if (!cleanVal) {
+          return linePrefix + "Thuộc tính '" + prop + "' chưa có giá trị trước '!important'.";
+        }
+        if (hasStrayBangOutsideQuotes(cleanVal)) {
+          return linePrefix + "Viết sai từ khóa '!important' trong giá trị '" + val + "' của thuộc tính '" + prop + "'.";
+        }
+
+        if (isValidCssValueInBrowser(p, cleanVal)) {
+          return null;
+        }
+
+        // 1. Lỗi có dấu cách giữa số và đơn vị (ví dụ: "20 px", "100 %")
+        var spaceUnitMatch = cleanVal.match(/(-?\d+(?:\.\d+)?)\s+(px|em|rem|%|pt|pc|cm|mm|in|vw|vh|vmin|vmax|ch|ex|fr|s|ms|deg)\b/i);
+        if (spaceUnitMatch) {
+          var fixedUnit = spaceUnitMatch[1] + spaceUnitMatch[2];
+          return linePrefix + "Không được viết dấu cách giữa số và đơn vị trong '" + spaceUnitMatch[0] + "' của thuộc tính '" + prop + "' (gợi ý: '" + fixedUnit + "').";
+        }
+
+        var tokens = splitCssTokens(cleanVal);
+
+        // 2. Lỗi viết sai tên đơn vị đo (ví dụ: "20xp", "15pxx", "10p")
+        for (var ti = 0; ti < tokens.length; ti++) {
+          var unitMatch = tokens[ti].match(/^(-?\d+(?:\.\d+)?)([a-zA-Z]+)$/);
+          if (unitMatch) {
+            var uLow = unitMatch[2].toLowerCase();
+            if (!VALID_CSS_UNITS[uLow]) {
+              var uSuggest = CSS_UNIT_TYPOS[uLow] || findClosestWord(uLow, ['px', 'em', 'rem', 'pt', 'cm', 'mm', 'vw', 'vh']);
+              var uHint = uSuggest ? " (gợi ý: '" + unitMatch[1] + uSuggest + "')" : " (ví dụ: '" + unitMatch[1] + "px')";
+              return linePrefix + "Đơn vị đo trong giá trị '" + tokens[ti] + "' của thuộc tính '" + prop + "' không hợp lệ" + uHint + ".";
+            }
+          }
+        }
+
+        // 3. Lỗi quên đơn vị đo ở các thuộc tính kích thước/khoảng cách (font-size: 20; width: 100; padding: 10 20;)
+        if (CSS_LENGTH_PROPS[p]) {
+          for (var li = 0; li < tokens.length; li++) {
+            if (/^-?(?:\d+(?:\.\d+)?|\.\d+)$/.test(tokens[li]) && parseFloat(tokens[li]) !== 0) {
+              return linePrefix + "Giá trị '" + tokens[li] + "' của thuộc tính '" + prop + "' bị thiếu đơn vị đo (gợi ý: '" + tokens[li] + "px' hoặc '" + tokens[li] + "%').";
+            }
+          }
+        }
+
+        // 4. Lỗi màu sắc ở các thuộc tính màu
+        if (CSS_COLOR_PROPS[p]) {
+          return diagnoseColorTokenError(cleanVal, prop, linePrefix);
+        }
+
+        // 5. Lỗi ở thuộc tính viết tắt border / outline (ví dụ: border: 1 solidd red;)
+        if (CSS_BORDER_SHORTHAND_PROPS[p]) {
+          for (var bi = 0; bi < tokens.length; bi++) {
+            var bt = tokens[bi];
+            if (/^-?(?:\d+(?:\.\d+)?|\.\d+)$/.test(bt) && parseFloat(bt) !== 0) {
+              return linePrefix + "Độ dày viền '" + bt + "' trong '" + prop + "' bị thiếu đơn vị đo (gợi ý: '" + bt + "px').";
+            }
+          }
+          for (var bs = 0; bs < tokens.length; bs++) {
+            var tok = tokens[bs];
+            var tokLow = tok.toLowerCase();
+            if (isValidCssValueInBrowser('border-width', tok) || isValidCssValueInBrowser('border-style', tok) || isValidCssValueInBrowser('color', tok)) {
+              continue;
+            }
+            var aliasStyle = CSS_VALUE_ALIAS_TYPOS['border-style'][tokLow];
+            var styleHint = aliasStyle || findClosestWord(tokLow, CSS_BORDER_STYLES);
+            if (styleHint) {
+              return linePrefix + "Kiểu viền '" + tok + "' trong thuộc tính '" + prop + "' không hợp lệ (gợi ý: '" + styleHint + "').";
+            }
+            return diagnoseColorTokenError(tok, prop, linePrefix);
+          }
+        }
+
+        // 6. Lỗi màu sắc đơn trong background (ví dụ: background: redd; hoặc background: ffffff;)
+        if (p === 'background' && tokens.length === 1) {
+          var bgLow = cleanVal.toLowerCase();
+          if (cleanVal.charAt(0) === '#' || /^[0-9a-fA-F]{6}$/.test(cleanVal) || /^(?:rgb|rgba|hsl|hsla)/i.test(cleanVal) || findClosestWord(bgLow, COMMON_CSS_COLORS)) {
+            return diagnoseColorTokenError(cleanVal, prop, linePrefix);
+          }
+        }
+
+        // 7. Lỗi từ khóa ở các thuộc tính phổ biến (text-align, font-weight, display, border-collapse...)
+        if (CSS_ENUM_VALUES[p]) {
+          var valLow = cleanVal.toLowerCase();
+          var aliasMap = CSS_VALUE_ALIAS_TYPOS[p];
+          var enumSuggest = (aliasMap && aliasMap[valLow]) ? aliasMap[valLow] : findClosestWord(valLow, CSS_ENUM_VALUES[p]);
+          if (enumSuggest) {
+            return linePrefix + "Giá trị '" + cleanVal + "' không hợp lệ cho thuộc tính '" + prop + "' (gợi ý: '" + enumSuggest + "').";
+          }
+          var sampleList = CSS_ENUM_VALUES[p].slice(0, 4).join(', ');
+          return linePrefix + "Giá trị '" + cleanVal + "' không hợp lệ cho thuộc tính '" + prop + "' (ví dụ hợp lệ: " + sampleList + ").";
+        }
+
+        return linePrefix + "Giá trị '" + cleanVal + "' không hợp lệ cho thuộc tính '" + prop + "'.";
+      }
+
+      function splitCssDeclarationsWithPos(body) {
+        var spans = [];
+        var start = 0;
+        var inQ = null;
+        var parenDepth = 0;
+        for (var i = 0; i < body.length; i++) {
+          var ch = body.charAt(i);
+          if (inQ) {
+            if (ch === '\\') { i++; continue; }
+            if (ch === inQ) inQ = null;
+            continue;
+          }
+          if (ch === '"' || ch === "'") {
+            inQ = ch;
+          } else if (ch === '(') {
+            parenDepth++;
+          } else if (ch === ')') {
+            if (parenDepth > 0) parenDepth--;
+          } else if (ch === ';' && parenDepth === 0) {
+            spans.push({ start: start, end: i });
+            start = i + 1;
+          }
+        }
+        if (start < body.length) {
+          spans.push({ start: start, end: body.length });
+        }
+        return spans;
+      }
+
+      function findFirstColonOutsideQuotes(str) {
+        var inQ = null;
+        var parenDepth = 0;
+        for (var i = 0; i < str.length; i++) {
+          var ch = str.charAt(i);
+          if (inQ) {
+            if (ch === '\\') { i++; continue; }
+            if (ch === inQ) inQ = null;
+            continue;
+          }
+          if (ch === '"' || ch === "'") {
+            inQ = ch;
+          } else if (ch === '(') {
+            parenDepth++;
+          } else if (ch === ')') {
+            if (parenDepth > 0) parenDepth--;
+          } else if (ch === ':' && parenDepth === 0) {
+            return i;
+          }
+        }
+        return -1;
+      }
+
+      function findExtraColonInCssValue(valStr) {
+        var inQ = null;
+        var parenDepth = 0;
+        for (var i = 0; i < valStr.length; i++) {
+          var ch = valStr.charAt(i);
+          if (inQ) {
+            if (ch === '\\') { i++; continue; }
+            if (ch === inQ) inQ = null;
+            continue;
+          }
+          if (ch === '"' || ch === "'") {
+            inQ = ch;
+          } else if (ch === '(') {
+            parenDepth++;
+          } else if (ch === ')') {
+            if (parenDepth > 0) parenDepth--;
+          } else if (ch === ':' && parenDepth === 0) {
+            var before = valStr.slice(Math.max(0, i - 6), i).toLowerCase();
+            if (/(?:^|[\s(])(?:https?|data)$/.test(before)) continue;
+            return i;
+          }
+        }
+        return -1;
+      }
+
+      function validateCssDeclSpan(cleaned, segAbsStart, segAbsEnd, startLine, isFontFace, errors) {
+        var curStart = segAbsStart;
+        while (curStart < segAbsEnd) {
+          while (curStart < segAbsEnd && /\s/.test(cleaned.charAt(curStart))) curStart++;
+          var curEnd = segAbsEnd;
+          while (curEnd > curStart && /\s/.test(cleaned.charAt(curEnd - 1))) curEnd--;
+          if (curStart >= curEnd) break;
+
+          var rawDecl = cleaned.substring(curStart, curEnd);
+          var declLine = startLine + getLineAt(cleaned, curStart) - 1;
+          var colonRel = findFirstColonOutsideQuotes(rawDecl);
+
+          if (colonRel === -1) {
+            var nlIdx = rawDecl.indexOf('\n');
+            var missingPreview = (nlIdx === -1 ? rawDecl : rawDecl.substring(0, nlIdx)).trim();
+            errors.push('Dòng ' + declLine + ' (CSS): Khai báo "' + missingPreview + '" thiếu dấu hai chấm (:).');
+            if (nlIdx !== -1) {
+              curStart = curStart + nlIdx + 1;
+              continue;
+            }
+            break;
+          }
+
+          var propRaw = rawDecl.substring(0, colonRel);
+          var propNl = propRaw.indexOf('\n');
+          if (propNl !== -1) {
+            var badLineText = propRaw.substring(0, propNl).trim();
+            if (badLineText) {
+              errors.push('Dòng ' + declLine + ' (CSS): Khai báo "' + badLineText + '" thiếu dấu hai chấm (:).');
+            }
+            curStart = curStart + propNl + 1;
+            continue;
+          }
+
+          var prop = propRaw.trim();
+          var valAbsStart = curStart + colonRel + 1;
+          var valRaw = cleaned.substring(valAbsStart, curEnd);
+          var extraColonIdx = findExtraColonInCssValue(valRaw);
+          var propValid = false;
+
+          if (!prop) {
+            errors.push('Dòng ' + declLine + ' (CSS): Thiếu tên thuộc tính trước dấu hai chấm (:).');
+          } else if (!isValidCssProperty(prop, isFontFace)) {
+            errors.push(formatInvalidCssPropMessage(prop, declLine, null));
+          } else {
+            propValid = true;
+          }
+
+          if (extraColonIdx !== -1) {
+            var beforeExtra = valRaw.substring(0, extraColonIdx);
+            var lastNl = beforeExtra.lastIndexOf('\n');
+
+            if (lastNl !== -1) {
+              var firstValPart = beforeExtra.substring(0, lastNl);
+              var firstValTrim = firstValPart.trim();
+              if (!firstValTrim) {
+                if (prop) {
+                  errors.push('Dòng ' + declLine + ' (CSS): Thuộc tính "' + prop + '" chưa có giá trị sau dấu hai chấm (:).');
+                }
+              } else {
+                var lastNonWs = firstValPart.length - 1;
+                while (lastNonWs > 0 && /\s/.test(firstValPart.charAt(lastNonWs))) lastNonWs--;
+                var missingSemiLine = startLine + getLineAt(cleaned, valAbsStart + lastNonWs) - 1;
+                errors.push('Dòng ' + missingSemiLine + ' (CSS): Thiếu dấu chấm phẩy (;) sau khai báo "' + prop + ': ' + firstValTrim + '".');
+                if (propValid) {
+                  var splitValErr = validateCssValue(prop, firstValTrim, declLine, isFontFace, null);
+                  if (splitValErr) errors.push(splitValErr);
+                }
+              }
+              curStart = valAbsStart + lastNl + 1;
+              continue;
+            } else {
+              var singleLineDecl = rawDecl.replace(/\s+/g, ' ').trim();
+              errors.push('Dòng ' + declLine + ' (CSS): Khai báo "' + singleLineDecl + '" có thể đang thiếu dấu chấm phẩy (;) giữa 2 thuộc tính.');
+              break;
+            }
+          }
+
+          var valTrim = valRaw.trim();
+          if (!valTrim) {
+            if (prop) {
+              errors.push('Dòng ' + declLine + ' (CSS): Thuộc tính "' + prop + '" chưa có giá trị sau dấu hai chấm (:).');
+            }
+          } else if (propValid) {
+            var valErr = validateCssValue(prop, valTrim, declLine, isFontFace, null);
+            if (valErr) errors.push(valErr);
+          }
+          break;
+        }
       }
 
       function validateCssBlock(cssText, startLine, errors) {
@@ -2248,55 +2891,64 @@
         var ruleRegex = /([^{}]+)\{([^{}]*)\}/g;
         var match;
         while ((match = ruleRegex.exec(cleaned)) !== null) {
-          var selector = match[1].trim();
+          var rawSelector = match[1];
+          var selector = rawSelector.trim();
           var body = match[2];
-          var blockLine = startLine + getLineAt(cleaned, match.index) - 1;
+          var openBracePos = match.index + rawSelector.length;
+          var bodyStart = openBracePos + 1;
 
           if (!selector) {
-            errors.push('Dòng ' + blockLine + ' (CSS): Thiếu tên bộ chọn (ví dụ: h1, p, .card) trước dấu "{".');
+            var braceLine = startLine + getLineAt(cleaned, openBracePos) - 1;
+            errors.push('Dòng ' + braceLine + ' (CSS): Thiếu tên bộ chọn (ví dụ: h1, p, .card) trước dấu "{".');
             continue;
           }
 
-          var decls = body.split(';');
-          for (var d = 0; d < decls.length; d++) {
-            var item = decls[d].trim();
-            if (!item) continue;
-            var colonIdx = item.indexOf(':');
-            if (colonIdx === -1) {
-              errors.push('Dòng ' + blockLine + ' (CSS): Khai báo "' + item + '" thiếu dấu hai chấm (:).');
-              continue;
-            }
-            var prop = item.substring(0, colonIdx).trim();
-            var val = item.substring(colonIdx + 1).trim();
-            if (!/^[a-zA-Z-]+$/.test(prop)) {
-              errors.push('Dòng ' + blockLine + ' (CSS): Tên thuộc tính "' + prop + '" không hợp lệ.');
-            } else if (!val) {
-              errors.push('Dòng ' + blockLine + ' (CSS): Thuộc tính "' + prop + '" chưa có giá trị sau dấu hai chấm (:).');
-            } else if (val.indexOf(':') !== -1 && !/https?:|data:/i.test(val)) {
-              errors.push('Dòng ' + blockLine + ' (CSS): Khai báo "' + item + '" có thể đang thiếu dấu chấm phẩy (;) giữa 2 thuộc tính.');
-            }
+          var isFontFace = /^@font-face\b/i.test(selector);
+          var declSpans = splitCssDeclarationsWithPos(body);
+          for (var d = 0; d < declSpans.length; d++) {
+            validateCssDeclSpan(
+              cleaned,
+              bodyStart + declSpans[d].start,
+              bodyStart + declSpans[d].end,
+              startLine,
+              isFontFace,
+              errors
+            );
           }
         }
       }
 
       function validateInlineStyleAttr(styleVal, lineNum, tagName, addError) {
-        var decls = styleVal.split(';');
-        for (var d = 0; d < decls.length; d++) {
-          var item = decls[d].trim();
+        var declSpans = splitCssDeclarationsWithPos(styleVal);
+        for (var d = 0; d < declSpans.length; d++) {
+          var item = styleVal.substring(declSpans[d].start, declSpans[d].end).trim();
           if (!item) continue;
-          var colonIdx = item.indexOf(':');
+          var colonIdx = findFirstColonOutsideQuotes(item);
           if (colonIdx === -1) {
             addError('Dòng ' + lineNum + ': Thuộc tính style trong thẻ <' + tagName + '> bị thiếu dấu hai chấm (:) ở "' + item + '".');
             continue;
           }
           var prop = item.substring(0, colonIdx).trim();
           var val = item.substring(colonIdx + 1).trim();
-          if (!/^[a-zA-Z-]+$/.test(prop)) {
-            addError('Dòng ' + lineNum + ': Tên thuộc tính CSS "' + prop + '" trong style của thẻ <' + tagName + '> không hợp lệ.');
-          } else if (!val) {
-            addError('Dòng ' + lineNum + ': Thuộc tính CSS "' + prop + '" trong style của thẻ <' + tagName + '> chưa có giá trị sau dấu ":".');
-          } else if (val.indexOf(':') !== -1 && !/https?:|data:/i.test(val)) {
+          var propValid = false;
+
+          if (!prop) {
+            addError('Dòng ' + lineNum + ': Thuộc tính style trong thẻ <' + tagName + '> bị thiếu tên thuộc tính trước dấu ":".');
+          } else if (!isValidCssProperty(prop, false)) {
+            addError(formatInvalidCssPropMessage(prop, lineNum, tagName));
+          } else {
+            propValid = true;
+          }
+
+          if (!val) {
+            if (prop) {
+              addError('Dòng ' + lineNum + ': Thuộc tính CSS "' + prop + '" trong style của thẻ <' + tagName + '> chưa có giá trị sau dấu ":".');
+            }
+          } else if (findExtraColonInCssValue(val) !== -1) {
             addError('Dòng ' + lineNum + ': Thuộc tính style trong thẻ <' + tagName + '> có thể đang thiếu dấu chấm phẩy (;) ở "' + item + '".');
+          } else if (propValid) {
+            var inlineValErr = validateCssValue(prop, val, lineNum, false, tagName);
+            if (inlineValErr) addError(inlineValErr);
           }
         }
       }
