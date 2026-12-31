@@ -17,9 +17,8 @@
     HISTORY_MAX_ITEMS: 30,
     HISTORY_TTL_MS: 14 * 24 * 60 * 60 * 1000,
 
-    // Link dự phòng nếu trên trang kết quả chưa có sẵn nút Bảng điểm / Bảng xếp hạng
-    SCOREBOARD_URL: "",
-    LEADERBOARD_URL: ""
+    // Link dự phòng nếu trên trang kết quả có nút Bảng điểm riêng
+    SCOREBOARD_URL: ""
   };
 
   const PANEL_ID = "ictspark-ai-helper-panel";
@@ -61,17 +60,6 @@
         display: grid;
         grid-template-columns: 1fr;
         gap: 10px;
-      }
-      .isp-mode-hint {
-        margin-top: 10px;
-        padding: 9px 12px;
-        border-radius: 11px;
-        background: rgba(255, 255, 255, 0.85);
-        border: 1px solid #bfdbfe;
-        color: #1e3a8a;
-        font-size: 13.5px;
-        font-weight: 600;
-        line-height: 1.5;
       }
       .isp-lock-box { color: #78350f; }
       .isp-lock-title {
@@ -141,12 +129,7 @@
         color: #1d4ed8;
         border: 1.5px solid #93c5fd;
       }
-      .isp-btn-rank {
-        background: #ffffff;
-        color: #7c3aed;
-        border: 1.5px solid #c4b5fd;
-      }
-      .isp-btn-redo:hover, .isp-btn-score:hover, .isp-btn-rank:hover {
+      .isp-btn-redo:hover, .isp-btn-score:hover {
         transform: translateY(-1px);
       }
       .isp-card {
@@ -759,7 +742,6 @@
       );
       return {
         mode: "single_only",
-        modeLabel: `Em có câu sai ở Phần I → AI sẽ tạo ${CONFIG.SINGLE_ONLY_COUNT} câu Trắc nghiệm 1 đáp án đúng bám sát phần sai.`,
         slots: [{ type: "single", count: CONFIG.SINGLE_ONLY_COUNT }],
         singleTargets,
         tfTargets: [],
@@ -776,7 +758,6 @@
       );
       return {
         mode: "tf_only",
-        modeLabel: `Em có ý sai ở Phần II → AI sẽ tạo ${CONFIG.TF_ONLY_COUNT} câu Trắc nghiệm Đúng/Sai (mỗi câu 4 ý) bám sát phần sai.`,
         slots: [{ type: "tf_cluster", count: CONFIG.TF_ONLY_COUNT }],
         singleTargets: [],
         tfTargets,
@@ -798,7 +779,6 @@
       );
       return {
         mode: "mixed",
-        modeLabel: `Em có câu sai ở cả Phần I và Phần II → AI sẽ tạo ${CONFIG.MIXED_SINGLE_COUNT} câu 1 đáp án đúng + ${CONFIG.MIXED_TF_COUNT} câu Đúng/Sai bám sát phần sai.`,
         slots: [
           { type: "single", count: CONFIG.MIXED_SINGLE_COUNT },
           { type: "tf_cluster", count: CONFIG.MIXED_TF_COUNT }
@@ -811,7 +791,6 @@
 
     return {
       mode: "advanced_mixed",
-      modeLabel: `Xuất sắc! Em làm đúng hết → AI sẽ tạo ${CONFIG.MIXED_SINGLE_COUNT} câu 1 đáp án đúng + ${CONFIG.MIXED_TF_COUNT} câu Đúng/Sai nâng cao.`,
       slots: [
         { type: "single", count: CONFIG.MIXED_SINGLE_COUNT },
         { type: "tf_cluster", count: CONFIG.MIXED_TF_COUNT }
@@ -950,7 +929,7 @@
   }
 
   // =========================================================================
-  // 5. ĐIỀU HƯỚNG THÔNG MINH KHI ĐIỂM < 8 (LÀM LẠI / BẢNG ĐIỂM / XẾP HẠNG)
+  // 5. ĐIỀU HƯỚNG THÔNG MINH KHI ĐIỂM < 8 (LÀM LẠI / BẢNG ĐIỂM)
   // =========================================================================
   function findExistingActionElement(keywords) {
     const candidates = Array.from(document.querySelectorAll("button, a"));
@@ -1480,9 +1459,6 @@
     const hasScoreBtn = Boolean(
       findExistingActionElement(["bảng điểm", "lịch sử điểm", "xem điểm", "scoreboard", "bangdiem"]) || CONFIG.SCOREBOARD_URL
     );
-    const hasRankBtn = Boolean(
-      findExistingActionElement(["bảng xếp hạng", "xếp hạng", "vinh danh", "leaderboard", "xephang"]) || CONFIG.LEADERBOARD_URL
-    );
 
     return `
       <div class="isp-wrap is-locked">
@@ -1490,8 +1466,8 @@
           <div class="isp-lock-title">🔒 Gia sư AI chỉ mở khi đạt từ 8,0 điểm trở lên</div>
           <p class="isp-lock-desc">
             Điểm hiện tại của em là ${scoreTxt}. Em hãy xem lại các câu làm sai rồi chọn
-            <strong>Làm lại bài</strong>, hoặc <strong>Xem bảng điểm</strong> / <strong>Xem bảng xếp hạng</strong> nhé.
-            Khi đạt từ <strong>8,0 điểm trở lên</strong>, nút nhờ Gia sư AI tạo câu hỏi sẽ tự động mở khóa!
+            <strong>Làm lại bài</strong> nhé. Khi đạt từ <strong>8,0 điểm trở lên</strong>,
+            nút nhờ Gia sư AI tạo câu hỏi sẽ tự động mở khóa!
           </p>
           <div class="isp-lock-actions">
             <button type="button" class="isp-btn isp-btn-sub isp-btn-redo" id="isp-redo-btn">
@@ -1500,11 +1476,6 @@
             ${
               hasScoreBtn
                 ? `<button type="button" class="isp-btn isp-btn-sub isp-btn-score" id="isp-scoreboard-btn">📊 Xem bảng điểm</button>`
-                : ""
-            }
-            ${
-              hasRankBtn
-                ? `<button type="button" class="isp-btn isp-btn-sub isp-btn-rank" id="isp-leaderboard-btn">🏆 Xem bảng xếp hạng</button>`
                 : ""
             }
           </div>
@@ -1527,16 +1498,12 @@
     panel.id = PANEL_ID;
 
     if (analysis.isEligible) {
-      const scoreBadge = analysis.scoreDisplay ? `✅ Đạt ${escapeHtml(analysis.scoreDisplay)} — ` : "";
       panel.innerHTML = `
         <div class="isp-wrap">
           <div class="isp-actions">
             <button type="button" class="isp-btn isp-btn-ai" id="isp-ask-ai-btn">
               🤖 Nhờ Gia sư AI tạo câu hỏi luyện tập
             </button>
-          </div>
-          <div class="isp-mode-hint">
-            ${scoreBadge}${escapeHtml(analysis.previewPlan.modeLabel)}
           </div>
           <div class="isp-card" id="isp-ai-result-card" aria-live="polite"></div>
         </div>
@@ -1563,16 +1530,6 @@
           triggerLinkOrButtonAction(
             ["bảng điểm", "lịch sử điểm", "xem điểm", "scoreboard", "bangdiem"],
             CONFIG.SCOREBOARD_URL
-          )
-        );
-      }
-
-      const rankBtn = panel.querySelector("#isp-leaderboard-btn");
-      if (rankBtn) {
-        rankBtn.addEventListener("click", () =>
-          triggerLinkOrButtonAction(
-            ["bảng xếp hạng", "xếp hạng", "vinh danh", "leaderboard", "xephang"],
-            CONFIG.LEADERBOARD_URL
           )
         );
       }
