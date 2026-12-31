@@ -2,20 +2,30 @@
   "use strict";
 
   // =========================================================================
-  // 1. CẤU HÌNH DÙNG CHUNG CHO CẢ 28 BÀI HỌC (bai1.html -> bai28.html)
+  // 1. CẤU HÌNH DÙNG CHUNG CHO 28 BÀI HỌC & CÁC ĐỀ ÔN THI TỐT NGHIỆP
   // =========================================================================
   const CONFIG = {
     WORKER_URL: "https://" + "ictspark-ia.thithpttin12.workers.dev/",
-    FIXED_QUESTION_COUNT: 3, // Luôn sinh đúng 3 câu hỏi mỗi lần
+    MIN_SCORE_FOR_AI: 8.0,        // Chỉ mở khóa AI khi điểm >= 8.0
+    SINGLE_ONLY_COUNT: 3,         // Chỉ sai Phần I -> tạo 3 câu 1 đáp án đúng
+    TF_ONLY_COUNT: 2,             // Chỉ sai Phần II -> tạo 2 câu Đúng/Sai (mỗi câu 4 ý)
+    MIXED_SINGLE_COUNT: 2,        // Sai cả 2 phần (hoặc 10/10) -> 2 câu Phần I
+    MIXED_TF_COUNT: 1,            // + 1 câu Đúng/Sai Phần II
     REQUEST_TIMEOUT_MS: 45000,
-    HISTORY_PREFIX: "ictspark_ai_seen_v7_",
-    HISTORY_MAX_ITEMS: 30, // Nhớ tối đa 30 câu đã hiện cho mỗi học sinh ở mỗi bài
-    HISTORY_TTL_MS: 14 * 24 * 60 * 60 * 1000
+    HISTORY_PREFIX: "ictspark_ai_seen_v8_",
+    HISTORY_MAX_ITEMS: 30,
+    HISTORY_TTL_MS: 14 * 24 * 60 * 60 * 1000,
+
+    // Đường dẫn dự phòng nếu trên trang hiện tại không tìm thấy nút sẵn có
+    // (Có thể để trống "" nếu trang đã có sẵn nút Xem bảng điểm / Bảng xếp hạng)
+    SCOREBOARD_URL: "",
+    LEADERBOARD_URL: ""
   };
 
   const PANEL_ID = "ictspark-ai-helper-panel";
   const STYLE_ID = "ictspark-ai-helper-style";
   let lastBreakdown = null;
+  let lastScore = null;
 
   // =========================================================================
   // 2. CSS ĐỒNG BỘ TÔNG XANH DƯƠNG, MOBILE-FIRST & FONT BE VIETNAM PRO
@@ -42,9 +52,49 @@
         padding: 16px;
         box-shadow: 0 6px 18px rgba(37, 99, 235, 0.08);
       }
+      .isp-wrap.is-locked {
+        background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+        border-color: #fcd34d;
+        box-shadow: 0 6px 18px rgba(217, 119, 6, 0.08);
+      }
       .isp-actions {
         display: grid;
         grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .isp-mode-hint {
+        margin-top: 10px;
+        padding: 9px 12px;
+        border-radius: 11px;
+        background: rgba(255, 255, 255, 0.85);
+        border: 1px solid #bfdbfe;
+        color: #1e3a8a;
+        font-size: 13.5px;
+        font-weight: 600;
+        line-height: 1.5;
+      }
+      .isp-lock-box {
+        color: #78350f;
+      }
+      .isp-lock-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 16px;
+        font-weight: 800;
+        color: #92400e;
+        margin: 0 0 8px;
+      }
+      .isp-lock-desc {
+        margin: 0 0 14px;
+        font-size: 14.5px;
+        line-height: 1.6;
+        color: #78350f;
+      }
+      .isp-lock-actions {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 10px;
       }
       .isp-btn {
         display: inline-flex;
@@ -55,6 +105,7 @@
         min-height: 54px;
         padding: 13px 18px;
         border-radius: 14px;
+        font-family: inherit;
         font-size: 15.5px;
         font-weight: 800;
         line-height: 1.35;
@@ -74,6 +125,31 @@
       .isp-btn-ai:hover:not(:disabled) {
         transform: translateY(-1px);
         box-shadow: 0 8px 20px rgba(37, 99, 235, 0.42);
+      }
+      .isp-btn-sub {
+        min-height: 44px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .isp-btn-redo {
+        background: linear-gradient(135deg, #ea580c 0%, #f59e0b 100%);
+        color: #ffffff;
+        box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
+      }
+      .isp-btn-score {
+        background: #ffffff;
+        color: #1d4ed8;
+        border: 1.5px solid #93c5fd;
+      }
+      .isp-btn-rank {
+        background: #ffffff;
+        color: #7c3aed;
+        border: 1.5px solid #c4b5fd;
+      }
+      .isp-btn-redo:hover, .isp-btn-score:hover, .isp-btn-rank:hover {
+        transform: translateY(-1px);
       }
       .isp-card {
         display: none;
@@ -133,6 +209,24 @@
         border: 1.5px solid #cbd5e1;
         border-radius: 14px;
         padding: 15px;
+      }
+      .isp-q-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 8px;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 12.5px;
+        font-weight: 800;
+      }
+      .isp-q-badge.is-single {
+        background: #dbeafe;
+        color: #1d4ed8;
+      }
+      .isp-q-badge.is-tf {
+        background: #ede9fe;
+        color: #6d28d9;
       }
       .isp-q-text {
         color: #dc2626;
@@ -233,12 +327,77 @@
       .isp-opt-btn.is-muted {
         opacity: 0.6;
       }
+
+      /* Giao diện riêng cho câu hỏi Đúng / Sai */
+      .isp-tf-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .isp-tf-row {
+        background: #ffffff;
+        border: 1.5px solid #cbd5e1;
+        border-radius: 12px;
+        padding: 12px 13px;
+      }
+      .isp-tf-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .isp-tf-stmt {
+        flex: 1;
+        font-size: 15.5px;
+        line-height: 1.55;
+        color: #1e293b;
+      }
+      .isp-tf-stmt strong {
+        color: #1d4ed8;
+        margin-right: 4px;
+      }
+      .isp-tf-btns {
+        display: inline-flex;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      .isp-tf-btn {
+        min-width: 66px;
+        padding: 8px 12px;
+        border-radius: 9px;
+        border: 1.5px solid #cbd5e1;
+        background: #f8fafc;
+        color: #1e293b;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+      .isp-tf-btn:hover:not(:disabled) {
+        border-color: #2563eb;
+        background: #eff6ff;
+        color: #1d4ed8;
+      }
+      .isp-tf-btn:disabled { cursor: default; }
+      .isp-tf-btn.is-correct {
+        background: #16a34a;
+        border-color: #16a34a;
+        color: #ffffff;
+      }
+      .isp-tf-btn.is-wrong {
+        background: #dc2626;
+        border-color: #dc2626;
+        color: #ffffff;
+      }
+      .isp-tf-btn.is-muted { opacity: 0.45; }
+
       .isp-explain {
         display: none;
-        margin-top: 12px;
-        padding: 12px 14px;
+        margin-top: 10px;
+        padding: 11px 13px;
         border-radius: 10px;
-        font-size: 15px;
+        font-size: 14.5px;
         line-height: 1.6;
         border-left: 5px solid #16a34a;
         background: #f0fdf4;
@@ -310,13 +469,16 @@
         .isp-card-body { padding: 14px; font-size: 15px; }
         .isp-q-text { font-size: 15.5px; }
         .isp-opt-btn { font-size: 15px; padding: 11px 12px; }
+        .isp-tf-top { flex-direction: column; }
+        .isp-tf-btns { width: 100%; }
+        .isp-tf-btn { flex: 1; }
       }
     `;
     document.head.appendChild(style);
   }
 
   // =========================================================================
-  // 3. TIỆN ÍCH XỬ LÝ CHUỖI & LỊCH SỬ CÂU ĐÃ HỌC THEO TỪNG HỌC SINH
+  // 3. TIỆN ÍCH XỬ LÝ CHUỖI, ĐIỂM SỐ & LỊCH SỬ CÂU ĐÃ HỌC
   // =========================================================================
   function cleanText(str) {
     return String(str || "").replace(/\s+/g, " ").trim();
@@ -359,6 +521,29 @@
     return h.toString(36);
   }
 
+  function parseScoreNumber(val) {
+    if (typeof val === "number" && Number.isFinite(val)) return val;
+    if (typeof val === "string") {
+      const n = parseFloat(val.replace(",", ".").trim());
+      if (Number.isFinite(n)) return n;
+    }
+    return null;
+  }
+
+  function isScoreEligibleForAI(scoreNum) {
+    if (typeof scoreNum !== "number" || !Number.isFinite(scoreNum)) return false;
+    return Math.round(scoreNum * 1000) / 1000 >= CONFIG.MIN_SCORE_FOR_AI;
+  }
+
+  function parseBool(val) {
+    if (typeof val === "boolean") return val;
+    if (typeof val === "number") return val === 1;
+    const s = cleanText(val).toLowerCase();
+    if (["true", "đúng", "dung", "đ", "d", "1", "yes"].includes(s)) return true;
+    if (["false", "sai", "s", "0", "no"].includes(s)) return false;
+    return null;
+  }
+
   function getStudentHistoryKey(student) {
     const pagePath = (window.location.pathname || "lesson").toLowerCase();
     const sName = cleanText((student && (student.hoTen || student.name || student.ten)) || "");
@@ -398,7 +583,7 @@
   }
 
   // =========================================================================
-  // 4. ĐỌC DỮ LIỆU BÀI LÀM & PHÂN BỔ ĐÚNG 3 MỤC THEO CÁC LĨNH VỰC SAI
+  // 4. ĐỌC DỮ LIỆU BÀI LÀM, TÁCH RIÊNG PHẦN I (1 ĐÁP ÁN) & PHẦN II (ĐÚNG/SAI)
   // =========================================================================
   function getPageState() {
     let questions = [];
@@ -407,7 +592,12 @@
     let student = {};
 
     try { if (typeof currentQuestions !== "undefined" && Array.isArray(currentQuestions)) questions = currentQuestions; } catch (_) {}
+    if (!questions.length && Array.isArray(window.examQuestions)) questions = window.examQuestions;
+    if (!questions.length && Array.isArray(window.quizQuestions)) questions = window.quizQuestions;
+
     try { if (typeof userAnswers !== "undefined" && userAnswers) answers = userAnswers; } catch (_) {}
+    if (!Object.keys(answers).length && window.studentAnswers) answers = window.studentAnswers;
+
     try { if (typeof TOPIC_META !== "undefined" && TOPIC_META) topicMeta = TOPIC_META; } catch (_) {}
     try { if (typeof currentStudent !== "undefined" && currentStudent) student = currentStudent; } catch (_) {}
 
@@ -423,21 +613,49 @@
     return cleanText(document.title.split("|")[0].replace(/\s*-\s*Tin học 12\s*$/i, "")) || "Tin học 12";
   }
 
-  function buildThreeTargetsForRound(topicsWithErrors, roundIndex) {
-    if (!topicsWithErrors.length) return [];
+  function extractScoreFromResult(resultEl, totalItems, totalCorrect) {
+    const fromBreakdown = lastBreakdown ? parseScoreNumber(lastBreakdown.total) : null;
+    if (fromBreakdown !== null) return fromBreakdown;
 
+    const fromArg = parseScoreNumber(lastScore);
+    if (fromArg !== null) return fromArg;
+
+    if (resultEl) {
+      const txt = cleanText(resultEl.textContent);
+      const m1 = txt.match(/(\d+(?:[.,]\d+)?)\s*\/\s*10/);
+      if (m1) {
+        const n = parseScoreNumber(m1[1]);
+        if (n !== null) return n;
+      }
+      const m2 = txt.match(/(?:điểm(?:\s*số|\s*tổng|\s*của\s*em)?\s*[:\-]\s*)(\d+(?:[.,]\d+)?)/i);
+      if (m2) {
+        const n = parseScoreNumber(m2[1]);
+        if (n !== null && n <= 10) return n;
+      }
+    }
+
+    if (totalItems > 0) {
+      return Number(((totalCorrect / totalItems) * 10).toFixed(2));
+    }
+    return null;
+  }
+
+  function pickRoundTargets(topicsList, count, roundIndex) {
+    if (!topicsList.length || count <= 0) return [];
     const targets = [];
-    const topicCount = topicsWithErrors.length;
+    const topicCount = topicsList.length;
 
-    for (let i = 0; i < CONFIG.FIXED_QUESTION_COUNT; i++) {
-      const topicIdx = (roundIndex * CONFIG.FIXED_QUESTION_COUNT + i) % topicCount;
-      const topic = topicsWithErrors[topicIdx];
+    for (let i = 0; i < count; i++) {
+      const topicIdx = (roundIndex * count + i) % topicCount;
+      const topic = topicsList[topicIdx];
       const itemIdx = (roundIndex + i) % topic.wrongItems.length;
       const item = topic.wrongItems[itemIdx];
-
       targets.push({
+        part: item.part,
+        questionType: item.questionType,
         topic: topic.name,
         label: item.label,
+        context: item.context || "",
         question: item.question,
         correctAnswer: item.correctAnswer
       });
@@ -445,24 +663,101 @@
     return targets;
   }
 
+  function buildQuestionPlanForRound(analysis, roundIndex) {
+    const hasSingleWrong = analysis.singleTopicsWithErrors.length > 0;
+    const hasTfWrong = analysis.tfTopicsWithErrors.length > 0;
+
+    if (hasSingleWrong && !hasTfWrong) {
+      const singleTargets = pickRoundTargets(
+        analysis.singleTopicsWithErrors,
+        CONFIG.SINGLE_ONLY_COUNT,
+        roundIndex
+      );
+      return {
+        mode: "single_only",
+        modeLabel: `Em có câu sai ở Phần I → AI sẽ tạo ${CONFIG.SINGLE_ONLY_COUNT} câu Trắc nghiệm 1 đáp án đúng bám sát phần sai.`,
+        slots: [{ type: "single", count: CONFIG.SINGLE_ONLY_COUNT }],
+        singleTargets,
+        tfTargets: [],
+        targets: singleTargets
+      };
+    }
+
+    if (!hasSingleWrong && hasTfWrong) {
+      const tfTargetCount = Math.min(8, Math.max(4, analysis.totalTfWrong));
+      const tfTargets = pickRoundTargets(
+        analysis.tfTopicsWithErrors,
+        tfTargetCount,
+        roundIndex
+      );
+      return {
+        mode: "tf_only",
+        modeLabel: `Em có ý sai ở Phần II → AI sẽ tạo ${CONFIG.TF_ONLY_COUNT} câu Trắc nghiệm Đúng/Sai (mỗi câu 4 ý) bám sát phần sai.`,
+        slots: [{ type: "tf_cluster", count: CONFIG.TF_ONLY_COUNT }],
+        singleTargets: [],
+        tfTargets,
+        targets: tfTargets
+      };
+    }
+
+    if (hasSingleWrong && hasTfWrong) {
+      const singleTargets = pickRoundTargets(
+        analysis.singleTopicsWithErrors,
+        CONFIG.MIXED_SINGLE_COUNT,
+        roundIndex
+      );
+      const tfTargetCount = Math.min(4, Math.max(2, analysis.totalTfWrong));
+      const tfTargets = pickRoundTargets(
+        analysis.tfTopicsWithErrors,
+        tfTargetCount,
+        roundIndex
+      );
+      return {
+        mode: "mixed",
+        modeLabel: `Em có câu sai ở cả Phần I và Phần II → AI sẽ tạo ${CONFIG.MIXED_SINGLE_COUNT} câu 1 đáp án đúng + ${CONFIG.MIXED_TF_COUNT} câu Đúng/Sai bám sát phần sai.`,
+        slots: [
+          { type: "single", count: CONFIG.MIXED_SINGLE_COUNT },
+          { type: "tf_cluster", count: CONFIG.MIXED_TF_COUNT }
+        ],
+        singleTargets,
+        tfTargets,
+        targets: singleTargets.concat(tfTargets)
+      };
+    }
+
+    return {
+      mode: "advanced_mixed",
+      modeLabel: `Xuất sắc! Em làm đúng hết → AI sẽ tạo ${CONFIG.MIXED_SINGLE_COUNT} câu 1 đáp án đúng + ${CONFIG.MIXED_TF_COUNT} câu Đúng/Sai nâng cao.`,
+      slots: [
+        { type: "single", count: CONFIG.MIXED_SINGLE_COUNT },
+        { type: "tf_cluster", count: CONFIG.MIXED_TF_COUNT }
+      ],
+      singleTargets: [],
+      tfTargets: [],
+      targets: []
+    };
+  }
+
   function analyzeLessonResult(resultEl) {
     const { questions, answers, topicMeta, student } = getPageState();
     const lessonTitle = detectLessonTitle(student);
     const letters = ["A", "B", "C", "D", "E", "F"];
 
-    const byTopic = {};
-    const topicOrder = [];
+    const singleByTopic = {};
+    const singleTopicOrder = [];
+    const tfByTopic = {};
+    const tfTopicOrder = [];
 
-    const ensureTopic = (key) => {
+    const ensureBucket = (map, order, key) => {
       const k = key || "general";
-      if (!byTopic[k]) {
-        topicOrder.push(k);
+      if (!map[k]) {
+        order.push(k);
         const metaName =
           (topicMeta[k] && topicMeta[k].name) ||
           (lastBreakdown && Array.isArray(lastBreakdown.topicStats) &&
             (lastBreakdown.topicStats.find((t) => t.key === k) || {}).name) ||
           "Kiến thức trọng tâm bài học";
-        byTopic[k] = {
+        map[k] = {
           key: k,
           name: metaName,
           total: 0,
@@ -470,49 +765,63 @@
           wrongItems: []
         };
       }
-      return byTopic[k];
+      return map[k];
     };
 
     let totalItems = 0;
-    let totalWrong = 0;
+    let totalCorrect = 0;
+    let totalSingleWrong = 0;
+    let totalTfWrong = 0;
 
     questions.forEach((q, qIdx) => {
       if (q.type === "single" || (Array.isArray(q.options) && typeof q.correct === "number")) {
         totalItems++;
-        const bucket = ensureTopic(q.topic);
+        const bucket = ensureBucket(singleByTopic, singleTopicOrder, q.topic);
         bucket.total++;
         const uAns = answers[q.id];
         if (uAns === q.correct) {
+          totalCorrect++;
           bucket.correct++;
         } else {
-          totalWrong++;
+          totalSingleWrong++;
           const num = q.num || qIdx + 1;
           const qText = truncate(stripHtml(q.question).replace(/^Câu\s*\d+\s*[.:]\s*/i, ""), 190);
           const optText = q.options && q.options[q.correct] !== undefined ? stripHtml(q.options[q.correct]) : "";
           const prefix = letters[q.correct] ? `${letters[q.correct]}. ` : "";
           bucket.wrongItems.push({
+            part: "single",
+            questionType: "single",
             label: `Phần I - Câu ${num}`,
+            context: "",
             question: qText,
             correctAnswer: truncate(prefix + optText, 120)
           });
         }
-      } else if (q.type === "tf_cluster" && Array.isArray(q.items)) {
+      } else if ((q.type === "tf_cluster" || q.type === "true_false") && Array.isArray(q.items)) {
         const num = q.num || qIdx + 1;
+        const sharedContext = truncate(
+          stripHtml(q.context || q.question || q.stem || "").replace(/^Câu\s*\d+\s*[.:]\s*/i, ""),
+          180
+        );
         q.items.forEach((item, sIdx) => {
           totalItems++;
-          const bucket = ensureTopic(item.topic || q.topic);
+          const bucket = ensureBucket(tfByTopic, tfTopicOrder, item.topic || q.topic);
           bucket.total++;
           const itemId = item.id || String.fromCharCode(97 + sIdx);
           const uAns = answers[`${q.id}_${itemId}`];
           if (uAns === item.correct) {
+            totalCorrect++;
             bucket.correct++;
           } else {
-            totalWrong++;
+            totalTfWrong++;
             const stmt = truncate(stripHtml(item.text).replace(/^[a-dA-D]\s*[.)]\s*/, ""), 190);
             const ansWord = item.correct ? "Đúng" : "Sai";
             const expl = item.expl ? stripHtml(item.expl).replace(/^(ĐÚNG|SAI)\s*[.:]\s*/i, "") : "";
             bucket.wrongItems.push({
+              part: "tf",
+              questionType: "tf_cluster",
               label: `Phần II - Câu ${num} ý ${itemId}`,
+              context: sharedContext,
               question: stmt,
               correctAnswer: expl ? truncate(`${ansWord} — ${expl}`, 120) : ansWord
             });
@@ -521,35 +830,177 @@
       }
     });
 
-    const topicsWithErrors = topicOrder
-      .map((k) => byTopic[k])
-      .filter((t) => t && t.total > 0 && t.wrongItems.length > 0);
+    const singleTopicsWithErrors = singleTopicOrder
+      .map((k) => singleByTopic[k])
+      .filter((t) => t && t.wrongItems.length > 0);
 
-    let scoreVal = "";
-    if (lastBreakdown && typeof lastBreakdown.total === "number") {
-      scoreVal = `${lastBreakdown.total.toFixed(2)}/10`;
-    } else if (resultEl) {
-      const m = cleanText(resultEl.textContent).match(/(\d+(?:[.,]\d+)?)\s*\/\s*10/);
-      scoreVal = m ? `${m[1].replace(",", ".")}/10` : "";
-    }
+    const tfTopicsWithErrors = tfTopicOrder
+      .map((k) => tfByTopic[k])
+      .filter((t) => t && t.wrongItems.length > 0);
+
+    const scoreNum = extractScoreFromResult(resultEl, totalItems, totalCorrect);
+    const totalWrong = totalSingleWrong + totalTfWrong;
+    const scoreDisplay = scoreNum !== null ? `${scoreNum.toFixed(2)}/10` : "";
 
     const studentSeed = hashKey(
       `${cleanText((student && (student.hoTen || student.name)) || "hs")}-${cleanText((student && student.lop) || "")}-${Math.random()}`
     );
 
-    return {
+    const analysis = {
       lessonTitle,
-      scoreText: totalItems > 0 ? `${scoreVal} (sai ${totalWrong}/${totalItems})` : scoreVal,
-      isAdvancedMode: totalWrong === 0,
-      topicsWithErrors,
+      scoreNum,
+      scoreDisplay,
+      scoreText: totalItems > 0 ? `${scoreDisplay} (sai ${totalWrong}/${totalItems})` : scoreDisplay,
+      isEligible: isScoreEligibleForAI(scoreNum),
+      totalSingleWrong,
+      totalTfWrong,
+      singleTopicsWithErrors,
+      tfTopicsWithErrors,
       historyKey: getStudentHistoryKey(student),
       studentSeed
     };
+
+    analysis.previewPlan = buildQuestionPlanForRound(analysis, 0);
+    return analysis;
   }
 
   // =========================================================================
-  // 5. GỌI CLOUDFLARE WORKER & HIỂN THỊ GỌN GÀNG ĐÚNG 3 CÂU HỎI
+  // 5. ĐIỀU HƯỚNG THÔNG MINH KHI ĐIỂM < 8 (LÀM LẠI / BẢNG ĐIỂM / XẾP HẠNG)
   // =========================================================================
+  function findExistingActionElement(keywords) {
+    const candidates = Array.from(document.querySelectorAll("button, a"));
+    for (const el of candidates) {
+      if (el.closest(`#${PANEL_ID}`)) continue;
+      if (el.offsetParent === null && !el.closest("#result-section")) continue;
+      const text = cleanText(el.textContent).toLowerCase();
+      const idClass = `${el.id || ""} ${el.className || ""} ${el.getAttribute("href") || ""}`.toLowerCase();
+      if (keywords.some((kw) => text.includes(kw) || idClass.includes(kw))) {
+        return el;
+      }
+    }
+    return null;
+  }
+
+  function triggerRedoAction() {
+    const nativeBtn = findExistingActionElement(["làm lại", "thi lại", "thử lại", "restart", "reset-quiz", "retry"]);
+    if (nativeBtn) {
+      nativeBtn.click();
+      return;
+    }
+    if (typeof window.resetQuiz === "function") {
+      window.resetQuiz();
+      return;
+    }
+    if (typeof window.restartQuiz === "function") {
+      window.restartQuiz();
+      return;
+    }
+    window.location.reload();
+  }
+
+  function triggerLinkOrButtonAction(keywords, fallbackUrl) {
+    const nativeEl = findExistingActionElement(keywords);
+    if (nativeEl) {
+      nativeEl.click();
+      return true;
+    }
+    if (fallbackUrl) {
+      window.open(fallbackUrl, "_blank", "noopener");
+      return true;
+    }
+    return false;
+  }
+
+  // =========================================================================
+  // 6. CHUẨN HÓA & HIỂN THỊ CẢ 2 DẠNG CÂU HỎI (1 ĐÁP ÁN ĐÚNG & ĐÚNG/SAI)
+  // =========================================================================
+  function normalizeAIQuestion(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    const rawType = cleanText(raw.type || raw.questionType || "").toLowerCase();
+
+    // Dạng Đúng / Sai chùm 4 ý (a, b, c, d)
+    const rawItems = Array.isArray(raw.items)
+      ? raw.items
+      : Array.isArray(raw.statements)
+      ? raw.statements
+      : null;
+
+    if (
+      rawItems &&
+      rawItems.length > 0 &&
+      (rawType === "tf_cluster" || rawType === "true_false" || rawType === "tf" || !Array.isArray(raw.options))
+    ) {
+      const items = rawItems
+        .map((it, idx) => {
+          const correctBool = parseBool(
+            it.correct !== undefined ? it.correct : it.isCorrect !== undefined ? it.isCorrect : it.answer
+          );
+          const text = cleanText(it.text || it.statement || it.content || "");
+          if (!text || correctBool === null) return null;
+          return {
+            id: cleanText(it.id || String.fromCharCode(97 + idx)).toLowerCase(),
+            text,
+            correct: correctBool,
+            explanation: cleanText(it.explanation || it.expl || "")
+          };
+        })
+        .filter(Boolean);
+
+      if (items.length > 0) {
+        return {
+          type: "tf_cluster",
+          question: cleanText(raw.question || raw.stem || raw.context || "Em hãy xác định tính Đúng/Sai của các nhận định sau:"),
+          code: raw.code ? String(raw.code) : "",
+          items
+        };
+      }
+    }
+
+    // Dạng Đúng / Sai 1 nhận định đơn (nếu AI trả về dạng đơn)
+    if (rawType === "true_false" || rawType === "tf") {
+      const singleBool = parseBool(
+        raw.correct !== undefined ? raw.correct : raw.answer !== undefined ? raw.answer : raw.isTrue
+      );
+      if (singleBool !== null && cleanText(raw.question)) {
+        return {
+          type: "tf_cluster",
+          question: "Em hãy xác định nhận định sau là Đúng hay Sai:",
+          code: raw.code ? String(raw.code) : "",
+          items: [
+            {
+              id: "a",
+              text: cleanText(raw.question),
+              correct: singleBool,
+              explanation: cleanText(raw.explanation || "")
+            }
+          ]
+        };
+      }
+    }
+
+    // Dạng Trắc nghiệm 1 đáp án đúng (A, B, C, D)
+    const opts = Array.isArray(raw.options) ? raw.options.slice(0, 4).map((o) => cleanText(o)) : [];
+    let correctIdx = Number(raw.correctIndex);
+    if (!Number.isInteger(correctIdx) || correctIdx < 0 || correctIdx >= opts.length) {
+      const letterMap = { A: 0, B: 1, C: 2, D: 3 };
+      const ansKey = cleanText(raw.correctAnswer || raw.answer || "").toUpperCase().charAt(0);
+      if (ansKey in letterMap) correctIdx = letterMap[ansKey];
+    }
+
+    if (opts.length >= 2 && Number.isInteger(correctIdx) && correctIdx >= 0 && correctIdx < opts.length) {
+      return {
+        type: "single",
+        question: cleanText(raw.question || ""),
+        code: raw.code ? String(raw.code) : "",
+        options: opts,
+        correctIndex: correctIdx,
+        explanation: cleanText(raw.explanation || "")
+      };
+    }
+
+    return null;
+  }
+
   function renderLoading(cardEl) {
     cardEl.classList.add("is-open");
     cardEl.innerHTML = `
@@ -559,7 +1010,7 @@
       <div class="isp-card-body">
         <div class="isp-loading-row">
           <div class="isp-spinner"></div>
-          <span>⏳ Gia sư AI đang tạo câu hỏi luyện tập...</span>
+          <span>⏳ Gia sư AI đang tạo câu hỏi bám sát phần em cần ôn...</span>
         </div>
       </div>
     `;
@@ -582,35 +1033,68 @@
     }
   }
 
-  function renderAIQuiz(cardEl, data, onRegenerate) {
-    const questions = Array.isArray(data.questions)
-      ? data.questions.slice(0, CONFIG.FIXED_QUESTION_COUNT)
-      : [];
+  function renderAIQuiz(cardEl, rawQuestions, errorMsg, onRegenerate) {
+    const questions = (Array.isArray(rawQuestions) ? rawQuestions : [])
+      .map(normalizeAIQuestion)
+      .filter(Boolean);
 
     if (!questions.length) {
       renderError(
         cardEl,
-        escapeHtml(data.error || "AI đang bận, em hãy bấm thử lại sau vài giây nhé!"),
+        escapeHtml(errorMsg || "AI đang bận, em hãy bấm thử lại sau vài giây nhé!"),
         onRegenerate
       );
       return;
     }
 
     const letters = ["A", "B", "C", "D"];
+    let totalChecks = 0;
 
     const qHtml = questions
       .map((q, qIdx) => {
-        const opts = Array.isArray(q.options) ? q.options.slice(0, 4) : [];
         const codeBlock = q.code
           ? `<pre class="isp-code-block"><code>${escapeHtml(q.code)}</code></pre>`
           : "";
 
+        if (q.type === "tf_cluster") {
+          totalChecks += q.items.length;
+          return `
+            <div class="isp-q-item" data-qidx="${qIdx}" data-qtype="tf_cluster">
+              <div class="isp-q-badge is-tf">Phần II • Trắc nghiệm Đúng / Sai</div>
+              <div class="isp-q-text">Câu ${qIdx + 1}: ${formatRichText(q.question)}</div>
+              ${codeBlock}
+              <div class="isp-tf-list">
+                ${q.items
+                  .map(
+                    (it, sIdx) => `
+                    <div class="isp-tf-row" data-q="${qIdx}" data-s="${sIdx}">
+                      <div class="isp-tf-top">
+                        <div class="isp-tf-stmt">
+                          <strong>${escapeHtml(it.id)})</strong> ${formatRichText(it.text)}
+                        </div>
+                        <div class="isp-tf-btns">
+                          <button type="button" class="isp-tf-btn" data-q="${qIdx}" data-s="${sIdx}" data-val="true">Đúng</button>
+                          <button type="button" class="isp-tf-btn" data-q="${qIdx}" data-s="${sIdx}" data-val="false">Sai</button>
+                        </div>
+                      </div>
+                      <div class="isp-explain" id="isp-tf-exp-${qIdx}-${sIdx}"></div>
+                    </div>
+                  `
+                  )
+                  .join("")}
+              </div>
+            </div>
+          `;
+        }
+
+        totalChecks += 1;
         return `
-          <div class="isp-q-item" data-qidx="${qIdx}">
+          <div class="isp-q-item" data-qidx="${qIdx}" data-qtype="single">
+            <div class="isp-q-badge is-single">Phần I • Trắc nghiệm 1 đáp án đúng</div>
             <div class="isp-q-text">Câu ${qIdx + 1}: ${formatRichText(q.question)}</div>
             ${codeBlock}
             <div class="isp-opt-list">
-              ${opts
+              ${q.options
                 .map(
                   (opt, optIdx) => `
                   <button type="button" class="isp-opt-btn" data-q="${qIdx}" data-opt="${optIdx}">
@@ -630,13 +1114,13 @@
     cardEl.classList.add("is-open");
     cardEl.innerHTML = `
       <div class="isp-card-head">
-        <h5>🤖 Gia sư AI — Câu hỏi luyện tập</h5>
+        <h5>🤖 Gia sư AI — Câu hỏi luyện tập theo phần sai</h5>
       </div>
       <div class="isp-card-body">
         <div class="isp-q-list">${qHtml}</div>
         <div class="isp-quiz-footer">
           <div class="isp-score-status" id="isp-quiz-status">
-            📝 Đã trả lời: 0/${questions.length} câu
+            📝 Đã trả lời: 0/${totalChecks} mục
           </div>
           <button type="button" class="isp-regen-btn" id="isp-regen-btn">
             🔄 Tạo bộ câu hỏi mới
@@ -645,34 +1129,41 @@
       </div>
     `;
 
-    const answered = new Set();
-    let correctCount = 0;
+    const answeredKeys = new Set();
+    let correctChecks = 0;
     const statusEl = cardEl.querySelector("#isp-quiz-status");
 
+    function updateStatus() {
+      if (!statusEl) return;
+      if (answeredKeys.size < totalChecks) {
+        statusEl.textContent = `📝 Đã trả lời: ${answeredKeys.size}/${totalChecks} mục (Đúng ${correctChecks})`;
+      } else if (correctChecks === totalChecks) {
+        statusEl.textContent = `🎉 Xuất sắc! Em đã trả lời đúng ${correctChecks}/${totalChecks} mục!`;
+      } else {
+        statusEl.textContent = `📊 Hoàn thành: Đúng ${correctChecks}/${totalChecks} mục`;
+      }
+    }
+
+    // Xử lý chọn đáp án cho Phần I (1 đáp án đúng)
     cardEl.querySelectorAll(".isp-opt-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const qIdx = Number(btn.dataset.q);
         const picked = Number(btn.dataset.opt);
-        if (answered.has(qIdx)) return;
+        const key = `s-${qIdx}`;
+        if (answeredKeys.has(key)) return;
 
-        answered.add(qIdx);
+        answeredKeys.add(key);
         const q = questions[qIdx];
-        const correctIdx = Number(q.correctIndex);
+        const correctIdx = q.correctIndex;
         const isCorrect = picked === correctIdx;
-        if (isCorrect) correctCount++;
+        if (isCorrect) correctChecks++;
 
         const qBox = cardEl.querySelector(`.isp-q-item[data-qidx="${qIdx}"]`);
-        const allBtns = qBox.querySelectorAll(".isp-opt-btn");
-
-        allBtns.forEach((b, idx) => {
+        qBox.querySelectorAll(".isp-opt-btn").forEach((b, idx) => {
           b.disabled = true;
-          if (idx === correctIdx) {
-            b.classList.add("is-correct");
-          } else if (idx === picked && !isCorrect) {
-            b.classList.add("is-wrong");
-          } else {
-            b.classList.add("is-muted");
-          }
+          if (idx === correctIdx) b.classList.add("is-correct");
+          else if (idx === picked && !isCorrect) b.classList.add("is-wrong");
+          else b.classList.add("is-muted");
         });
 
         const expBox = cardEl.querySelector(`#isp-explain-${qIdx}`);
@@ -684,16 +1175,44 @@
             ${formatRichText(q.explanation || "Em đối chiếu lại kiến thức chuẩn của bài học để nắm chắc phần này nhé.")}
           `;
         }
+        updateStatus();
+      });
+    });
 
-        if (statusEl) {
-          if (answered.size < questions.length) {
-            statusEl.textContent = `📝 Đã trả lời: ${answered.size}/${questions.length} câu (Đúng ${correctCount} câu)`;
-          } else if (correctCount === questions.length) {
-            statusEl.textContent = `🎉 Xuất sắc! Em đã trả lời đúng ${correctCount}/${questions.length} câu!`;
-          } else {
-            statusEl.textContent = `📊 Hoàn thành: Đúng ${correctCount}/${questions.length} câu`;
-          }
+    // Xử lý chọn Đúng / Sai cho Phần II
+    cardEl.querySelectorAll(".isp-tf-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const qIdx = Number(btn.dataset.q);
+        const sIdx = Number(btn.dataset.s);
+        const picked = btn.dataset.val === "true";
+        const key = `tf-${qIdx}-${sIdx}`;
+        if (answeredKeys.has(key)) return;
+
+        answeredKeys.add(key);
+        const item = questions[qIdx].items[sIdx];
+        const isCorrect = picked === item.correct;
+        if (isCorrect) correctChecks++;
+
+        const row = cardEl.querySelector(`.isp-tf-row[data-q="${qIdx}"][data-s="${sIdx}"]`);
+        row.querySelectorAll(".isp-tf-btn").forEach((b) => {
+          b.disabled = true;
+          const bVal = b.dataset.val === "true";
+          if (bVal === item.correct) b.classList.add("is-correct");
+          else if (bVal === picked && !isCorrect) b.classList.add("is-wrong");
+          else b.classList.add("is-muted");
+        });
+
+        const expBox = cardEl.querySelector(`#isp-tf-exp-${qIdx}-${sIdx}`);
+        if (expBox) {
+          expBox.classList.add("is-open");
+          if (!isCorrect) expBox.classList.add("is-wrong-exp");
+          const ansText = item.correct ? "Đúng" : "Sai";
+          expBox.innerHTML = `
+            <strong>${isCorrect ? "✅ Chính xác!" : `❌ Chưa đúng (Đáp án: ${ansText})`}</strong><br>
+            ${formatRichText(item.explanation || "Em xem lại kiến thức trọng tâm để hiểu rõ vì sao nhận định này " + ansText + " nhé.")}
+          `;
         }
+        updateStatus();
       });
     });
 
@@ -703,8 +1222,19 @@
     }
   }
 
+  // =========================================================================
+  // 7. GỌI CLOUDFLARE WORKER (CHẶN CHẶT NẾU ĐIỂM < 8.0)
+  // =========================================================================
   function createSessionController(btnEl, cardEl, analysis) {
     async function requestQuiz() {
+      if (!analysis.isEligible) {
+        renderError(
+          cardEl,
+          `Em cần đạt từ <strong>${CONFIG.MIN_SCORE_FOR_AI.toFixed(1)} điểm trở lên</strong> mới có thể nhờ Gia sư AI tạo câu hỏi luyện tập nhé!`
+        );
+        return;
+      }
+
       const host = (window.location.hostname || "").toLowerCase();
       if (window.location.protocol === "file:" || (host && host !== "ictspark.io.vn" && host !== "www.ictspark.io.vn")) {
         renderError(
@@ -717,6 +1247,7 @@
 
       const history = readStudentHistory(analysis.historyKey);
       const currentRound = history.round;
+      const plan = buildQuestionPlanForRound(analysis, currentRound);
 
       btnEl.disabled = true;
       renderLoading(cardEl);
@@ -726,14 +1257,16 @@
       const timer = window.setTimeout(() => controller.abort(), CONFIG.REQUEST_TIMEOUT_MS);
 
       try {
-        const roundTargets = analysis.isAdvancedMode
-          ? []
-          : buildThreeTargetsForRound(analysis.topicsWithErrors, currentRound);
-
         const payload = {
           lessonTitle: analysis.lessonTitle,
+          score: analysis.scoreNum,
           scoreText: analysis.scoreText,
-          wrongItems: roundTargets,
+          minScoreRequired: CONFIG.MIN_SCORE_FOR_AI,
+          practiceMode: plan.mode,
+          questionPlan: plan.slots,
+          wrongItems: plan.targets,
+          wrongSingleItems: plan.singleTargets,
+          wrongTfItems: plan.tfTargets,
           avoidQuestions: history.seen.slice(-20),
           studentSeed: `${analysis.studentSeed}-r${currentRound}`
         };
@@ -750,10 +1283,7 @@
           throw new Error(data.error || `Máy chủ phản hồi lỗi (${res.status})`);
         }
 
-        const questions = Array.isArray(data.questions)
-          ? data.questions.slice(0, CONFIG.FIXED_QUESTION_COUNT)
-          : [];
-
+        const questions = Array.isArray(data.questions) ? data.questions : [];
         if (questions.length > 0) {
           const updatedSeen = history.seen.slice();
           for (const q of questions) {
@@ -765,7 +1295,7 @@
           saveStudentHistory(analysis.historyKey, updatedSeen, currentRound + 1);
         }
 
-        renderAIQuiz(cardEl, { questions, error: data.error || "" }, requestQuiz);
+        renderAIQuiz(cardEl, questions, data.error || "", requestQuiz);
       } catch (err) {
         const msg =
           err && err.name === "AbortError"
@@ -782,7 +1312,7 @@
   }
 
   // =========================================================================
-  // 6. TỰ ĐỘNG CHÈN KHUNG GIA SƯ AI GỌN GÀNG VÀO CUỐI PHẦN PHÂN TÍCH
+  // 8. CHÈN GIAO DIỆN THEO NGƯỠNG 8 ĐIỂM VÀO KHUNG KẾT QUẢ
   // =========================================================================
   function findInsertContainer(resultContent) {
     const aiSectionBox = resultContent.querySelector(".border-indigo-200");
@@ -790,6 +1320,44 @@
       return aiSectionBox;
     }
     return resultContent;
+  }
+
+  function buildLockedPanelHtml(analysis) {
+    const scoreTxt = analysis.scoreDisplay ? `<strong>${escapeHtml(analysis.scoreDisplay)}</strong>` : "chưa đạt mốc yêu cầu";
+    const hasScoreBtn = Boolean(
+      findExistingActionElement(["bảng điểm", "lịch sử điểm", "xem điểm", "scoreboard", "bangdiem"]) || CONFIG.SCOREBOARD_URL
+    );
+    const hasRankBtn = Boolean(
+      findExistingActionElement(["bảng xếp hạng", "xếp hạng", "vinh danh", "leaderboard", "xephang"]) || CONFIG.LEADERBOARD_URL
+    );
+
+    return `
+      <div class="isp-wrap is-locked">
+        <div class="isp-lock-box">
+          <div class="isp-lock-title">🔒 Gia sư AI chỉ mở khi đạt từ 8,0 điểm trở lên</div>
+          <p class="isp-lock-desc">
+            Điểm hiện tại của em là ${scoreTxt}. Em hãy xem lại các câu làm sai rồi chọn
+            <strong>Làm lại bài</strong>, hoặc <strong>Xem bảng điểm</strong> / <strong>Xem bảng xếp hạng</strong> nhé.
+            Khi đạt từ <strong>8,0 điểm trở lên</strong>, nút nhờ Gia sư AI tạo câu hỏi sẽ tự động mở khóa!
+          </p>
+          <div class="isp-lock-actions">
+            <button type="button" class="isp-btn isp-btn-sub isp-btn-redo" id="isp-redo-btn">
+              🔄 Làm lại bài
+            </button>
+            ${
+              hasScoreBtn
+                ? `<button type="button" class="isp-btn isp-btn-sub isp-btn-score" id="isp-scoreboard-btn">📊 Xem bảng điểm</button>`
+                : ""
+            }
+            ${
+              hasRankBtn
+                ? `<button type="button" class="isp-btn isp-btn-sub isp-btn-rank" id="isp-leaderboard-btn">🏆 Xem bảng xếp hạng</button>`
+                : ""
+            }
+          </div>
+        </div>
+      </div>
+    `;
   }
 
   function ensurePanelInjected() {
@@ -802,33 +1370,69 @@
     injectStyles();
 
     const analysis = analyzeLessonResult(resultContent);
-
     const panel = document.createElement("div");
     panel.id = PANEL_ID;
-    panel.innerHTML = `
-      <div class="isp-wrap">
-        <div class="isp-actions">
-          <button type="button" class="isp-btn isp-btn-ai" id="isp-ask-ai-btn">
-            🤖 Nhờ Gia sư AI tạo câu hỏi luyện tập
-          </button>
+
+    if (analysis.isEligible) {
+      const scoreBadge = analysis.scoreDisplay ? `✅ Đạt ${escapeHtml(analysis.scoreDisplay)} — ` : "";
+      panel.innerHTML = `
+        <div class="isp-wrap">
+          <div class="isp-actions">
+            <button type="button" class="isp-btn isp-btn-ai" id="isp-ask-ai-btn">
+              🤖 Nhờ Gia sư AI tạo câu hỏi luyện tập
+            </button>
+          </div>
+          <div class="isp-mode-hint">
+            ${scoreBadge}${escapeHtml(analysis.previewPlan.modeLabel)}
+          </div>
+          <div class="isp-card" id="isp-ai-result-card" aria-live="polite"></div>
         </div>
-        <div class="isp-card" id="isp-ai-result-card" aria-live="polite"></div>
-      </div>
-    `;
+      `;
+    } else {
+      panel.innerHTML = buildLockedPanelHtml(analysis);
+    }
 
     const targetBox = findInsertContainer(resultContent);
     targetBox.appendChild(panel);
 
-    const askBtn = panel.querySelector("#isp-ask-ai-btn");
-    const cardEl = panel.querySelector("#isp-ai-result-card");
-    const requestQuiz = createSessionController(askBtn, cardEl, analysis);
-    askBtn.addEventListener("click", requestQuiz);
+    if (analysis.isEligible) {
+      const askBtn = panel.querySelector("#isp-ask-ai-btn");
+      const cardEl = panel.querySelector("#isp-ai-result-card");
+      const requestQuiz = createSessionController(askBtn, cardEl, analysis);
+      askBtn.addEventListener("click", requestQuiz);
+    } else {
+      const redoBtn = panel.querySelector("#isp-redo-btn");
+      if (redoBtn) redoBtn.addEventListener("click", triggerRedoAction);
+
+      const scoreBtn = panel.querySelector("#isp-scoreboard-btn");
+      if (scoreBtn) {
+        scoreBtn.addEventListener("click", () =>
+          triggerLinkOrButtonAction(
+            ["bảng điểm", "lịch sử điểm", "xem điểm", "scoreboard", "bangdiem"],
+            CONFIG.SCOREBOARD_URL
+          )
+        );
+      }
+
+      const rankBtn = panel.querySelector("#isp-leaderboard-btn");
+      if (rankBtn) {
+        rankBtn.addEventListener("click", () =>
+          triggerLinkOrButtonAction(
+            ["bảng xếp hạng", "xếp hạng", "vinh danh", "leaderboard", "xephang"],
+            CONFIG.LEADERBOARD_URL
+          )
+        );
+      }
+    }
   }
 
   if (typeof window.showModalResult === "function") {
     const origShowModalResult = window.showModalResult;
     window.showModalResult = function (score, breakdown) {
+      lastScore = parseScoreNumber(score);
       lastBreakdown = breakdown || null;
+      const oldPanel = document.getElementById(PANEL_ID);
+      if (oldPanel) oldPanel.remove();
       const out = origShowModalResult.apply(this, arguments);
       window.requestAnimationFrame(ensurePanelInjected);
       return out;
