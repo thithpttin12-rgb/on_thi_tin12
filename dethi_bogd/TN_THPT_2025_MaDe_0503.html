@@ -301,6 +301,17 @@
       text-align: center;
       font-weight: 600;
     }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
   </style>
  </head>
 
@@ -316,19 +327,20 @@
       </div>
       <h1 class="text-2xl sm:text-3xl font-black text-red-600 mb-1 leading-tight">ĐỀ THI TỐT NGHIỆP THPT NĂM 2025</h1>
       <p class="text-sm sm:text-base font-extrabold text-blue-700">Môn: TIN HỌC • Mã đề: 0503 • Thời gian: 50 phút</p>
+      <p class="sr-only">Đề thi Tốt nghiệp THPT năm 2025 môn Tin học - Mã đề 0503 có chấm điểm tự động.</p>
      </div>
 
-     <form id="login-form" autocomplete="off" onsubmit="event.preventDefault(); window.startQuizAction();" class="space-y-4">
-      <input type="text" name="fake_user_trap" tabindex="-1" aria-hidden="true" autocomplete="username" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;">
-
+     <form id="login-form" data-nosnippet autocomplete="on" onsubmit="event.preventDefault(); window.startQuizAction();" class="space-y-4">
       <div class="flex flex-col sm:flex-row gap-3.5">
           <div class="w-full sm:flex-1">
-               <label for="hoTen" class="block text-sm font-bold text-gray-700 mb-1.5">Họ và tên học sinh</label>
-               <input type="text" id="hoTen" name="hs_hoten_nocache" maxlength="50" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all font-semibold" placeholder="VD: Nguyễn Văn An">
+               <label for="hoTen" class="block text-left text-sm font-bold text-gray-700 mb-1.5">Họ và tên học sinh</label>
+               <input type="text" id="hoTen" name="name" list="saved-names-list" maxlength="50" autocomplete="name" autocapitalize="words" spellcheck="false" class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all font-semibold" placeholder="VD: Nguyễn Văn An">
+               <datalist id="saved-names-list"></datalist>
           </div>
           <div class="w-full sm:w-1/3">
-               <label for="lop" class="block text-sm font-bold text-gray-700 mb-1.5">Lớp</label>
-               <input type="text" id="lop" name="hs_lop_nocache" maxlength="10" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all font-semibold uppercase" placeholder="12A6">
+               <label for="lop" class="block text-left text-sm font-bold text-gray-700 mb-1.5">Lớp</label>
+               <input type="text" id="lop" name="organization" list="saved-classes-list" maxlength="10" autocomplete="on" autocapitalize="characters" spellcheck="false" class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all font-semibold uppercase" placeholder="12A6">
+               <datalist id="saved-classes-list"></datalist>
           </div>
       </div>
 
@@ -519,11 +531,42 @@
     const D1_QUIZ_KEY = "TN_THPT_2025_MaDe_0503";
     const LOCAL_STORAGE_KEY = "local_bxh_" + D1_QUIZ_KEY;
     const CACHE_STORAGE_KEY = "cached_bxh_" + D1_QUIZ_KEY;
+    const STUDENT_HISTORY_KEY = "ictspark_student_history_v1";
 
     let currentIdx = 0;
     let reviewReturnTarget = 'result';
     let isMapOpen = false;
     let isQuizStarted = false;
+
+    /*================================================================================================
+      GHI NHỚ & GỢI Ý XỔ XUỐNG CHO Ô HỌ TÊN + LỚP
+    =================================================================================================*/
+    function getStudentHistory() {
+        try { return JSON.parse(localStorage.getItem(STUDENT_HISTORY_KEY) || '[]'); }
+        catch(e) { return []; }
+    }
+    function saveStudentSuggestion(hoTen, lop) {
+        try {
+            let list = getStudentHistory().filter(item => !(item.hoTen === hoTen && item.lop === lop));
+            list.unshift({ hoTen, lop });
+            if (list.length > 8) list = list.slice(0, 8);
+            localStorage.setItem(STUDENT_HISTORY_KEY, JSON.stringify(list));
+        } catch(e) {}
+    }
+    function renderStudentSuggestions() {
+        const list = getStudentHistory();
+        const namesDL = document.getElementById('saved-names-list');
+        const classesDL = document.getElementById('saved-classes-list');
+
+        if (namesDL) {
+            const uniqueNames = [...new Set(list.map(x => x.hoTen))];
+            namesDL.innerHTML = uniqueNames.map(n => `<option value="${n.replace(/"/g, '&quot;')}"></option>`).join('');
+        }
+        if (classesDL) {
+            const uniqueClasses = [...new Set(list.map(x => x.lop))];
+            classesDL.innerHTML = uniqueClasses.map(c => `<option value="${c.replace(/"/g, '&quot;')}"></option>`).join('');
+        }
+    }
 
     /*================================================================================================
       TÔ MÀU CÚ PHÁP TỰ ĐỘNG CHO HTML / CSS / PYTHON / C++ / SQL
@@ -581,10 +624,10 @@
     const TOPIC_META = {
         "html_css": {
             "name": "HTML, CSS & Thiết kế Website",
-            "focus": "Tiêu đề (<code class=\"code-inline\">&lt;title&gt;</code>), danh sách có thứ tự (<code class=\"code-inline\">&lt;ol&gt;</code>), bảng (<code class=\"code-inline\">&lt;table&gt;</code>), lồng thẻ (<code class=\"code-inline\">&lt;strong&gt;</code>, <code class=\"code-inline\">&lt;em&gt;</code>), CSS (<code class=\"code-inline\">font-size</code>, <code class=\"code-inline\">#id</code>, <code class=\"code-inline\">display: block</code>, <code class=\"code-inline\">border-style: dashed</code>) và phần mềm tạo website.",
+            "focus": "Tiêu đề (<code class="code-inline">&lt;title&gt;</code>), danh sách có thứ tự (<code class="code-inline">&lt;ol&gt;</code>), bảng (<code class="code-inline">&lt;table&gt;</code>), lồng thẻ (<code class="code-inline">&lt;strong&gt;</code>, <code class="code-inline">&lt;em&gt;</code>), CSS (<code class="code-inline">font-size</code>, <code class="code-inline">#id</code>, <code class="code-inline">display: block</code>, <code class="code-inline">border-style: dashed</code>) và phần mềm tạo website.",
             "bullets": [
-                "<b>Thẻ HTML cơ bản:</b> <code class=\"code-inline\">&lt;title&gt;</code> khai báo tiêu đề trang web; <code class=\"code-inline\">&lt;ol&gt;</code> tạo danh sách có thứ tự; số hàng bảng đếm theo thẻ <code class=\"code-inline\">&lt;tr&gt;</code>, số cột đếm theo số ô <code class=\"code-inline\">&lt;th&gt;</code>/<code class=\"code-inline\">&lt;td&gt;</code> trong mỗi hàng; lồng <code class=\"code-inline\">&lt;strong&gt;TN THPT &lt;em&gt;2025&lt;/em&gt;&lt;/strong&gt;</code> để in đậm cả dòng và in nghiêng riêng số 2025.",
-                "<b>Định dạng CSS:</b> <code class=\"code-inline\">font-size</code> thiết lập cỡ chữ; phần tử mang <code class=\"code-inline\">id=\"mau\"</code> nhận quy tắc của bộ chọn <code class=\"code-inline\">#mau</code>; <code class=\"code-inline\">display: block</code> hiển thị phần tử theo khối; <code class=\"code-inline\">border-style: dashed</code> tạo đường viền nét đứt.",
+                "<b>Thẻ HTML cơ bản:</b> <code class="code-inline">&lt;title&gt;</code> khai báo tiêu đề trang web; <code class="code-inline">&lt;ol&gt;</code> tạo danh sách có thứ tự; số hàng bảng đếm theo thẻ <code class="code-inline">&lt;tr&gt;</code>, số cột đếm theo số ô <code class="code-inline">&lt;th&gt;</code>/<code class="code-inline">&lt;td&gt;</code> trong mỗi hàng; lồng <code class="code-inline">&lt;strong&gt;TN THPT &lt;em&gt;2025&lt;/em&gt;&lt;/strong&gt;</code> để in đậm cả dòng và in nghiêng riêng số 2025.",
+                "<b>Định dạng CSS:</b> <code class="code-inline">font-size</code> thiết lập cỡ chữ; phần tử mang <code class="code-inline">id=\"mau\"</code> nhận quy tắc của bộ chọn <code class="code-inline">#mau</code>; <code class="code-inline">display: block</code> hiển thị phần tử theo khối; <code class="code-inline">border-style: dashed</code> tạo đường viền nét đứt.",
                 "<b>Phần mềm tạo website (Câu 5 ICT):</b> Hỗ trợ chèn biểu mẫu đăng ký và nhiều định dạng ảnh (JPG, PNG, WebP...); nên chọn phần mềm hỗ trợ tùy biến giao diện đáp ứng cho máy tính &amp; điện thoại; có thể tải video lên YouTube rồi nhúng liên kết vào trang web."
             ]
         },
@@ -592,7 +635,7 @@
             "name": "Mạng máy tính, Trí tuệ nhân tạo & Đạo đức số",
             "focus": "Giao thức IP, thiết bị mạng (Switch, Router, Modem tích hợp Wi-Fi, Access Point), ứng dụng & khả năng của AI, đạo đức, nhân văn và an toàn không gian mạng.",
             "bullets": [
-                "<b>Mạng máy tính &amp; Thiết bị (Câu 10, 15, 23, 24 &amp; Câu 1 chung):</b> <b>Switch</b> kết nối các thiết bị trong mạng LAN có dây; <b>Router</b> định tuyến tối ưu và kết nối các mạng LAN khác nhau; giao thức <code class=\"code-inline\">IP</code> định tuyến gói dữ liệu đến đúng địa chỉ mạng; muốn các máy qua Switch vào Internet thì Switch bắt buộc phải nối với Modem.",
+                "<b>Mạng máy tính &amp; Thiết bị (Câu 10, 15, 23, 24 &amp; Câu 1 chung):</b> <b>Switch</b> kết nối các thiết bị trong mạng LAN có dây; <b>Router</b> định tuyến tối ưu và kết nối các mạng LAN khác nhau; giao thức <code class="code-inline">IP</code> định tuyến gói dữ liệu đến đúng địa chỉ mạng; muốn các máy qua Switch vào Internet thì Switch bắt buộc phải nối với Modem.",
                 "<b>Trí tuệ nhân tạo (AI):</b> Trong y tế, AI hỗ trợ bác sĩ chẩn đoán qua ảnh X-quang (không tự động hóa hoàn toàn kê đơn/thẩm định thuốc); nhận diện khuôn mặt là thị giác máy tính (không phải hiểu ngôn ngữ); luôn xem xét kết quả AI thận trọng và có trách nhiệm.",
                 "<b>Đạo đức, Nhân văn &amp; An toàn số:</b> Không nộp tiền đặt cọc cho lời mời “việc nhẹ lương cao”; không lợi dụng hình ảnh thiên tai câu tương tác; không phát tán tin đồn chưa kiểm chứng."
             ]
@@ -601,8 +644,8 @@
             "name": "Cơ sở dữ liệu & Hướng nghiệp CNTT",
             "focus": "Khóa chính đơn & khóa chính tổ hợp, liên kết giữa các bảng, truy vấn SQL (INNER JOIN) và hướng nghiệp Bảo mật HTTT, Quản trị mạng, Sửa chữa & bảo trì máy tính.",
             "bullets": [
-                "<b>Khóa chính &amp; Liên kết (Câu 2 chung &amp; Câu 6 ICT):</b> <code class=\"code-inline\">maTram</code> là khóa chính của <code class=\"code-inline\">TRAM</code>; bảng <code class=\"code-inline\">MUA</code> lưu theo từng tháng nên khóa chính phải gồm 3 trường <code class=\"code-inline\">(maTram, nam, thang)</code>; bảng <code class=\"code-inline\">LAODONG</code> có khóa chính tổ hợp <code class=\"code-inline\">(maLoai, nam)</code>.",
-                "<b>Truy vấn nhiều bảng:</b> Muốn lấy trường từ bảng nào (<code class=\"code-inline\">NHIETDO</code> hoặc <code class=\"code-inline\">LAODONG</code>) thì mệnh đề liên kết/<code class=\"code-inline\">FROM</code> bắt buộc phải nối đúng bảng đó qua khóa chung (<code class=\"code-inline\">NHOM</code> → <code class=\"code-inline\">LOAI</code> → <code class=\"code-inline\">LAODONG</code>).",
+                "<b>Khóa chính &amp; Liên kết (Câu 2 chung &amp; Câu 6 ICT):</b> <code class="code-inline">maTram</code> là khóa chính của <code class="code-inline">TRAM</code>; bảng <code class="code-inline">MUA</code> lưu theo từng tháng nên khóa chính phải gồm 3 trường <code class="code-inline">(maTram, nam, thang)</code>; bảng <code class="code-inline">LAODONG</code> có khóa chính tổ hợp <code class="code-inline">(maLoai, nam)</code>.",
+                "<b>Truy vấn nhiều bảng:</b> Muốn lấy trường từ bảng nào (<code class="code-inline">NHIETDO</code> hoặc <code class="code-inline">LAODONG</code>) thì mệnh đề liên kết/<code class="code-inline">FROM</code> bắt buộc phải nối đúng bảng đó qua khóa chung (<code class="code-inline">NHOM</code> → <code class="code-inline">LOAI</code> → <code class="code-inline">LAODONG</code>).",
                 "<b>Hướng nghiệp CNTT:</b> Nhu cầu chuyên gia bảo mật tăng do các cuộc tấn công mạng ngày càng phức tạp; người sửa chữa &amp; bảo trì máy tính cần kiến thức về <b>phần cứng máy tính</b>; người quản trị mạng đảm nhận <b>thiết lập và cấu hình hệ thống mạng</b>."
             ]
         },
@@ -611,16 +654,16 @@
             "focus": "Bài toán Học có giám sát phân tích tin tức cổ phiếu (Câu 3) và thuật toán Sắp xếp chèn trên mảng một chiều (Câu 4).",
             "bullets": [
                 "<b>Học có giám sát (Câu 3):</b> Phân tích tin tức/bài đăng thành nhãn “tích cực”/“tiêu cực” thể hiện khả năng <b>hiểu ngôn ngữ</b> của AI và sử dụng <b>Học có giám sát</b>; cần tiền xử lý và tách tập huấn luyện – tập kiểm thử (không dùng toàn bộ làm tập huấn luyện); có thể đánh giá thực tế bằng lợi nhuận giao dịch.",
-                "<b>Thuật toán Sắp xếp chèn (Câu 4):</b> Mảng <code class=\"code-inline\">A</code> là mảng một chiều (không phải hàng đợi Queue); nếu mảng đã sắp xếp không giảm thì điều kiện <code class=\"code-inline\">A[j] &gt; x</code> luôn sai nên Dòng 6 và Dòng 7 <b>không thực hiện lần nào</b>.",
-                "<b>Truy vết hàm F(A, n):</b> Sau lần lặp thứ 2 (<code class=\"code-inline\">i = 2</code>), chỉ 3 phần tử đầu <code class=\"code-inline\">A[0..2]</code> được sắp xếp tăng dần; kết thúc hàm trả về trung bình cộng <code class=\"code-inline\">(A[0] + A[n // 2]) / 2</code>."
+                "<b>Thuật toán Sắp xếp chèn (Câu 4):</b> Mảng <code class="code-inline">A</code> là mảng một chiều (không phải hàng đợi Queue); nếu mảng đã sắp xếp không giảm thì điều kiện <code class="code-inline">A[j] &gt; x</code> luôn sai nên Dòng 6 và Dòng 7 <b>không thực hiện lần nào</b>.",
+                "<b>Truy vết hàm F(A, n):</b> Sau lần lặp thứ 2 (<code class="code-inline">i = 2</code>), chỉ 3 phần tử đầu <code class="code-inline">A[0..2]</code> được sắp xếp tăng dần; kết thúc hàm trả về trung bình cộng <code class="code-inline">(A[0] + A[n // 2]) / 2</code>."
             ]
         },
         "prog": {
             "name": "Lập trình cơ bản (Python / C++)",
             "focus": "Truy vết vòng lặp for, phép chia nguyên, chỉ số kí tự trong xâu (Câu 18) và đếm số lần lặp của vòng while (Câu 20).",
             "bullets": [
-                "<b>Vòng lặp <code class=\"code-inline\">for</code> &amp; xâu kí tự (Câu 18):</b> Chú ý phạm vi <code class=\"code-inline\">range(8, 10)</code> chỉ gồm 2 giá trị <code class=\"code-inline\">i = 8, 9</code>; chỉ số xâu bắt đầu từ <code class=\"code-inline\">0</code> (<code class=\"code-inline\">s[6] = 'E'</code>).",
-                "<b>Vòng lặp <code class=\"code-inline\">while</code> (Câu 20):</b> Kiểm tra điều kiện <code class=\"code-inline\">i &lt; n</code> tại mỗi bước với <code class=\"code-inline\">i</code> khởi tạo bằng <code class=\"code-inline\">5</code>, bước tăng <code class=\"code-inline\">2</code> và <code class=\"code-inline\">n = 9</code> để đếm chính xác 2 lần lặp."
+                "<b>Vòng lặp <code class="code-inline">for</code> &amp; xâu kí tự (Câu 18):</b> Chú ý phạm vi <code class="code-inline">range(8, 10)</code> chỉ gồm 2 giá trị <code class="code-inline">i = 8, 9</code>; chỉ số xâu bắt đầu từ <code class="code-inline">0</code> (<code class="code-inline">s[6] = 'E'</code>).",
+                "<b>Vòng lặp <code class="code-inline">while</code> (Câu 20):</b> Kiểm tra điều kiện <code class="code-inline">i &lt; n</code> tại mỗi bước với <code class="code-inline">i</code> khởi tạo bằng <code class="code-inline">5</code>, bước tăng <code class="code-inline">2</code> và <code class="code-inline">n = 9</code> để đếm chính xác 2 lần lặp."
             ]
         }
     };
@@ -636,13 +679,13 @@
             "topic": "html_css",
             "question": "Câu 1. Thuộc tính CSS nào sau đây thiết lập cỡ chữ cho văn bản?",
             "options": [
-                "<code class=\"code-inline\">text-indent</code>",
-                "<code class=\"code-inline\">font-family</code>",
-                "<code class=\"code-inline\">font-size</code>",
-                "<code class=\"code-inline\">text-align</code>"
+                "<code class="code-inline">text-indent</code>",
+                "<code class="code-inline">font-family</code>",
+                "<code class="code-inline">font-size</code>",
+                "<code class="code-inline">text-align</code>"
             ],
             "correct": 2,
-            "explanation": "• <code class=\"code-inline\">font-size</code>: thiết lập cỡ chữ cho văn bản.<br>• <code class=\"code-inline\">text-indent</code>: thụt lề dòng đầu tiên; <code class=\"code-inline\">font-family</code>: tên phông chữ; <code class=\"code-inline\">text-align</code>: căn lề ngang văn bản."
+            "explanation": "• <code class="code-inline">font-size</code>: thiết lập cỡ chữ cho văn bản.<br>• <code class="code-inline">text-indent</code>: thụt lề dòng đầu tiên; <code class="code-inline">font-family</code>: tên phông chữ; <code class="code-inline">text-align</code>: căn lề ngang văn bản."
         },
         {
             "id": "0503_2",
@@ -651,13 +694,13 @@
             "topic": "html_css",
             "question": "Câu 2. Thẻ HTML nào sau đây được dùng để tạo danh sách có thứ tự?",
             "options": [
-                "<code class=\"code-inline\">&lt;table&gt;</code>",
-                "<code class=\"code-inline\">&lt;li&gt;</code>",
-                "<code class=\"code-inline\">&lt;ol&gt;</code>",
-                "<code class=\"code-inline\">&lt;ul&gt;</code>"
+                "<code class="code-inline">&lt;table&gt;</code>",
+                "<code class="code-inline">&lt;li&gt;</code>",
+                "<code class="code-inline">&lt;ol&gt;</code>",
+                "<code class="code-inline">&lt;ul&gt;</code>"
             ],
             "correct": 2,
-            "explanation": "Thẻ <code class=\"code-inline\">&lt;ol&gt;</code> (Ordered List) dùng để tạo danh sách có thứ tự. (<code class=\"code-inline\">&lt;ul&gt;</code> tạo danh sách không có thứ tự, <code class=\"code-inline\">&lt;li&gt;</code> định nghĩa từng mục trong danh sách, <code class=\"code-inline\">&lt;table&gt;</code> tạo bảng)."
+            "explanation": "Thẻ <code class="code-inline">&lt;ol&gt;</code> (Ordered List) dùng để tạo danh sách có thứ tự. (<code class="code-inline">&lt;ul&gt;</code> tạo danh sách không có thứ tự, <code class="code-inline">&lt;li&gt;</code> định nghĩa từng mục trong danh sách, <code class="code-inline">&lt;table&gt;</code> tạo bảng)."
         },
         {
             "id": "0503_3",
@@ -672,7 +715,7 @@
                 "3 hàng, 3 cột."
             ],
             "correct": 0,
-            "explanation": "• Đoạn mã có <b>2 cặp thẻ <code class=\"code-inline\">&lt;tr&gt;...&lt;/tr&gt;</code></b> → bảng có <b>2 hàng</b>.<br>• Mỗi hàng chứa <b>3 ô</b> (hàng 1 có 3 thẻ <code class=\"code-inline\">&lt;th&gt;</code>, hàng 2 có 3 thẻ <code class=\"code-inline\">&lt;td&gt;</code>) → bảng có <b>3 cột</b>."
+            "explanation": "• Đoạn mã có <b>2 cặp thẻ <code class="code-inline">&lt;tr&gt;...&lt;/tr&gt;</code></b> → bảng có <b>2 hàng</b>.<br>• Mỗi hàng chứa <b>3 ô</b> (hàng 1 có 3 thẻ <code class="code-inline">&lt;th&gt;</code>, hàng 2 có 3 thẻ <code class="code-inline">&lt;td&gt;</code>) → bảng có <b>3 cột</b>."
         },
         {
             "id": "0503_4",
@@ -687,7 +730,7 @@
                 "Màu xanh lá cây, in đậm."
             ],
             "correct": 2,
-            "explanation": "Thẻ <code class=\"code-inline\">&lt;p id=\"mau\"&gt;</code> khai báo định danh <code class=\"code-inline\">id=\"mau\"</code> (không có thuộc tính <code class=\"code-inline\">class=\"mau\"</code>) nên chỉ áp dụng quy tắc của bộ chọn ID <code class=\"code-inline\">#mau</code>: <code class=\"code-inline\">color: yellow</code> (<b>Màu vàng</b>) và <code class=\"code-inline\">font-style: italic</code> (<b>in nghiêng</b>)."
+            "explanation": "Thẻ <code class="code-inline">&lt;p id=\"mau\"&gt;</code> khai báo định danh <code class="code-inline">id=\"mau\"</code> (không có thuộc tính <code class="code-inline">class=\"mau\"</code>) nên chỉ áp dụng quy tắc của bộ chọn ID <code class="code-inline">#mau</code>: <code class="code-inline">color: yellow</code> (<b>Màu vàng</b>) và <code class="code-inline">font-style: italic</code> (<b>in nghiêng</b>)."
         },
         {
             "id": "0503_5",
@@ -696,13 +739,13 @@
             "topic": "html_css",
             "question": "Câu 5. Tiêu đề của trang web được khai báo trong phần tử HTML nào sau đây?",
             "options": [
-                "<code class=\"code-inline\">p</code>",
-                "<code class=\"code-inline\">title</code>",
-                "<code class=\"code-inline\">html</code>",
-                "<code class=\"code-inline\">body</code>"
+                "<code class="code-inline">p</code>",
+                "<code class="code-inline">title</code>",
+                "<code class="code-inline">html</code>",
+                "<code class="code-inline">body</code>"
             ],
             "correct": 1,
-            "explanation": "Phần tử <code class=\"code-inline\">&lt;title&gt;</code> (nằm bên trong phần tử <code class=\"code-inline\">&lt;head&gt;</code>) dùng để khai báo tiêu đề của trang web, hiển thị trên thanh tiêu đề hoặc thẻ (tab) của trình duyệt."
+            "explanation": "Phần tử <code class="code-inline">&lt;title&gt;</code> (nằm bên trong phần tử <code class="code-inline">&lt;head&gt;</code>) dùng để khai báo tiêu đề của trang web, hiển thị trên thanh tiêu đề hoặc thẻ (tab) của trình duyệt."
         },
         {
             "id": "0503_6",
@@ -741,13 +784,13 @@
             "topic": "html_css",
             "question": "Câu 8. Đoạn mã CSS nào sau đây thiết lập hình ảnh và văn bản được hiển thị theo khối?",
             "options": [
-                "<code class=\"code-inline\">img, p {display: block;}</code>",
-                "<code class=\"code-inline\">img, p {display: none;}</code>",
-                "<code class=\"code-inline\">img, p {display: inline;}</code>",
-                "<code class=\"code-inline\">img, p {display: flex;}</code>"
+                "<code class="code-inline">img, p {display: block;}</code>",
+                "<code class="code-inline">img, p {display: none;}</code>",
+                "<code class="code-inline">img, p {display: inline;}</code>",
+                "<code class="code-inline">img, p {display: flex;}</code>"
             ],
             "correct": 0,
-            "explanation": "• Bộ chọn <code class=\"code-inline\">img, p</code> chọn đồng thời phần tử hình ảnh (<code class=\"code-inline\">&lt;img&gt;</code>) và đoạn văn bản (<code class=\"code-inline\">&lt;p&gt;</code>).<br>• Thuộc tính <code class=\"code-inline\">display: block;</code> quy định các phần tử được hiển thị theo dạng khối."
+            "explanation": "• Bộ chọn <code class="code-inline">img, p</code> chọn đồng thời phần tử hình ảnh (<code class="code-inline">&lt;img&gt;</code>) và đoạn văn bản (<code class="code-inline">&lt;p&gt;</code>).<br>• Thuộc tính <code class="code-inline">display: block;</code> quy định các phần tử được hiển thị theo dạng khối."
         },
         {
             "id": "0503_9",
@@ -801,13 +844,13 @@
             "topic": "html_css",
             "question": "Câu 12. Đoạn mã CSS nào sau đây thiết lập đường viền có độ dày 3 pixel, kiểu nét đứt bao quanh các đối tượng nội dung khi hiển thị trên trình duyệt?",
             "options": [
-                "<code class=\"code-inline\">p {border-width: 3px; border-style: double;}</code>",
-                "<code class=\"code-inline\">p.border {border-width: 3px; border-style: groove;}</code>",
-                "<code class=\"code-inline\">p {border-width: 3px; border-style: dashed;}</code>",
-                "<code class=\"code-inline\">p.border {border-width: 3px; border-style: double;}</code>"
+                "<code class="code-inline">p {border-width: 3px; border-style: double;}</code>",
+                "<code class="code-inline">p.border {border-width: 3px; border-style: groove;}</code>",
+                "<code class="code-inline">p {border-width: 3px; border-style: dashed;}</code>",
+                "<code class="code-inline">p.border {border-width: 3px; border-style: double;}</code>"
             ],
             "correct": 2,
-            "explanation": "• Bộ chọn thẻ <code class=\"code-inline\">p</code> áp dụng cho các đoạn văn bản nội dung.<br>• Độ dày 3 pixel: <code class=\"code-inline\">border-width: 3px;</code>.<br>• Kiểu nét đứt: <code class=\"code-inline\">border-style: dashed;</code> (<code class=\"code-inline\">double</code> là nét đôi, <code class=\"code-inline\">groove</code> là viền rãnh nổi)."
+            "explanation": "• Bộ chọn thẻ <code class="code-inline">p</code> áp dụng cho các đoạn văn bản nội dung.<br>• Độ dày 3 pixel: <code class="code-inline">border-width: 3px;</code>.<br>• Kiểu nét đứt: <code class="code-inline">border-style: dashed;</code> (<code class="code-inline">double</code> là nét đôi, <code class="code-inline">groove</code> là viền rãnh nổi)."
         },
         {
             "id": "0503_13",
@@ -831,13 +874,13 @@
             "topic": "html_css",
             "question": "Câu 14. Đoạn mã HTML nào sau đây định dạng dòng chữ “TN THPT 2025” thành in đậm, riêng số 2025 còn được in nghiêng?",
             "options": [
-                "<code class=\"code-inline\">&lt;p&gt;&lt;em&gt;TN THPT &lt;strong&gt;2025&lt;/strong&gt;&lt;/em&gt;&lt;/p&gt;</code>",
-                "<code class=\"code-inline\">&lt;p&gt;&lt;em&gt;TN THPT &lt;/em&gt;&lt;strong&gt;2025&lt;/strong&gt;&lt;/p&gt;</code>",
-                "<code class=\"code-inline\">&lt;p&gt;&lt;em&gt;&lt;strong&gt;TN THPT 2025&lt;/strong&gt;&lt;/em&gt;&lt;/p&gt;</code>",
-                "<code class=\"code-inline\">&lt;p&gt;&lt;strong&gt;TN THPT &lt;em&gt;2025&lt;/em&gt;&lt;/strong&gt;&lt;/p&gt;</code>"
+                "<code class="code-inline">&lt;p&gt;&lt;em&gt;TN THPT &lt;strong&gt;2025&lt;/strong&gt;&lt;/em&gt;&lt;/p&gt;</code>",
+                "<code class="code-inline">&lt;p&gt;&lt;em&gt;TN THPT &lt;/em&gt;&lt;strong&gt;2025&lt;/strong&gt;&lt;/p&gt;</code>",
+                "<code class="code-inline">&lt;p&gt;&lt;em&gt;&lt;strong&gt;TN THPT 2025&lt;/strong&gt;&lt;/em&gt;&lt;/p&gt;</code>",
+                "<code class="code-inline">&lt;p&gt;&lt;strong&gt;TN THPT &lt;em&gt;2025&lt;/em&gt;&lt;/strong&gt;&lt;/p&gt;</code>"
             ],
             "correct": 3,
-            "explanation": "• Thẻ <code class=\"code-inline\">&lt;strong&gt;...&lt;/strong&gt;</code> bao bọc toàn bộ <b>TN THPT 2025</b> để cả dòng chữ được in đậm.<br>• Bên trong đó, thẻ <code class=\"code-inline\">&lt;em&gt;2025&lt;/em&gt;</code> chỉ bao bọc số <b><i>2025</i></b> nên riêng số 2025 vừa in đậm vừa in nghiêng."
+            "explanation": "• Thẻ <code class="code-inline">&lt;strong&gt;...&lt;/strong&gt;</code> bao bọc toàn bộ <b>TN THPT 2025</b> để cả dòng chữ được in đậm.<br>• Bên trong đó, thẻ <code class="code-inline">&lt;em&gt;2025&lt;/em&gt;</code> chỉ bao bọc số <b><i>2025</i></b> nên riêng số 2025 vừa in đậm vừa in nghiêng."
         },
         {
             "id": "0503_15",
@@ -897,7 +940,7 @@
                 "T"
             ],
             "correct": 1,
-            "explanation": "<div class=\"space-y-2\"><div><b>Chạy tay từng bước:</b></div><div>• <b>Khởi tạo:</b> <code class=\"code-inline\">s = \"TRI_TUE_NHAN_TAO\"</code>, <code class=\"code-inline\">x = 9</code>.</div><div>• Vòng lặp <code class=\"code-inline\">i</code> chạy qua 2 giá trị <code class=\"code-inline\">8</code> và <code class=\"code-inline\">9</code>:</div><div>&nbsp;&nbsp;- <b>Với <code class=\"code-inline\">i = 8</code>:</b> <code class=\"code-inline\">8 % 2 == 0</code> (Đúng) → <code class=\"code-inline\">x = 9 * 2 = 18</code>.</div><div>&nbsp;&nbsp;- <b>Với <code class=\"code-inline\">i = 9</code>:</b> <code class=\"code-inline\">9 % 2 == 0</code> (Sai) → nhánh <code class=\"code-inline\">else</code>: <code class=\"code-inline\">x = 18 // 3 = 6</code>.</div><div>• <b>Tra chỉ số xâu <code class=\"code-inline\">s</code> (bắt đầu từ 0):</b><br><code class=\"code-inline\">s[0]='T', s[1]='R', s[2]='I', s[3]='_', s[4]='T', s[5]='U', s[6]='E'</code>.</div><div>👉 <b>Kết luận:</b> Màn hình hiển thị <code class=\"code-inline\">s[6]</code> là kí tự <b>E</b>.</div></div>"
+            "explanation": "<div class=\"space-y-2\"><div><b>Chạy tay từng bước:</b></div><div>• <b>Khởi tạo:</b> <code class="code-inline">s = \"TRI_TUE_NHAN_TAO\"</code>, <code class="code-inline">x = 9</code>.</div><div>• Vòng lặp <code class="code-inline">i</code> chạy qua 2 giá trị <code class="code-inline">8</code> và <code class="code-inline">9</code>:</div><div>&nbsp;&nbsp;- <b>Với <code class="code-inline">i = 8</code>:</b> <code class="code-inline">8 % 2 == 0</code> (Đúng) → <code class="code-inline">x = 9 * 2 = 18</code>.</div><div>&nbsp;&nbsp;- <b>Với <code class="code-inline">i = 9</code>:</b> <code class="code-inline">9 % 2 == 0</code> (Sai) → nhánh <code class="code-inline">else</code>: <code class="code-inline">x = 18 // 3 = 6</code>.</div><div>• <b>Tra chỉ số xâu <code class="code-inline">s</code> (bắt đầu từ 0):</b><br><code class="code-inline">s[0]='T', s[1]='R', s[2]='I', s[3]='_', s[4]='T', s[5]='U', s[6]='E'</code>.</div><div>👉 <b>Kết luận:</b> Màn hình hiển thị <code class="code-inline">s[6]</code> là kí tự <b>E</b>.</div></div>"
         },
         {
             "id": "0503_19",
@@ -919,7 +962,7 @@
             "num": 20,
             "type": "single",
             "topic": "prog",
-            "question": "Câu 20. Lựa chọn ngôn ngữ Python hoặc C++ để tìm hiểu đoạn chương trình sau:<div class=\"grid grid-cols-1 md:grid-cols-2 gap-3 mt-3\"><div><div class=\"text-xs font-black uppercase text-blue-700 mb-1\">🐍 Python</div><pre class=\"code-block !mt-0 text-sm sm:text-base\">1 | n, i, S = 9, 5, 0\n2 | while i &lt; n:\n3 |     S = S + i\n4 |     i = i + 2\n5 | print(S)</pre></div><div><div class=\"text-xs font-black uppercase text-indigo-700 mb-1\">💻 C++</div><pre class=\"code-block !mt-0 text-sm sm:text-base\">1 | int n = 9, i = 5, S = 0;\n2 | while (i &lt; n) {\n3 |     S = S + i;\n4 |     i = i + 2;\n5 | }\n6 | cout &lt;&lt; S;</pre></div></div><div class=\"mt-3\">Phương án nào sau đây chỉ ra đúng số lần lặp của câu lệnh <code class=\"code-inline\">while</code> ở Dòng 2?</div>",
+            "question": "Câu 20. Lựa chọn ngôn ngữ Python hoặc C++ để tìm hiểu đoạn chương trình sau:<div class=\"grid grid-cols-1 md:grid-cols-2 gap-3 mt-3\"><div><div class=\"text-xs font-black uppercase text-blue-700 mb-1\">🐍 Python</div><pre class=\"code-block !mt-0 text-sm sm:text-base\">1 | n, i, S = 9, 5, 0\n2 | while i &lt; n:\n3 |     S = S + i\n4 |     i = i + 2\n5 | print(S)</pre></div><div><div class=\"text-xs font-black uppercase text-indigo-700 mb-1\">💻 C++</div><pre class=\"code-block !mt-0 text-sm sm:text-base\">1 | int n = 9, i = 5, S = 0;\n2 | while (i &lt; n) {\n3 |     S = S + i;\n4 |     i = i + 2;\n5 | }\n6 | cout &lt;&lt; S;</pre></div></div><div class=\"mt-3\">Phương án nào sau đây chỉ ra đúng số lần lặp của câu lệnh <code class="code-inline">while</code> ở Dòng 2?</div>",
             "options": [
                 "1.",
                 "3.",
@@ -927,7 +970,7 @@
                 "2."
             ],
             "correct": 3,
-            "explanation": "<div class=\"space-y-2\"><div><b>Chạy tay từng bước vòng lặp <code class=\"code-inline\">while</code>:</b></div><div>• <b>Khởi tạo:</b> <code class=\"code-inline\">n = 9</code>, <code class=\"code-inline\">i = 5</code>, <code class=\"code-inline\">S = 0</code>.</div><div>• <b>Lần lặp 1:</b> Kiểm tra <code class=\"code-inline\">i &lt; n</code> (<code class=\"code-inline\">5 &lt; 9</code> đúng) → <code class=\"code-inline\">S = 0 + 5 = 5</code>; <code class=\"code-inline\">i = 5 + 2 = 7</code>.</div><div>• <b>Lần lặp 2:</b> Kiểm tra <code class=\"code-inline\">i &lt; n</code> (<code class=\"code-inline\">7 &lt; 9</code> đúng) → <code class=\"code-inline\">S = 5 + 7 = 12</code>; <code class=\"code-inline\">i = 7 + 2 = 9</code>.</div><div>• <b>Kiểm tra tiếp theo:</b> <code class=\"code-inline\">9 &lt; 9</code> (sai) → Thoát vòng lặp.</div><div>👉 <b>Kết luận:</b> Câu lệnh <code class=\"code-inline\">while</code> ở Dòng 2 thực hiện đúng <b>2</b> lần lặp.</div></div>"
+            "explanation": "<div class=\"space-y-2\"><div><b>Chạy tay từng bước vòng lặp <code class="code-inline">while</code>:</b></div><div>• <b>Khởi tạo:</b> <code class="code-inline">n = 9</code>, <code class="code-inline">i = 5</code>, <code class="code-inline">S = 0</code>.</div><div>• <b>Lần lặp 1:</b> Kiểm tra <code class="code-inline">i &lt; n</code> (<code class="code-inline">5 &lt; 9</code> đúng) → <code class="code-inline">S = 0 + 5 = 5</code>; <code class="code-inline">i = 5 + 2 = 7</code>.</div><div>• <b>Lần lặp 2:</b> Kiểm tra <code class="code-inline">i &lt; n</code> (<code class="code-inline">7 &lt; 9</code> đúng) → <code class="code-inline">S = 5 + 7 = 12</code>; <code class="code-inline">i = 7 + 2 = 9</code>.</div><div>• <b>Kiểm tra tiếp theo:</b> <code class="code-inline">9 &lt; 9</code> (sai) → Thoát vòng lặp.</div><div>👉 <b>Kết luận:</b> Câu lệnh <code class="code-inline">while</code> ở Dòng 2 thực hiện đúng <b>2</b> lần lặp.</div></div>"
         },
         {
             "id": "0503_21",
@@ -1032,35 +1075,35 @@
             "id": "0503_II_2",
             "num": 2,
             "type": "tf_cluster",
-            "context": "<div class=\"text-xs font-black uppercase text-indigo-700 mb-1.5\">A. Phần chung dành cho tất cả các thí sinh</div><div><b>Câu 2.</b> Dữ liệu về thời tiết ở nước ta từ năm 2019 đến năm 2023 có trong niên giám số liệu thống kê của Tổng cục thống kê. Nguồn dữ liệu này được thu thập từ các trạm quan trắc đặt tại nhiều địa điểm khác nhau. Trong đó, lượng mưa từng tháng và nhiệt độ trung bình hàng năm là các dữ liệu thường được quan tâm nhiều nhất. Để lưu trữ và khai thác nguồn dữ liệu này, có thể tạo cơ sở dữ liệu với các bảng sau:</div><div class=\"mt-2 space-y-2 pl-3 border-l-4 border-red-300\"><div>• <code class=\"code-inline\">TRAM (maTram, tenTram)</code>: lưu thông tin mã trạm quan trắc và tên trạm quan trắc; mỗi trạm có một mã duy nhất.</div><div>• <code class=\"code-inline\">MUA (maTram, nam, thang, luongMua)</code>: lưu thông tin mã trạm quan trắc, năm, tháng và lượng mưa của tháng trong năm.</div><div>• <code class=\"code-inline\">NHIETDO (maTram, nam, nhietDoTB)</code>: lưu thông tin mã trạm quan trắc, năm và nhiệt độ trung bình của năm.</div></div><div class=\"mt-2\">Sau khi tìm hiểu cơ sở dữ liệu trên, một số bạn học sinh đưa ra các nhận xét sau:</div>",
+            "context": "<div class=\"text-xs font-black uppercase text-indigo-700 mb-1.5\">A. Phần chung dành cho tất cả các thí sinh</div><div><b>Câu 2.</b> Dữ liệu về thời tiết ở nước ta từ năm 2019 đến năm 2023 có trong niên giám số liệu thống kê của Tổng cục thống kê. Nguồn dữ liệu này được thu thập từ các trạm quan trắc đặt tại nhiều địa điểm khác nhau. Trong đó, lượng mưa từng tháng và nhiệt độ trung bình hàng năm là các dữ liệu thường được quan tâm nhiều nhất. Để lưu trữ và khai thác nguồn dữ liệu này, có thể tạo cơ sở dữ liệu với các bảng sau:</div><div class=\"mt-2 space-y-2 pl-3 border-l-4 border-red-300\"><div>• <code class="code-inline">TRAM (maTram, tenTram)</code>: lưu thông tin mã trạm quan trắc và tên trạm quan trắc; mỗi trạm có một mã duy nhất.</div><div>• <code class="code-inline">MUA (maTram, nam, thang, luongMua)</code>: lưu thông tin mã trạm quan trắc, năm, tháng và lượng mưa của tháng trong năm.</div><div>• <code class="code-inline">NHIETDO (maTram, nam, nhietDoTB)</code>: lưu thông tin mã trạm quan trắc, năm và nhiệt độ trung bình của năm.</div></div><div class=\"mt-2\">Sau khi tìm hiểu cơ sở dữ liệu trên, một số bạn học sinh đưa ra các nhận xét sau:</div>",
             "items": [
                 {
                     "id": "a",
                     "topic": "db_career",
                     "text": "a) Trường <i>maTram</i> là khóa chính của bảng TRAM.",
                     "correct": true,
-                    "expl": "<b>ĐÚNG.</b> Mỗi trạm quan trắc có một mã <code class=\"code-inline\">maTram</code> duy nhất nên <code class=\"code-inline\">maTram</code> xác định duy nhất mỗi bản ghi và là <b>khóa chính</b> của bảng <code class=\"code-inline\">TRAM</code>."
+                    "expl": "<b>ĐÚNG.</b> Mỗi trạm quan trắc có một mã <code class="code-inline">maTram</code> duy nhất nên <code class="code-inline">maTram</code> xác định duy nhất mỗi bản ghi và là <b>khóa chính</b> của bảng <code class="code-inline">TRAM</code>."
                 },
                 {
                     "id": "b",
                     "topic": "db_career",
                     "text": "b) Nhóm hai trường <i>maTram</i> và <i>nam</i> là khóa chính của bảng MUA.",
                     "correct": false,
-                    "expl": "<b>SAI.</b> Bảng <code class=\"code-inline\">MUA</code> lưu lượng mưa của <b>từng tháng</b> trong năm, nên cùng một <code class=\"code-inline\">maTram</code> và cùng một <code class=\"code-inline\">nam</code> sẽ lặp lại tới 12 lần (12 tháng). Khóa chính đúng của bảng <code class=\"code-inline\">MUA</code> phải là tổ hợp 3 trường <code class=\"code-inline\">(maTram, nam, thang)</code>."
+                    "expl": "<b>SAI.</b> Bảng <code class="code-inline">MUA</code> lưu lượng mưa của <b>từng tháng</b> trong năm, nên cùng một <code class="code-inline">maTram</code> và cùng một <code class="code-inline">nam</code> sẽ lặp lại tới 12 lần (12 tháng). Khóa chính đúng của bảng <code class="code-inline">MUA</code> phải là tổ hợp 3 trường <code class="code-inline">(maTram, nam, thang)</code>."
                 },
                 {
                     "id": "c",
                     "topic": "db_career",
                     "text": "c) Chỉ cần liên kết hai bảng TRAM và MUA theo khóa <i>maTram</i> là có thể kết xuất được thông tin gồm: tên trạm quan trắc, năm, tháng và lượng mưa của tháng trong năm.",
                     "correct": true,
-                    "expl": "<b>ĐÚNG.</b> Bảng <code class=\"code-inline\">TRAM</code> chứa <code class=\"code-inline\">tenTram</code>, bảng <code class=\"code-inline\">MUA</code> chứa <code class=\"code-inline\">nam, thang, luongMua</code> và hai bảng có trường khóa chung <code class=\"code-inline\">maTram</code>, nên chỉ cần liên kết hai bảng này là kết xuất đủ thông tin yêu cầu."
+                    "expl": "<b>ĐÚNG.</b> Bảng <code class="code-inline">TRAM</code> chứa <code class="code-inline">tenTram</code>, bảng <code class="code-inline">MUA</code> chứa <code class="code-inline">nam, thang, luongMua</code> và hai bảng có trường khóa chung <code class="code-inline">maTram</code>, nên chỉ cần liên kết hai bảng này là kết xuất đủ thông tin yêu cầu."
                 },
                 {
                     "id": "d",
                     "topic": "db_career",
-                    "text": "d) Để đưa ra được thông tin gồm tên trạm quan trắc, năm và nhiệt độ trung bình của năm 2020, cần thực hiện câu truy vấn với các thành phần sau:<div class=\"mt-1.5 space-y-1 pl-3 border-l-2 border-slate-300\"><div>• Các bảng và trường được chọn: <code class=\"code-inline\">TRAM.tenTram</code>, <code class=\"code-inline\">NHIETDO.nam</code>, <code class=\"code-inline\">NHIETDO.nhietDoTB</code>.</div><div>• Các bảng được liên kết qua khóa: <code class=\"code-inline\">TRAM</code> liên kết <code class=\"code-inline\">MUA</code> qua khóa <i>maTram</i>.</div><div>• Điều kiện kết xuất dữ liệu: <code class=\"code-inline\">NHIETDO.nam = 2020</code>.</div></div>",
+                    "text": "d) Để đưa ra được thông tin gồm tên trạm quan trắc, năm và nhiệt độ trung bình của năm 2020, cần thực hiện câu truy vấn với các thành phần sau:<div class=\"mt-1.5 space-y-1 pl-3 border-l-2 border-slate-300\"><div>• Các bảng và trường được chọn: <code class="code-inline">TRAM.tenTram</code>, <code class="code-inline">NHIETDO.nam</code>, <code class="code-inline">NHIETDO.nhietDoTB</code>.</div><div>• Các bảng được liên kết qua khóa: <code class="code-inline">TRAM</code> liên kết <code class="code-inline">MUA</code> qua khóa <i>maTram</i>.</div><div>• Điều kiện kết xuất dữ liệu: <code class="code-inline">NHIETDO.nam = 2020</code>.</div></div>",
                     "correct": false,
-                    "expl": "<b>SAI.</b> Câu truy vấn lấy dữ liệu từ bảng <code class=\"code-inline\">TRAM</code> và bảng <code class=\"code-inline\">NHIETDO</code>, do đó phải liên kết <b><code class=\"code-inline\">TRAM</code> với <code class=\"code-inline\">NHIETDO</code> qua khóa <code class=\"code-inline\">maTram</code></b> (chứ không phải liên kết <code class=\"code-inline\">TRAM</code> với <code class=\"code-inline\">MUA</code>)."
+                    "expl": "<b>SAI.</b> Câu truy vấn lấy dữ liệu từ bảng <code class="code-inline">TRAM</code> và bảng <code class="code-inline">NHIETDO</code>, do đó phải liên kết <b><code class="code-inline">TRAM</code> với <code class="code-inline">NHIETDO</code> qua khóa <code class="code-inline">maTram</code></b> (chứ không phải liên kết <code class="code-inline">TRAM</code> với <code class="code-inline">MUA</code>)."
                 }
             ]
         }
@@ -1115,28 +1158,28 @@
                     "topic": "cs_ml",
                     "text": "a) Mảng A biểu diễn cấu trúc dữ liệu hàng đợi (Queue).",
                     "correct": false,
-                    "expl": "<b>SAI.</b> Mảng <code class=\"code-inline\">A</code> là cấu trúc dữ liệu mảng một chiều cho phép truy cập ngẫu nhiên phần tử theo chỉ số (<code class=\"code-inline\">A[i]</code>, <code class=\"code-inline\">A[j]</code>, <code class=\"code-inline\">A[n//2]</code>...), không phải hàng đợi (Queue – vào trước ra trước FIFO)."
+                    "expl": "<b>SAI.</b> Mảng <code class="code-inline">A</code> là cấu trúc dữ liệu mảng một chiều cho phép truy cập ngẫu nhiên phần tử theo chỉ số (<code class="code-inline">A[i]</code>, <code class="code-inline">A[j]</code>, <code class="code-inline">A[n//2]</code>...), không phải hàng đợi (Queue – vào trước ra trước FIFO)."
                 },
                 {
                     "id": "b",
                     "topic": "cs_ml",
                     "text": "b) Nếu dữ liệu đầu vào là mảng A gồm <i>n</i> phần tử đã được sắp xếp theo chiều không giảm thì các câu lệnh tại Dòng 6 và Dòng 7 không được thực hiện lần nào.",
                     "correct": true,
-                    "expl": "<b>ĐÚNG.</b> Khi mảng <code class=\"code-inline\">A</code> đã sắp xếp không giảm thì với mọi <code class=\"code-inline\">i</code> từ <code class=\"code-inline\">1</code> đến <code class=\"code-inline\">n - 1</code>, ta luôn có <code class=\"code-inline\">A[i - 1] &lt;= A[i]</code> nên điều kiện <code class=\"code-inline\">A[j] &gt; x</code> luôn <b>sai</b> ngay lần kiểm tra đầu tiên. Vì vậy Dòng 6 và Dòng 7 thực hiện <b>0 lần</b>."
+                    "expl": "<b>ĐÚNG.</b> Khi mảng <code class="code-inline">A</code> đã sắp xếp không giảm thì với mọi <code class="code-inline">i</code> từ <code class="code-inline">1</code> đến <code class="code-inline">n - 1</code>, ta luôn có <code class="code-inline">A[i - 1] &lt;= A[i]</code> nên điều kiện <code class="code-inline">A[j] &gt; x</code> luôn <b>sai</b> ngay lần kiểm tra đầu tiên. Vì vậy Dòng 6 và Dòng 7 thực hiện <b>0 lần</b>."
                 },
                 {
                     "id": "c",
                     "topic": "cs_ml",
-                    "text": "c) Nếu dữ liệu đầu vào là <i>n</i> = 6 và mảng A là (9, 7, 5, 2, 4, 6) thì sau khi câu lệnh <code class=\"code-inline\">for</code> tại Dòng 2 thực hiện lần lặp thứ 2, giá trị của mảng A là (2, 5, 7, 9, 4, 6).",
+                    "text": "c) Nếu dữ liệu đầu vào là <i>n</i> = 6 và mảng A là (9, 7, 5, 2, 4, 6) thì sau khi câu lệnh <code class="code-inline">for</code> tại Dòng 2 thực hiện lần lặp thứ 2, giá trị của mảng A là (2, 5, 7, 9, 4, 6).",
                     "correct": false,
-                    "expl": "<div class=\"space-y-1.5\"><div><b>SAI. Chạy tay thuật toán Sắp xếp chèn với <code class=\"code-inline\">A = [9, 7, 5, 2, 4, 6]</code>:</b></div><div>• <b>Lần lặp thứ 1 (<code class=\"code-inline\">i = 1</code>):</b> <code class=\"code-inline\">x = 7</code> → dịch 9 sang phải, chèn 7 vào <code class=\"code-inline\">A[0]</code> → <code class=\"code-inline\">A = [7, 9, 5, 2, 4, 6]</code>.</div><div>• <b>Lần lặp thứ 2 (<code class=\"code-inline\">i = 2</code>):</b> <code class=\"code-inline\">x = 5</code> → dịch 9, 7 sang phải, chèn 5 vào <code class=\"code-inline\">A[0]</code> → <code class=\"code-inline\">A = [5, 7, 9, 2, 4, 6]</code>.</div><div>👉 Mảng <code class=\"code-inline\">(2, 5, 7, 9, 4, 6)</code> là kết quả sau <b>lần lặp thứ 3</b> (<code class=\"code-inline\">i = 3</code>), không phải lần lặp thứ 2.</div></div>"
+                    "expl": "<div class=\"space-y-1.5\"><div><b>SAI. Chạy tay thuật toán Sắp xếp chèn với <code class="code-inline">A = [9, 7, 5, 2, 4, 6]</code>:</b></div><div>• <b>Lần lặp thứ 1 (<code class="code-inline">i = 1</code>):</b> <code class="code-inline">x = 7</code> → dịch 9 sang phải, chèn 7 vào <code class="code-inline">A[0]</code> → <code class="code-inline">A = [7, 9, 5, 2, 4, 6]</code>.</div><div>• <b>Lần lặp thứ 2 (<code class="code-inline">i = 2</code>):</b> <code class="code-inline">x = 5</code> → dịch 9, 7 sang phải, chèn 5 vào <code class="code-inline">A[0]</code> → <code class="code-inline">A = [5, 7, 9, 2, 4, 6]</code>.</div><div>👉 Mảng <code class="code-inline">(2, 5, 7, 9, 4, 6)</code> là kết quả sau <b>lần lặp thứ 3</b> (<code class="code-inline">i = 3</code>), không phải lần lặp thứ 2.</div></div>"
                 },
                 {
                     "id": "d",
                     "topic": "cs_ml",
                     "text": "d) Nếu dữ liệu đầu vào là <i>n</i> = 7 và mảng A là (8, 6, 4, 2, 3, 5, 7) thì hàm trả về giá trị 3.5.",
                     "correct": true,
-                    "expl": "<div class=\"space-y-1.5\"><div><b>ĐÚNG. Chạy tay hàm <code class=\"code-inline\">F(A, 7)</code>:</b></div><div>• Vòng lặp <code class=\"code-inline\">for</code> thực hiện thuật toán <b>Sắp xếp chèn</b> tăng dần, sau khi kết thúc mảng <code class=\"code-inline\">A</code> trở thành: <code class=\"code-inline\">[2, 3, 4, 5, 6, 7, 8]</code>.</div><div>• Với <code class=\"code-inline\">n = 7</code>: <code class=\"code-inline\">A[0] = 2</code>; <code class=\"code-inline\">n // 2 = 3</code> → <code class=\"code-inline\">A[3] = 5</code>.</div><div>• Giá trị trả về: <code class=\"code-inline\">(A[0] + A[3]) / 2 = (2 + 5) / 2 = 3.5</code>.</div></div>"
+                    "expl": "<div class=\"space-y-1.5\"><div><b>ĐÚNG. Chạy tay hàm <code class="code-inline">F(A, 7)</code>:</b></div><div>• Vòng lặp <code class="code-inline">for</code> thực hiện thuật toán <b>Sắp xếp chèn</b> tăng dần, sau khi kết thúc mảng <code class="code-inline">A</code> trở thành: <code class="code-inline">[2, 3, 4, 5, 6, 7, 8]</code>.</div><div>• Với <code class="code-inline">n = 7</code>: <code class="code-inline">A[0] = 2</code>; <code class="code-inline">n // 2 = 3</code> → <code class="code-inline">A[3] = 5</code>.</div><div>• Giá trị trả về: <code class="code-inline">(A[0] + A[3]) / 2 = (2 + 5) / 2 = 3.5</code>.</div></div>"
                 }
             ]
         }
@@ -1184,7 +1227,7 @@
             "id": "0503_II_6",
             "num": 6,
             "type": "tf_cluster",
-            "context": "<div class=\"text-xs font-black uppercase text-emerald-700 mb-1.5\">B2. Phần riêng — Tin học ứng dụng (ICT)</div><div><b>Câu 6.</b> Trong niên giám số liệu thống kê của Tổng cục thống kê có dữ liệu từ năm 2019 đến năm 2023 về tổng số lao động của các doanh nghiệp đang hoạt động (có kết quả sản xuất kinh doanh tại thời điểm 31/12 hàng năm). Dữ liệu này được phân loại theo loại hình doanh nghiệp. Để lưu trữ và khai thác nguồn dữ liệu này, cần tạo một cơ sở dữ liệu với các bảng sau đây:</div><div class=\"mt-2 space-y-2 pl-3 border-l-4 border-emerald-400\"><div>• <code class=\"code-inline\">NHOM (maNhom, tenNhom)</code>: lưu thông tin mã nhóm và tên nhóm doanh nghiệp; mỗi nhóm có một mã nhóm duy nhất.</div><div>• <code class=\"code-inline\">LOAI (maLoai, tenLoai, maNhom)</code>: lưu thông tin mã loại hình, tên loại hình và mã nhóm doanh nghiệp; mỗi loại hình thuộc về một nhóm và mỗi nhóm có thể có nhiều loại hình.</div><div>• <code class=\"code-inline\">LAODONG (maLoai, nam, soLaoDong)</code>: lưu thông tin mã loại hình, năm, số lượng lao động của loại hình doanh nghiệp trong năm.</div></div><div class=\"mt-2\">Sau khi tìm hiểu các phần mềm để quản trị cơ sở dữ liệu trên, một số bạn học sinh đưa ra các ý kiến sau:</div>",
+            "context": "<div class=\"text-xs font-black uppercase text-emerald-700 mb-1.5\">B2. Phần riêng — Tin học ứng dụng (ICT)</div><div><b>Câu 6.</b> Trong niên giám số liệu thống kê của Tổng cục thống kê có dữ liệu từ năm 2019 đến năm 2023 về tổng số lao động của các doanh nghiệp đang hoạt động (có kết quả sản xuất kinh doanh tại thời điểm 31/12 hàng năm). Dữ liệu này được phân loại theo loại hình doanh nghiệp. Để lưu trữ và khai thác nguồn dữ liệu này, cần tạo một cơ sở dữ liệu với các bảng sau đây:</div><div class=\"mt-2 space-y-2 pl-3 border-l-4 border-emerald-400\"><div>• <code class="code-inline">NHOM (maNhom, tenNhom)</code>: lưu thông tin mã nhóm và tên nhóm doanh nghiệp; mỗi nhóm có một mã nhóm duy nhất.</div><div>• <code class="code-inline">LOAI (maLoai, tenLoai, maNhom)</code>: lưu thông tin mã loại hình, tên loại hình và mã nhóm doanh nghiệp; mỗi loại hình thuộc về một nhóm và mỗi nhóm có thể có nhiều loại hình.</div><div>• <code class="code-inline">LAODONG (maLoai, nam, soLaoDong)</code>: lưu thông tin mã loại hình, năm, số lượng lao động của loại hình doanh nghiệp trong năm.</div></div><div class=\"mt-2\">Sau khi tìm hiểu các phần mềm để quản trị cơ sở dữ liệu trên, một số bạn học sinh đưa ra các ý kiến sau:</div>",
             "items": [
                 {
                     "id": "a",
@@ -1198,21 +1241,21 @@
                     "topic": "db_career",
                     "text": "b) Khi tạo bảng LAODONG trong phần mềm quản trị cơ sở dữ liệu, chọn <i>maLoai</i> và <i>nam</i> rồi thiết lập hai trường này làm khóa chính của bảng.",
                     "correct": true,
-                    "expl": "<b>ĐÚNG.</b> Mỗi loại hình doanh nghiệp (<code class=\"code-inline\">maLoai</code>) có số liệu qua nhiều năm (2019–2023) và mỗi năm có nhiều loại hình, nhưng cặp <code class=\"code-inline\">(maLoai, nam)</code> xác định duy nhất một bản ghi số lao động, nên thiết lập hai trường này làm <b>khóa chính tổ hợp</b> của bảng <code class=\"code-inline\">LAODONG</code> là hoàn toàn chính xác."
+                    "expl": "<b>ĐÚNG.</b> Mỗi loại hình doanh nghiệp (<code class="code-inline">maLoai</code>) có số liệu qua nhiều năm (2019–2023) và mỗi năm có nhiều loại hình, nhưng cặp <code class="code-inline">(maLoai, nam)</code> xác định duy nhất một bản ghi số lao động, nên thiết lập hai trường này làm <b>khóa chính tổ hợp</b> của bảng <code class="code-inline">LAODONG</code> là hoàn toàn chính xác."
                 },
                 {
                     "id": "c",
                     "topic": "db_career",
                     "text": "c) Trong phần mềm quản trị cơ sở dữ liệu, mối quan hệ của 3 bảng đã cho được thiết lập dựa trên việc liên kết từ bảng NHOM đến bảng LOAI và liên kết từ bảng NHOM đến bảng LAODONG.",
                     "correct": false,
-                    "expl": "<b>SAI.</b> Bảng <code class=\"code-inline\">LAODONG</code> không có trường <code class=\"code-inline\">maNhom</code> nên không thể liên kết trực tiếp với bảng <code class=\"code-inline\">NHOM</code>. Liên kết đúng phải là: <code class=\"code-inline\">NHOM</code> → <code class=\"code-inline\">LOAI</code> (qua khóa <code class=\"code-inline\">maNhom</code>) và <code class=\"code-inline\">LOAI</code> → <code class=\"code-inline\">LAODONG</code> (qua khóa <code class=\"code-inline\">maLoai</code>)."
+                    "expl": "<b>SAI.</b> Bảng <code class="code-inline">LAODONG</code> không có trường <code class="code-inline">maNhom</code> nên không thể liên kết trực tiếp với bảng <code class="code-inline">NHOM</code>. Liên kết đúng phải là: <code class="code-inline">NHOM</code> → <code class="code-inline">LOAI</code> (qua khóa <code class="code-inline">maNhom</code>) và <code class="code-inline">LOAI</code> → <code class="code-inline">LAODONG</code> (qua khóa <code class="code-inline">maLoai</code>)."
                 },
                 {
                     "id": "d",
                     "topic": "db_career",
                     "text": "d) Để đưa ra thông tin gồm tên nhóm doanh nghiệp, tên loại hình doanh nghiệp, năm và số lượng lao động của loại hình doanh nghiệp năm 2022, thực hiện truy vấn sau:<pre class=\"code-block\">SELECT NHOM.tenNhom, LOAI.tenLoai, LAODONG.nam, LAODONG.soLaoDong\nFROM NHOM INNER JOIN LOAI ON NHOM.maNhom = LOAI.maNhom\nWHERE LAODONG.nam = 2022</pre>",
                     "correct": false,
-                    "expl": "<b>SAI.</b> Câu truy vấn lấy các trường của bảng <code class=\"code-inline\">LAODONG</code> (<code class=\"code-inline\">LAODONG.nam, LAODONG.soLaoDong</code>) và lọc điều kiện <code class=\"code-inline\">WHERE LAODONG.nam = 2022</code>, nhưng mệnh đề <code class=\"code-inline\">FROM</code> chỉ nối hai bảng <code class=\"code-inline\">NHOM</code> và <code class=\"code-inline\">LOAI</code>, <b>bị thiếu phép nối (<code class=\"code-inline\">INNER JOIN</code>) với bảng <code class=\"code-inline\">LAODONG</code></b> qua khóa <code class=\"code-inline\">LOAI.maLoai = LAODONG.maLoai</code>."
+                    "expl": "<b>SAI.</b> Câu truy vấn lấy các trường của bảng <code class="code-inline">LAODONG</code> (<code class="code-inline">LAODONG.nam, LAODONG.soLaoDong</code>) và lọc điều kiện <code class="code-inline">WHERE LAODONG.nam = 2022</code>, nhưng mệnh đề <code class="code-inline">FROM</code> chỉ nối hai bảng <code class="code-inline">NHOM</code> và <code class="code-inline">LOAI</code>, <b>bị thiếu phép nối (<code class="code-inline">INNER JOIN</code>) với bảng <code class="code-inline">LAODONG</code></b> qua khóa <code class="code-inline">LOAI.maLoai = LAODONG.maLoai</code>."
                 }
             ]
         }
@@ -1396,6 +1439,8 @@
                 return;
             }
 
+            saveStudentSuggestion(hoTen, lop);
+
             if (document.activeElement && document.activeElement.blur) {
                 document.activeElement.blur();
             }
@@ -1532,6 +1577,7 @@
         if(errDiv) errDiv.classList.add('hidden');
         clearInterval(timerInterval);
         isQuizStarted = false;
+        renderStudentSuggestions();
         showSection('login');
     };
 
@@ -2038,7 +2084,7 @@
                     <ul class="list-disc pl-5 space-y-1.5 text-slate-800">
                         <li>Ưu tiên củng cố chuyên đề thấp điểm nhất: <b>${weakestTopic.name} (${weakestTopic.pct}%)</b>.</li>
                         <li>Luyện chạy tay từng vòng lặp ở 2 câu lập trình Python/C++ (Câu 18, Câu 20) bằng cách ghi rõ giá trị từng biến và đếm chỉ số xâu từ 0.</li>
-                        <li>Mở <b>"Xem lại bài &amp; Giải thích"</b>, kiểm tra kĩ các ý bị mất điểm ở Phần 2 Đúng/Sai như khóa chính bảng <code class="code-inline\">MUA</code>, liên kết <code class=\"code-inline\">TRAM</code>–<code class=\"code-inline\">NHIETDO</code> hay ${isCS ? 'Học có giám sát và chạy tay từng bước sắp xếp chèn' : 'chèn biểu mẫu, định dạng ảnh và thiếu INNER JOIN trong câu SQL'}.</li>
+                        <li>Mở <b>"Xem lại bài &amp; Giải thích"</b>, kiểm tra kĩ các ý bị mất điểm ở Phần 2 Đúng/Sai như khóa chính bảng <code class="code-inline">MUA</code>, liên kết <code class="code-inline">TRAM</code>–<code class="code-inline">NHIETDO</code> hay ${isCS ? 'Học có giám sát và chạy tay từng bước sắp xếp chèn' : 'chèn biểu mẫu, định dạng ảnh và thiếu INNER JOIN trong câu SQL'}.</li>
                     </ul>
                 </div>
             `;
@@ -2070,6 +2116,8 @@
                 </div>
             `;
         }
+
+        const under8ReminderHtml = score < 8 ? `<div class="mt-4 bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 sm:p-5 text-base sm:text-lg text-slate-800 font-medium leading-relaxed shadow-sm">🔁 <b class="text-amber-900">Xem lại bài &amp; làm lại:</b> Bấm <b>"Xem lại bài &amp; Giải thích"</b> ở bên dưới để đọc kĩ các câu sai (nhất là chuyên đề <b>${weakestTopic.name} — ${weakestTopic.pct}%</b>), rồi làm lại bài để nâng cao điểm nhé!</div>` : '';
 
         const topicBarsHtml = breakdown.topicStats.map(t => {
             const pct = t.total > 0 ? Math.round((t.correct / t.total) * 100) : 0;
@@ -2142,7 +2190,7 @@
                     <div class="flex items-center gap-3">
                         <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white flex items-center justify-center text-2xl shadow flex-shrink-0">📊</div>
                         <div>
-                            <h4 class="text-lg sm:text-2xl font-black text-indigo-800 uppercase tracking-wide leading-tight">Phân Tích Khoa Học &amp; Lộ Trình Ôn Tập</h4>
+                            <h4 class="text-lg sm:text-2xl font-black text-indigo-800 uppercase tracking-wide leading-tight">Phân Tích Khoa Học &amp; Lộ Trình Học</h4>
                             <p class="text-sm sm:text-base font-semibold text-slate-500">Đánh giá chi tiết kết quả &amp; định hướng ${trackTitleShort}</p>
                         </div>
                     </div>
@@ -2199,6 +2247,7 @@
                     <div class="text-base sm:text-lg font-black text-slate-800 uppercase tracking-wide mb-2.5">${adviceTitle}</div>
                     <div class="text-base sm:text-lg text-slate-800 font-medium leading-relaxed">${adviceBodyHtml}</div>
                 </div>
+                ${under8ReminderHtml}
             </div>
         `;
     }
@@ -2314,11 +2363,11 @@
                     </div>
                 </div>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${analysisHtml}
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6">
                 <button type="button" onclick="window.reviewCurrentQuiz()" class="w-full py-3.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl font-extrabold shadow-md text-base sm:text-lg">👀 Xem lại bài &amp; Giải thích</button>
                 <button type="button" onclick="window.viewScoresAction()" class="w-full py-3.5 bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-xl font-extrabold shadow-md text-base sm:text-lg">🏆 Xem Bảng xếp hạng</button>
-            </div>
-            ${analysisHtml}`;
+            </div>`;
             highlightSyntax(contentEl);
         }
     };
@@ -2674,15 +2723,23 @@
         deviceId = localStorage.getItem('deviceId');
     } catch (e) { deviceId = 'dev_temp_' + Math.random().toString(36).substr(2); }
 
-    function clearLoginFields() {
-        const h = document.getElementById('hoTen');
-        const l = document.getElementById('lop');
-        if (h) h.value = '';
-        if (l) l.value = '';
+    // Ẩn dòng trạng thái "Đạt .../10 — Em có câu sai... → AI sẽ tạo..." từ file Gia sư AI
+    function hideAITutorStatusNote() {
+        const resultEl = document.getElementById('result-content');
+        if (!resultEl) return;
+        resultEl.querySelectorAll('div, p').forEach(el => {
+            if (el.children.length === 0 && el.textContent && el.textContent.includes('AI sẽ tạo') && el.textContent.includes('Đạt')) {
+                el.style.display = 'none';
+            }
+        });
     }
-    window.addEventListener('DOMContentLoaded', clearLoginFields);
-    window.addEventListener('pageshow', clearLoginFields);
-    setTimeout(clearLoginFields, 150);
+    const resultObserver = new MutationObserver(hideAITutorStatusNote);
+    window.addEventListener('DOMContentLoaded', () => {
+        renderStudentSuggestions();
+        const resEl = document.getElementById('result-content');
+        if (resEl) resultObserver.observe(resEl, { childList: true, subtree: true });
+    });
+    window.addEventListener('pageshow', renderStudentSuggestions);
 
     prefetchScoresInBackground();
   </script>
