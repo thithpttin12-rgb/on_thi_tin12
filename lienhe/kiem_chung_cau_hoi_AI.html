@@ -1,1 +1,1643 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kiểm chứng câu hỏi AI — ICTSpark</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blue-700: #1d4ed8;
+      --blue-600: #2563eb;
+      --blue-500: #3b82f6;
+      --blue-100: #dbeafe;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --red-700: #b91c1c;
+      --red-600: #dc2626;
+      --red-100: #fee2e2;
+      --red-50: #fef2f2;
+      --green-700: #15803d;
+      --green-600: #16a34a;
+      --green-100: #dcfce7;
+      --amber-600: #d97706;
+      --orange-500: #f97316;
+      --purple-700: #6d28d9;
+      --purple-50: #f5f3ff;
+    }
 
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #dbeafe 0%, #c7dfff 100%);
+      color: var(--slate-900);
+      line-height: 1.55;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #0284c7 100%);
+      color: #ffffff;
+      padding: 16px 20px;
+      box-shadow: 0 4px 16px rgba(30, 58, 138, 0.25);
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-top {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-top:hover { background: rgba(255, 255, 255, 0.25); }
+
+    .container {
+      max-width: 1040px;
+      margin: 22px auto 48px;
+      padding: 0 16px;
+    }
+
+    /* Đăng nhập */
+    .login-card {
+      max-width: 440px;
+      margin: 56px auto;
+      background: #ffffff;
+      border: 2px solid var(--orange-500);
+      border-radius: 18px;
+      padding: 26px 24px;
+      box-shadow: 0 12px 30px rgba(30, 64, 175, 0.14);
+    }
+    .login-card h2 {
+      margin: 0 0 14px;
+      font-size: 19px;
+      color: var(--blue-700);
+    }
+
+    .sr-only-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--slate-700);
+      margin-bottom: 5px;
+    }
+
+    .input, .textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--slate-300);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14.5px;
+      color: var(--slate-900);
+      background: #ffffff;
+    }
+    .input:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--blue-500);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16);
+    }
+    .textarea { min-height: 70px; resize: vertical; }
+    .textarea-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13.5px;
+      background: #eff6ff;
+      color: #1e3a8a;
+      border-color: #93c5fd;
+      min-height: 82px;
+    }
+
+    .remember-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 4px 0 16px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--blue-700);
+      cursor: pointer;
+      user-select: none;
+    }
+    .remember-row input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--blue-600);
+      cursor: pointer;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 11px;
+      border: none;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:active { transform: scale(0.985); }
+    .btn:disabled { opacity: 0.6; cursor: wait; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+      color: #ffffff;
+    }
+    .btn-approve {
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+    }
+    .btn-edit {
+      background: #eff6ff;
+      color: var(--blue-700);
+      border: 1.5px solid #93c5fd;
+    }
+    .btn-reject {
+      background: #ffffff;
+      color: var(--amber-600);
+      border: 1.5px solid #fcd34d;
+    }
+    .btn-delete {
+      background: #ffffff;
+      color: var(--red-600);
+      border: 1.5px solid #fecaca;
+    }
+    .btn-delete:hover:not(:disabled) {
+      background: var(--red-50);
+    }
+    .btn-danger-solid {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.32);
+    }
+    .btn-danger-solid:hover:not(:disabled) {
+      box-shadow: 0 6px 18px rgba(220, 38, 38, 0.42);
+    }
+    .btn-cancel-soft {
+      background: #f1f5f9;
+      color: var(--slate-700);
+      border: 1.5px solid #cbd5e1;
+    }
+    .btn-cancel-soft:hover {
+      background: #e2e8f0;
+    }
+    .btn-outline {
+      background: #ffffff;
+      color: var(--blue-700);
+      border: 1.5px solid #93c5fd;
+    }
+
+    /* Thanh lọc */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1.5px solid #93c5fd;
+      border-radius: 16px;
+      backdrop-filter: blur(4px);
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #bfdbfe;
+      background: #ffffff;
+      color: var(--slate-700);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.is-active {
+      border-color: var(--blue-600);
+      background: var(--blue-600);
+      color: #ffffff;
+    }
+    .tab-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--slate-100);
+      color: var(--slate-900);
+    }
+    .tab-btn.is-active .tab-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      max-width: 340px;
+      min-width: 220px;
+    }
+
+    /* Danh sách báo cáo — khung ngoài bọc câu hỏi viền cam dày 2px */
+    .report-list {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .report-card {
+      background: #ffffff;
+      border: 2px solid var(--orange-500);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(30, 64, 175, 0.12);
+    }
+
+    .report-head {
+      padding: 14px 20px;
+      background: #fff7ed;
+      border-bottom: 1.5px solid #fed7aa;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .head-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lesson-pill {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--slate-900);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .badge-id { background: #ffedd5; color: #9a3412; }
+    .badge-single { background: var(--blue-100); color: var(--blue-700); }
+    .badge-tf { background: var(--purple-50); color: var(--purple-700); border: 1px solid #ddd6fe; }
+    .badge-pending { background: #fef3c7; color: #92400e; }
+    .badge-approved { background: #dcfce7; color: #166534; }
+    .badge-rejected { background: #fee2e2; color: #991b1b; }
+
+    .student-meta {
+      font-size: 13px;
+      color: var(--slate-700);
+      font-weight: 600;
+    }
+
+    .reason-strip {
+      padding: 9px 20px;
+      background: #fffbeb;
+      border-bottom: 1px solid #fde68a;
+      font-size: 14px;
+      color: #9a3412;
+      font-weight: 600;
+    }
+
+    .report-body {
+      padding: 20px;
+      background: #ffffff;
+    }
+
+    /* Giao diện xem câu hỏi */
+    .quiz-single-stem {
+      color: var(--red-600);
+      font-size: 17.5px;
+      font-weight: 800;
+      line-height: 1.5;
+      margin: 0 0 16px;
+    }
+
+    .quiz-tf-stem {
+      background: #fff1f2;
+      border: 1.5px solid #fecaca;
+      border-radius: 14px;
+      padding: 15px 18px;
+      color: var(--red-700);
+      font-size: 16.5px;
+      font-weight: 800;
+      line-height: 1.55;
+      margin: 0 0 16px;
+    }
+
+    .quiz-code-box {
+      margin: 0 0 16px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 14px;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre;
+      border: 1.5px solid #93c5fd;
+    }
+
+    /* Phần I: 4 phương án A, B, C, D */
+    .quiz-opt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .quiz-opt-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--slate-200);
+      background: #ffffff;
+    }
+
+    .quiz-opt-card.is-correct {
+      background: var(--green-100);
+      border: 2px solid var(--green-600);
+      box-shadow: 0 3px 12px rgba(22, 163, 74, 0.16);
+    }
+
+    .quiz-opt-letter {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #475569;
+      font-size: 14.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quiz-opt-card.is-correct .quiz-opt-letter {
+      background: var(--green-600);
+      border-color: var(--green-600);
+      color: #ffffff;
+    }
+
+    .quiz-opt-text {
+      flex: 1;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+
+    .quiz-opt-card.is-correct .quiz-opt-text {
+      color: #14532d;
+    }
+
+    .quiz-opt-tag {
+      flex-shrink: 0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--green-600);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .quiz-explain-box {
+      margin-top: 14px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--blue-600);
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--blue-700);
+    }
+
+    /* Phần II: 4 ý a, b, c, d */
+    .quiz-tf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .quiz-tf-card {
+      background: #ffffff;
+      border: 1.5px solid var(--slate-200);
+      border-radius: 14px;
+      padding: 15px 18px;
+    }
+
+    .quiz-tf-card.is-true {
+      background: var(--green-100);
+      border: 2px solid var(--green-600);
+      box-shadow: 0 3px 12px rgba(22, 163, 74, 0.15);
+    }
+
+    .quiz-tf-card.is-false {
+      background: var(--red-100);
+      border: 2px solid var(--red-600);
+      box-shadow: 0 3px 12px rgba(220, 38, 38, 0.14);
+    }
+
+    .quiz-tf-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .quiz-tf-text {
+      flex: 1;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.55;
+    }
+
+    .quiz-tf-card.is-true .quiz-tf-text { color: #14532d; }
+    .quiz-tf-card.is-false .quiz-tf-text { color: #7f1d1d; }
+
+    .quiz-tf-pills {
+      display: inline-flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tf-pill {
+      min-width: 76px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #64748b;
+      font-size: 13.5px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .tf-pill.is-true-active {
+      background: var(--green-600);
+      border-color: var(--green-600);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(22, 163, 74, 0.28);
+    }
+
+    .tf-pill.is-false-active {
+      background: var(--red-600);
+      border-color: var(--red-600);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(220, 38, 38, 0.28);
+    }
+
+    .quiz-tf-expl {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.92);
+      border-left: 4px solid var(--blue-600);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--blue-700);
+    }
+
+    /* Chế độ chỉnh sửa */
+    .edit-pane { display: none; }
+    .report-card.is-editing .view-pane { display: none; }
+    .report-card.is-editing .edit-pane { display: block; }
+
+    .edit-banner {
+      margin-bottom: 14px;
+      padding: 9px 13px;
+      border-radius: 10px;
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      color: #1e40af;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .form-group { margin-bottom: 13px; }
+
+    .opt-edit-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--slate-200);
+      background: #ffffff;
+      margin-bottom: 8px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .opt-edit-row.is-right {
+      background: var(--green-100);
+      border: 2px solid var(--green-600);
+    }
+    .opt-radio-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 58px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .tf-edit-row {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      margin-bottom: 10px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .tf-edit-row.is-true {
+      background: var(--green-100);
+      border: 2px solid var(--green-600);
+    }
+    .tf-edit-row.is-false {
+      background: var(--red-100);
+      border: 2px solid var(--red-600);
+    }
+    .tf-edit-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .tf-switch {
+      display: inline-flex;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+    .tf-switch label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      cursor: pointer;
+    }
+
+    .js-tf-expl, .js-explanation {
+      color: var(--blue-700);
+    }
+
+    .btn-add-code {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px dashed #94a3b8;
+      background: #f8fafc;
+      color: var(--slate-700);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .card-footer {
+      padding: 14px 20px;
+      background: #fff7ed;
+      border-top: 1.5px solid #fed7aa;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .action-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .empty-state {
+      background: #ffffff;
+      border: 2px dashed var(--orange-500);
+      border-radius: 16px;
+      padding: 42px 20px;
+      text-align: center;
+      color: var(--slate-700);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .error-banner {
+      background: var(--red-50);
+      border: 1.5px solid #fecaca;
+      color: #991b1b;
+      padding: 12px 15px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* Hộp thoại xác nhận xóa */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(4px);
+      animation: modalFadeIn 0.16s ease-out;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 430px;
+      background: #ffffff;
+      border: 2px solid var(--orange-500);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 22px 48px rgba(15, 23, 42, 0.28);
+      animation: modalPop 0.18s ease-out;
+    }
+
+    .modal-head {
+      padding: 16px 20px;
+      background: linear-gradient(135deg, #fff7ed 0%, #fee2e2 100%);
+      border-bottom: 1.5px solid #fed7aa;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .modal-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 21px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.28);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: #991b1b;
+    }
+
+    .modal-sub {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: #9a3412;
+      font-weight: 600;
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      font-size: 15px;
+      color: var(--slate-900);
+      line-height: 1.6;
+    }
+
+    .modal-highlight {
+      margin-top: 10px;
+      padding: 10px 13px;
+      border-radius: 11px;
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      color: var(--blue-700);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .modal-note {
+      margin: 10px 0 0;
+      font-size: 13px;
+      color: var(--slate-500);
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .modal-footer .btn {
+      min-width: 110px;
+      padding: 10px 16px;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(10px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 9999;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.25);
+      display: none;
+    }
+    .toast.is-show { display: block; }
+    .toast.is-ok { background: #15803d; }
+    .toast.is-err { background: #b91c1c; }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 680px) {
+      .quiz-tf-main { flex-direction: column; align-items: stretch; }
+      .quiz-tf-pills { justify-content: flex-end; }
+      .quiz-opt-card { flex-wrap: wrap; }
+      .search-wrap { max-width: 100%; }
+      .modal-footer { flex-direction: column-reverse; }
+      .modal-footer .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>🛡️ Kiểm chứng câu hỏi AI — ICTSpark</h1>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn-top" href="https://ictspark-ia.thithpttin12.workers.dev/stats" target="_blank" rel="noopener">
+          📊 Số liệu D1
+        </a>
+        <button type="button" class="btn-top hidden" id="btn-logout">🚪 Đăng xuất</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- MÀN HÌNH ĐĂNG NHẬP -->
+    <section id="login-view" class="login-card">
+      <h2>🔐 Đăng nhập giáo viên</h2>
+      <div id="login-error" class="error-banner hidden"></div>
+      <form id="login-form" autocomplete="on">
+        <input type="text" name="username" value="ictspark-admin" autocomplete="username" class="sr-only-input" tabindex="-1" aria-hidden="true" />
+        <div class="form-group">
+          <label class="field-label" for="admin-key-input">Mã quản trị (ADMIN_KEY)</label>
+          <input type="password" id="admin-key-input" name="password" class="input" placeholder="Nhập mật khẩu quản trị..." required autocomplete="current-password" />
+        </div>
+        <label class="remember-row">
+          <input type="checkbox" id="remember-me" checked />
+          <span>Ghi nhớ đăng nhập trên thiết bị này (lần sau tự động vào thẳng)</span>
+        </label>
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="btn-login-submit">
+          🔓 Đăng nhập
+        </button>
+      </form>
+    </section>
+
+    <!-- MÀN HÌNH DUYỆT CÂU HỎI -->
+    <section id="dashboard-view" class="hidden">
+      <div id="dash-error" class="error-banner hidden"></div>
+
+      <div class="toolbar">
+        <div class="tabs" id="status-tabs">
+          <button type="button" class="tab-btn is-active" data-status="pending">
+            ⏳ Chờ kiểm chứng <span class="tab-count" id="cnt-pending">0</span>
+          </button>
+          <button type="button" class="tab-btn" data-status="approved">
+            ✅ Đã duyệt vào D1 <span class="tab-count" id="cnt-approved">0</span>
+          </button>
+          <button type="button" class="tab-btn" data-status="rejected">
+            ❌ Đã từ chối <span class="tab-count" id="cnt-rejected">0</span>
+          </button>
+          <button type="button" class="tab-btn" data-status="all">
+            📋 Tất cả
+          </button>
+        </div>
+
+        <div class="search-wrap">
+          <input type="search" id="search-input" class="input" placeholder="Tìm tên bài học, học sinh..." />
+          <button type="button" class="btn btn-outline" id="btn-refresh">🔄 Tải lại</button>
+        </div>
+      </div>
+
+      <div id="report-list" class="report-list"></div>
+    </section>
+  </main>
+
+  <!-- KHUNG XÁC NHẬN XÓA BÁO CÁO -->
+  <div id="confirm-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div class="modal-icon">🗑️</div>
+        <div>
+          <h3 class="modal-title" id="confirm-modal-title">Xác nhận xóa báo cáo</h3>
+          <p class="modal-sub">Thao tác quản trị kho kiểm chứng D1</p>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="confirm-modal-msg">Bạn có chắc chắn muốn xóa báo cáo này không?</div>
+        <div id="confirm-modal-lesson" class="modal-highlight hidden"></div>
+        <p class="modal-note">Báo cáo sau khi xóa sẽ không thể khôi phục lại.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-cancel-soft" id="confirm-btn-cancel">Hủy bỏ</button>
+        <button type="button" class="btn btn-danger-solid" id="confirm-btn-ok">🗑️ Xóa ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const API_BASE = "https://ictspark-ia.thithpttin12.workers.dev";
+      const LOCAL_STORAGE_KEY = "ictspark_teacher_admin_key_saved";
+      const SESSION_STORAGE_KEY = "ictspark_teacher_admin_key";
+
+      let adminKey = "";
+      try {
+        adminKey = localStorage.getItem(LOCAL_STORAGE_KEY) || sessionStorage.getItem(SESSION_STORAGE_KEY) || "";
+      } catch (_) {
+        adminKey = "";
+      }
+
+      let currentStatus = "pending";
+      let cachedReports = [];
+      const reportStateMap = new Map();
+
+      const loginView = document.getElementById("login-view");
+      const dashboardView = document.getElementById("dashboard-view");
+      const loginForm = document.getElementById("login-form");
+      const keyInput = document.getElementById("admin-key-input");
+      const rememberMeEl = document.getElementById("remember-me");
+      const loginError = document.getElementById("login-error");
+      const dashError = document.getElementById("dash-error");
+      const btnLogout = document.getElementById("btn-logout");
+      const btnRefresh = document.getElementById("btn-refresh");
+      const searchInput = document.getElementById("search-input");
+      const reportListEl = document.getElementById("report-list");
+      const toastEl = document.getElementById("toast");
+
+      const confirmModal = document.getElementById("confirm-modal");
+      const confirmMsgEl = document.getElementById("confirm-modal-msg");
+      const confirmLessonEl = document.getElementById("confirm-modal-lesson");
+      const confirmBtnOk = document.getElementById("confirm-btn-ok");
+      const confirmBtnCancel = document.getElementById("confirm-btn-cancel");
+      let confirmResolver = null;
+
+      function closeConfirmModal(result) {
+        confirmModal.classList.add("hidden");
+        if (confirmResolver) {
+          const resolve = confirmResolver;
+          confirmResolver = null;
+          resolve(result);
+        }
+      }
+
+      function openConfirmModal(reportId, lessonTitle) {
+        confirmMsgEl.innerHTML = `Bạn có chắc chắn muốn xóa <strong>báo cáo #${escapeHtml(reportId)}</strong> không?`;
+        if (lessonTitle) {
+          confirmLessonEl.textContent = `📘 ${lessonTitle}`;
+          confirmLessonEl.classList.remove("hidden");
+        } else {
+          confirmLessonEl.classList.add("hidden");
+        }
+        confirmModal.classList.remove("hidden");
+        confirmBtnCancel.focus();
+
+        return new Promise((resolve) => {
+          confirmResolver = resolve;
+        });
+      }
+
+      confirmBtnOk.addEventListener("click", () => closeConfirmModal(true));
+      confirmBtnCancel.addEventListener("click", () => closeConfirmModal(false));
+      confirmModal.addEventListener("click", (e) => {
+        if (e.target === confirmModal) closeConfirmModal(false);
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !confirmModal.classList.contains("hidden")) {
+          closeConfirmModal(false);
+        }
+      });
+
+      function showToast(msg, type = "ok") {
+        toastEl.textContent = msg;
+        toastEl.className = "toast is-show " + (type === "err" ? "is-err" : "is-ok");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => {
+          toastEl.className = "toast";
+        }, 3200);
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatDate(iso) {
+        if (!iso) return "";
+        try {
+          const d = new Date(iso.includes("T") ? iso : iso.replace(" ", "T") + "Z");
+          if (isNaN(d.getTime())) return iso;
+          return d.toLocaleString("vi-VN");
+        } catch (_) {
+          return iso;
+        }
+      }
+
+      function safeParseQuestion(report) {
+        let obj = {};
+        try {
+          obj = JSON.parse(report.question_json || "{}");
+        } catch (_) {
+          obj = {};
+        }
+
+        const isTf =
+          obj.type === "tf_cluster" ||
+          report.question_type === "tf_cluster" ||
+          (Array.isArray(obj.items) && !Array.isArray(obj.options));
+
+        if (isTf) {
+          const ids = ["a", "b", "c", "d"];
+          const rawItems = Array.isArray(obj.items) ? obj.items : [];
+          const items = ids.map((id, idx) => {
+            const it = rawItems[idx] || {};
+            return {
+              id,
+              text: String(it.text || ""),
+              correct: Boolean(it.correct),
+              explanation: String(it.explanation || it.expl || "")
+            };
+          });
+          return {
+            type: "tf_cluster",
+            topic: String(obj.topic || "Tin học 12"),
+            question: String(obj.question || report.question_text || ""),
+            code: String(obj.code || "").trim(),
+            items
+          };
+        }
+
+        const rawOpts = Array.isArray(obj.options) ? obj.options : [];
+        const options = [0, 1, 2, 3].map((i) => String(rawOpts[i] || ""));
+        const correctIndex =
+          Number.isInteger(Number(obj.correctIndex)) && Number(obj.correctIndex) >= 0 && Number(obj.correctIndex) <= 3
+            ? Number(obj.correctIndex)
+            : 0;
+
+        return {
+          type: "single",
+          topic: String(obj.topic || "Tin học 12"),
+          question: String(obj.question || report.question_text || ""),
+          code: String(obj.code || "").trim(),
+          options,
+          correctIndex,
+          explanation: String(obj.explanation || obj.expl || "")
+        };
+      }
+
+      function buildPreviewHtml(q) {
+        const letters = ["A", "B", "C", "D"];
+        const codeHtml = q.code
+          ? `<pre class="quiz-code-box"><code>${escapeHtml(q.code)}</code></pre>`
+          : "";
+
+        if (q.type === "tf_cluster") {
+          return `
+            <div class="quiz-tf-stem">${escapeHtml(q.question)}</div>
+            ${codeHtml}
+            <div class="quiz-tf-list">
+              ${q.items
+                .map(
+                  (it) => `
+                  <div class="quiz-tf-card ${it.correct ? "is-true" : "is-false"}">
+                    <div class="quiz-tf-main">
+                      <div class="quiz-tf-text">
+                        ${escapeHtml(it.id)}) ${escapeHtml(it.text)}
+                      </div>
+                      <div class="quiz-tf-pills">
+                        <span class="tf-pill ${it.correct ? "is-true-active" : ""}">ĐÚNG</span>
+                        <span class="tf-pill ${!it.correct ? "is-false-active" : ""}">SAI</span>
+                      </div>
+                    </div>
+                    ${
+                      it.explanation
+                        ? `<div class="quiz-tf-expl"><strong>Giải thích AI:</strong> ${escapeHtml(it.explanation)}</div>`
+                        : ""
+                    }
+                  </div>
+                `
+                )
+                .join("")}
+            </div>
+          `;
+        }
+
+        return `
+          <div class="quiz-single-stem">${escapeHtml(q.question)}</div>
+          ${codeHtml}
+          <div class="quiz-opt-list">
+            ${q.options
+              .map(
+                (opt, idx) => `
+                <div class="quiz-opt-card ${idx === q.correctIndex ? "is-correct" : ""}">
+                  <span class="quiz-opt-letter">${letters[idx]}</span>
+                  <div class="quiz-opt-text">${escapeHtml(opt)}</div>
+                  ${idx === q.correctIndex ? `<span class="quiz-opt-tag">✓ Đáp án đúng</span>` : ""}
+                </div>
+              `
+              )
+              .join("")}
+          </div>
+          ${
+            q.explanation
+              ? `<div class="quiz-explain-box"><strong>Giải thích AI:</strong> ${escapeHtml(q.explanation)}</div>`
+              : ""
+          }
+        `;
+      }
+
+      function buildEditorHtml(reportId, lessonTitle, q) {
+        const letters = ["A", "B", "C", "D"];
+        const hasCode = Boolean(q.code);
+
+        const codeSectionHtml = hasCode
+          ? `
+            <div class="form-group js-code-wrap">
+              <label class="field-label">Đoạn mã</label>
+              <textarea class="textarea textarea-code js-code">${escapeHtml(q.code)}</textarea>
+            </div>
+          `
+          : `
+            <div class="form-group js-code-wrap">
+              <button type="button" class="btn-add-code js-show-code-btn">+ Thêm đoạn mã (nếu câu có code)</button>
+              <div class="hidden js-code-box" style="margin-top:8px;">
+                <label class="field-label">Đoạn mã</label>
+                <textarea class="textarea textarea-code js-code"></textarea>
+              </div>
+            </div>
+          `;
+
+        const answersEditorHtml =
+          q.type === "tf_cluster"
+            ? `
+              <div class="form-group">
+                <label class="field-label">4 ý Đúng / Sai (ĐÚNG nổi xanh lá • SAI nổi đỏ hồng)</label>
+                ${q.items
+                  .map(
+                    (it, idx) => `
+                    <div class="tf-edit-row ${it.correct ? "is-true" : "is-false"}" data-tf-idx="${idx}">
+                      <div class="tf-edit-head">
+                        <strong style="color:#6d28d9;">Ý ${escapeHtml(it.id)})</strong>
+                        <div class="tf-switch">
+                          <label>
+                            <input type="radio" name="tf-ans-${reportId}-${idx}" value="true" ${it.correct ? "checked" : ""} />
+                            ĐÚNG
+                          </label>
+                          <label>
+                            <input type="radio" name="tf-ans-${reportId}-${idx}" value="false" ${!it.correct ? "checked" : ""} />
+                            SAI
+                          </label>
+                        </div>
+                      </div>
+                      <div style="margin-bottom:8px;">
+                        <input type="text" class="input js-tf-text" value="${escapeHtml(it.text)}" placeholder="Nội dung ý ${it.id}..." />
+                      </div>
+                      <div>
+                        <input type="text" class="input js-tf-expl" value="${escapeHtml(it.explanation)}" placeholder="Giải thích ngắn gọn..." />
+                      </div>
+                    </div>
+                  `
+                  )
+                  .join("")}
+              </div>
+            `
+            : `
+              <div class="form-group">
+                <label class="field-label">4 phương án (tích chọn đáp án đúng sẽ tự nổi màu xanh lá)</label>
+                ${q.options
+                  .map(
+                    (opt, idx) => `
+                    <div class="opt-edit-row ${idx === q.correctIndex ? "is-right" : ""}">
+                      <label class="opt-radio-label">
+                        <input type="radio" name="single-ans-${reportId}" value="${idx}" ${idx === q.correctIndex ? "checked" : ""} />
+                        ${letters[idx]}
+                      </label>
+                      <input type="text" class="input js-opt-text" value="${escapeHtml(opt)}" />
+                    </div>
+                  `
+                  )
+                  .join("")}
+              </div>
+              <div class="form-group">
+                <label class="field-label">Giải thích đáp án đúng</label>
+                <textarea class="textarea js-explanation" style="min-height:58px;">${escapeHtml(q.explanation)}</textarea>
+              </div>
+            `;
+
+        return `
+          <div class="edit-banner">✏️ Đang chỉnh sửa — sửa xong bấm "Xem dạng đề" để kiểm tra lại hoặc bấm thẳng "Duyệt & Lưu vào D1".</div>
+          <div class="form-group">
+            <label class="field-label">Tên bài học</label>
+            <input type="text" class="input js-lesson-title" value="${escapeHtml(lessonTitle)}" />
+          </div>
+          <div class="form-group">
+            <label class="field-label">Câu hỏi</label>
+            <textarea class="textarea js-question" style="color:#dc2626;font-weight:700;">${escapeHtml(q.question)}</textarea>
+          </div>
+          ${codeSectionHtml}
+          ${answersEditorHtml}
+        `;
+      }
+
+      async function fetchReports(status = currentStatus) {
+        dashError.classList.add("hidden");
+        reportListEl.innerHTML = `<div class="empty-state">⏳ Đang tải danh sách từ Cloudflare D1...</div>`;
+
+        try {
+          const res = await fetch(`${API_BASE}/admin/reports?status=${encodeURIComponent(status)}`, {
+            method: "GET",
+            headers: { "X-Admin-Key": adminKey }
+          });
+
+          const data = await res.json().catch(() => ({}));
+          if (res.status === 401) {
+            logout("Sai mã quản trị ADMIN_KEY. Vui lòng nhập lại.");
+            return false;
+          }
+          if (!res.ok) {
+            throw new Error(data.error || `Lỗi máy chủ (${res.status})`);
+          }
+
+          const counts = data.counts || {};
+          document.getElementById("cnt-pending").textContent = counts.pending ?? 0;
+          document.getElementById("cnt-approved").textContent = counts.approved ?? 0;
+          document.getElementById("cnt-rejected").textContent = counts.rejected ?? 0;
+
+          cachedReports = Array.isArray(data.reports) ? data.reports : [];
+          reportStateMap.clear();
+          cachedReports.forEach((r) => {
+            reportStateMap.set(r.id, {
+              lessonTitle: r.lesson_title || "Tin học 12",
+              questionObj: safeParseQuestion(r)
+            });
+          });
+
+          renderReports();
+          return true;
+        } catch (err) {
+          dashError.textContent = "⚠️ " + (err.message || "Không thể kết nối Cloudflare Worker.");
+          dashError.classList.remove("hidden");
+          reportListEl.innerHTML = "";
+          return false;
+        }
+      }
+
+      function renderReports() {
+        const kw = (searchInput.value || "").trim().toLowerCase();
+        const filtered = cachedReports.filter((r) => {
+          if (!kw) return true;
+          const hay = [r.lesson_title, r.question_text, r.student_name, r.student_class, r.reason, r.student_note]
+            .join(" ")
+            .toLowerCase();
+          return hay.includes(kw);
+        });
+
+        if (!filtered.length) {
+          reportListEl.innerHTML = `<div class="empty-state">🎉 Hiện không có câu hỏi nào trong mục này.</div>`;
+          return;
+        }
+
+        const statusMap = {
+          pending: { cls: "badge-pending", label: "⏳ Chờ kiểm chứng" },
+          approved: { cls: "badge-approved", label: "✅ Đã duyệt vào D1" },
+          rejected: { cls: "badge-rejected", label: "❌ Đã từ chối" }
+        };
+
+        reportListEl.innerHTML = filtered
+          .map((r) => {
+            const state = reportStateMap.get(r.id);
+            const q = state.questionObj;
+            const st = statusMap[r.status] || statusMap.pending;
+            const isTf = q.type === "tf_cluster";
+            const typeBadge = isTf
+              ? `<span class="badge badge-tf">Phần II • Đúng / Sai</span>`
+              : `<span class="badge badge-single">Phần I • 1 đáp án đúng</span>`;
+
+            const studentInfo = [
+              r.student_name || "Ẩn danh",
+              r.student_class ? `Lớp ${r.student_class}` : "",
+              formatDate(r.created_at)
+            ]
+              .filter(Boolean)
+              .join(" • ");
+
+            const reasonText = [
+              r.reason || "Nghi ngờ AI trả lời sai",
+              r.student_note ? `(${r.student_note})` : ""
+            ]
+              .filter(Boolean)
+              .join(" ");
+
+            const approveBtnHtml =
+              r.status === "approved"
+                ? `<button type="button" class="btn btn-approve" disabled>✅ Đã lưu vào D1</button>`
+                : `<button type="button" class="btn btn-approve js-act-approve" data-id="${r.id}">✅ Duyệt & Lưu vào D1</button>`;
+
+            const rejectBtnHtml =
+              r.status === "pending"
+                ? `<button type="button" class="btn btn-reject js-act-reject" data-id="${r.id}">❌ Từ chối</button>`
+                : "";
+
+            return `
+              <article class="report-card" data-report-id="${r.id}" data-qtype="${q.type}">
+                <div class="report-head">
+                  <div class="head-left">
+                    <span class="badge badge-id">#${r.id}</span>
+                    <span class="lesson-pill js-head-lesson">${escapeHtml(state.lessonTitle)}</span>
+                    ${typeBadge}
+                    <span class="badge ${st.cls}">${st.label}</span>
+                  </div>
+                  <div class="student-meta">👤 ${escapeHtml(studentInfo)}</div>
+                </div>
+
+                <div class="reason-strip">
+                  🚩 ${escapeHtml(reasonText)}
+                </div>
+
+                <div class="report-body">
+                  <div class="view-pane">
+                    ${buildPreviewHtml(q)}
+                  </div>
+                  <div class="edit-pane">
+                    ${buildEditorHtml(r.id, state.lessonTitle, q)}
+                  </div>
+                </div>
+
+                <div class="card-footer">
+                  <div class="action-btns">
+                    <button type="button" class="btn btn-edit js-toggle-edit">✏️ Sửa câu hỏi</button>
+                  </div>
+                  <div class="action-btns">
+                    ${approveBtnHtml}
+                    ${rejectBtnHtml}
+                    <button type="button" class="btn btn-delete js-act-delete" data-id="${r.id}">🗑️ Xóa</button>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        bindCardEvents();
+      }
+
+      function syncStateFromEditor(cardEl) {
+        const reportId = Number(cardEl.dataset.reportId);
+        const state = reportStateMap.get(reportId);
+        if (!state) return null;
+
+        const qType = state.questionObj.type;
+        const lessonTitle = cardEl.querySelector(".js-lesson-title").value.trim() || state.lessonTitle;
+        const question = cardEl.querySelector(".js-question").value.trim();
+        const codeEl = cardEl.querySelector(".js-code");
+        const code = codeEl ? codeEl.value.trim() : "";
+
+        if (qType === "tf_cluster") {
+          const ids = ["a", "b", "c", "d"];
+          const rows = Array.from(cardEl.querySelectorAll(".tf-edit-row"));
+          const items = rows.map((row, idx) => {
+            const checked = row.querySelector(`input[name="tf-ans-${reportId}-${idx}"]:checked`);
+            return {
+              id: ids[idx],
+              text: row.querySelector(".js-tf-text").value.trim(),
+              correct: checked ? checked.value === "true" : false,
+              explanation: row.querySelector(".js-tf-expl").value.trim()
+            };
+          });
+          state.lessonTitle = lessonTitle;
+          state.questionObj = {
+            type: "tf_cluster",
+            topic: state.questionObj.topic,
+            question,
+            code,
+            items
+          };
+        } else {
+          const options = Array.from(cardEl.querySelectorAll(".js-opt-text")).map((el) => el.value.trim());
+          const checkedRadio = cardEl.querySelector(`input[name="single-ans-${reportId}"]:checked`);
+          const correctIndex = checkedRadio ? Number(checkedRadio.value) : 0;
+          const explanation = cardEl.querySelector(".js-explanation").value.trim();
+
+          state.lessonTitle = lessonTitle;
+          state.questionObj = {
+            type: "single",
+            topic: state.questionObj.topic,
+            question,
+            code,
+            options,
+            correctIndex,
+            explanation
+          };
+        }
+
+        const headLesson = cardEl.querySelector(".js-head-lesson");
+        if (headLesson) headLesson.textContent = state.lessonTitle;
+        const viewPane = cardEl.querySelector(".view-pane");
+        if (viewPane) viewPane.innerHTML = buildPreviewHtml(state.questionObj);
+
+        return state;
+      }
+
+      async function sendReviewAction(cardEl, action, btnEl) {
+        const reportId = Number(cardEl.dataset.reportId);
+
+        if (action === "delete") {
+          const state = reportStateMap.get(reportId);
+          const confirmed = await openConfirmModal(reportId, state ? state.lessonTitle : "");
+          if (!confirmed) return;
+        }
+
+        const payload = { reportId, action };
+        if (action === "approve") {
+          const state = cardEl.classList.contains("is-editing")
+            ? syncStateFromEditor(cardEl)
+            : reportStateMap.get(reportId);
+          payload.lessonTitle = state.lessonTitle;
+          payload.fixedQuestionJson = state.questionObj;
+        }
+
+        const oldLabel = btnEl.textContent;
+        btnEl.disabled = true;
+        btnEl.textContent = "⏳ Đang lưu...";
+
+        try {
+          const res = await fetch(`${API_BASE}/admin/review`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-Admin-Key": adminKey
+            },
+            body: JSON.stringify(payload)
+          });
+
+          const out = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(out.error || `Lỗi máy chủ (${res.status})`);
+
+          if (action === "approve") {
+            showToast(`✅ Đã duyệt câu #${reportId} và lưu vào kho D1!`, "ok");
+          } else if (action === "reject") {
+            showToast(`❌ Đã từ chối báo lỗi #${reportId}.`, "ok");
+          } else {
+            showToast(`🗑️ Đã xóa báo cáo #${reportId}.`, "ok");
+          }
+
+          await fetchReports(currentStatus);
+        } catch (err) {
+          showToast("⚠️ " + (err.message || "Thao tác thất bại"), "err");
+          btnEl.disabled = false;
+          btnEl.textContent = oldLabel;
+        }
+      }
+
+      function bindCardEvents() {
+        reportListEl.querySelectorAll(".js-toggle-edit").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const cardEl = btn.closest(".report-card");
+            if (cardEl.classList.contains("is-editing")) {
+              syncStateFromEditor(cardEl);
+              cardEl.classList.remove("is-editing");
+              btn.textContent = "✏️ Sửa câu hỏi";
+            } else {
+              cardEl.classList.add("is-editing");
+              btn.textContent = "👁️ Xem dạng đề";
+            }
+          });
+        });
+
+        reportListEl.querySelectorAll(".js-show-code-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const wrap = btn.closest(".js-code-wrap");
+            btn.classList.add("hidden");
+            wrap.querySelector(".js-code-box").classList.remove("hidden");
+          });
+        });
+
+        reportListEl.querySelectorAll('.opt-edit-row input[type="radio"]').forEach((radio) => {
+          radio.addEventListener("change", () => {
+            const group = radio.closest(".form-group");
+            group.querySelectorAll(".opt-edit-row").forEach((r) => r.classList.remove("is-right"));
+            radio.closest(".opt-edit-row").classList.add("is-right");
+          });
+        });
+
+        reportListEl.querySelectorAll('.tf-edit-row input[type="radio"]').forEach((radio) => {
+          radio.addEventListener("change", () => {
+            const row = radio.closest(".tf-edit-row");
+            if (radio.value === "true" && radio.checked) {
+              row.classList.add("is-true");
+              row.classList.remove("is-false");
+            } else if (radio.value === "false" && radio.checked) {
+              row.classList.remove("is-true");
+              row.classList.add("is-false");
+            }
+          });
+        });
+
+        reportListEl.querySelectorAll(".js-act-approve").forEach((btn) => {
+          btn.addEventListener("click", () => sendReviewAction(btn.closest(".report-card"), "approve", btn));
+        });
+
+        reportListEl.querySelectorAll(".js-act-reject").forEach((btn) => {
+          btn.addEventListener("click", () => sendReviewAction(btn.closest(".report-card"), "reject", btn));
+        });
+
+        reportListEl.querySelectorAll(".js-act-delete").forEach((btn) => {
+          btn.addEventListener("click", () => sendReviewAction(btn.closest(".report-card"), "delete", btn));
+        });
+      }
+
+      function enterDashboard() {
+        loginView.classList.add("hidden");
+        dashboardView.classList.remove("hidden");
+        btnLogout.classList.remove("hidden");
+        fetchReports(currentStatus);
+      }
+
+      function saveAdminKey(key, remember) {
+        try {
+          if (remember) {
+            localStorage.setItem(LOCAL_STORAGE_KEY, key);
+            sessionStorage.removeItem(SESSION_STORAGE_KEY);
+          } else {
+            sessionStorage.setItem(SESSION_STORAGE_KEY, key);
+            localStorage.removeItem(LOCAL_STORAGE_KEY);
+          }
+        } catch (_) {}
+      }
+
+      function clearSavedAdminKey() {
+        try {
+          localStorage.removeItem(LOCAL_STORAGE_KEY);
+          sessionStorage.removeItem(SESSION_STORAGE_KEY);
+        } catch (_) {}
+      }
+
+      function logout(errMsg = "") {
+        adminKey = "";
+        clearSavedAdminKey();
+        dashboardView.classList.add("hidden");
+        btnLogout.classList.add("hidden");
+        loginView.classList.remove("hidden");
+        keyInput.value = "";
+        if (errMsg) {
+          loginError.textContent = "⚠️ " + errMsg;
+          loginError.classList.remove("hidden");
+        } else {
+          loginError.classList.add("hidden");
+        }
+      }
+
+      loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        loginError.classList.add("hidden");
+        const val = keyInput.value.trim();
+        if (!val) return;
+
+        const submitBtn = document.getElementById("btn-login-submit");
+        submitBtn.disabled = true;
+        submitBtn.textContent = "⏳ Đang kiểm tra...";
+
+        adminKey = val;
+        const ok = await fetchReports(currentStatus);
+        submitBtn.disabled = false;
+        submitBtn.textContent = "🔓 Đăng nhập";
+
+        if (ok) {
+          saveAdminKey(adminKey, Boolean(rememberMeEl && rememberMeEl.checked));
+          enterDashboard();
+        }
+      });
+
+      btnLogout.addEventListener("click", () => logout());
+      btnRefresh.addEventListener("click", () => fetchReports(currentStatus));
+      searchInput.addEventListener("input", renderReports);
+
+      document.querySelectorAll("#status-tabs .tab-btn").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll("#status-tabs .tab-btn").forEach((t) => t.classList.remove("is-active"));
+          tab.classList.add("is-active");
+          currentStatus = tab.dataset.status;
+          fetchReports(currentStatus);
+        });
+      });
+
+      if (adminKey) {
+        enterDashboard();
+      }
+    })();
+  </script>
+</body>
+</html>
