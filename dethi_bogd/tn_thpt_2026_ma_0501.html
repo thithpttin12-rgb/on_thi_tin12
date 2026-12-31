@@ -301,6 +301,17 @@
       text-align: center;
       font-weight: 600;
     }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
   </style>
  </head>
 
@@ -316,19 +327,20 @@
       </div>
       <h1 class="text-2xl sm:text-3xl font-black text-red-600 mb-1 leading-tight">ĐỀ THI TỐT NGHIỆP THPT NĂM 2026</h1>
       <p class="text-sm sm:text-base font-extrabold text-blue-700">Môn: TIN HỌC • Mã đề: 0501 • Thời gian: 50 phút</p>
+      <p class="sr-only">Đề thi Tốt nghiệp THPT năm 2026 môn Tin học - Mã đề 0501 có chấm điểm tự động.</p>
      </div>
 
-     <form id="login-form" autocomplete="off" onsubmit="event.preventDefault(); window.startQuizAction();" class="space-y-4">
-      <input type="text" name="fake_user_trap" tabindex="-1" aria-hidden="true" autocomplete="username" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;">
-
+     <form id="login-form" data-nosnippet autocomplete="on" onsubmit="event.preventDefault(); window.startQuizAction();" class="space-y-4">
       <div class="flex flex-col sm:flex-row gap-3.5">
           <div class="w-full sm:flex-1">
-               <label for="hoTen" class="block text-sm font-bold text-gray-700 mb-1.5">Họ và tên học sinh</label>
-               <input type="text" id="hoTen" name="hs_hoten_nocache" maxlength="50" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all font-semibold" placeholder="VD: Nguyễn Văn An">
+               <label for="hoTen" class="block text-left text-sm font-bold text-gray-700 mb-1.5">Họ và tên học sinh</label>
+               <input type="text" id="hoTen" name="name" list="saved-names-list" maxlength="50" autocomplete="name" autocapitalize="words" spellcheck="false" class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all font-semibold" placeholder="VD: Nguyễn Văn An">
+               <datalist id="saved-names-list"></datalist>
           </div>
           <div class="w-full sm:w-1/3">
-               <label for="lop" class="block text-sm font-bold text-gray-700 mb-1.5">Lớp</label>
-               <input type="text" id="lop" name="hs_lop_nocache" maxlength="10" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all font-semibold uppercase" placeholder="12A6">
+               <label for="lop" class="block text-left text-sm font-bold text-gray-700 mb-1.5">Lớp</label>
+               <input type="text" id="lop" name="organization" list="saved-classes-list" maxlength="10" autocomplete="on" autocapitalize="characters" spellcheck="false" class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all font-semibold uppercase" placeholder="12A6">
+               <datalist id="saved-classes-list"></datalist>
           </div>
       </div>
 
@@ -519,11 +531,42 @@
     const D1_QUIZ_KEY = "TN_THPT_2026_MaDe_0501";
     const LOCAL_STORAGE_KEY = "local_bxh_" + D1_QUIZ_KEY;
     const CACHE_STORAGE_KEY = "cached_bxh_" + D1_QUIZ_KEY;
+    const STUDENT_HISTORY_KEY = "ictspark_student_history_v1";
 
     let currentIdx = 0;
     let reviewReturnTarget = 'result';
     let isMapOpen = false;
     let isQuizStarted = false;
+
+    /*================================================================================================
+      GHI NHỚ & GỢI Ý XỔ XUỐNG CHO Ô HỌ TÊN + LỚP
+    =================================================================================================*/
+    function getStudentHistory() {
+        try { return JSON.parse(localStorage.getItem(STUDENT_HISTORY_KEY) || '[]'); }
+        catch(e) { return []; }
+    }
+    function saveStudentSuggestion(hoTen, lop) {
+        try {
+            let list = getStudentHistory().filter(item => !(item.hoTen === hoTen && item.lop === lop));
+            list.unshift({ hoTen, lop });
+            if (list.length > 8) list = list.slice(0, 8);
+            localStorage.setItem(STUDENT_HISTORY_KEY, JSON.stringify(list));
+        } catch(e) {}
+    }
+    function renderStudentSuggestions() {
+        const list = getStudentHistory();
+        const namesDL = document.getElementById('saved-names-list');
+        const classesDL = document.getElementById('saved-classes-list');
+
+        if (namesDL) {
+            const uniqueNames = [...new Set(list.map(x => x.hoTen))];
+            namesDL.innerHTML = uniqueNames.map(n => `<option value="${n.replace(/"/g, '&quot;')}"></option>`).join('');
+        }
+        if (classesDL) {
+            const uniqueClasses = [...new Set(list.map(x => x.lop))];
+            classesDL.innerHTML = uniqueClasses.map(c => `<option value="${c.replace(/"/g, '&quot;')}"></option>`).join('');
+        }
+    }
 
     /*================================================================================================
       TÔ MÀU CÚ PHÁP TỰ ĐỘNG CHO HTML / CSS / PYTHON / C++ (THẺ ĐỎ, THUỘC TÍNH TÍM, GIÁ TRỊ XANH)
@@ -1241,93 +1284,6 @@
     let lastSubmittedId = null;
 
     /*================================================================================================
-      KIỂM SOÁT TÊN HỌC SINH (CHẶN TÊN BẬY, TÊN GIẢ, KÝ TỰ RÁC)
-    =================================================================================================*/
-    function removeVietnameseTones(str) {
-        return str
-            .normalize("NFD")
-            .replace(/[\u0300-\u036f]/g, "")
-            .replace(/đ/g, "d")
-            .replace(/Đ/g, "D")
-            .toLowerCase();
-    }
-
-    function validateStudentInput(rawName, rawClass) {
-        const name = rawName.trim().replace(/\s+/g, ' ');
-        const lop = rawClass.trim().replace(/\s+/g, '').toUpperCase();
-
-        if (!name || !lop) {
-            return { ok: false, msg: "⚠️ Vui lòng nhập đầy đủ Họ và tên và Lớp trước khi bắt đầu!" };
-        }
-
-        const validVietnameseNameRegex = /^[a-zA-ZÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠàáâãèéêìíòóôõùúăđĩũơƯĂẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼỀỀỂưăạảấầẩẫậắằẳẵặẹẻẽềềểỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪễệỉịọỏốồổỗộớờởỡợụủứừỬỮỰỲỴÝỶỸửữựỳỵỷỹ\s]+$/;
-        if (!validVietnameseNameRegex.test(name)) {
-            return { ok: false, msg: "⚠️ Họ và tên chỉ được chứa chữ cái tiếng Việt, không nhập số hoặc ký tự đặc biệt!" };
-        }
-
-        const words = name.split(' ');
-        if (words.length < 2 || name.length < 5) {
-            return { ok: false, msg: "⚠️ Vui lòng nhập đầy đủ cả Họ và Tên thật (ít nhất 2 từ)!" };
-        }
-
-        if (/(.)\1{2,}/i.test(name)) {
-            return { ok: false, msg: "⚠️ Họ và tên không hợp lệ! Vui lòng nhập tên thật của em." };
-        }
-
-        const exactBadWordsWithTones = [
-            "địt", "đụ", "đéo", "đệch", "lồn", "cặc", "buồi", "dái", "đĩ", "điếm", "phò",
-            "chó", "ngu", "đần", "khùng", "điên", "rác", "cứt", "ỉa", "đái", "mẹ", "má", "cha", "bố"
-        ];
-        const safeSingleBadNoTones = [
-            "dm", "dkm", "dcm", "dit", "ditme", "duma", "dume", "vcl", "vl", "cl", "cc", "ccc",
-            "lon", "cac", "buoi", "dai", "deo", "dech", "loz", "l0n", "c4c", "dmm", "vkl", "ml",
-            "fuck", "shit", "bitch", "dick", "pussy", "asshole", "wtf", "ngu", "cho", "cut",
-            "admin", "test", "testing", "abc", "xyz", "asdf", "qwerty", "haha", "hihi", "hehe",
-            "huhu", "kkk", "kkkk", "lol", "lmao", "noob", "hacker", "bot", "guest", "user"
-        ];
-        const badPhrasesNoTones = [
-            "khong ten", "an danh", "hoc sinh", "nguoi la", "vo danh", "con cho", "do ngu",
-            "suc vat", "mat day", "bo lao", "tao lao", "du ma", "dit me", "con di", "thang ngu",
-            "con ngu", "cu cai", "cai lon", "con cac", "thang cho", "do khung", "do dien",
-            "khong biet", "chua biet", "test thu", "lam thu", "ten gi", "ai biet", "bo may", "me may", "cha may"
-        ];
-
-        const lowerOriginal = name.toLowerCase();
-        const lowerNoTone = removeVietnameseTones(name);
-        const origTokens = lowerOriginal.split(' ');
-        const noToneTokens = lowerNoTone.split(' ');
-
-        for (const phrase of badPhrasesNoTones) {
-            if (lowerNoTone.includes(phrase)) {
-                return { ok: false, msg: "🚫 Hệ thống phát hiện tên không phù hợp! Vui lòng nhập đúng Họ và Tên thật của em." };
-            }
-        }
-        for (const tok of origTokens) {
-            if (exactBadWordsWithTones.includes(tok)) {
-                return { ok: false, msg: "🚫 Nghiêm cấm nhập từ ngữ thiếu văn hóa! Vui lòng nhập đúng Họ và Tên thật." };
-            }
-        }
-        for (const tok of noToneTokens) {
-            if (safeSingleBadNoTones.includes(tok)) {
-                return { ok: false, msg: "🚫 Tên không hợp lệ hoặc chứa từ ngữ bị cấm! Vui lòng nhập đúng Họ và Tên thật." };
-            }
-        }
-
-        if (lop.length < 2 || lop.length > 10 || !/^[0-9A-Z]+$/.test(lop)) {
-            return { ok: false, msg: "⚠️ Tên lớp không hợp lệ! Ví dụ hợp lệ: 12A1, 12A6, 12A8." };
-        }
-        if (safeSingleBadNoTones.includes(lop.toLowerCase())) {
-            return { ok: false, msg: "🚫 Tên lớp không phù hợp! Vui lòng nhập đúng lớp của em." };
-        }
-
-        const formattedName = words
-            .map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
-            .join(' ');
-
-        return { ok: true, hoTen: formattedName, lop: lop };
-    }
-
-    /*================================================================================================
       ĐỒNG BỘ DỮ LIỆU AN TOÀN VỚI CLOUDFLARE D1 QUA WORKER
     =================================================================================================*/
     function getLocalScores() {
@@ -1475,15 +1431,18 @@
 
             const nameEl = document.getElementById('hoTen');
             const lopEl = document.getElementById('lop');
+            const hoTen = (nameEl ? nameEl.value : '').trim().replace(/\s+/g, ' ');
+            const lop = (lopEl ? lopEl.value : '').trim().replace(/\s+/g, '').toUpperCase();
 
-            const check = validateStudentInput(nameEl.value, lopEl.value);
-            if (!check.ok) {
+            if (!hoTen || !lop) {
                 if(errDiv) {
-                    errDiv.innerText = check.msg;
+                    errDiv.innerText = "⚠️ Vui lòng nhập đầy đủ Họ và tên và Lớp trước khi bắt đầu!";
                     errDiv.classList.remove('hidden');
                 }
                 return;
             }
+
+            saveStudentSuggestion(hoTen, lop);
 
             if (document.activeElement && document.activeElement.blur) {
                 document.activeElement.blur();
@@ -1495,8 +1454,8 @@
             const tenDe = `Đề TN THPT 2026 - Mã 0501 (${trackLabel})`;
 
             currentStudent = {
-                hoTen: check.hoTen,
-                lop: check.lop,
+                hoTen: hoTen,
+                lop: lop,
                 maDe: 'ma_0501_2026',
                 track: track,
                 trackLabel: trackLabel,
@@ -1621,6 +1580,7 @@
         if(errDiv) errDiv.classList.add('hidden');
         clearInterval(timerInterval);
         isQuizStarted = false;
+        renderStudentSuggestions();
         showSection('login');
     };
 
@@ -2163,6 +2123,8 @@
             `;
         }
 
+        const under8ReminderHtml = score < 8 ? `<div class="mt-4 bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 sm:p-5 text-base sm:text-lg text-slate-800 font-medium leading-relaxed shadow-sm">🔁 <b class="text-amber-900">Xem lại bài &amp; làm lại:</b> Bấm <b>"Xem lại bài &amp; Giải thích"</b> ở bên dưới để đọc kĩ các câu sai (nhất là chuyên đề <b>${weakestTopic.name} — ${weakestTopic.pct}%</b>), rồi làm lại bài để nâng cao điểm nhé!</div>` : '';
+
         // 3. THANH MỨC ĐỘ TỪNG CHUYÊN ĐỀ
         const topicBarsHtml = breakdown.topicStats.map(t => {
             const pct = t.total > 0 ? Math.round((t.correct / t.total) * 100) : 0;
@@ -2236,7 +2198,7 @@
                     <div class="flex items-center gap-3">
                         <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white flex items-center justify-center text-2xl shadow flex-shrink-0">📊</div>
                         <div>
-                            <h4 class="text-lg sm:text-2xl font-black text-indigo-800 uppercase tracking-wide leading-tight">Phân Tích Khoa Học &amp; Lộ Trình Ôn Tập</h4>
+                            <h4 class="text-lg sm:text-2xl font-black text-indigo-800 uppercase tracking-wide leading-tight">Phân Tích Khoa Học &amp; Lộ Trình Học</h4>
                             <p class="text-sm sm:text-base font-semibold text-slate-500">Đánh giá chi tiết kết quả &amp; định hướng ${trackTitleShort}</p>
                         </div>
                     </div>
@@ -2299,6 +2261,7 @@
                     <div class="text-base sm:text-lg font-black text-slate-800 uppercase tracking-wide mb-2.5">${adviceTitle}</div>
                     <div class="text-base sm:text-lg text-slate-800 font-medium leading-relaxed">${adviceBodyHtml}</div>
                 </div>
+                ${under8ReminderHtml}
             </div>
         `;
     }
@@ -2414,11 +2377,11 @@
                     </div>
                 </div>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${analysisHtml}
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6">
                 <button type="button" onclick="window.reviewCurrentQuiz()" class="w-full py-3.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl font-extrabold shadow-md text-base sm:text-lg">👀 Xem lại bài &amp; Giải thích</button>
                 <button type="button" onclick="window.viewScoresAction()" class="w-full py-3.5 bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-xl font-extrabold shadow-md text-base sm:text-lg">🏆 Xem Bảng xếp hạng</button>
-            </div>
-            ${analysisHtml}`;
+            </div>`;
             highlightSyntax(contentEl);
         }
     };
@@ -2775,15 +2738,23 @@
         deviceId = localStorage.getItem('deviceId');
     } catch (e) { deviceId = 'dev_temp_' + Math.random().toString(36).substr(2); }
 
-    function clearLoginFields() {
-        const h = document.getElementById('hoTen');
-        const l = document.getElementById('lop');
-        if (h) h.value = '';
-        if (l) l.value = '';
+    // Ẩn dòng trạng thái "Đạt .../10 — Em có câu sai... → AI sẽ tạo..." từ file Gia sư AI
+    function hideAITutorStatusNote() {
+        const resultEl = document.getElementById('result-content');
+        if (!resultEl) return;
+        resultEl.querySelectorAll('div, p').forEach(el => {
+            if (el.children.length === 0 && el.textContent && el.textContent.includes('AI sẽ tạo') && el.textContent.includes('Đạt')) {
+                el.style.display = 'none';
+            }
+        });
     }
-    window.addEventListener('DOMContentLoaded', clearLoginFields);
-    window.addEventListener('pageshow', clearLoginFields);
-    setTimeout(clearLoginFields, 150);
+    const resultObserver = new MutationObserver(hideAITutorStatusNote);
+    window.addEventListener('DOMContentLoaded', () => {
+        renderStudentSuggestions();
+        const resEl = document.getElementById('result-content');
+        if (resEl) resultObserver.observe(resEl, { childList: true, subtree: true });
+    });
+    window.addEventListener('pageshow', renderStudentSuggestions);
 
     prefetchScoresInBackground();
   </script>
