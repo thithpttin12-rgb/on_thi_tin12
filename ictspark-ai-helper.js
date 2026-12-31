@@ -6,6 +6,7 @@
   // =========================================================================
   const CONFIG = {
     WORKER_URL: "https://" + "ictspark-ia.thithpttin12.workers.dev/",
+    REPORT_URL: "https://" + "ictspark-ia.thithpttin12.workers.dev/report",
     MIN_SCORE_FOR_AI: 8.0,        // Chỉ mở khóa AI khi điểm >= 8.0
     SINGLE_ONLY_COUNT: 3,         // Chỉ sai Phần I -> tạo 3 câu 1 đáp án đúng
     TF_ONLY_COUNT: 2,             // Chỉ sai Phần II -> tạo 2 câu Đúng/Sai (mỗi câu 4 ý)
@@ -16,8 +17,7 @@
     HISTORY_MAX_ITEMS: 30,
     HISTORY_TTL_MS: 14 * 24 * 60 * 60 * 1000,
 
-    // Đường dẫn dự phòng nếu trên trang hiện tại không tìm thấy nút sẵn có
-    // (Có thể để trống "" nếu trang đã có sẵn nút Xem bảng điểm / Bảng xếp hạng)
+    // Link dự phòng nếu trên trang kết quả chưa có sẵn nút Bảng điểm / Bảng xếp hạng
     SCOREBOARD_URL: "",
     LEADERBOARD_URL: ""
   };
@@ -73,9 +73,7 @@
         font-weight: 600;
         line-height: 1.5;
       }
-      .isp-lock-box {
-        color: #78350f;
-      }
+      .isp-lock-box { color: #78350f; }
       .isp-lock-title {
         display: flex;
         align-items: center;
@@ -287,9 +285,7 @@
         border-color: #3b82f6;
         background: #eff6ff;
       }
-      .isp-opt-btn:disabled {
-        cursor: default;
-      }
+      .isp-opt-btn:disabled { cursor: default; }
       .isp-opt-letter {
         flex-shrink: 0;
         width: 26px;
@@ -324,11 +320,9 @@
         background: #dc2626;
         color: #ffffff;
       }
-      .isp-opt-btn.is-muted {
-        opacity: 0.6;
-      }
+      .isp-opt-btn.is-muted { opacity: 0.6; }
 
-      /* Giao diện riêng cho câu hỏi Đúng / Sai */
+      /* Giao diện Phần II: Đúng / Sai */
       .isp-tf-list {
         display: flex;
         flex-direction: column;
@@ -409,6 +403,96 @@
         border-left-color: #ea580c;
         background: #fff7ed;
       }
+
+      /* Nút & khung báo nghi ngờ AI trả lời sai */
+      .isp-report-bar {
+        margin-top: 12px;
+        padding-top: 10px;
+        border-top: 1px dashed #cbd5e1;
+        display: flex;
+        justify-content: flex-end;
+      }
+      .isp-report-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 6px 11px;
+        border-radius: 8px;
+        border: 1px solid #fca5a5;
+        background: #fef2f2;
+        color: #b91c1c;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+      .isp-report-toggle:hover:not(:disabled) {
+        background: #fee2e2;
+        border-color: #ef4444;
+      }
+      .isp-report-toggle:disabled {
+        background: #ecfdf5;
+        border-color: #86efac;
+        color: #15803d;
+        cursor: default;
+      }
+      .isp-report-box {
+        display: none;
+        margin-top: 10px;
+        padding: 12px;
+        border-radius: 10px;
+        background: #fff7ed;
+        border: 1.5px solid #fdba74;
+      }
+      .isp-report-box.is-open { display: block; }
+      .isp-report-title {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: #9a3412;
+      }
+      .isp-report-box select,
+      .isp-report-box input {
+        width: 100%;
+        margin-top: 6px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        font-family: inherit;
+        font-size: 14px;
+        background: #ffffff;
+        color: #0f172a;
+      }
+      .isp-report-actions {
+        margin-top: 8px;
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+      .isp-report-send {
+        padding: 7px 13px;
+        border-radius: 8px;
+        border: none;
+        background: #dc2626;
+        color: #ffffff;
+        font-family: inherit;
+        font-size: 13.5px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .isp-report-send:disabled { opacity: 0.65; cursor: wait; }
+      .isp-report-cancel {
+        padding: 7px 12px;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        color: #475569;
+        font-family: inherit;
+        font-size: 13.5px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
       .isp-quiz-footer {
         margin-top: 16px;
         padding: 13px 15px;
@@ -537,7 +621,7 @@
 
   function parseBool(val) {
     if (typeof val === "boolean") return val;
-    if (typeof val === "number") return val === 1;
+    if (typeof val === "number") return val === 1 ? true : val === 0 ? false : null;
     const s = cleanText(val).toLowerCase();
     if (["true", "đúng", "dung", "đ", "d", "1", "yes"].includes(s)) return true;
     if (["false", "sai", "s", "0", "no"].includes(s)) return false;
@@ -848,6 +932,7 @@
 
     const analysis = {
       lessonTitle,
+      student,
       scoreNum,
       scoreDisplay,
       scoreText: totalItems > 0 ? `${scoreDisplay} (sai ${totalWrong}/${totalItems})` : scoreDisplay,
@@ -912,13 +997,12 @@
   }
 
   // =========================================================================
-  // 6. CHUẨN HÓA & HIỂN THỊ CẢ 2 DẠNG CÂU HỎI (1 ĐÁP ÁN ĐÚNG & ĐÚNG/SAI)
+  // 6. CHUẨN HÓA & HIỂN THỊ 2 DẠNG CÂU HỎI + NÚT NGHI NGỜ AI TRẢ LỜI SAI
   // =========================================================================
   function normalizeAIQuestion(raw) {
     if (!raw || typeof raw !== "object") return null;
     const rawType = cleanText(raw.type || raw.questionType || "").toLowerCase();
 
-    // Dạng Đúng / Sai chùm 4 ý (a, b, c, d)
     const rawItems = Array.isArray(raw.items)
       ? raw.items
       : Array.isArray(raw.statements)
@@ -949,6 +1033,7 @@
       if (items.length > 0) {
         return {
           type: "tf_cluster",
+          topic: cleanText(raw.topic || "Tin học 12"),
           question: cleanText(raw.question || raw.stem || raw.context || "Em hãy xác định tính Đúng/Sai của các nhận định sau:"),
           code: raw.code ? String(raw.code) : "",
           items
@@ -956,29 +1041,6 @@
       }
     }
 
-    // Dạng Đúng / Sai 1 nhận định đơn (nếu AI trả về dạng đơn)
-    if (rawType === "true_false" || rawType === "tf") {
-      const singleBool = parseBool(
-        raw.correct !== undefined ? raw.correct : raw.answer !== undefined ? raw.answer : raw.isTrue
-      );
-      if (singleBool !== null && cleanText(raw.question)) {
-        return {
-          type: "tf_cluster",
-          question: "Em hãy xác định nhận định sau là Đúng hay Sai:",
-          code: raw.code ? String(raw.code) : "",
-          items: [
-            {
-              id: "a",
-              text: cleanText(raw.question),
-              correct: singleBool,
-              explanation: cleanText(raw.explanation || "")
-            }
-          ]
-        };
-      }
-    }
-
-    // Dạng Trắc nghiệm 1 đáp án đúng (A, B, C, D)
     const opts = Array.isArray(raw.options) ? raw.options.slice(0, 4).map((o) => cleanText(o)) : [];
     let correctIdx = Number(raw.correctIndex);
     if (!Number.isInteger(correctIdx) || correctIdx < 0 || correctIdx >= opts.length) {
@@ -990,6 +1052,7 @@
     if (opts.length >= 2 && Number.isInteger(correctIdx) && correctIdx >= 0 && correctIdx < opts.length) {
       return {
         type: "single",
+        topic: cleanText(raw.topic || "Tin học 12"),
         question: cleanText(raw.question || ""),
         code: raw.code ? String(raw.code) : "",
         options: opts,
@@ -1033,7 +1096,31 @@
     }
   }
 
-  function renderAIQuiz(cardEl, rawQuestions, errorMsg, onRegenerate) {
+  function buildReportWidgetHtml(qIdx) {
+    return `
+      <div class="isp-report-bar">
+        <button type="button" class="isp-report-toggle" data-rq="${qIdx}">
+          🚩 Nghi ngờ AI trả lời sai
+        </button>
+      </div>
+      <div class="isp-report-box" id="isp-report-box-${qIdx}">
+        <div class="isp-report-title">Gửi câu hỏi này để giáo viên kiểm chứng và chuẩn hóa vào kho D1:</div>
+        <select id="isp-report-reason-${qIdx}">
+          <option value="Đáp án AI chấm chưa đúng">Đáp án AI chấm chưa đúng</option>
+          <option value="Giải thích chưa chính xác hoặc khó hiểu">Giải thích chưa chính xác hoặc khó hiểu</option>
+          <option value="Đề bài thiếu dữ kiện hoặc lỗi hiển thị">Đề bài thiếu dữ kiện hoặc lỗi hiển thị</option>
+          <option value="Lý do khác">Lý do khác</option>
+        </select>
+        <input type="text" id="isp-report-note-${qIdx}" maxlength="250" placeholder="Ghi chú thêm cho cô giáo (ví dụ: ý b phải là Sai vì...)" />
+        <div class="isp-report-actions">
+          <button type="button" class="isp-report-cancel" data-rc="${qIdx}">Hủy</button>
+          <button type="button" class="isp-report-send" data-rs="${qIdx}">Gửi kiểm chứng</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderAIQuiz(cardEl, rawQuestions, errorMsg, analysis, onRegenerate) {
     const questions = (Array.isArray(rawQuestions) ? rawQuestions : [])
       .map(normalizeAIQuestion)
       .filter(Boolean);
@@ -1083,6 +1170,7 @@
                   )
                   .join("")}
               </div>
+              ${buildReportWidgetHtml(qIdx)}
             </div>
           `;
         }
@@ -1106,6 +1194,7 @@
                 .join("")}
             </div>
             <div class="isp-explain" id="isp-explain-${qIdx}"></div>
+            ${buildReportWidgetHtml(qIdx)}
           </div>
         `;
       })
@@ -1144,7 +1233,7 @@
       }
     }
 
-    // Xử lý chọn đáp án cho Phần I (1 đáp án đúng)
+    // Xử lý chọn đáp án Phần I
     cardEl.querySelectorAll(".isp-opt-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const qIdx = Number(btn.dataset.q);
@@ -1179,7 +1268,7 @@
       });
     });
 
-    // Xử lý chọn Đúng / Sai cho Phần II
+    // Xử lý chọn Đúng / Sai Phần II
     cardEl.querySelectorAll(".isp-tf-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const qIdx = Number(btn.dataset.q);
@@ -1213,6 +1302,68 @@
           `;
         }
         updateStatus();
+      });
+    });
+
+    // Xử lý nút Nghi ngờ AI trả lời sai
+    const student = (analysis && analysis.student) || {};
+    const lessonTitle = (analysis && analysis.lessonTitle) || detectLessonTitle(student);
+
+    cardEl.querySelectorAll(".isp-report-toggle").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const box = cardEl.querySelector(`#isp-report-box-${btn.dataset.rq}`);
+        if (box) box.classList.toggle("is-open");
+      });
+    });
+
+    cardEl.querySelectorAll(".isp-report-cancel").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const box = cardEl.querySelector(`#isp-report-box-${btn.dataset.rc}`);
+        if (box) box.classList.remove("is-open");
+      });
+    });
+
+    cardEl.querySelectorAll(".isp-report-send").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const qIdx = Number(btn.dataset.rs);
+        const qObj = questions[qIdx];
+        const reasonEl = cardEl.querySelector(`#isp-report-reason-${qIdx}`);
+        const noteEl = cardEl.querySelector(`#isp-report-note-${qIdx}`);
+        const toggleBtn = cardEl.querySelector(`.isp-report-toggle[data-rq="${qIdx}"]`);
+        const box = cardEl.querySelector(`#isp-report-box-${qIdx}`);
+
+        btn.disabled = true;
+        btn.textContent = "Đang gửi...";
+
+        try {
+          const res = await fetch(CONFIG.REPORT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              lessonTitle,
+              questionType: qObj.type,
+              questionText: qObj.question,
+              questionJson: qObj,
+              studentName: cleanText(student.hoTen || student.name || student.ten || "Ẩn danh"),
+              studentClass: cleanText(student.lop || student.className || ""),
+              reason: reasonEl ? reasonEl.value : "Nghi ngờ AI trả lời sai",
+              studentNote: noteEl ? cleanText(noteEl.value) : ""
+            })
+          });
+
+          const out = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(out.error || "Không gửi được báo cáo");
+
+          if (box) box.classList.remove("is-open");
+          if (toggleBtn) {
+            toggleBtn.disabled = true;
+            toggleBtn.textContent = "✅ Đã gửi giáo viên kiểm chứng";
+          }
+        } catch (err) {
+          alert("Gửi báo cáo thất bại: " + (err && err.message ? err.message : "Vui lòng thử lại"));
+          btn.disabled = false;
+          btn.textContent = "Gửi kiểm chứng";
+        }
       });
     });
 
@@ -1295,7 +1446,7 @@
           saveStudentHistory(analysis.historyKey, updatedSeen, currentRound + 1);
         }
 
-        renderAIQuiz(cardEl, questions, data.error || "", requestQuiz);
+        renderAIQuiz(cardEl, questions, data.error || "", analysis, requestQuiz);
       } catch (err) {
         const msg =
           err && err.name === "AbortError"
@@ -1323,7 +1474,9 @@
   }
 
   function buildLockedPanelHtml(analysis) {
-    const scoreTxt = analysis.scoreDisplay ? `<strong>${escapeHtml(analysis.scoreDisplay)}</strong>` : "chưa đạt mốc yêu cầu";
+    const scoreTxt = analysis.scoreDisplay
+      ? `<strong>${escapeHtml(analysis.scoreDisplay)}</strong>`
+      : "chưa đạt mốc yêu cầu";
     const hasScoreBtn = Boolean(
       findExistingActionElement(["bảng điểm", "lịch sử điểm", "xem điểm", "scoreboard", "bangdiem"]) || CONFIG.SCOREBOARD_URL
     );
