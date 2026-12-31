@@ -103,12 +103,6 @@
           </div>
         </div>
 
-        <!-- GỢI Ý TÊN & LỚP ĐÃ LÀM TRƯỚC ĐÓ -->
-        <div id="student-suggestions-box" class="hidden bg-blue-50/80 border border-blue-200 rounded-xl p-2.5">
-          <div class="text-xs font-bold text-blue-700 mb-1.5">⚡ Chọn nhanh thông tin đã nhập:</div>
-          <div id="student-suggestions-list" class="flex flex-wrap gap-1.5"></div>
-        </div>
-
         <div class="pt-1 pb-1">
           <label class="block text-sm font-bold text-red-600 mb-2">📚 Đề kiểm tra áp dụng:</label>
           <div class="grid grid-cols-1 gap-3">
@@ -277,7 +271,7 @@
   let isQuizStarted = false;
 
   /*================================================================================================
-    GHI NHỚ & GỢI Ý HỌ TÊN + LỚP CHO CÁC LẦN LÀM BÀI SAU
+    GHI NHỚ & GỢI Ý XỔ XUỐNG CHO Ô HỌ TÊN + LỚP
   =================================================================================================*/
   function getStudentHistory() {
     try { return JSON.parse(localStorage.getItem(STUDENT_HISTORY_KEY) || '[]'); }
@@ -287,22 +281,14 @@
     try {
       let list = getStudentHistory().filter(item => !(item.hoTen === hoTen && item.lop === lop));
       list.unshift({ hoTen, lop });
-      if (list.length > 5) list = list.slice(0, 5);
+      if (list.length > 8) list = list.slice(0, 8);
       localStorage.setItem(STUDENT_HISTORY_KEY, JSON.stringify(list));
     } catch(e) {}
   }
-  window.applyStudentSuggestion = function(hoTen, lop) {
-    const h = document.getElementById('hoTen');
-    const l = document.getElementById('lop');
-    if (h) h.value = hoTen;
-    if (l) l.value = lop;
-  };
   function renderStudentSuggestions() {
     const list = getStudentHistory();
     const namesDL = document.getElementById('saved-names-list');
     const classesDL = document.getElementById('saved-classes-list');
-    const box = document.getElementById('student-suggestions-box');
-    const chipContainer = document.getElementById('student-suggestions-list');
 
     if (namesDL) {
       const uniqueNames = [...new Set(list.map(x => x.hoTen))];
@@ -311,18 +297,6 @@
     if (classesDL) {
       const uniqueClasses = [...new Set(list.map(x => x.lop))];
       classesDL.innerHTML = uniqueClasses.map(c => `<option value="${c.replace(/"/g, '&quot;')}"></option>`).join('');
-    }
-    if (box && chipContainer) {
-      if (list.length === 0) {
-        box.classList.add('hidden');
-      } else {
-        box.classList.remove('hidden');
-        chipContainer.innerHTML = list.map(item => {
-          const safeN = item.hoTen.replace(/'/g, "\\'").replace(/"/g, '&quot;');
-          const safeL = item.lop.replace(/'/g, "\\'").replace(/"/g, '&quot;');
-          return `<button type="button" onclick="window.applyStudentSuggestion('${safeN}','${safeL}')" class="px-2.5 py-1 bg-white hover:bg-blue-600 hover:text-white text-blue-800 border border-blue-200 rounded-lg text-xs font-bold shadow-sm transition-colors">${item.hoTen} (${item.lop})</button>`;
-        }).join('');
-      }
     }
   }
 
@@ -883,6 +857,10 @@
 
   window.goHome = function() {
     document.body.style.overflow = '';
+    const h = document.getElementById('hoTen');
+    const l = document.getElementById('lop');
+    if (h) h.value = '';
+    if (l) l.value = '';
     const errDiv = document.getElementById('login-error');
     if(errDiv) errDiv.classList.add('hidden');
     clearInterval(timerInterval);
@@ -1369,6 +1347,5 @@
 </script>
 <script src="/ictspark-ai-helper.js"></script>
 <script src="/ictspark-student-validator.js"></script>
-  <script src="/ictspark-bxh-lock.js"></script>
 </body>
 </html>
