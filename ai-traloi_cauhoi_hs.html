@@ -586,7 +586,8 @@
   </div>
 
   <script>
-    const WORKER_URL = "https://ictspark-hoidap.thithpttin12.workers.dev";
+    // Kết nối trực tiếp tới Worker Hỏi đáp mới (chung tài khoản Cloudflare với ictspark-ia)
+    const WORKER_URL = "https://ictspark-hoidap.thithpttin12.workers.dev/";
 
     // 3 CÂU HỎI GỢI Ý BAN ĐẦU
     const STARTER_QUESTIONS = [
@@ -642,7 +643,7 @@
       if (event.persisted) showStartScreen();
     });
 
-   btnHome.addEventListener("click", () => {
+    btnHome.addEventListener("click", () => {
       window.location.href = "index.html";
     });
 
@@ -712,16 +713,28 @@
       try {
         const res = await fetch(WORKER_URL, {
           method: "POST",
+          cache: "no-store",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ question })
+          body: JSON.stringify({ question, mode: "lookup" })
         });
 
-        const data = await res.json();
+        const rawText = await res.text();
+        let data = {};
+        try {
+          data = rawText ? JSON.parse(rawText) : {};
+        } catch {
+          data = { error: "Máy chủ phản hồi không đúng định dạng JSON." };
+        }
+
         loadingEl.remove();
 
         if (!res.ok || data.error) {
           addBotMsg(data.error || "Hệ thống đang bận, em thử lại sau vài giây nhé.", null);
         } else {
+          if (data.d1_connected === false) {
+            console.warn("Worker ictspark-hoidap chưa kết nối D1 binding (env.DB).");
+          }
+
           let answerText = data.answer || "";
           let nextSuggestion = data.followUp || "";
 
@@ -767,6 +780,33 @@
       return div;
     }
 
+    function copyTextSafe(text, btn) {
+      const onSuccess = () => {
+        btn.textContent = "Đã chép ✓";
+        setTimeout(() => (btn.textContent = "Chép code"), 1500);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(onSuccess).catch(() => fallbackCopy(text, onSuccess));
+      } else {
+        fallbackCopy(text, onSuccess);
+      }
+    }
+
+    function fallbackCopy(text, onSuccess) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        onSuccess();
+      } catch {}
+      document.body.removeChild(ta);
+    }
+
     function addBotMsg(markdownText, followUpQuestion) {
       const div = document.createElement("div");
       div.className = "msg bot";
@@ -789,10 +829,7 @@
       div.querySelectorAll(".copy-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           const code = btn.closest(".code-wrap").querySelector("code").textContent || "";
-          navigator.clipboard.writeText(code).then(() => {
-            btn.textContent = "Đã chép ✓";
-            setTimeout(() => (btn.textContent = "Chép code"), 1500);
-          });
+          copyTextSafe(code, btn);
         });
       });
 
@@ -956,10 +993,10 @@
       if (inList) html += "</ul>";
 
       inlineCodes.forEach((c, i) => {
-        html = html.replace(`@@INLINE_${i}@@`, c);
+        html = html.replace(`@@INLINE_${i}@@`, () => c);
       });
       blocks.forEach((b, i) => {
-        html = html.replace(`@@BLOCK_${i}@@`, b);
+        html = html.replace(`@@BLOCK_${i}@@`, () => b);
       });
       return html;
     }
