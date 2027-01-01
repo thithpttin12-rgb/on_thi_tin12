@@ -31,8 +31,7 @@
   let lastScore = null;
 
   // =========================================================================
-  // 2. CSS ĐỒNG BỘ TÔNG XANH DƯƠNG/CAM (CƠ BẢN) & TÍM/VÀNG (VẬN DỤNG)
-  //    + KHUNG MÃ NGUỒN NỀN XANH NHẠT & TÔ MÀU CÚ PHÁP HTML / CSS / PYTHON / SQL
+  // 2. CSS GIAO DIỆN & BẢNG MÀU CÚ PHÁP (NỀN XANH NHẠT + TÔNG MÀU EDITOR MẪU)
   // =========================================================================
   function injectStyles() {
     if (document.getElementById(STYLE_ID)) return;
@@ -272,7 +271,7 @@
         margin-bottom: 12px;
       }
 
-      /* Khung mã nguồn nền xanh nhạt & tô màu cú pháp */
+      /* Khung mã nguồn nền xanh nhạt */
       .isp-code-wrap {
         margin: 0 0 12px;
         border-radius: 12px;
@@ -299,7 +298,7 @@
         margin: 0;
         padding: 12px 14px;
         background: #f0f9ff;
-        color: #0f172a;
+        color: #1e293b;
         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         font-size: 14.5px;
         line-height: 1.65;
@@ -313,23 +312,29 @@
         border-radius: 6px;
         background: #e0f2fe;
         border: 1px solid #93c5fd;
-        color: #0f172a;
+        color: #1e293b;
         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         font-size: 0.9em;
-        font-weight: 700;
+        font-weight: 600;
         word-break: break-word;
       }
-      /* Bảng màu cú pháp nổi bật, dịu mắt trên nền xanh nhạt */
-      .isp-tok-tag { color: #be123c; font-weight: 700; }
-      .isp-tok-attr { color: #0369a1; font-weight: 700; }
-      .isp-tok-str { color: #15803d; font-weight: 600; }
-      .isp-tok-val { color: #15803d; font-weight: 600; }
-      .isp-tok-kw { color: #7c3aed; font-weight: 800; }
-      .isp-tok-fn { color: #0284c7; font-weight: 700; }
-      .isp-tok-sel { color: #b45309; font-weight: 800; }
-      .isp-tok-num { color: #c2410c; font-weight: 700; }
-      .isp-tok-com { color: #64748b; font-style: italic; }
-      .isp-tok-punc { color: #475569; font-weight: 600; }
+
+      /* Bảng màu cú pháp khớp ảnh mẫu trên nền xanh nhạt */
+      .isp-tok-tag { color: #dc2626; font-weight: 700; }                      /* Thẻ HTML / selector thẻ (input, div, p) */
+      .isp-tok-op { color: #dc2626; font-weight: 700; }                       /* Toán tử (+, =, >, <, *) */
+      .isp-tok-attr { color: #9333ea; font-weight: 700; }                     /* Lớp/ID CSS (.option-label), thuộc tính HTML (type, style) */
+      .isp-tok-prop { color: #1e293b; font-style: italic; font-weight: 600; } /* Thuộc tính CSS (background, color, border-color) */
+      .isp-tok-pseudo { color: #1e293b; font-weight: 600; }                   /* Lớp giả (:checked, :first-child) */
+      .isp-tok-val { color: #9333ea; font-style: italic; font-weight: 600; }  /* Giá trị chữ CSS (white, transparent, bold) */
+      .isp-tok-unit { color: #9333ea; font-style: italic; font-weight: 600; } /* Đơn vị CSS (px, deg, em, rem) */
+      .isp-tok-hex { color: #9333ea; font-weight: 700; }                      /* Mã màu hex (2563eb, ffffff) */
+      .isp-tok-hash { color: #0d9488; font-weight: 700; }                     /* Dấu # trước mã màu */
+      .isp-tok-str { color: #15803d; font-weight: 600; }                      /* Chuỗi ký tự ("radio", '...') */
+      .isp-tok-fn { color: #0284c7; font-style: italic; font-weight: 700; }   /* Hàm (linear-gradient, rgba, print, COUNT) */
+      .isp-tok-num { color: #ea580c; font-weight: 700; }                      /* Số & phần trăm (135, 0%, 100%, 0.3) */
+      .isp-tok-kw { color: #9333ea; font-weight: 800; }                       /* Từ khóa Python/SQL/CSS (@media, def, SELECT) */
+      .isp-tok-com { color: #64748b; font-style: italic; }                    /* Chú thích */
+      .isp-tok-punc { color: #475569; font-weight: 600; }                     /* Dấu câu ({, }, (, ), ;, :, ,) */
 
       .isp-opt-list {
         display: flex;
@@ -636,7 +641,7 @@
   }
 
   // =========================================================================
-  // 3. TIỆN ÍCH XỬ LÝ CHUỖI, TÔ MÀU CÚ PHÁP (HTML/CSS/PYTHON/SQL) & LỊCH SỬ
+  // 3. TIỆN ÍCH XỬ LÝ CHUỖI, SẮP XẾP CSS TRƯỚC HTML & TÔ MÀU CÚ PHÁP
   // =========================================================================
   function cleanText(str) {
     return String(str || "").replace(/\s+/g, " ").trim();
@@ -663,11 +668,46 @@
       .replace(/'/g, "&#39;");
   }
 
+  // Đảm bảo khi đoạn mã có cả CSS và HTML, phần CSS luôn hiển thị phía trên các thẻ lệnh HTML
+  function orderCssBeforeHtml(rawCode) {
+    const code = String(rawCode || "").trim();
+    if (!code) return "";
+    if (/<(?:html|head)\b/i.test(code)) return code;
+
+    // Trường hợp 1: Có thẻ <style>...</style> nằm sau thẻ HTML
+    const styleRegex = /<style\b[^>]*>[\s\S]*?<\/style>/gi;
+    const styleBlocks = code.match(styleRegex);
+    if (styleBlocks && styleBlocks.length > 0) {
+      const firstStyleIdx = code.search(/<style\b/i);
+      const beforeStyle = code.slice(0, firstStyleIdx).trim();
+      if (beforeStyle.length > 0) {
+        const htmlOnly = code.replace(styleRegex, "").replace(/\n{3,}/g, "\n\n").trim();
+        return `${styleBlocks.join("\n").trim()}\n\n${htmlOnly}`.trim();
+      }
+      return code;
+    }
+
+    // Trường hợp 2: Không có thẻ <style>, thẻ HTML viết trước rồi mới đến khối quy tắc CSS phía sau
+    if (/<[a-zA-Z][^>]*>/.test(code) && /\{[\s\S]*?[a-zA-Z-]+\s*:\s*[^;{}]+[\s\S]*?\}/.test(code)) {
+      const trailingCssRe = /\n+((?:[a-zA-Z0-9.#*:\[\]>+~,\s="'-]+\{[^{}<>]*\}\s*)+)$/;
+      const match = trailingCssRe.exec(code);
+      if (match && /[a-zA-Z-]+\s*:\s*[^;{}]+/.test(match[1])) {
+        const htmlPart = code.slice(0, match.index).trim();
+        const cssPart = match[1].trim();
+        if (htmlPart && /<[a-zA-Z][^>]*>/.test(htmlPart) && !htmlPart.includes("{")) {
+          return `${cssPart}\n\n${htmlPart}`;
+        }
+      }
+    }
+
+    return code;
+  }
+
   function detectCodeLanguage(rawCode) {
     const code = String(rawCode || "").trim();
     if (!code) return "text";
 
-    // 1. Nhận diện HTML (thẻ phổ biến, doctype hoặc thẻ đóng)
+    // 1. Nhận diện HTML (bao gồm cả đoạn kết hợp CSS + HTML)
     if (
       /<!DOCTYPE\s+html/i.test(code) ||
       /<\/[a-zA-Z][a-zA-Z0-9-]*\s*>/.test(code) ||
@@ -695,7 +735,7 @@
 
     // 4. Nhận diện CSS
     if (
-      /[a-zA-Z0-9.#*:\[\]>+~,\s-]+\{[\s\S]*?[a-zA-Z-]+\s*:\s*[^;{}]+[\s\S]*?\}/.test(code) ||
+      /[a-zA-Z0-9.#*:\[\]>+~,\s="'-]+\{[\s\S]*?[a-zA-Z-]+\s*:\s*[^;{}]+[\s\S]*?\}/.test(code) ||
       /^\s*[a-zA-Z-]+\s*:\s*[^;{}]+;\s*$/m.test(code)
     ) {
       return "css";
@@ -704,60 +744,71 @@
     return "text";
   }
 
-  function highlightHtmlTag(tagStr) {
-    const m = /^<(\/?)([a-zA-Z!][a-zA-Z0-9-]*)([\s\S]*?)(\/?)>$/.exec(tagStr);
-    if (!m) return escapeHtml(tagStr);
-
-    const openSlash = m[1];
-    const tagName = m[2];
-    const attrs = m[3];
-    const closeSlash = m[4];
-
-    let attrOut = "";
-    const attrRe = /([a-zA-Z_:][a-zA-Z0-9_.:-]*)(\s*=\s*)("[^"]*"|'[^']*'|[^\s"'=<>`]+)|([a-zA-Z_:][a-zA-Z0-9_.:-]*)/g;
-    let last = 0;
-    let am;
-    while ((am = attrRe.exec(attrs)) !== null) {
-      if (am.index > last) attrOut += escapeHtml(attrs.slice(last, am.index));
-      if (am[1]) {
-        attrOut +=
-          `<span class="isp-tok-attr">${escapeHtml(am[1])}</span>` +
-          `<span class="isp-tok-punc">${escapeHtml(am[2])}</span>` +
-          `<span class="isp-tok-str">${escapeHtml(am[3])}</span>`;
-      } else if (am[4]) {
-        attrOut += `<span class="isp-tok-attr">${escapeHtml(am[4])}</span>`;
-      }
-      last = attrRe.lastIndex;
-    }
-    if (last < attrs.length) attrOut += escapeHtml(attrs.slice(last));
-
-    return (
-      `<span class="isp-tok-punc">&lt;${escapeHtml(openSlash)}</span>` +
-      `<span class="isp-tok-tag">${escapeHtml(tagName)}</span>` +
-      attrOut +
-      `<span class="isp-tok-punc">${escapeHtml(closeSlash)}&gt;</span>`
-    );
-  }
-
   function highlightCssValue(val) {
-    const re = /("(?:\\.|[^"])*"|'(?:\\.|[^'])*')|(#[0-9a-fA-F]{3,8}\b)|(\b\d+(?:\.\d+)?(?:px|em|rem|%|pt|vh|vw|s|ms|deg)?\b)|(!important\b)|(\b[a-zA-Z-]+\b)(?=\s*\()|([(),])/g;
+    const re =
+      /("(?:\\.|[^"])*"|'(?:\\.|[^'])*')|(#)([0-9a-fA-F]{3,8}\b)|(\b\d+(?:\.\d+)?)(%)|(\b\d+(?:\.\d+)?)(px|em|rem|pt|vh|vw|deg|s|ms|fr)\b|(\b\d+(?:\.\d+)?\b)|(!important\b)|(\b[a-zA-Z-]+\b)(?=\s*\()|(\b[a-zA-Z-]+\b)|([(),/])/g;
     let out = "";
     let last = 0;
     let m;
     while ((m = re.exec(val)) !== null) {
       if (m.index > last) {
-        out += `<span class="isp-tok-val">${escapeHtml(val.slice(last, m.index))}</span>`;
+        out += escapeHtml(val.slice(last, m.index));
       }
-      if (m[1]) out += `<span class="isp-tok-str">${escapeHtml(m[1])}</span>`;
-      else if (m[2] || m[3]) out += `<span class="isp-tok-num">${escapeHtml(m[0])}</span>`;
-      else if (m[4]) out += `<span class="isp-tok-kw">${escapeHtml(m[4])}</span>`;
-      else if (m[5]) out += `<span class="isp-tok-fn">${escapeHtml(m[5])}</span>`;
-      else if (m[6]) out += `<span class="isp-tok-punc">${escapeHtml(m[6])}</span>`;
+      if (m[1]) {
+        out += `<span class="isp-tok-str">${escapeHtml(m[1])}</span>`;
+      } else if (m[2]) {
+        out += `<span class="isp-tok-hash">#</span><span class="isp-tok-hex">${escapeHtml(m[3])}</span>`;
+      } else if (m[4]) {
+        out += `<span class="isp-tok-num">${escapeHtml(m[4] + m[5])}</span>`;
+      } else if (m[6]) {
+        out += `<span class="isp-tok-num">${escapeHtml(m[6])}</span><span class="isp-tok-unit">${escapeHtml(m[7])}</span>`;
+      } else if (m[8]) {
+        out += `<span class="isp-tok-num">${escapeHtml(m[8])}</span>`;
+      } else if (m[9]) {
+        out += `<span class="isp-tok-kw">${escapeHtml(m[9])}</span>`;
+      } else if (m[10]) {
+        out += `<span class="isp-tok-fn">${escapeHtml(m[10])}</span>`;
+      } else if (m[11]) {
+        out += `<span class="isp-tok-val">${escapeHtml(m[11])}</span>`;
+      } else if (m[12]) {
+        out += `<span class="isp-tok-punc">${escapeHtml(m[12])}</span>`;
+      }
       last = re.lastIndex;
     }
     if (last < val.length) {
-      out += `<span class="isp-tok-val">${escapeHtml(val.slice(last))}</span>`;
+      out += escapeHtml(val.slice(last));
     }
+    return out;
+  }
+
+  function highlightCssSelector(selectorBuf) {
+    const re =
+      /("(?:\\.|[^"])*"|'(?:\\.|[^'])*')|(@[a-zA-Z-]+)|([.#][a-zA-Z_-][a-zA-Z0-9_-]*)|(:{1,2}[a-zA-Z-]+)|(\[)([a-zA-Z_-][a-zA-Z0-9_-]*)|(\b[a-zA-Z][a-zA-Z0-9-]*\b)|([+>=~*^$|])|([[\](),])/g;
+    let out = "";
+    let last = 0;
+    let m;
+    while ((m = re.exec(selectorBuf)) !== null) {
+      if (m.index > last) out += escapeHtml(selectorBuf.slice(last, m.index));
+      if (m[1]) {
+        out += `<span class="isp-tok-str">${escapeHtml(m[1])}</span>`;
+      } else if (m[2]) {
+        out += `<span class="isp-tok-kw">${escapeHtml(m[2])}</span>`;
+      } else if (m[3]) {
+        out += `<span class="isp-tok-attr">${escapeHtml(m[3])}</span>`;
+      } else if (m[4]) {
+        out += `<span class="isp-tok-pseudo">${escapeHtml(m[4])}</span>`;
+      } else if (m[5]) {
+        out += `<span class="isp-tok-punc">[</span><span class="isp-tok-attr">${escapeHtml(m[6])}</span>`;
+      } else if (m[7]) {
+        out += `<span class="isp-tok-tag">${escapeHtml(m[7])}</span>`;
+      } else if (m[8]) {
+        out += `<span class="isp-tok-op">${escapeHtml(m[8])}</span>`;
+      } else if (m[9]) {
+        out += `<span class="isp-tok-punc">${escapeHtml(m[9])}</span>`;
+      }
+      last = re.lastIndex;
+    }
+    if (last < selectorBuf.length) out += escapeHtml(selectorBuf.slice(last));
     return out;
   }
 
@@ -771,29 +822,15 @@
 
     const flushSelector = () => {
       if (!selectorBuf) return;
-      const re = /(@[a-zA-Z-]+)|([,>+~()])/g;
-      let last = 0;
-      let m;
-      while ((m = re.exec(selectorBuf)) !== null) {
-        if (m.index > last) {
-          out += `<span class="isp-tok-sel">${escapeHtml(selectorBuf.slice(last, m.index))}</span>`;
-        }
-        if (m[1]) out += `<span class="isp-tok-kw">${escapeHtml(m[1])}</span>`;
-        else if (m[2]) out += `<span class="isp-tok-punc">${escapeHtml(m[2])}</span>`;
-        last = re.lastIndex;
-      }
-      if (last < selectorBuf.length) {
-        out += `<span class="isp-tok-sel">${escapeHtml(selectorBuf.slice(last))}</span>`;
-      }
+      out += highlightCssSelector(selectorBuf);
       selectorBuf = "";
     };
 
-    // Nếu đoạn CSS chỉ là các dòng khai báo không có dấu ngoặc nhọn
+    // Nếu đoạn CSS chỉ gồm các cặp thuộc tính: giá trị (ví dụ trong style="...")
     const hasBraces = code.includes("{") || code.includes("}");
     if (!hasBraces) inRuleBlock = true;
 
     while (i < len) {
-      // Chú thích CSS /* ... */
       if (code[i] === "/" && code[i + 1] === "*") {
         flushSelector();
         const end = code.indexOf("*/", i + 2);
@@ -823,10 +860,10 @@
 
       if (inRuleBlock) {
         const rest = code.slice(i);
-        const declMatch = /^([ \t\r\n]*)([a-zA-Z-]+)(\s*:\s*)([^;{}\n]+)(;?)/.exec(rest);
+        const declMatch = /^([ \t\r\n]*)([a-zA-Z-]+)(\s*:\s*)((?:(?!\/\*|;|\{|\}|\n).)+)(;?)/.exec(rest);
         if (declMatch) {
           out += escapeHtml(declMatch[1]);
-          out += `<span class="isp-tok-attr">${escapeHtml(declMatch[2])}</span>`;
+          out += `<span class="isp-tok-prop">${escapeHtml(declMatch[2])}</span>`;
           out += `<span class="isp-tok-punc">${escapeHtml(declMatch[3])}</span>`;
           out += highlightCssValue(declMatch[4]);
           if (declMatch[5]) out += `<span class="isp-tok-punc">;</span>`;
@@ -845,8 +882,73 @@
     return out;
   }
 
+  function highlightHtmlTag(tagStr) {
+    const m = /^<(\/?)([a-zA-Z!][a-zA-Z0-9-]*)([\s\S]*?)(\/?)>$/.exec(tagStr);
+    if (!m) return escapeHtml(tagStr);
+
+    const openSlash = m[1];
+    const tagName = m[2];
+    const attrs = m[3];
+    const closeSlash = m[4];
+
+    let attrOut = "";
+    const attrRe = /([a-zA-Z_:][a-zA-Z0-9_.:-]*)(\s*=\s*)("[^"]*"|'[^']*'|[^\s"'=<>`]+)|([a-zA-Z_:][a-zA-Z0-9_.:-]*)/g;
+    let last = 0;
+    let am;
+    while ((am = attrRe.exec(attrs)) !== null) {
+      if (am.index > last) attrOut += escapeHtml(attrs.slice(last, am.index));
+      if (am[1]) {
+        const attrName = am[1];
+        const eqPart = am[2];
+        const valPart = am[3];
+        let valHtml = `<span class="isp-tok-str">${escapeHtml(valPart)}</span>`;
+
+        // Tô màu cú pháp CSS ngay bên trong thuộc tính style="..."
+        if (
+          attrName.toLowerCase() === "style" &&
+          valPart.length >= 2 &&
+          ((valPart[0] === '"' && valPart[valPart.length - 1] === '"') ||
+            (valPart[0] === "'" && valPart[valPart.length - 1] === "'"))
+        ) {
+          const quote = escapeHtml(valPart[0]);
+          const innerCss = valPart.slice(1, -1);
+          valHtml =
+            `<span class="isp-tok-str">${quote}</span>` +
+            highlightCss(innerCss) +
+            `<span class="isp-tok-str">${quote}</span>`;
+        }
+
+        attrOut +=
+          `<span class="isp-tok-attr">${escapeHtml(attrName)}</span>` +
+          `<span class="isp-tok-op">${escapeHtml(eqPart)}</span>` +
+          valHtml;
+      } else if (am[4]) {
+        attrOut += `<span class="isp-tok-attr">${escapeHtml(am[4])}</span>`;
+      }
+      last = attrRe.lastIndex;
+    }
+    if (last < attrs.length) attrOut += escapeHtml(attrs.slice(last));
+
+    return (
+      `<span class="isp-tok-punc">&lt;${escapeHtml(openSlash)}</span>` +
+      `<span class="isp-tok-tag">${escapeHtml(tagName)}</span>` +
+      attrOut +
+      `<span class="isp-tok-punc">${escapeHtml(closeSlash)}&gt;</span>`
+    );
+  }
+
   function highlightHtml(code) {
-    const re = /(<!--[\s\S]*?-->)|(<!DOCTYPE[^>]*>)|(<style\b[^>]*>)([\s\S]*?)(<\/style>)|(<\/?[a-zA-Z][a-zA-Z0-9-]*(?:\s+[^<>]*?)?\/?>)/gi;
+    // Nếu có khối CSS viết trực tiếp ở đầu trước thẻ HTML đầu tiên thì tô màu CSS trước
+    const firstTagIdx = code.indexOf("<");
+    if (firstTagIdx > 0) {
+      const prefix = code.slice(0, firstTagIdx);
+      if (/\{[\s\S]*?[a-zA-Z-]+\s*:\s*[^;{}]+[\s\S]*?\}/.test(prefix)) {
+        return highlightCss(prefix) + highlightHtml(code.slice(firstTagIdx));
+      }
+    }
+
+    const re =
+      /(<!--[\s\S]*?-->)|(<!DOCTYPE[^>]*>)|(<style\b[^>]*>)([\s\S]*?)(<\/style>)|(<\/?[a-zA-Z][a-zA-Z0-9-]*(?:\s+[^<>]*?)?\/?>)/gi;
     let out = "";
     let last = 0;
     let m;
@@ -868,7 +970,8 @@
   }
 
   function highlightPython(code) {
-    const re = /(#[^\n]*)|((?:[rRbBfFuU]{0,2})(?:"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'))|(\bdef\b)(\s+)([a-zA-Z_]\w*)|(\b(?:and|as|assert|async|await|break|class|continue|def|del|elif|else|except|False|finally|for|from|global|if|import|in|is|lambda|None|nonlocal|not|or|pass|raise|return|True|try|while|with|yield)\b)|(\b(?:print|input|len|range|int|float|str|bool|list|dict|set|tuple|abs|min|max|sum|sorted|enumerate|zip|map|filter|open|type|round|pow|chr|ord|append|insert|remove|pop|sort|split|join|strip|replace|find|format)\b)|(\b\d+(?:\.\d+)?\b)|([+\-*/%=<>!&|^~:()[\]{},.])/g;
+    const re =
+      /(#[^\n]*)|((?:[rRbBfFuU]{0,2})(?:"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'))|(\bdef\b)(\s+)([a-zA-Z_]\w*)|(\b(?:and|as|assert|async|await|break|class|continue|def|del|elif|else|except|False|finally|for|from|global|if|import|in|is|lambda|None|nonlocal|not|or|pass|raise|return|True|try|while|with|yield)\b)|(\b(?:print|input|len|range|int|float|str|bool|list|dict|set|tuple|abs|min|max|sum|sorted|enumerate|zip|map|filter|open|type|round|pow|chr|ord|append|insert|remove|pop|sort|split|join|strip|replace|find|format)\b)|(\b\d+(?:\.\d+)?\b)|([+\-*/%=<>!&|^~])|([:()[\]{},.])/g;
     let out = "";
     let last = 0;
     let m;
@@ -884,7 +987,8 @@
       } else if (m[6]) out += `<span class="isp-tok-kw">${escapeHtml(m[6])}</span>`;
       else if (m[7]) out += `<span class="isp-tok-fn">${escapeHtml(m[7])}</span>`;
       else if (m[8]) out += `<span class="isp-tok-num">${escapeHtml(m[8])}</span>`;
-      else if (m[9]) out += `<span class="isp-tok-punc">${escapeHtml(m[9])}</span>`;
+      else if (m[9]) out += `<span class="isp-tok-op">${escapeHtml(m[9])}</span>`;
+      else if (m[10]) out += `<span class="isp-tok-punc">${escapeHtml(m[10])}</span>`;
       last = re.lastIndex;
     }
     if (last < code.length) out += escapeHtml(code.slice(last));
@@ -892,7 +996,8 @@
   }
 
   function highlightSql(code) {
-    const re = /(--[^\n]*|\/\*[\s\S]*?\*\/)|('(?:''|\\.|[^'])*'|"(?:""|\\.|[^"])*")|(\b(?:SELECT|FROM|WHERE|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|ALTER|DROP|TABLE|DATABASE|INDEX|VIEW|JOIN|INNER|LEFT|RIGHT|FULL|OUTER|ON|AS|AND|OR|NOT|IN|IS|NULL|LIKE|BETWEEN|ORDER|BY|GROUP|HAVING|DISTINCT|LIMIT|OFFSET|TOP|ASC|DESC|PRIMARY|FOREIGN|KEY|REFERENCES|UNIQUE|CHECK|DEFAULT|AUTO_INCREMENT|AUTOINCREMENT|CONSTRAINT|ADD|COLUMN|UNION|ALL|CASE|WHEN|THEN|ELSE|END|EXISTS)\b)|(\b(?:COUNT|SUM|AVG|MIN|MAX|UPPER|LOWER|LENGTH|SUBSTR|ROUND|NOW|DATE|INT|INTEGER|BIGINT|SMALLINT|TINYINT|FLOAT|DOUBLE|DECIMAL|NUMERIC|VARCHAR|CHAR|TEXT|BOOLEAN|BOOL|DATETIME|TIMESTAMP)\b)|(\b\d+(?:\.\d+)?\b)|([(),;=<>!*+\-/])/gi;
+    const re =
+      /(--[^\n]*|\/\*[\s\S]*?\*\/)|('(?:''|\\.|[^'])*'|"(?:""|\\.|[^"])*")|(\b(?:SELECT|FROM|WHERE|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|ALTER|DROP|TABLE|DATABASE|INDEX|VIEW|JOIN|INNER|LEFT|RIGHT|FULL|OUTER|ON|AS|AND|OR|NOT|IN|IS|NULL|LIKE|BETWEEN|ORDER|BY|GROUP|HAVING|DISTINCT|LIMIT|OFFSET|TOP|ASC|DESC|PRIMARY|FOREIGN|KEY|REFERENCES|UNIQUE|CHECK|DEFAULT|AUTO_INCREMENT|AUTOINCREMENT|CONSTRAINT|ADD|COLUMN|UNION|ALL|CASE|WHEN|THEN|ELSE|END|EXISTS)\b)|(\b(?:COUNT|SUM|AVG|MIN|MAX|UPPER|LOWER|LENGTH|SUBSTR|ROUND|NOW|DATE|INT|INTEGER|BIGINT|SMALLINT|TINYINT|FLOAT|DOUBLE|DECIMAL|NUMERIC|VARCHAR|CHAR|TEXT|BOOLEAN|BOOL|DATETIME|TIMESTAMP)\b)|(\b\d+(?:\.\d+)?\b)|([=<>!*+\-/])|([(),;.])/gi;
     let out = "";
     let last = 0;
     let m;
@@ -903,7 +1008,8 @@
       else if (m[3]) out += `<span class="isp-tok-kw">${escapeHtml(m[3])}</span>`;
       else if (m[4]) out += `<span class="isp-tok-fn">${escapeHtml(m[4])}</span>`;
       else if (m[5]) out += `<span class="isp-tok-num">${escapeHtml(m[5])}</span>`;
-      else if (m[6]) out += `<span class="isp-tok-punc">${escapeHtml(m[6])}</span>`;
+      else if (m[6]) out += `<span class="isp-tok-op">${escapeHtml(m[6])}</span>`;
+      else if (m[7]) out += `<span class="isp-tok-punc">${escapeHtml(m[7])}</span>`;
       last = re.lastIndex;
     }
     if (last < code.length) out += escapeHtml(code.slice(last));
@@ -911,7 +1017,7 @@
   }
 
   function highlightCode(rawCode) {
-    const code = String(rawCode || "");
+    const code = orderCssBeforeHtml(rawCode);
     const lang = detectCodeLanguage(code);
     let html = "";
     if (lang === "html") html = highlightHtml(code);
@@ -920,8 +1026,13 @@
     else if (lang === "sql") html = highlightSql(code);
     else html = escapeHtml(code);
 
+    const hasMixedCssHtml =
+      lang === "html" &&
+      (/<style\b/i.test(code) ||
+        (code.indexOf("<") > 0 && /\{[\s\S]*?[a-zA-Z-]+\s*:\s*[^;{}]+[\s\S]*?\}/.test(code.slice(0, code.indexOf("<")))));
+
     const labels = {
-      html: "HTML",
+      html: hasMixedCssHtml ? "CSS + HTML" : "HTML",
       css: "CSS",
       python: "Python",
       sql: "SQL",
@@ -1119,7 +1230,6 @@
   }
 
   function buildQuestionPlanForRound(analysis, roundIndex) {
-    // Điểm >= 8.0: Luôn kích hoạt Gia sư AI ở chế độ nâng cao (Vận dụng - advanced)
     if (analysis.isAdvancedTier) {
       return {
         aiMode: "advanced",
@@ -1135,7 +1245,6 @@
       };
     }
 
-    // Điểm < 8.0: Kích hoạt Gia sư AI ở chế độ ôn tập củng cố (Thông hiểu & Vận dụng thấp - remedial)
     const hasSingleWrong = analysis.singleTopicsWithErrors.length > 0;
     const hasTfWrong = analysis.tfTopicsWithErrors.length > 0;
 
@@ -1200,7 +1309,6 @@
       };
     }
 
-    // Dự phòng khi không đọc được danh sách câu cụ thể từ trang nhưng điểm < 8.0
     const fallbackTargets = analysis.weakTopicNames.slice(0, CONFIG.SINGLE_ONLY_COUNT).map((topicName) => ({
       part: "single",
       questionType: "single",
@@ -1325,7 +1433,6 @@
       }
     });
 
-    // Ưu tiên câu đã chọn nhưng làm sai trước câu bỏ trống trong từng chuyên đề yếu
     const prioritizeAttemptedWrong = (bucket) => {
       bucket.wrongItems.sort((a, b) => Number(a.isUnanswered) - Number(b.isUnanswered));
       return bucket;
@@ -1341,7 +1448,6 @@
       .filter((t) => t && t.wrongItems.length > 0)
       .map(prioritizeAttemptedWrong);
 
-    // Tổng hợp danh sách tên các chuyên đề yếu (ưu tiên tỉ lệ đúng thấp trước)
     const weakTopicNames = [];
     const seenWeak = new Set();
     const pushWeakName = (name) => {
@@ -1361,7 +1467,6 @@
     singleTopicsWithErrors.forEach((t) => pushWeakName(t.name));
     tfTopicsWithErrors.forEach((t) => pushWeakName(t.name));
 
-    // Dự phòng lấy số câu bỏ trống từ breakdown nếu trang không expose mảng câu hỏi
     if (totalItems === 0 && lastBreakdown) {
       const bdTotal = Number(lastBreakdown.totalItems || lastBreakdown.totalQuestions || 0);
       const bdBlank = Number(lastBreakdown.unanswered || lastBreakdown.blankCount || lastBreakdown.skipped || 0);
@@ -2000,7 +2105,6 @@
       findExistingActionElement(["bảng điểm", "lịch sử điểm", "xem điểm", "scoreboard", "bangdiem"]) || CONFIG.SCOREBOARD_URL
     );
 
-    // Chế độ Nâng cao (điểm >= 8.0)
     if (analysis.isAdvancedTier) {
       const scoreBadge = analysis.scoreDisplay
         ? `<strong>${escapeHtml(analysis.scoreDisplay)}</strong>`
@@ -2022,7 +2126,6 @@
       `;
     }
 
-    // Chế độ Ôn tập củng cố (điểm < 8.0)
     const topicChipsHtml =
       !analysis.isMostlyBlank && analysis.weakTopicNames.length > 0
         ? `<div class="isp-topic-chips">${analysis.weakTopicNames
@@ -2075,7 +2178,6 @@
 
     const analysis = analyzeLessonResult(resultContent);
 
-    // Luôn kiểm tra và cập nhật "Lời nhắn chân thành" nếu học sinh bỏ trống > 50% tổng số câu
     updateSincereMessageForBlankSubmission(resultContent, analysis);
 
     if (resultContent.querySelector(`#${PANEL_ID}`)) return;
