@@ -7,7 +7,7 @@
   const CONFIG = {
     WORKER_URL: "https://" + "ictspark-ia.thithpttin12.workers.dev/",
     REPORT_URL: "https://" + "ictspark-ia.thithpttin12.workers.dev/report",
-    ADVANCED_SCORE_THRESHOLD: 8.0, // >= 8.0: Vận dụng cao (advanced); < 8.0: Ôn lại lỗ hổng (remedial)
+    ADVANCED_SCORE_THRESHOLD: 8.0, // >= 8.0: Vận dụng (advanced); < 8.0: Ôn lại lỗ hổng (remedial)
     BLANK_RATIO_THRESHOLD: 0.5,    // Bỏ trống > 50% tổng số câu/ý -> đổi lời nhắn chân thành
     SINGLE_ONLY_COUNT: 3,          // Chỉ sai Phần I -> tạo 3 câu 1 đáp án đúng
     TF_ONLY_COUNT: 2,              // Chỉ sai Phần II -> tạo 2 câu Đúng/Sai (mỗi câu 4 ý)
@@ -31,7 +31,8 @@
   let lastScore = null;
 
   // =========================================================================
-  // 2. CSS ĐỒNG BỘ TÔNG XANH DƯƠNG/CAM (CƠ BẢN) & TÍM/VÀNG (VẬN DỤNG CAO)
+  // 2. CSS ĐỒNG BỘ TÔNG XANH DƯƠNG/CAM (CƠ BẢN) & TÍM/VÀNG (VẬN DỤNG)
+  //    + KHUNG MÃ NGUỒN NỀN XANH NHẠT & TÔ MÀU CÚ PHÁP HTML / CSS / PYTHON / SQL
   // =========================================================================
   function injectStyles() {
     if (document.getElementById(STYLE_ID)) return;
@@ -270,31 +271,66 @@
         line-height: 1.55;
         margin-bottom: 12px;
       }
-      .isp-code-block {
+
+      /* Khung mã nguồn nền xanh nhạt & tô màu cú pháp */
+      .isp-code-wrap {
         margin: 0 0 12px;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #f0f9ff;
+        border: 1.5px solid #93c5fd;
+        border-left: 4px solid #2563eb;
+        box-shadow: 0 2px 8px rgba(37, 99, 235, 0.06);
+      }
+      .isp-code-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 5px 12px;
+        background: #e0f2fe;
+        border-bottom: 1px solid #bae6fd;
+        color: #0369a1;
+        font-size: 11.5px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+      .isp-code-block {
+        margin: 0;
         padding: 12px 14px;
-        border-radius: 10px;
-        background: #0f172a;
-        color: #e2e8f0;
+        background: #f0f9ff;
+        color: #0f172a;
         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: 14px;
-        line-height: 1.55;
+        font-size: 14.5px;
+        line-height: 1.65;
         overflow-x: auto;
         white-space: pre;
-        border: 1px solid #334155;
+        border: none;
       }
       .isp-code-chip {
         display: inline;
-        padding: 1px 6px;
+        padding: 2px 6px;
         border-radius: 6px;
         background: #e0f2fe;
         border: 1px solid #93c5fd;
-        color: #1d4ed8;
+        color: #0f172a;
         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         font-size: 0.9em;
         font-weight: 700;
         word-break: break-word;
       }
+      /* Bảng màu cú pháp nổi bật, dịu mắt trên nền xanh nhạt */
+      .isp-tok-tag { color: #be123c; font-weight: 700; }
+      .isp-tok-attr { color: #0369a1; font-weight: 700; }
+      .isp-tok-str { color: #15803d; font-weight: 600; }
+      .isp-tok-val { color: #15803d; font-weight: 600; }
+      .isp-tok-kw { color: #7c3aed; font-weight: 800; }
+      .isp-tok-fn { color: #0284c7; font-weight: 700; }
+      .isp-tok-sel { color: #b45309; font-weight: 800; }
+      .isp-tok-num { color: #c2410c; font-weight: 700; }
+      .isp-tok-com { color: #64748b; font-style: italic; }
+      .isp-tok-punc { color: #475569; font-weight: 600; }
+
       .isp-opt-list {
         display: flex;
         flex-direction: column;
@@ -589,6 +625,7 @@
         .isp-btn { font-size: 14.5px; padding: 12px; }
         .isp-card-body { padding: 14px; font-size: 15px; }
         .isp-q-text { font-size: 15.5px; }
+        .isp-code-block { font-size: 13.5px; padding: 10px 12px; }
         .isp-opt-btn { font-size: 15px; padding: 11px 12px; }
         .isp-tf-top { flex-direction: column; }
         .isp-tf-btns { width: 100%; }
@@ -599,7 +636,7 @@
   }
 
   // =========================================================================
-  // 3. TIỆN ÍCH XỬ LÝ CHUỖI, ĐIỂM SỐ & LỊCH SỬ CÂU ĐÃ HỌC
+  // 3. TIỆN ÍCH XỬ LÝ CHUỖI, TÔ MÀU CÚ PHÁP (HTML/CSS/PYTHON/SQL) & LỊCH SỬ
   // =========================================================================
   function cleanText(str) {
     return String(str || "").replace(/\s+/g, " ").trim();
@@ -626,12 +663,305 @@
       .replace(/'/g, "&#39;");
   }
 
-  function formatRichText(raw) {
-    const safe = escapeHtml(raw);
-    return safe.replace(
-      /`([^`]+)`|(&lt;\/?[a-zA-Z!][a-zA-Z0-9-]*(?:\s+[^&<>]*?)?\/?&gt;)/g,
-      (_, backtickCode, htmlTag) => `<code class="isp-code-chip">${backtickCode || htmlTag}</code>`
+  function detectCodeLanguage(rawCode) {
+    const code = String(rawCode || "").trim();
+    if (!code) return "text";
+
+    // 1. Nhận diện HTML (thẻ phổ biến, doctype hoặc thẻ đóng)
+    if (
+      /<!DOCTYPE\s+html/i.test(code) ||
+      /<\/[a-zA-Z][a-zA-Z0-9-]*\s*>/.test(code) ||
+      /<(?:html|head|body|title|meta|link|style|div|span|p|a|img|ul|ol|li|table|thead|tbody|tr|td|th|form|input|label|select|option|textarea|button|fieldset|legend|h[1-6]|br|hr|audio|video|source|iframe|strong|em|mark|header|nav|main|section|article|footer)\b[^>]*>/i.test(code)
+    ) {
+      return "html";
+    }
+
+    // 2. Nhận diện SQL
+    if (
+      /\b(?:SELECT\b[\s\S]*?\bFROM|INSERT\s+INTO|UPDATE\s+\w+\s+SET|DELETE\s+FROM|CREATE\s+(?:TABLE|DATABASE|VIEW|INDEX)|ALTER\s+TABLE|DROP\s+TABLE)\b/i.test(code) ||
+      (/^\s*(?:SELECT|INSERT|UPDATE|DELETE|CREATE|ALTER|DROP)\b/i.test(code) &&
+        /\b(?:FROM|WHERE|VALUES|SET|TABLE|JOIN|GROUP\s+BY|ORDER\s+BY|PRIMARY\s+KEY)\b/i.test(code))
+    ) {
+      return "sql";
+    }
+
+    // 3. Nhận diện Python
+    if (
+      /\b(?:def\s+[a-zA-Z_]\w*\s*\(|elif\b|import\s+\w+|from\s+\w+\s+import|print\s*\(|range\s*\(|input\s*\(|len\s*\(|for\s+[a-zA-Z_]\w*\s+in\b|while\s+.+:|if\s+.+:)\b/.test(code) ||
+      /^\s*(?:def|class|for|while|if|elif|else|return|import|from)\b/m.test(code)
+    ) {
+      return "python";
+    }
+
+    // 4. Nhận diện CSS
+    if (
+      /[a-zA-Z0-9.#*:\[\]>+~,\s-]+\{[\s\S]*?[a-zA-Z-]+\s*:\s*[^;{}]+[\s\S]*?\}/.test(code) ||
+      /^\s*[a-zA-Z-]+\s*:\s*[^;{}]+;\s*$/m.test(code)
+    ) {
+      return "css";
+    }
+
+    return "text";
+  }
+
+  function highlightHtmlTag(tagStr) {
+    const m = /^<(\/?)([a-zA-Z!][a-zA-Z0-9-]*)([\s\S]*?)(\/?)>$/.exec(tagStr);
+    if (!m) return escapeHtml(tagStr);
+
+    const openSlash = m[1];
+    const tagName = m[2];
+    const attrs = m[3];
+    const closeSlash = m[4];
+
+    let attrOut = "";
+    const attrRe = /([a-zA-Z_:][a-zA-Z0-9_.:-]*)(\s*=\s*)("[^"]*"|'[^']*'|[^\s"'=<>`]+)|([a-zA-Z_:][a-zA-Z0-9_.:-]*)/g;
+    let last = 0;
+    let am;
+    while ((am = attrRe.exec(attrs)) !== null) {
+      if (am.index > last) attrOut += escapeHtml(attrs.slice(last, am.index));
+      if (am[1]) {
+        attrOut +=
+          `<span class="isp-tok-attr">${escapeHtml(am[1])}</span>` +
+          `<span class="isp-tok-punc">${escapeHtml(am[2])}</span>` +
+          `<span class="isp-tok-str">${escapeHtml(am[3])}</span>`;
+      } else if (am[4]) {
+        attrOut += `<span class="isp-tok-attr">${escapeHtml(am[4])}</span>`;
+      }
+      last = attrRe.lastIndex;
+    }
+    if (last < attrs.length) attrOut += escapeHtml(attrs.slice(last));
+
+    return (
+      `<span class="isp-tok-punc">&lt;${escapeHtml(openSlash)}</span>` +
+      `<span class="isp-tok-tag">${escapeHtml(tagName)}</span>` +
+      attrOut +
+      `<span class="isp-tok-punc">${escapeHtml(closeSlash)}&gt;</span>`
     );
+  }
+
+  function highlightCssValue(val) {
+    const re = /("(?:\\.|[^"])*"|'(?:\\.|[^'])*')|(#[0-9a-fA-F]{3,8}\b)|(\b\d+(?:\.\d+)?(?:px|em|rem|%|pt|vh|vw|s|ms|deg)?\b)|(!important\b)|(\b[a-zA-Z-]+\b)(?=\s*\()|([(),])/g;
+    let out = "";
+    let last = 0;
+    let m;
+    while ((m = re.exec(val)) !== null) {
+      if (m.index > last) {
+        out += `<span class="isp-tok-val">${escapeHtml(val.slice(last, m.index))}</span>`;
+      }
+      if (m[1]) out += `<span class="isp-tok-str">${escapeHtml(m[1])}</span>`;
+      else if (m[2] || m[3]) out += `<span class="isp-tok-num">${escapeHtml(m[0])}</span>`;
+      else if (m[4]) out += `<span class="isp-tok-kw">${escapeHtml(m[4])}</span>`;
+      else if (m[5]) out += `<span class="isp-tok-fn">${escapeHtml(m[5])}</span>`;
+      else if (m[6]) out += `<span class="isp-tok-punc">${escapeHtml(m[6])}</span>`;
+      last = re.lastIndex;
+    }
+    if (last < val.length) {
+      out += `<span class="isp-tok-val">${escapeHtml(val.slice(last))}</span>`;
+    }
+    return out;
+  }
+
+  function highlightCss(code) {
+    let out = "";
+    let i = 0;
+    const len = code.length;
+    let inRuleBlock = false;
+    const blockStack = [];
+    let selectorBuf = "";
+
+    const flushSelector = () => {
+      if (!selectorBuf) return;
+      const re = /(@[a-zA-Z-]+)|([,>+~()])/g;
+      let last = 0;
+      let m;
+      while ((m = re.exec(selectorBuf)) !== null) {
+        if (m.index > last) {
+          out += `<span class="isp-tok-sel">${escapeHtml(selectorBuf.slice(last, m.index))}</span>`;
+        }
+        if (m[1]) out += `<span class="isp-tok-kw">${escapeHtml(m[1])}</span>`;
+        else if (m[2]) out += `<span class="isp-tok-punc">${escapeHtml(m[2])}</span>`;
+        last = re.lastIndex;
+      }
+      if (last < selectorBuf.length) {
+        out += `<span class="isp-tok-sel">${escapeHtml(selectorBuf.slice(last))}</span>`;
+      }
+      selectorBuf = "";
+    };
+
+    // Nếu đoạn CSS chỉ là các dòng khai báo không có dấu ngoặc nhọn
+    const hasBraces = code.includes("{") || code.includes("}");
+    if (!hasBraces) inRuleBlock = true;
+
+    while (i < len) {
+      // Chú thích CSS /* ... */
+      if (code[i] === "/" && code[i + 1] === "*") {
+        flushSelector();
+        const end = code.indexOf("*/", i + 2);
+        const stop = end === -1 ? len : end + 2;
+        out += `<span class="isp-tok-com">${escapeHtml(code.slice(i, stop))}</span>`;
+        i = stop;
+        continue;
+      }
+
+      if (code[i] === "{") {
+        const isAtBlock = /^\s*@(?:media|supports|keyframes)/i.test(selectorBuf);
+        flushSelector();
+        out += `<span class="isp-tok-punc">{</span>`;
+        blockStack.push(inRuleBlock);
+        inRuleBlock = !isAtBlock;
+        i++;
+        continue;
+      }
+
+      if (code[i] === "}") {
+        flushSelector();
+        out += `<span class="isp-tok-punc">}</span>`;
+        inRuleBlock = blockStack.length ? blockStack.pop() : false;
+        i++;
+        continue;
+      }
+
+      if (inRuleBlock) {
+        const rest = code.slice(i);
+        const declMatch = /^([ \t\r\n]*)([a-zA-Z-]+)(\s*:\s*)([^;{}\n]+)(;?)/.exec(rest);
+        if (declMatch) {
+          out += escapeHtml(declMatch[1]);
+          out += `<span class="isp-tok-attr">${escapeHtml(declMatch[2])}</span>`;
+          out += `<span class="isp-tok-punc">${escapeHtml(declMatch[3])}</span>`;
+          out += highlightCssValue(declMatch[4]);
+          if (declMatch[5]) out += `<span class="isp-tok-punc">;</span>`;
+          i += declMatch[0].length;
+          continue;
+        }
+        out += escapeHtml(code[i]);
+        i++;
+      } else {
+        selectorBuf += code[i];
+        i++;
+      }
+    }
+
+    flushSelector();
+    return out;
+  }
+
+  function highlightHtml(code) {
+    const re = /(<!--[\s\S]*?-->)|(<!DOCTYPE[^>]*>)|(<style\b[^>]*>)([\s\S]*?)(<\/style>)|(<\/?[a-zA-Z][a-zA-Z0-9-]*(?:\s+[^<>]*?)?\/?>)/gi;
+    let out = "";
+    let last = 0;
+    let m;
+    while ((m = re.exec(code)) !== null) {
+      if (m.index > last) out += escapeHtml(code.slice(last, m.index));
+      if (m[1]) {
+        out += `<span class="isp-tok-com">${escapeHtml(m[1])}</span>`;
+      } else if (m[2]) {
+        out += `<span class="isp-tok-kw">${escapeHtml(m[2])}</span>`;
+      } else if (m[3]) {
+        out += highlightHtmlTag(m[3]) + highlightCss(m[4]) + highlightHtmlTag(m[5]);
+      } else if (m[6]) {
+        out += highlightHtmlTag(m[6]);
+      }
+      last = re.lastIndex;
+    }
+    if (last < code.length) out += escapeHtml(code.slice(last));
+    return out;
+  }
+
+  function highlightPython(code) {
+    const re = /(#[^\n]*)|((?:[rRbBfFuU]{0,2})(?:"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'))|(\bdef\b)(\s+)([a-zA-Z_]\w*)|(\b(?:and|as|assert|async|await|break|class|continue|def|del|elif|else|except|False|finally|for|from|global|if|import|in|is|lambda|None|nonlocal|not|or|pass|raise|return|True|try|while|with|yield)\b)|(\b(?:print|input|len|range|int|float|str|bool|list|dict|set|tuple|abs|min|max|sum|sorted|enumerate|zip|map|filter|open|type|round|pow|chr|ord|append|insert|remove|pop|sort|split|join|strip|replace|find|format)\b)|(\b\d+(?:\.\d+)?\b)|([+\-*/%=<>!&|^~:()[\]{},.])/g;
+    let out = "";
+    let last = 0;
+    let m;
+    while ((m = re.exec(code)) !== null) {
+      if (m.index > last) out += escapeHtml(code.slice(last, m.index));
+      if (m[1]) out += `<span class="isp-tok-com">${escapeHtml(m[1])}</span>`;
+      else if (m[2]) out += `<span class="isp-tok-str">${escapeHtml(m[2])}</span>`;
+      else if (m[3]) {
+        out +=
+          `<span class="isp-tok-kw">${escapeHtml(m[3])}</span>` +
+          escapeHtml(m[4]) +
+          `<span class="isp-tok-fn">${escapeHtml(m[5])}</span>`;
+      } else if (m[6]) out += `<span class="isp-tok-kw">${escapeHtml(m[6])}</span>`;
+      else if (m[7]) out += `<span class="isp-tok-fn">${escapeHtml(m[7])}</span>`;
+      else if (m[8]) out += `<span class="isp-tok-num">${escapeHtml(m[8])}</span>`;
+      else if (m[9]) out += `<span class="isp-tok-punc">${escapeHtml(m[9])}</span>`;
+      last = re.lastIndex;
+    }
+    if (last < code.length) out += escapeHtml(code.slice(last));
+    return out;
+  }
+
+  function highlightSql(code) {
+    const re = /(--[^\n]*|\/\*[\s\S]*?\*\/)|('(?:''|\\.|[^'])*'|"(?:""|\\.|[^"])*")|(\b(?:SELECT|FROM|WHERE|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|ALTER|DROP|TABLE|DATABASE|INDEX|VIEW|JOIN|INNER|LEFT|RIGHT|FULL|OUTER|ON|AS|AND|OR|NOT|IN|IS|NULL|LIKE|BETWEEN|ORDER|BY|GROUP|HAVING|DISTINCT|LIMIT|OFFSET|TOP|ASC|DESC|PRIMARY|FOREIGN|KEY|REFERENCES|UNIQUE|CHECK|DEFAULT|AUTO_INCREMENT|AUTOINCREMENT|CONSTRAINT|ADD|COLUMN|UNION|ALL|CASE|WHEN|THEN|ELSE|END|EXISTS)\b)|(\b(?:COUNT|SUM|AVG|MIN|MAX|UPPER|LOWER|LENGTH|SUBSTR|ROUND|NOW|DATE|INT|INTEGER|BIGINT|SMALLINT|TINYINT|FLOAT|DOUBLE|DECIMAL|NUMERIC|VARCHAR|CHAR|TEXT|BOOLEAN|BOOL|DATETIME|TIMESTAMP)\b)|(\b\d+(?:\.\d+)?\b)|([(),;=<>!*+\-/])/gi;
+    let out = "";
+    let last = 0;
+    let m;
+    while ((m = re.exec(code)) !== null) {
+      if (m.index > last) out += escapeHtml(code.slice(last, m.index));
+      if (m[1]) out += `<span class="isp-tok-com">${escapeHtml(m[1])}</span>`;
+      else if (m[2]) out += `<span class="isp-tok-str">${escapeHtml(m[2])}</span>`;
+      else if (m[3]) out += `<span class="isp-tok-kw">${escapeHtml(m[3])}</span>`;
+      else if (m[4]) out += `<span class="isp-tok-fn">${escapeHtml(m[4])}</span>`;
+      else if (m[5]) out += `<span class="isp-tok-num">${escapeHtml(m[5])}</span>`;
+      else if (m[6]) out += `<span class="isp-tok-punc">${escapeHtml(m[6])}</span>`;
+      last = re.lastIndex;
+    }
+    if (last < code.length) out += escapeHtml(code.slice(last));
+    return out;
+  }
+
+  function highlightCode(rawCode) {
+    const code = String(rawCode || "");
+    const lang = detectCodeLanguage(code);
+    let html = "";
+    if (lang === "html") html = highlightHtml(code);
+    else if (lang === "css") html = highlightCss(code);
+    else if (lang === "python") html = highlightPython(code);
+    else if (lang === "sql") html = highlightSql(code);
+    else html = escapeHtml(code);
+
+    const labels = {
+      html: "HTML",
+      css: "CSS",
+      python: "Python",
+      sql: "SQL",
+      text: "Mã lệnh"
+    };
+    return { lang, label: labels[lang] || "Mã lệnh", html };
+  }
+
+  function renderCodeBlockHtml(rawCode) {
+    const trimmed = String(rawCode || "").trim();
+    if (!trimmed) return "";
+    const { label, html } = highlightCode(trimmed);
+    return `
+      <div class="isp-code-wrap">
+        <div class="isp-code-head">
+          <span>&lt;/&gt; ${label}</span>
+        </div>
+        <pre class="isp-code-block"><code>${html}</code></pre>
+      </div>
+    `;
+  }
+
+  function formatRichText(raw) {
+    const text = String(raw || "");
+    const re = /`([^`]+)`|(<\/?[a-zA-Z!][a-zA-Z0-9-]*(?:\s+[^<>]*?)?\/?>)/g;
+    let out = "";
+    let last = 0;
+    let m;
+    while ((m = re.exec(text)) !== null) {
+      if (m.index > last) out += escapeHtml(text.slice(last, m.index));
+      if (m[1]) {
+        const inner = highlightCode(m[1]).html;
+        out += `<code class="isp-code-chip">${inner}</code>`;
+      } else if (m[2]) {
+        out += `<code class="isp-code-chip">${highlightHtmlTag(m[2])}</code>`;
+      }
+      last = re.lastIndex;
+    }
+    if (last < text.length) out += escapeHtml(text.slice(last));
+    return out;
   }
 
   function hashKey(str) {
@@ -789,7 +1119,7 @@
   }
 
   function buildQuestionPlanForRound(analysis, roundIndex) {
-    // Điểm >= 8.0: Luôn kích hoạt Gia sư AI ở chế độ nâng cao (Vận dụng cao - advanced)
+    // Điểm >= 8.0: Luôn kích hoạt Gia sư AI ở chế độ nâng cao (Vận dụng - advanced)
     if (analysis.isAdvancedTier) {
       return {
         aiMode: "advanced",
@@ -805,7 +1135,7 @@
       };
     }
 
-    // Điểm < 8.0: Kích hoạt Gia sư AI ở chế độ ôn tập cơ bản / khắc phục lỗ hổng (remedial)
+    // Điểm < 8.0: Kích hoạt Gia sư AI ở chế độ ôn tập củng cố (Thông hiểu & Vận dụng thấp - remedial)
     const hasSingleWrong = analysis.singleTopicsWithErrors.length > 0;
     const hasTfWrong = analysis.tfTopicsWithErrors.length > 0;
 
@@ -875,9 +1205,9 @@
       part: "single",
       questionType: "single",
       topic: topicName,
-      label: "Ôn lại kiến thức cơ bản",
+      label: "Ôn lại kiến thức trọng tâm",
       context: "",
-      question: `Củng cố kiến thức cơ bản chuyên đề: ${topicName}`,
+      question: `Củng cố kiến thức chuyên đề: ${topicName}`,
       correctAnswer: ""
     }));
 
@@ -1151,7 +1481,6 @@
       return true;
     };
 
-    // Ưu tiên 1: Tìm đúng phần tử chứa câu nhận xét "giúp em nhận diện đúng phần mình đang nhầm lẫn"
     const phraseRegex = /nhận\s*diện\s*đúng\s*phần\s*mình\s*đang\s*nhầm\s*lẫn/i;
     const phraseTarget = allEls.find((el) => isDeepestMatch(el, phraseRegex));
     if (phraseTarget) {
@@ -1159,19 +1488,16 @@
       return;
     }
 
-    // Ưu tiên 2: Tìm theo khối "Lời nhắn chân thành" trong thẻ phân tích của 28 bài / đề thi thử
     const titleRegex = /lời\s*nhắn\s*chân\s*thành/i;
     const titleEl = allEls.find((el) => isDeepestMatch(el, titleRegex));
     if (!titleEl) return;
 
     const titleText = cleanText(titleEl.textContent);
     if (titleText.length > 45) {
-      // Tiêu đề và nội dung nằm chung trong cùng 1 thẻ <p> hoặc <div>
       replaceKeepingInlineTitle(titleEl);
       return;
     }
 
-    // Tìm thẻ nội dung nằm ngay sau tiêu đề "Lời nhắn chân thành"
     let sibling = titleEl.nextElementSibling;
     while (sibling) {
       if (!sibling.closest(`#${PANEL_ID}`) && cleanText(sibling.textContent).length > 10) {
@@ -1254,11 +1580,11 @@
     cardEl.classList.add("is-open");
     cardEl.classList.toggle("is-advanced-card", Boolean(isAdvanced));
     const headTitle = isAdvanced
-      ? "🚀 Gia sư AI — Vận dụng cao"
+      ? "🚀 Gia sư AI — Vận dụng chuẩn THPT"
       : "🤖 Gia sư AI — Ôn lại lỗ hổng";
     const loadingText = isAdvanced
-      ? "⏳ Gia sư AI đang tạo bộ câu hỏi Vận dụng cao chuẩn thi Tốt nghiệp..."
-      : "⏳ Gia sư AI đang tạo câu hỏi cơ bản giúp em khắc phục các chuyên đề vừa làm sai...";
+      ? "⏳ Gia sư AI đang tạo bộ câu hỏi Vận dụng chuẩn thi Tốt nghiệp THPT..."
+      : "⏳ Gia sư AI đang tạo câu hỏi Thông hiểu & Vận dụng thấp giúp em khắc phục các chuyên đề vừa làm sai...";
 
     cardEl.innerHTML = `
       <div class="isp-card-head">
@@ -1278,7 +1604,7 @@
     cardEl.classList.toggle("is-advanced-card", Boolean(isAdvanced));
     cardEl.innerHTML = `
       <div class="isp-card-head">
-        <h5>${isAdvanced ? "🚀 Gia sư AI — Vận dụng cao" : "🤖 Gia sư AI — Ôn lại lỗ hổng"}</h5>
+        <h5>${isAdvanced ? "🚀 Gia sư AI — Vận dụng chuẩn THPT" : "🤖 Gia sư AI — Ôn lại lỗ hổng"}</h5>
       </div>
       <div class="isp-card-body">
         <div class="isp-error-box">⚠️ ${message}</div>
@@ -1336,9 +1662,7 @@
 
     const qHtml = questions
       .map((q, qIdx) => {
-        const codeBlock = q.code
-          ? `<pre class="isp-code-block"><code>${escapeHtml(q.code)}</code></pre>`
-          : "";
+        const codeBlock = renderCodeBlockHtml(q.code);
 
         if (q.type === "tf_cluster") {
           totalChecks += q.items.length;
@@ -1398,8 +1722,8 @@
       .join("");
 
     const cardHeaderTitle = isAdvanced
-      ? "🚀 Gia sư AI — Thử thách câu hỏi Vận dụng cao"
-      : "🤖 Gia sư AI — Ôn lại lỗ hổng & Luyện câu cơ bản";
+      ? "🚀 Gia sư AI — Thử thách câu hỏi Vận dụng chuẩn THPT"
+      : "🤖 Gia sư AI — Ôn lại lỗ hổng & Luyện Thông hiểu – Vận dụng";
 
     cardEl.classList.add("is-open");
     cardEl.classList.toggle("is-advanced-card", isAdvanced);
@@ -1686,11 +2010,11 @@
         <div class="isp-wrap is-advanced">
           <div class="isp-encourage is-advanced-msg">
             🎉 <strong>Chúc mừng em đã đạt ${scoreBadge}!</strong> Kiến thức nền tảng của em đã rất vững vàng.
-            Hãy thử sức với các câu hỏi <strong>Vận dụng cao</strong> chuẩn thi Tốt nghiệp THPT cùng Gia sư AI để bứt phá điểm 9–10 nhé!
+            Hãy thử sức với các câu hỏi <strong>Vận dụng</strong> chuẩn thi Tốt nghiệp THPT cùng Gia sư AI để nâng cao điểm số nhé!
           </div>
           <div class="isp-actions">
             <button type="button" class="isp-btn isp-btn-advanced" id="isp-ask-ai-btn">
-              🚀 Thử thách câu hỏi Vận dụng cao cùng Gia sư AI
+              🚀 Thử thách câu hỏi Vận dụng cùng Gia sư AI
             </button>
           </div>
           <div class="isp-card is-advanced-card" id="isp-ai-result-card" aria-live="polite"></div>
@@ -1698,7 +2022,7 @@
       `;
     }
 
-    // Chế độ Ôn tập cơ bản / Khắc phục lỗ hổng (điểm < 8.0)
+    // Chế độ Ôn tập củng cố (điểm < 8.0)
     const topicChipsHtml =
       !analysis.isMostlyBlank && analysis.weakTopicNames.length > 0
         ? `<div class="isp-topic-chips">${analysis.weakTopicNames
@@ -1715,7 +2039,7 @@
       `
       : `
         <div class="isp-encourage is-remedial-msg">
-          💪 <strong>Đừng nản nhé!</strong> Gia sư AI sẽ đồng hành giúp em ôn lại đúng các chuyên đề vừa làm sai bằng bộ câu hỏi cơ bản, dễ hiểu để lấp đầy lỗ hổng kiến thức ngay lập tức.
+          💪 <strong>Đừng nản nhé!</strong> Gia sư AI sẽ đồng hành giúp em ôn lại đúng các chuyên đề vừa làm sai bằng bộ câu hỏi Thông hiểu &amp; Vận dụng thấp để lấp đầy lỗ hổng kiến thức ngay lập tức.
           ${topicChipsHtml}
         </div>
       `;
@@ -1725,7 +2049,7 @@
         ${encourageBoxHtml}
         <div class="isp-actions">
           <button type="button" class="isp-btn isp-btn-remedial" id="isp-ask-ai-btn">
-            🤖 Nhờ Gia sư AI ôn lại lỗ hổng &amp; luyện câu cơ bản
+            🤖 Nhờ Gia sư AI ôn lại lỗ hổng &amp; luyện tập
           </button>
         </div>
         <div class="isp-sub-actions">
